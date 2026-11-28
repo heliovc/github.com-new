@@ -3069,6 +3069,8 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08b-capivara.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-28T19:52:21.412337-03:00"
+  "thumb_retry_after": "2026-11-28T19:52:21.412337-03:00",
+  "comment_attempts": 1,
+  "comment_error": "comentário postado mas não ficou fixado (20261128-184143-erro-comment-c5-d08b-capivara.png)"
  }
 }
