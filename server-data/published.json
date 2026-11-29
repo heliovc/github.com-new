@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-29T02:02:06.361512-03:00",
+  "thumb_retry_after": "2026-11-29T08:11:35.554727-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3069,7 +3069,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08b-capivara.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-29T02:03:01.804157-03:00",
+  "thumb_retry_after": "2026-11-29T08:12:25.456575-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-190138-erro-comment-c5-d08b-capivara.png)"
  }
