@@ -2867,7 +2867,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d07a-elefante.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T16:11:36.275880-03:00",
+  "thumb_retry_after": "2026-11-30T22:22:51.397478-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-074126-erro-comment-c5-d07a-elefante.png)",
   "comment_retry_after": "2026-11-28T07:11:45.248831-03:00"
