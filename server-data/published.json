@@ -2363,7 +2363,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d03a-krill.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T11:01:52.581568-03:00",
+  "thumb_retry_after": "2026-11-30T17:12:07.293528-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-030203-erro-comment-c5-d03a-krill.png)",
   "comment_retry_after": "2026-11-28T02:31:24.268052-03:00"
@@ -2385,7 +2385,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d03b-pombo.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T11:02:53.788115-03:00",
+  "thumb_retry_after": "2026-11-30T17:13:05.513605-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-040141-erro-comment-c5-d03b-pombo.png)",
   "comment_retry_after": "2026-11-28T03:33:37.518818-03:00"
@@ -2682,7 +2682,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d05a-pulga.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T11:03:55.599523-03:00",
+  "thumb_retry_after": "2026-11-30T17:14:08.984431-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-014208-erro-comment-c5-d05a-pulga.png)",
   "comment_retry_after": "2026-11-28T01:11:46.725496-03:00"
@@ -2704,7 +2704,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d05b-cachorro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T11:04:55.152657-03:00",
+  "thumb_retry_after": "2026-11-30T17:16:06.852518-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-025250-erro-comment-c5-d05b-cachorro.png)",
   "comment_retry_after": "2026-11-28T02:21:46.861354-03:00"
