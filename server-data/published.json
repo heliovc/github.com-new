@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-11-30T20:02:50.780492-03:00"
+  "thumb_retry_after": "2026-12-01T02:12:10.780081-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -2301,7 +2301,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02a-mosquito.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T20:04:27.670734-03:00",
+  "thumb_retry_after": "2026-12-01T02:13:50.190228-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-044132-erro-comment-c5-d02a-mosquito.png)",
   "comment_retry_after": "2026-11-28T04:11:20.051708-03:00"
@@ -2323,7 +2323,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02b-barata.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-11-30T20:06:10.503400-03:00",
+  "thumb_retry_after": "2026-12-01T02:15:33.382243-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-055116-erro-comment-c5-d02b-barata.png)",
   "comment_retry_after": "2026-11-28T05:31:34.504298-03:00"
