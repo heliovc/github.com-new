@@ -15,11 +15,33 @@ script.json (ver d01a-formiga/script.json):
   hud_series, beats [{scene, text ("*palavra*" = destaque amarelo), pause_before?, payoff?}],
   scenes {id: {hud, labels [{text, at, emoji?, style?}], sfx_cut, sfx [{type, at, gain, ...}], vision?, ...}},
   cover {t, title}, publish {...}, sources [...]
+
+Modo horizontal (longo original 16:9, 1920x1080): "format": "long" no script.json. O motor liga CANAL5_LONG=1 antes de
+importar art.py (W, H = 1920, 1080 para o motor e para as cenas), põe a legenda embaixo (~86% da altura), o HUD no canto
+e a etiqueta no topo; sai thumbnail.jpg (16:9: bicho grande + objeto gigante + 2–4 palavras, via cover_bg/cover_sprite e
+"thumb" no script.json) e publish.draft.json com "kind": "long". "chapters": [{"scene", "title"}] gera os capítulos
+(mm:ss) que entram no lugar de {CAPITULOS} na descrição. "thumbnail" só vai para o publish com "publish.thumbnail": true
+(canal verificado por telefone).
 """
 import sys, os, re, json, math, hashlib, subprocess, importlib, time, shutil, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
+
+
+def _detect_long():
+    """liga o modo horizontal se o episódio da linha de comando tem "format": "long" (os processos filhos herdam a variável)"""
+    for a in sys.argv[1:]:
+        p = os.path.join(a, "script.json")
+        if not a.startswith("-") and os.path.exists(p):
+            try:
+                if json.load(open(p, encoding="utf-8")).get("format") == "long": os.environ["CANAL5_LONG"] = "1"
+            except Exception:
+                pass
+            return
+
+
+_detect_long()
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
@@ -29,8 +51,12 @@ import audio as AU
 
 W, H, FPS = A.W, A.H, 30
 SR = AU.SR
-CAP_Y = 1195           # linha de base das legendas (~62% da altura)
-LABEL_Y = 395          # etiqueta da cena (abaixo do HUD)
+LONG = W > H
+CAP_Y = 935 if LONG else 1195          # linha de base das legendas (~62% da altura nos Shorts; embaixo no 16:9)
+LABEL_Y = 92 if LONG else 395          # etiqueta da cena (abaixo do HUD; no 16:9, no topo ao centro)
+HUD_XY = (36, 30) if LONG else (56, 150)
+CAP_BASE = 80 if LONG else 112         # tamanho da legenda
+CAP_MAXW = 1500 if LONG else 880
 YELLOW = A.YELLOW
 PUNCT_END = re.compile(r"[,.;:!?…—]+$")
 
@@ -330,7 +356,7 @@ def word_img(txt, size, col):
     return _WC[key]
 
 
-def draw_caption(img, T, gt, base=112):
+def draw_caption(img, T, gt, base=CAP_BASE):
     ch = next((c for c in T["chunks"] if c["t0"] - 0.03 <= gt < c["t1"]), None)
     if ch is None: return
     parts = []
@@ -347,7 +373,7 @@ def draw_caption(img, T, gt, base=112):
         w = T["words"][i]
         full += word_img(cap_text(w["w"]), int(base * 1.3) if w["num"] else base,
                          YELLOW if (w["key"] or w["num"]) else (255, 255, 255))[2] + sp
-    sc = min(1.0, 880 / max(1, full - sp))
+    sc = min(1.0, CAP_MAXW / max(1, full - sp))
     tot = sum(p[3] for p in parts) + sp * (len(parts) - 1)
     x = W / 2 - tot * sc / 2
     for (i, im, by, wd) in parts:
@@ -380,10 +406,10 @@ def label_img(lab, accent):
     key = (lab.get("text"), lab.get("emoji"), lab.get("style"), accent)
     if key not in _LC:
         if lab.get("style") == "vision":
-            _LC[key] = A.sticker(lab["text"], size=50, fg=(255, 255, 255), bg=(150, 40, 200),
+            _LC[key] = A.sticker(lab["text"], size=44 if LONG else 50, fg=(255, 255, 255), bg=(150, 40, 200),
                                  hi=(255, 236, 90), ink=(255, 255, 255), iw=4)
         else:
-            _LC[key] = A.sticker(lab["text"], size=54, fg=A.INK, bg=(255, 255, 255), hi=accent,
+            _LC[key] = A.sticker(lab["text"], size=44 if LONG else 54, fg=A.INK, bg=(255, 255, 255), hi=accent,
                                  emoji_code=lab.get("emoji"))
     return _LC[key]
 
@@ -393,7 +419,7 @@ def draw_overlays(img, S, T, ctx, gt, lt, captions=True):
     hud = p.get("hud", S.get("hud"))
     if hud:
         h = hud_img(S.get("hud_series", "E SE VOCÊ FOSSE…"), hud, accent)
-        A.paste(img, h, 56, 150)
+        A.paste(img, h, *HUD_XY)
     labs = p.get("labels", [])
     cur = None
     for lab in labs:
@@ -613,6 +639,8 @@ def write_cover(R, path):
     sprite_rot, you:[x,y] para onde a seta do VOCÊ aponta (cabeça), you_side: "left"|"right"}"""
     from PIL import ImageEnhance
     S = R.S; cv = S.get("cover", {})
+    if LONG:
+        return write_thumb_long(R, path)
     if not hasattr(R.mod, "cover_sprite"):
         return _cover_v1(R, path)
     acc = tuple(S.get("accent", (230, 60, 80)))
@@ -667,9 +695,74 @@ def write_cover(R, path):
     img.convert("RGB").save(path, quality=92)
 
 
-def write_publish(S, T, ep):
+def write_thumb_long(R, path):
+    """miniatura 16:9 do longo (1280x720): cenário desfocado + objeto gigante (no cover_bg) + bicho GRANDE recortado +
+    2–4 palavras enormes. script.json -> thumb: {words: ["LINHA 1", "*LINHA 2*"], at: [x, y] do bicho, sprite_rot,
+    text_side: "left"|"right"}"""
+    from PIL import ImageEnhance
+    S = R.S; th = S.get("thumb", {}); acc = tuple(S.get("accent", (230, 60, 80)))
+    bg = R.mod.cover_bg(th).convert("RGBA").filter(ImageFilter.GaussianBlur(th.get("blur", 4)))
+    img = ImageEnhance.Color(bg.convert("RGB")).enhance(1.3).convert("RGBA")
+    px, py = th.get("at", [1300, 600])
+    img.alpha_composite(A.rgrad(650, [(0, (*acc, 110)), (0.6, (*acc, 30)), (1, (*acc, 0))], w=W, h=H, cx=px, cy=py))
+    sp = R.mod.cover_sprite(th).convert("RGBA")
+    if th.get("sprite_rot"): sp = sp.rotate(th["sprite_rot"], resample=Image.BICUBIC, expand=True)
+    sp = _outlined(sp, 18)
+    sh, _ = A.shadow_of(sp, 24, 0.6)
+    A.paste_c(img, sh, px + 18, py + 30); A.paste_c(img, sp, px, py)
+    side = th.get("text_side", "left")
+    img.alpha_composite(A.vgrad(W, H, [(0, (0, 0, 0, 60)), (1, (0, 0, 0, 120))]))
+    d = ImageDraw.Draw(img)
+    words = th.get("words", ["?"]); size = th.get("size", 200)
+    cx = W * (0.27 if side == "left" else 0.73); y = H / 2 - (len(words) - 1) * size * 0.55
+    for ln in words:
+        _title_rich(d, cx, y, ln, size); y += int(size * 1.1)
+    img.convert("RGB").resize((1280, 720), Image.LANCZOS).save(path, quality=92)
+
+
+def chapters_text(S, T):
+    """capítulos do longo: "00:00 Abertura" + cada {"scene", "title"} de S["chapters"] no início da cena"""
+    out = []
+    for ch in S.get("chapters", []):
+        t = 0.0 if ch.get("scene") is None else next((sc["t0"] for sc in T["scenes"] if sc["id"] == ch["scene"]), None)
+        if t is None: continue
+        t = int(t); out.append(f"{t // 60:02d}:{t % 60:02d} {ch['title']}")
+    return "\n".join(out)
+
+
+PART = 90 * 1024 * 1024   # GitHub recusa arquivos > 100 MB: longos grandes vão em partes de 90 MiB (o robô junta)
+
+
+def split_parts(ep):
+    """se video.mp4 passar de ~95 MB, corta em video.part00, video.part01… e apaga o mp4; devolve a lista para o publish"""
+    v = os.path.join(ep, "video.mp4")
+    for f in os.listdir(ep):
+        if f.startswith("video.part"): os.remove(os.path.join(ep, f))
+    if not os.path.exists(v) or os.path.getsize(v) <= 95 * 1024 * 1024: return ["video.mp4"]
+    names = []
+    with open(v, "rb") as fh:
+        k = 0
+        while True:
+            chunk = fh.read(PART)
+            if not chunk: break
+            n = f"video.part{k:02d}"; open(os.path.join(ep, n), "wb").write(chunk); names.append(n); k += 1
+    os.remove(v)
+    return names
+
+
+def write_publish(S, T, ep, video="video.mp4"):
     pub = dict(S.get("publish", {}))
     if not pub: return
+    if LONG or S.get("format") == "long":
+        desc = pub["description"].replace("{CAPITULOS}", chapters_text(S, T))
+        item = dict(key=S["key"], kind="long", video=video, title=pub["title"], description=desc,
+                    tags=pub.get("tags", []), publish_at=pub.get("publish_at"), if_late="public_now", made_for_kids=False,
+                    altered_content=True, pinned_comment=pub.get("pinned_comment"))
+        if pub.get("thumbnail"): item["thumbnail"] = "thumbnail.jpg"
+        doc = dict(version=1, channel_id=pub.get("channel_id", "UC_CANAL5_PENDENTE"),
+                   created_at=time.strftime("%Y-%m-%dT%H:%M:%S-03:00", time.gmtime(time.time() - 3 * 3600)), items=[item])
+        json.dump(doc, open(os.path.join(ep, "publish.draft.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return
     item = dict(key=S["key"], kind="short", video="video.mp4", title=pub["title"], description=pub["description"],
                 tags=pub.get("tags", []), publish_at=pub.get("publish_at"), if_late="public_now", made_for_kids=False,
                 altered_content=True, pinned_comment=pub.get("pinned_comment"), thumbnail="capa.jpg")
@@ -684,7 +777,7 @@ def sheet(R, path, extra=()):
         ts += [sc["t0"] + 0.35, (sc["t0"] + sc["t1"]) / 2, sc["t1"] - 0.15]
     ts += list(extra) + [T["total"] - 1 / FPS]
     ts = sorted(set(round(t, 2) for t in ts))
-    cw, chh = 270, 480; cols = 6; rows = math.ceil(len(ts) / cols)
+    cw, chh = (384, 216) if LONG else (270, 480); cols = 5 if LONG else 6; rows = math.ceil(len(ts) / cols)
     out = Image.new("RGB", (cols * cw, rows * (chh + 30)), (20, 20, 20))
     d = ImageDraw.Draw(out)
     for k, t in enumerate(ts):
@@ -705,7 +798,8 @@ def main():
     a = ap.parse_args()
     ep = os.path.abspath(a.ep)
     if a.cover:
-        write_cover(Renderer(ep), os.path.join(ep, "capa.jpg")); print(os.path.join(ep, "capa.jpg")); return
+        cp = os.path.join(ep, "thumbnail.jpg" if LONG else "capa.jpg")
+        write_cover(Renderer(ep), cp); print(cp); return
     t_start = time.time()
     S, T, voice = build_timeline(ep)
     nw = len(T["words"])
@@ -735,8 +829,8 @@ def main():
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     R = Renderer(ep, S, T)
     write_srt(T, os.path.join(ep, "legendas.srt"))
-    write_cover(R, os.path.join(ep, "capa.jpg"))
-    write_publish(S, T, ep)
+    write_cover(R, os.path.join(ep, "thumbnail.jpg" if LONG else "capa.jpg"))
+    write_publish(S, T, ep, split_parts(ep) if LONG and not a.draft else "video.mp4")
     print(f"[canal5] pronto: {out} ({time.time() - t_start:.0f} s)")
 
 

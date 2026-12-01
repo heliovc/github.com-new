@@ -3,7 +3,7 @@
 Plano completo: `plano.md`. Controle (animais usados, fontes, métricas, decisões): `controle.md`.
 
 ## Como um vídeo é feito
-Tudo por código, custo zero: voz neural brasileira (Microsoft, via edge-tts, com tempo por palavra; atrás de proxy, o motor usa o certificado de `SSL_CERT_FILE`), desenho 2D vetorial em Python (PIL), trilha e efeitos sintetizados.
+Tudo por código, custo zero: voz neural brasileira (Microsoft, via edge-tts, com tempo por palavra; atrás de proxy, o motor usa o certificado de `SSL_CERT_FILE` — funciona com edge-tts antigo e com o 7.2+), desenho 2D vetorial em Python (PIL), trilha e efeitos sintetizados.
 
 ```
 canal5/
@@ -25,6 +25,14 @@ canal5/
 5. Render: `python3 -I canal5/pipeline/engine.py canal5/dNNx-animal` (~3 min no Mac com 8 núcleos).
 6. Publicar: copiar `publish.draft.json` para `publish.json` (o `channel_id` e o `publish_at` vêm do bloco `publish` do script.json; A 12:00, B 19:00, com `-03:00`). O robô do servidor publica **qualquer** `publish.json` que chegar na `main`.
 7. Atualizar `controle.md`.
+
+### Longo ORIGINAL (16:9, modo horizontal do motor)
+- Pasta `longo-AAAAMMDD/` com `script.json` igual ao dos Shorts + `"format": "long"`. O motor liga o modo horizontal sozinho (variável `CANAL5_LONG=1` antes de importar `art.py`): `W, H = 1920, 1080` para o motor e para as cenas; legenda embaixo, HUD no canto, etiqueta no topo. Os Shorts não mudam.
+- Cenas num módulo próprio (ex.: `scenes/krill_longo.py`), uma função por TIPO de cena; no script.json cada cena aponta para a função com `"fn"` e escolhe a variação com `"v"` (assim 60 cenas usam ~30 funções). Dá para importar peças de um Short (ex.: `krill`, `whale_side` de `scenes/krill.py`): elas desenham em coordenadas e se adaptam ao tamanho.
+- `"chapters": [{"scene": null, "title": "Abertura"}, {"scene": "ch1", "title": "1. ..."}]` gera os capítulos (mm:ss) no lugar de `{CAPITULOS}` na descrição.
+- Miniatura: `thumbnail.jpg` 1280×720 (bicho grande recortado + objeto gigante no `cover_bg` + 2–4 palavras de `"thumb": {"words", "at", "sprite_s", "sprite_rot", "text_side", "size"}`). Só vai para o publish com `"publish": {"thumbnail": true}` (canal verificado).
+- `publish.draft.json` sai com `"kind": "long"`. Se o vídeo passar de ~95 MB, o motor corta em `video.part00`, `video.part01`… (90 MiB cada, o robô junta) e apaga o `video.mp4`.
+- Revisão: `--sheet` (folha de contato 16:9, pode ficar alta: corte em partes para olhar) e `--stills`. Render de ~8 min leva ~30–40 min com 4 núcleos.
 
 ### Regras que o motor já cumpre
 - 1080×1920, 30 fps, H.264 + AAC; volume final ≈ −16 dB médio.

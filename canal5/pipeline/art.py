@@ -10,7 +10,8 @@ import math, os, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H = 1080, 1920
+# modo horizontal (longos 16:9): o motor liga CANAL5_LONG=1 antes de importar este módulo
+W, H = (1920, 1080) if os.environ.get("CANAL5_LONG") == "1" else (1080, 1920)
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK = (34, 24, 40)
 WHITE = (255, 255, 255)

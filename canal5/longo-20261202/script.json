@@ -1,0 +1,1228 @@
+{
+ "key": "c5-longo-20261202",
+ "format": "long",
+ "title": "E se você fosse um krill? (longo original)",
+ "animal": "krill-antártico",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "krill_longo",
+ "accent": [
+  255,
+  120,
+  110
+ ],
+ "hud_series": "E SE VOCÊ FOSSE… UM KRILL",
+ "hud": "VOCÊ: 6 cm · 2 g",
+ "music": {
+  "bpm": 78,
+  "root": 57,
+  "prog": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "seed": 113,
+  "inst": "marimba",
+  "density": 0.45
+ },
+ "music_db": -22.0,
+ "tail": 1.5,
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 6 centímetros, e uma boca do tamanho de uma garagem vem na minha *direção*."
+  },
+  {
+   "scene": "hook",
+   "text": "A baleia-azul abre a boca e engole mais água do que o próprio *corpo*."
+  },
+  {
+   "scene": "title",
+   "text": "Hoje você vai passar um dia inteiro na pele de um *krill*."
+  },
+  {
+   "scene": "title",
+   "text": "Vou te mostrar como eu como, como eu brilho no escuro e como eu *fujo*."
+  },
+  {
+   "scene": "title2",
+   "text": "E por que o mar inteiro em volta da Antártida depende de *mim*."
+  },
+  {
+   "scene": "title2",
+   "text": "No final, o fato mais estranho de todos: o que eu faço quando a comida *acaba*."
+  },
+  {
+   "scene": "title2",
+   "text": "Fica até o fim: esse último fato parece mentira, mas é *ciência*."
+  },
+  {
+   "scene": "ch1",
+   "text": "Parte um: o *enxame*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "body_a",
+   "text": "Eu sou um krill-antártico. Um crustáceo, primo distante do *camarão*."
+  },
+  {
+   "scene": "body_a",
+   "text": "Meço uns 6 centímetros e peso uns 2 *gramas*."
+  },
+  {
+   "scene": "body_b",
+   "text": "Meu corpo é quase transparente, com um tom *alaranjado*."
+  },
+  {
+   "scene": "body_b",
+   "text": "Por dentro dá pra ver a minha última refeição. Ela é *verde*."
+  },
+  {
+   "scene": "eye_a",
+   "text": "Agora, olha o mundo com os meus *olhos*."
+  },
+  {
+   "scene": "eye_a",
+   "text": "Eu tenho dois olhos compostos, pretos e enormes pro meu tamanho."
+  },
+  {
+   "scene": "eye_b",
+   "text": "Cada olho é feito de centenas de pecinhas, cada uma com a sua *lente*."
+  },
+  {
+   "scene": "eye_b",
+   "text": "E eles são mais sensíveis à luz *azul*, a cor da água onde eu vivo."
+  },
+  {
+   "scene": "eye_c",
+   "text": "Eu não vejo detalhes como você. Mas vejo qualquer sombra que passa por *cima*."
+  },
+  {
+   "scene": "eye_c",
+   "text": "Pra mim, uma sombra lá em cima pode ser um pinguim, uma foca ou uma *baleia*."
+  },
+  {
+   "scene": "swarm_a",
+   "text": "E eu nunca estou *sozinho*."
+  },
+  {
+   "scene": "swarm_a",
+   "text": "Eu vivo num enxame que pode juntar de 10 a 30 mil krill em um metro *cúbico*."
+  },
+  {
+   "scene": "swarm_b",
+   "text": "É como uma caixa-d'água lotada de bichos nadando juntos, no mesmo *ritmo*."
+  },
+  {
+   "scene": "swarm_b",
+   "text": "Um enxame pode se esticar por quilômetros e deixar o mar *avermelhado*."
+  },
+  {
+   "scene": "swarm_c",
+   "text": "Viver em grupo me protege: no meio da multidão, o predador não consegue seguir um *só*."
+  },
+  {
+   "scene": "mass",
+   "text": "Somando todo o krill-antártico, os cientistas calculam uns 380 milhões de *toneladas*."
+  },
+  {
+   "scene": "mass",
+   "text": "Isso é mais ou menos o peso de todas as pessoas do *planeta*, juntas."
+  },
+  {
+   "scene": "mass",
+   "text": "Pouquíssimos bichos selvagens chegam perto desse *número*."
+  },
+  {
+   "scene": "cold",
+   "text": "E eu vivo só no mar em volta da Antártida, numa água perto de zero *grau*."
+  },
+  {
+   "scene": "cold",
+   "text": "Nessa água, você perderia a consciência em menos de uma *hora*."
+  },
+  {
+   "scene": "egg_a",
+   "text": "E a minha vida começou de um jeito *estranho*."
+  },
+  {
+   "scene": "egg_a",
+   "text": "Eu fui um ovinho menor que um grão de areia, solto perto da *superfície*."
+  },
+  {
+   "scene": "egg_b",
+   "text": "O ovo afunda. Às vezes, até uns mil metros de *fundo*."
+  },
+  {
+   "scene": "egg_b",
+   "text": "Lá embaixo, eu nasci. E nadei de volta pra cima, sem comer, por dias e *dias*."
+  },
+  {
+   "scene": "egg_c",
+   "text": "Uma subida de mil metros, com o corpo menor que uma *pulga*."
+  },
+  {
+   "scene": "ch2",
+   "text": "Parte dois: como eu *como*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "basket_a",
+   "text": "Pra sustentar tudo isso, eu preciso comer. *Muito*."
+  },
+  {
+   "scene": "basket_a",
+   "text": "Eu como algas microscópicas, o *fitoplâncton*."
+  },
+  {
+   "scene": "basket_a",
+   "text": "Muitas são mais finas que um fio de *cabelo*."
+  },
+  {
+   "scene": "basket_a",
+   "text": "Pra pegar, eu uso as minhas patas da *frente*."
+  },
+  {
+   "scene": "basket_b",
+   "text": "Elas têm pelinhos tão finos que formam uma *peneira*: o meu cesto de comida."
+  },
+  {
+   "scene": "basket_b",
+   "text": "Eu abro o cesto, e a água entra cheia de *algas*."
+  },
+  {
+   "scene": "basket_c",
+   "text": "Aí eu fecho e espremo. A água sai pelos lados, e a comida *fica*."
+  },
+  {
+   "scene": "basket_c",
+   "text": "É o mesmo truque da baleia, só que em *miniatura*."
+  },
+  {
+   "scene": "basket_c",
+   "text": "E quando aparece um bichinho maior, eu agarro com as patas e levo até a *boca*."
+  },
+  {
+   "scene": "smell_a",
+   "text": "E como eu sei onde tem *comida*?"
+  },
+  {
+   "scene": "smell_a",
+   "text": "Pelas antenas. Elas sentem os sinais químicos que as algas deixam na *água*."
+  },
+  {
+   "scene": "smell_b",
+   "text": "Pra mim, uma mancha de algas tem um rastro, e eu nado seguindo esse *rastro*."
+  },
+  {
+   "scene": "ice_a",
+   "text": "No inverno, o mar congela por cima de *mim*."
+  },
+  {
+   "scene": "ice_a",
+   "text": "E o gelo vira um teto de *restaurante*."
+  },
+  {
+   "scene": "ice_a",
+   "text": "Debaixo do gelo, a luz chega fraquinha e *esverdeada*."
+  },
+  {
+   "scene": "ice_b",
+   "text": "Embaixo dele crescem algas presas no gelo, e eu raspo esse teto com as *patas*."
+  },
+  {
+   "scene": "ice_b",
+   "text": "É assim que muitos de nós, ainda pequenos, atravessam o *inverno*."
+  },
+  {
+   "scene": "sunset",
+   "text": "Mas o mais estranho acontece quando o sol se põe. E envolve *luz*."
+  },
+  {
+   "scene": "ch3",
+   "text": "Parte três: a viagem de todo *dia*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "dvm_a",
+   "text": "De dia, a superfície é perigosa: pinguins, focas e peixes caçam com a *luz*."
+  },
+  {
+   "scene": "dvm_a",
+   "text": "Então muitos enxames descem, às vezes *centenas* de metros."
+  },
+  {
+   "scene": "dvm_a",
+   "text": "Pra mim, cem metros são mais de mil e seiscentos corpos de *distância*."
+  },
+  {
+   "scene": "dvm_a",
+   "text": "É como se você subisse e descesse uns 3 quilômetros, todo *dia*."
+  },
+  {
+   "scene": "dvm_b",
+   "text": "À noite, quando fica escuro, a gente sobe de volta pra comer as algas lá de *cima*."
+  },
+  {
+   "scene": "dvm_b",
+   "text": "Esse sobe e desce de todo dia, somando os bichinhos de todos os mares, é a maior migração do *planeta*."
+  },
+  {
+   "scene": "glow_a",
+   "text": "E aqui no escuro eu tenho um segredo: eu *brilho*."
+  },
+  {
+   "scene": "glow_a",
+   "text": "Eu tenho pequenos órgãos de luz, os fotóforos, perto dos olhos, nas patas e na *barriga*."
+  },
+  {
+   "scene": "glow_b",
+   "text": "Eles soltam uma luz *azul*."
+  },
+  {
+   "scene": "glow_b",
+   "text": "No breu, com os meus olhos, eu vejo os pontinhos azuis dos meus *vizinhos*."
+  },
+  {
+   "scene": "glow_c",
+   "text": "Pra que serve essa luz? Os cientistas ainda não sabem *direito*."
+  },
+  {
+   "scene": "glow_c",
+   "text": "Talvez pra manter o enxame junto. Talvez pra me esconder contra a luz que vem de *cima*."
+  },
+  {
+   "scene": "glow_c",
+   "text": "Uma coisa é certa: no escuro, o enxame inteiro vira um céu estrelado *azul*."
+  },
+  {
+   "scene": "molt",
+   "text": "E de tempos em tempos, eu troco de *casca*."
+  },
+  {
+   "scene": "molt",
+   "text": "Isso acontece várias vezes por *ano*."
+  },
+  {
+   "scene": "molt",
+   "text": "A casca velha fica pra trás, vazia, como uma fantasia de *krill*."
+  },
+  {
+   "scene": "ch4",
+   "text": "Parte quatro: a *baleia*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "whale_a",
+   "text": "Agora volta pro começo. A sombra que passou por cima de mim era a *baleia*."
+  },
+  {
+   "scene": "whale_a",
+   "text": "Uma baleia-azul pode passar dos 25 *metros*."
+  },
+  {
+   "scene": "whale_a",
+   "text": "Ela não tem dentes. Ela não mastiga. Ela *filtra*."
+  },
+  {
+   "scene": "whale_b",
+   "text": "Ela acelera, abre a boca, e a garganta estica como uma *sanfona*."
+  },
+  {
+   "scene": "whale_b",
+   "text": "Num gole, ela engole água e krill num volume maior que o próprio *corpo*."
+  },
+  {
+   "scene": "whale_c",
+   "text": "Depois fecha a boca e espreme a água pelas *barbatanas*, umas placas com franjas."
+  },
+  {
+   "scene": "whale_c",
+   "text": "A água sai. Eu *fico*."
+  },
+  {
+   "scene": "whale_c",
+   "text": "Pras barbatanas, eu sou do tamanho certo: grande demais pra *passar*."
+  },
+  {
+   "scene": "gulp16",
+   "text": "Uma baleia-azul pode comer umas 16 toneladas de krill num só dia de *caça*."
+  },
+  {
+   "scene": "gulp16",
+   "text": "Dá uns 8 milhões de krill como eu. Num dia *só*."
+  },
+  {
+   "scene": "press_a",
+   "text": "Mas eu não sou tão indefeso *assim*."
+  },
+  {
+   "scene": "press_a",
+   "text": "Meu corpo é cheio de pelinhos que sentem a água se *mexer*."
+  },
+  {
+   "scene": "press_b",
+   "text": "Quando um bicho grande empurra a água, eu sinto a onda chegando antes do *bote*."
+  },
+  {
+   "scene": "press_b",
+   "text": "É como sentir o vento de uma porta abrindo antes de ver quem *entrou*."
+  },
+  {
+   "scene": "flip_a",
+   "text": "E aí eu faço o meu truque: dobro a cauda com tudo e disparo pra *trás*."
+  },
+  {
+   "scene": "flip_a",
+   "text": "Num piscar de olhos, eu chego a 57 centímetros por *segundo*."
+  },
+  {
+   "scene": "flip_b",
+   "text": "São uns 17 corpos meus a cada *segundo*."
+  },
+  {
+   "scene": "flip_b",
+   "text": "Se você fizesse isso, passaria dos 100 quilômetros por *hora*."
+  },
+  {
+   "scene": "flip_c",
+   "text": "Contra uma boca do tamanho de uma garagem, nem sempre dá. Contra um peixe, muitas vezes *dá*."
+  },
+  {
+   "scene": "seal",
+   "text": "E não é só a baleia. Conhece a foca-*caranguejeira*?"
+  },
+  {
+   "scene": "seal",
+   "text": "Apesar do nome, ela come quase só *krill*."
+  },
+  {
+   "scene": "seal",
+   "text": "Os dentes dela têm pontinhas que se encaixam e viram uma *peneira*."
+  },
+  {
+   "scene": "tease",
+   "text": "E agora vem a parte que mexe com o clima do planeta. Ela começa com o meu *cocô*."
+  },
+  {
+   "scene": "ch5",
+   "text": "Parte cinco: o cocô e o *clima*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "poop_a",
+   "text": "As algas que eu como cresceram puxando carbono do *ar*."
+  },
+  {
+   "scene": "poop_a",
+   "text": "O que sobra da minha comida sai em bolinhas compridas, pesadas e *escuras*."
+  },
+  {
+   "scene": "poop_b",
+   "text": "Essas bolinhas afundam rápido, *centenas* de metros."
+  },
+  {
+   "scene": "poop_b",
+   "text": "E levam o carbono junto pro fundo do mar, onde ele pode ficar guardado por muito *tempo*."
+  },
+  {
+   "scene": "poop_b",
+   "text": "É a bomba biológica: o mar puxando carbono do ar pro *fundo*."
+  },
+  {
+   "scene": "snow",
+   "text": "Com os meus olhos, é como uma neve escura caindo pro *fundo*."
+  },
+  {
+   "scene": "snow",
+   "text": "Numa só temporada, na beira do gelo, isso dá uns 40 milhões de toneladas de *carbono*."
+  },
+  {
+   "scene": "snow",
+   "text": "E quando eu troco de casca, a casca velha também afunda, levando mais *carbono*."
+  },
+  {
+   "scene": "pump_a",
+   "text": "E a baleia que me come também *ajuda*."
+  },
+  {
+   "scene": "pump_a",
+   "text": "O cocô dela fica lá em cima, na superfície, e é rico em *ferro*."
+  },
+  {
+   "scene": "pump_a",
+   "text": "Medições mostram que o cocô de baleia tem muito mais ferro que a água em *volta*."
+  },
+  {
+   "scene": "pump_b",
+   "text": "Ferro é justamente o que falta pras algas crescerem nesse *mar*."
+  },
+  {
+   "scene": "pump_b",
+   "text": "A baleia come krill, faz cocô, o ferro aduba as algas, e as algas viram comida pra *mim*."
+  },
+  {
+   "scene": "pump_c",
+   "text": "É um círculo: a baleia ajuda a plantar a própria *comida*."
+  },
+  {
+   "scene": "web",
+   "text": "Pinguins, focas, peixes, lulas, aves e baleias: quase tudo aqui come krill, ou come quem come *krill*."
+  },
+  {
+   "scene": "web",
+   "text": "Até as baleias, que quase sumiram por causa da caça, dependem de mim pra *voltar*."
+  },
+  {
+   "scene": "fish",
+   "text": "E tem gente que me pesca também: pra ração de peixe e cápsulas de *ômega-3*."
+  },
+  {
+   "scene": "fish",
+   "text": "Por isso, cientistas pedem cuidado com a pesca perto de onde baleias e pinguins *comem*."
+  },
+  {
+   "scene": "web",
+   "text": "Se eu sumir, a cadeia inteira *balança*."
+  },
+  {
+   "scene": "ch6",
+   "text": "E agora, o fato mais estranho, que eu *prometi*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "starve_a",
+   "text": "No inverno, às vezes a comida simplesmente *acaba*."
+  },
+  {
+   "scene": "starve_a",
+   "text": "E aí eu faço uma coisa que quase nenhum bicho do meu tamanho *faz*."
+  },
+  {
+   "scene": "starve_b",
+   "text": "Eu troco de casca, e a casca nova sai *menor*."
+  },
+  {
+   "scene": "starve_b",
+   "text": "Em laboratório, krill sem comida aguentaram 211 dias e perderam quase metade do *peso*."
+  },
+  {
+   "scene": "starve_c",
+   "text": "Eu viro uma versão menor de mim, gasto menos energia e espero a *primavera*."
+  },
+  {
+   "scene": "starve_c",
+   "text": "Ou seja: quando a comida acaba, eu não morro de fome. Eu *encolho*.",
+   "pause_before": 0.3,
+   "payoff": true
+  },
+  {
+   "scene": "rank",
+   "text": "Peneira nas patas, luz própria, fuga a 100 por hora, carbono no fundo do mar e encolher pra *sobreviver*."
+  },
+  {
+   "scene": "rank",
+   "text": "Qual dessas você achou mais *absurda*? E qual bicho você quer ser no próximo *episódio*?"
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "fn": "hook",
+   "labels": [
+    {
+     "text": "boca do tamanho de uma *GARAGEM*",
+     "at": "garagem"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 45,
+     "gain": -18
+    }
+   ]
+  },
+  "title": {
+   "fn": "title",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "title2": {
+   "fn": "title",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "body_a": {
+   "fn": "body",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*6 cm* · 2 g",
+     "at": "6"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "body_b": {
+   "fn": "body",
+   "v": 1,
+   "labels": [
+    {
+     "text": "última refeição: *VERDE*",
+     "at": "verde"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "cold": {
+   "fn": "cold",
+   "labels": [
+    {
+     "text": "água a *0 °C*",
+     "at": "zero"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": "scene",
+     "muffled": true,
+     "gain": -24
+    }
+   ]
+  },
+  "egg_a": {
+   "fn": "egg",
+   "v": 0,
+   "sfx_cut": "drip"
+  },
+  "egg_b": {
+   "fn": "egg",
+   "v": 1,
+   "labels": [
+    {
+     "text": "até *1.000 m*",
+     "at": "mil"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "egg_c": {
+   "fn": "egg",
+   "v": 2,
+   "labels": [
+    {
+     "text": "subida de *1.000 m*",
+     "at": "subida"
+    }
+   ],
+   "sfx_cut": "rise"
+  },
+  "eye_a": {
+   "fn": "eyeview",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olho composto*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "eye_b": {
+   "fn": "eyeview",
+   "v": 1,
+   "labels": [
+    {
+     "text": "sensível ao *AZUL*",
+     "at": "azul"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "eye_c": {
+   "fn": "eyeview",
+   "v": 2,
+   "labels": [
+    {
+     "text": "a *SOMBRA* lá em cima",
+     "at": "sombra"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "swarm_a": {
+   "fn": "swarm",
+   "v": 0,
+   "labels": [
+    {
+     "text": "até *30 mil* por m³",
+     "at": "30"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "swarm_b": {
+   "fn": "swarm",
+   "v": 1,
+   "labels": [
+    {
+     "text": "mar *AVERMELHADO*",
+     "at": "avermelhado"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "swarm_c": {
+   "fn": "swarm",
+   "v": 2,
+   "labels": [
+    {
+     "text": "o predador se *CONFUNDE*",
+     "at": "multidão"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "mass": {
+   "fn": "mass",
+   "labels": [
+    {
+     "text": "*380 milhões* de toneladas",
+     "at": "380"
+    }
+   ],
+   "sfx_cut": "thud"
+  },
+  "basket_a": {
+   "fn": "basket",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*FITOPLÂNCTON*",
+     "at": "fitoplâncton"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "basket_b": {
+   "fn": "basket",
+   "v": 1,
+   "labels": [
+    {
+     "text": "o cesto = *PENEIRA*",
+     "at": "peneira"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "basket_c": {
+   "fn": "basket",
+   "v": 2,
+   "labels": [
+    {
+     "text": "a comida *FICA*",
+     "at": "fica"
+    }
+   ],
+   "sfx_cut": "drip"
+  },
+  "smell_a": {
+   "fn": "smell",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *antenas*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "smell_b": {
+   "fn": "smell",
+   "v": 1,
+   "labels": [
+    {
+     "text": "seguindo o *RASTRO*",
+     "at": "rastro"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "ice_a": {
+   "fn": "ice",
+   "v": 0,
+   "labels": [
+    {
+     "text": "teto de *GELO*",
+     "at": "gelo"
+    }
+   ],
+   "sfx_cut": "metal"
+  },
+  "ice_b": {
+   "fn": "ice",
+   "v": 1,
+   "labels": [
+    {
+     "text": "raspando *ALGAS*",
+     "at": "raspo"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "sunset": {
+   "fn": "sunset",
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "luz",
+     "d": 1.2,
+     "f0": 200,
+     "f1": 900,
+     "gain": -20
+    }
+   ]
+  },
+  "dvm_a": {
+   "fn": "dvm",
+   "v": 0,
+   "labels": [
+    {
+     "text": "de dia: *DESCE*",
+     "at": "descem"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "dvm_b": {
+   "fn": "dvm",
+   "v": 1,
+   "labels": [
+    {
+     "text": "à noite: *SOBE*",
+     "at": "sobe"
+    }
+   ],
+   "sfx_cut": "rise"
+  },
+  "glow_a": {
+   "fn": "glow",
+   "v": 0,
+   "labels": [
+    {
+     "text": "eu *BRILHO*",
+     "at": "brilho"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "glow_b": {
+   "fn": "glow",
+   "v": 1,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *luz dos vizinhos*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "glow_c": {
+   "fn": "glow",
+   "v": 2,
+   "labels": [
+    {
+     "text": "céu estrelado *AZUL*",
+     "at": "estrelado"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "molt": {
+   "fn": "molt",
+   "labels": [
+    {
+     "text": "troca de *CASCA*",
+     "at": "casca"
+    }
+   ],
+   "sfx_cut": "metal"
+  },
+  "whale_a": {
+   "fn": "whale",
+   "v": 0,
+   "labels": [
+    {
+     "text": "baleia-azul: *25 m*",
+     "at": "25"
+    }
+   ],
+   "sfx_cut": "thud",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 40,
+     "gain": -18
+    }
+   ]
+  },
+  "whale_b": {
+   "fn": "whale",
+   "v": 1,
+   "labels": [
+    {
+     "text": "garganta de *SANFONA*",
+     "at": "sanfona"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "whale_c": {
+   "fn": "whale",
+   "v": 2,
+   "labels": [
+    {
+     "text": "*BARBATANAS*",
+     "at": "barbatanas"
+    }
+   ],
+   "sfx_cut": "drip"
+  },
+  "gulp16": {
+   "fn": "gulp16",
+   "labels": [
+    {
+     "text": "*16 t* por dia",
+     "at": "16"
+    }
+   ],
+   "sfx_cut": "thud",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "milhões",
+     "gain": -10
+    }
+   ]
+  },
+  "press_a": {
+   "fn": "pressure",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *pelos sensores*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "press_b": {
+   "fn": "pressure",
+   "v": 1,
+   "labels": [
+    {
+     "text": "a *ONDA* chega antes",
+     "at": "onda"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "flip_a": {
+   "fn": "flip",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*57 cm/s*",
+     "at": "57"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "disparo",
+     "gain": -10
+    }
+   ]
+  },
+  "flip_b": {
+   "fn": "flip",
+   "v": 1,
+   "labels": [
+    {
+     "text": "*17 corpos* por segundo",
+     "at": "17"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "seal": {
+   "fn": "seal",
+   "labels": [
+    {
+     "text": "dentes de *PENEIRA*",
+     "at": "peneira"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "flip_c": {
+   "fn": "flip",
+   "v": 2,
+   "sfx_cut": "whoosh"
+  },
+  "tease": {
+   "fn": "tease",
+   "sfx_cut": "door"
+  },
+  "poop_a": {
+   "fn": "poop",
+   "v": 0,
+   "labels": [
+    {
+     "text": "carbono do *AR*",
+     "at": "carbono"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "poop_b": {
+   "fn": "poop",
+   "v": 1,
+   "labels": [
+    {
+     "text": "afunda *RÁPIDO*",
+     "at": "afundam"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "snow": {
+   "fn": "snow",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *neve escura*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "pump_a": {
+   "fn": "pump",
+   "v": 0,
+   "labels": [
+    {
+     "text": "rico em *FERRO*",
+     "at": "ferro"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "pump_b": {
+   "fn": "pump",
+   "v": 1,
+   "labels": [
+    {
+     "text": "ferro *ADUBA* as algas",
+     "at": "aduba"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "pump_c": {
+   "fn": "pump",
+   "v": 2,
+   "labels": [
+    {
+     "text": "um *CÍRCULO*",
+     "at": "círculo"
+    }
+   ],
+   "sfx_cut": "rise"
+  },
+  "web": {
+   "fn": "web",
+   "labels": [
+    {
+     "text": "todo mundo come *KRILL*",
+     "at": "krill"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "fish": {
+   "fn": "fish",
+   "labels": [
+    {
+     "text": "cuidado com a *PESCA*",
+     "at": "pesca"
+    }
+   ],
+   "sfx_cut": "metal"
+  },
+  "starve_a": {
+   "fn": "starve",
+   "v": 0,
+   "labels": [
+    {
+     "text": "a comida *ACABA*",
+     "at": "acaba"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "starve_b": {
+   "fn": "starve",
+   "v": 1,
+   "labels": [
+    {
+     "text": "*211 dias* sem comer",
+     "at": "211"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "starve_c": {
+   "fn": "starve",
+   "v": 2,
+   "labels": [
+    {
+     "text": "eu *ENCOLHO*",
+     "at": "encolho"
+    }
+   ],
+   "sfx_cut": "drip"
+  },
+  "rank": {
+   "fn": "rank",
+   "sfx_cut": "door"
+  },
+  "ch1": {
+   "fn": "chapter",
+   "num": "1",
+   "title": "O ENXAME",
+   "sfx_cut": "kick"
+  },
+  "ch2": {
+   "fn": "chapter",
+   "num": "2",
+   "title": "COMO EU COMO",
+   "sfx_cut": "kick"
+  },
+  "ch3": {
+   "fn": "chapter",
+   "num": "3",
+   "title": "A VIAGEM DE TODO DIA",
+   "sfx_cut": "kick"
+  },
+  "ch4": {
+   "fn": "chapter",
+   "num": "4",
+   "title": "A BALEIA",
+   "sfx_cut": "kick"
+  },
+  "ch5": {
+   "fn": "chapter",
+   "num": "5",
+   "title": "O COCÔ E O CLIMA",
+   "sfx_cut": "kick"
+  },
+  "ch6": {
+   "fn": "chapter",
+   "num": "6",
+   "title": "O FATO MAIS ESTRANHO",
+   "sfx_cut": "kick"
+  }
+ },
+ "chapters": [
+  {
+   "scene": null,
+   "title": "Abertura"
+  },
+  {
+   "scene": "ch1",
+   "title": "1. O enxame e o olho azul"
+  },
+  {
+   "scene": "ch2",
+   "title": "2. Como um krill come"
+  },
+  {
+   "scene": "ch3",
+   "title": "3. A viagem de todo dia e a luz própria"
+  },
+  {
+   "scene": "ch4",
+   "title": "4. A baleia e a fuga a 100 por hora"
+  },
+  {
+   "scene": "ch5",
+   "title": "5. O cocô que guarda carbono"
+  },
+  {
+   "scene": "ch6",
+   "title": "6. O fato mais estranho"
+  }
+ ],
+ "thumb": {
+  "words": [
+   "*8 MILHÕES*",
+   "POR DIA"
+  ],
+  "at": [
+   650,
+   690
+  ],
+  "sprite_s": 640,
+  "sprite_rot": -8,
+  "text_side": "right",
+  "size": 170
+ },
+ "publish": {
+  "title": "E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida",
+  "description": "Passe um dia inteiro na pele de um krill-antártico: um crustáceo de 6 centímetros que filtra algas com as patas, brilha no escuro, foge a 17 corpos por segundo, ajuda a guardar carbono no fundo do mar e sustenta baleias, focas e pinguins. E, quando a comida acaba, ele encolhe.\n\nQual dessas você achou mais absurda? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n{CAPITULOS}\n\nFontes:\n- Atkinson et al. (2009), Marine Ecology Progress Series 362 — biomassa do krill-antártico (~379 milhões de toneladas).\n- Hamner et al. (1983), Science 220 — enxames de 10 a 30 mil krill por metro cúbico.\n- Goldbogen et al. (2011), J. Exp. Biol. 214; Savoca et al. (2021), Nature 599 — investida da baleia e consumo de krill (~16 t por dia).\n- Connor & Webster (2023), Scientific Reports 13 — fuga com a cauda: 57 cm/s (17,3 corpos por segundo).\n- Belcher et al. (2019), Nature Communications 10 — bolinhas de cocô de krill levam ~0,04 Gt de carbono por temporada na beira do gelo; Cavan et al. (2019, 2020), Nature Communications — krill e o ciclo do carbono (casca trocada também afunda).\n- Nicol et al. (2010), Fish and Fisheries 11; Lavery et al. (2010), Proc. R. Soc. B — o ferro do cocô das baleias aduba as algas.\n- Ikeda & Dixon (1982), J. Exp. Mar. Biol. Ecol.; Tarling et al. (2016) — 211 dias sem comida, perdendo ~45% do peso e encolhendo.\n- Marr (1962), Discovery Reports; PLOS ONE (2019), doi 10.1371/journal.pone.0219325 — ovos afundam centenas a mais de mil metros antes de eclodir; as larvas sobem sem comer.\n- Olhos do krill mais sensíveis ao azul (eletrorretinografia de crustáceos antárticos); fotóforos azuis do krill (função ainda em estudo).\n- Foca-caranguejeira: dentes com várias pontas que peneiram krill (~98% da dieta).\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #krill #antartida #baleia #oceano",
+  "tags": [
+   "krill",
+   "Antártida",
+   "baleia-azul",
+   "oceano",
+   "biologia marinha",
+   "e se você fosse",
+   "curiosidades",
+   "documentário"
+  ],
+  "publish_at": "2026-12-02T11:00:00-03:00",
+  "pinned_comment": "Qual fato do krill você achou mais absurdo? E qual bicho você quer ser no próximo episódio?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "- Atkinson et al. (2009), Marine Ecology Progress Series 362 — biomassa do krill-antártico (~379 milhões de toneladas).",
+  "- Hamner et al. (1983), Science 220 — enxames de 10 a 30 mil krill por metro cúbico.",
+  "- Goldbogen et al. (2011), J. Exp. Biol. 214; Savoca et al. (2021), Nature 599 — investida da baleia e consumo de krill (~16 t por dia).",
+  "- Connor & Webster (2023), Scientific Reports 13 — fuga com a cauda: 57 cm/s (17,3 corpos por segundo).",
+  "- Belcher et al. (2019), Nature Communications 10 — bolinhas de cocô de krill levam ~0,04 Gt de carbono por temporada na beira do gelo; Cavan et al. (2019, 2020), Nature Communications — krill e o ciclo do carbono (casca trocada também afunda).",
+  "- Nicol et al. (2010), Fish and Fisheries 11; Lavery et al. (2010), Proc. R. Soc. B — o ferro do cocô das baleias aduba as algas.",
+  "- Ikeda & Dixon (1982), J. Exp. Mar. Biol. Ecol.; Tarling et al. (2016) — 211 dias sem comida, perdendo ~45% do peso e encolhendo.",
+  "- Marr (1962), Discovery Reports; PLOS ONE (2019), doi 10.1371/journal.pone.0219325 — ovos afundam centenas a mais de mil metros antes de eclodir; as larvas sobem sem comer.",
+  "- Olhos do krill mais sensíveis ao azul (eletrorretinografia de crustáceos antárticos); fotóforos azuis do krill (função ainda em estudo).",
+  "- Foca-caranguejeira: dentes com várias pontas que peneiram krill (~98% da dieta)."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-01T07:20:24-03:00",
+ "items": [
+  {
+   "key": "c5-longo-20261202",
+   "kind": "long",
+   "video": [
+    "video.part00",
+    "video.part01",
+    "video.part02"
+   ],
+   "title": "E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida",
+   "description": "Passe um dia inteiro na pele de um krill-antártico: um crustáceo de 6 centímetros que filtra algas com as patas, brilha no escuro, foge a 17 corpos por segundo, ajuda a guardar carbono no fundo do mar e sustenta baleias, focas e pinguins. E, quando a comida acaba, ele encolhe.\n\nQual dessas você achou mais absurda? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n00:00 Abertura\n00:28 1. O enxame e o olho azul\n02:12 2. Como um krill come\n03:20 3. A viagem de todo dia e a luz própria\n04:31 4. A baleia e a fuga a 100 por hora\n06:04 5. O cocô que guarda carbono\n07:30 6. O fato mais estranho\n\nFontes:\n- Atkinson et al. (2009), Marine Ecology Progress Series 362 — biomassa do krill-antártico (~379 milhões de toneladas).\n- Hamner et al. (1983), Science 220 — enxames de 10 a 30 mil krill por metro cúbico.\n- Goldbogen et al. (2011), J. Exp. Biol. 214; Savoca et al. (2021), Nature 599 — investida da baleia e consumo de krill (~16 t por dia).\n- Connor & Webster (2023), Scientific Reports 13 — fuga com a cauda: 57 cm/s (17,3 corpos por segundo).\n- Belcher et al. (2019), Nature Communications 10 — bolinhas de cocô de krill levam ~0,04 Gt de carbono por temporada na beira do gelo; Cavan et al. (2019, 2020), Nature Communications — krill e o ciclo do carbono (casca trocada também afunda).\n- Nicol et al. (2010), Fish and Fisheries 11; Lavery et al. (2010), Proc. R. Soc. B — o ferro do cocô das baleias aduba as algas.\n- Ikeda & Dixon (1982), J. Exp. Mar. Biol. Ecol.; Tarling et al. (2016) — 211 dias sem comida, perdendo ~45% do peso e encolhendo.\n- Marr (1962), Discovery Reports; PLOS ONE (2019), doi 10.1371/journal.pone.0219325 — ovos afundam centenas a mais de mil metros antes de eclodir; as larvas sobem sem comer.\n- Olhos do krill mais sensíveis ao azul (eletrorretinografia de crustáceos antárticos); fotóforos azuis do krill (função ainda em estudo).\n- Foca-caranguejeira: dentes com várias pontas que peneiram krill (~98% da dieta).\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #krill #antartida #baleia #oceano",
+   "tags": [
+    "krill",
+    "Antártida",
+    "baleia-azul",
+    "oceano",
+    "biologia marinha",
+    "e se você fosse",
+    "curiosidades",
+    "documentário"
+   ],
+   "publish_at": "2026-12-02T11:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual fato do krill você achou mais absurdo? E qual bicho você quer ser no próximo episódio?"
+  }
+ ]
+}
