@@ -149,6 +149,10 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   five stops on a signpost, odometer + walking clock). Learned: 1,339 words + 33 scenes = 8.07 min; a fresh cloud session needs
   python3 -m pip install --break-system-packages --ignore-installed pillow numpy before python3 -I works. EP20 promised EP21: how many
   Earths fit inside the biggest things in the universe. ranking.py: vis "dwarfs" (rank24). scale_short.py: vis "sunspot" (scale23).
+2026-12-01 (Shorts-only Tuesday; nothing was produced 28–30/11): ranking.py vis "pressure" (rank25, analog gauge on a log dial 10 µbar–100 bar
+  + ground/sky strip). scale_short.py: vis "carve" (scale24, Earth carved into 49 Moon balls, volume 7×7 vs mass 9×9 grids) and "sgra"
+  (scale25, Sgr A* horizon to scale inside Mercury's orbit, 18 Suns across, Earth-sized telescope). Learned: Shorts at 28–56 s; the next
+  long (Wed) is still EP21 as promised by EP20.
 2026-11-26 (Shorts-only day): ranking.py vis "swarm" (rank23, each known moon a dot circling its planet; outro = one square per moon).
   scale_short.py: vis "hexagon" (scale21, Saturn's north-pole hexagon from above, 2 Earths to scale) and "moonmap" (scale22, the Moon on a
   hand-traced Australia at one scale + surface laid flat). Learned: on a day with 2 Scale Shorts the second file must be scale2.mp4

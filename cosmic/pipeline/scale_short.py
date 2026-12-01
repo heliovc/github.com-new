@@ -86,6 +86,13 @@ Visuais (vis.type):
              e Júpiter EM ESCALA; vis.mode = hook (mancha + 10 Terras + régua) | grow (a mancha cresce, contador de km e data) | row (Terras
              caem uma a uma, contador até 10) | jupiter (disco de Júpiter por cima, 90%) | sun (o Sol inteiro com escurecimento de borda e a
              mancha em 9% da largura) | tail (sol, depois volta ao hook = loop) (scale23).
+  "carve" : 50 Luas dentro da Terra (volume 49,3; NASA 12.742 x 3.474,8 km); vis.mode = hook (Terra = pilha hexagonal de 49 Luas) | width
+             (lado a lado + barras, "só 3,7× mais larga") | carve (a Terra encolhe pela raiz cúbica do volume que sobra e cada Lua voa para a
+             pilha, contador até 49,3) | mass (grade 7×7 = volume x 9×9 = massa, 81 Luas; densidades 5,5 x 3,3) | tail (mass, depois o hook = loop) (scale24).
+  "sgra"  : Sagitário A* (~4,3 milhões de Sóis) no lugar do Sol: horizonte de eventos (raio 12,7 milhões de km) dentro da órbita de Mercúrio
+             (57,9 milhões de km), mesma escala; vis.mode = hook | mass (Sóis espiralando para o centro, contador até 4,3 milhões) | row (zoom:
+             18 Sóis atravessando o horizonte) | mercury (zoom log de volta à escala do hook; 4,5 horizontes tracejados no diâmetro da órbita)
+             | far (Terra com os radiotelescópios ligados = um telescópio do tamanho da Terra, 27.000 anos-luz) | tail (far, depois hook = loop) (scale25).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
 """
 import sys, os, math, json, subprocess, importlib.util, random
@@ -2054,6 +2061,143 @@ def sunspot_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, cy + sr + 70), "the whole Sun · 1,391,400 km", 44, (255, 255, 255), stroke=4)
         if mode == "tail": text(img, (W / 2, cy - sr - 60), "6 X-CLASS FLARES", 64, acc, stroke=5)
 
+# ---- scale24: "carve" — 50 Moons inside Earth (volume ratio 49.3, NASA diameters 12,742 / 3,474.8 km). Earth is carved into Moon-sized
+# balls: the globe shrinks by the cube root of what is left while each Moon flies into a hex-packed pile below (7 rows × 7). Then the twist:
+# by mass it takes 81 Moons (NASA masses 5.972e24 / 7.346e22 kg; densities 5.51 vs 3.34 g/cm³).
+CV_ER, CV_EC = 170, (W / 2, 620)
+CV_MR = CV_ER * 3474.8 / 12742
+def _slots24(n=49, base=1470, cx=W / 2, r=CV_MR):
+    out = []
+    for k in range(n):
+        j, i = divmod(k, 7); off = r if j % 2 else 0
+        out.append((cx - 7 * r + r + i * 2 * r + off - r / 2, base - r - j * r * 1.732))
+    return out
+def _pile24(img, n, a=1.0, r=CV_MR):
+    for k, (x, y) in enumerate(_slots24()[:int(n)]): R.paste_c(img, R.moon8(int(r)), x, y, a)
+def _hook24(img, th, t):
+    ex, ey = CV_EC
+    R.paste_c(img, R.earth_sprite(CV_ER), ex, ey + 4 * math.sin(t * 2))
+    _pile24(img, 49)
+    text(img, (W / 2, 845), "=", 90, tuple(th["accent"]), stroke=4)
+def carve_vis(img, v, th, t, dur, bp):
+    """vis.mode = hook (Earth = pile of 49 Moons) | width (side by side + width bars, 3.7×) | carve (Earth shrinks by cube root of the
+    remaining volume, Moons fly into the pile, counter to 49.3) | mass (7×7 = volume vs 9×9 = mass grids, density note) | tail (mass, then hook)"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.55):
+        _hook24(img, th, t); return
+    if mode == "width":
+        q = easeio((t - 0.2) / 0.9); er, mr = 300, 300 * 3474.8 / 12742; cy = 860
+        R.paste_c(img, R.earth_sprite(er), 360, cy); R.paste_c(img, R.moon8(int(mr)), lerp(W + 120, 860, q), cy)
+        d = ImageDraw.Draw(img); y = cy + er + 50
+        d.line([(60, y), (660, y)], fill=(130, 180, 255), width=6); d.line([(860 - mr, y), (860 + mr, y)], fill=(225, 225, 235), width=6)
+        text(img, (360, y + 50), "12,742 km", 46, (130, 180, 255), stroke=4); text(img, (860, y + 50), "3,475 km", 46, (225, 225, 235), stroke=4)
+        text(img, (W / 2, y + 150), "only 3.7× wider", 64, acc, a=ease((t - 1.0) / 0.4), stroke=5)
+        return
+    if mode == "carve":
+        n = 49.34 * easeio((t - 0.3) / max(0.8, dur * 0.8)); ex, ey = CV_EC
+        er = CV_ER * max(0.0, 1 - n / 49.34) ** (1 / 3)
+        d = ImageDraw.Draw(img); d.ellipse([ex - CV_ER, ey - CV_ER, ex + CV_ER, ey + CV_ER], outline=(130, 180, 255), width=3)
+        if er > 3: R.paste_c(img, R.earth_sprite(int(er), glow=None), ex, ey)
+        _pile24(img, min(49, int(n)))
+        k = int(n)
+        if k < 49 and n % 1 > 0.02:
+            sx, sy = _slots24()[k]; f = ease(n % 1)
+            x = lerp(ex, sx, f); y = lerp(ey, sy, f) - 160 * math.sin(math.pi * f)
+            R.paste_c(img, R.moon8(int(CV_MR)), x, y)
+        text(img, (170, 610), f"{min(n, 49.34):.0f}" if n < 49 else "49.3", 110, acc, stroke=5)
+        text(img, (170, 690), "MOONS", 40, (255, 255, 255), stroke=3)
+        text(img, (910, 640), "by volume", 38, acc2, w="ExtraBold", stroke=3)
+        return
+    if mode in ("mass", "tail"):
+        q = easeio((t - 0.2) / max(0.8, dur * (0.75 if mode == "mass" else 0.45))); r = 22; cy0 = 540
+        # left: 7×7 = volume, right: 9×9 = mass
+        for k in range(49):
+            j, i = divmod(k, 7); R.paste_c(img, R.moon8(r), 120 + r + i * 2.1 * r, cy0 + 160 + j * 2.1 * r)
+        nm = int(81 * q)
+        for k in range(nm):
+            j, i = divmod(k, 9); R.paste_c(img, R.moon8(r), 600 + r + i * 2.1 * r, cy0 + 160 + j * 2.1 * r)
+        text(img, (120 + 7 * 2.1 * r / 2, cy0 + 70), "49", 90, acc2, stroke=4); text(img, (120 + 7 * 2.1 * r / 2, cy0 + 140 + 9 * 2.1 * r + 40), "to FILL Earth", 38, acc2, w="ExtraBold", stroke=3)
+        text(img, (600 + 9 * 2.1 * r / 2, cy0 + 70), f"{nm}", 90, acc, stroke=4); text(img, (600 + 9 * 2.1 * r / 2, cy0 + 140 + 9 * 2.1 * r + 40), "to WEIGH as much", 38, acc, w="ExtraBold", stroke=3)
+        text(img, (W / 2, cy0 + 140 + 9 * 2.1 * r + 130), "Earth 5.5 g/cm³  ·  Moon 3.3 g/cm³", 40, (235, 235, 245), w="Bold", a=ease((t - 1.2) / 0.4), stroke=3)
+
+# ---- scale25: "sgra" — Sagittarius A*, ~4.3 million Suns (GRAVITY/EHT), event horizon radius 2GM/c² = 12.7 million km, dropped where our Sun
+# is: it sits inside Mercury's orbit (a = 57.9 million km) — 4.5 horizons fit across the orbit, 18 Suns across the horizon.
+SG_RM, SG_C = 400, (W / 2, 900)
+SG_KPX = 57.9e6 / SG_RM; SG_RH = 12.7e6 / SG_KPX
+def _bh25(img, cx, cy, r, t, a=1.0):
+    rr = int(r * 2.2); g = R.radial(rr * 2, [(0, (0, 0, 0, 0)), (0.42, (255, 150, 60, 0)), (0.47, (255, 200, 120, int(230 * a))), (0.6, (255, 120, 40, int(120 * a))), (1, (120, 40, 10, 0))])
+    R.paste_c(img, g, cx, cy)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    hot = 0.5 + 0.5 * math.sin(t * 1.3)
+    d.arc([cx - r * 1.12, cy - r * 1.12, cx + r * 1.12, cy + r * 1.12], 20, 160, fill=(255, 235, 190, int(255 * a * (0.6 + 0.4 * hot))), width=max(2, int(r * 0.12)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(max(1, r * 0.05))))
+    d = ImageDraw.Draw(img); d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(0, 0, 0))
+def _orbit25(img, cx, cy, rad, t, a=1.0, label=True):
+    d = ImageDraw.Draw(img); n = 120
+    for k in range(0, n, 2):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        d.line([(cx + rad * math.cos(a0), cy + rad * math.sin(a0)), (cx + rad * math.cos(a1), cy + rad * math.sin(a1))], fill=(170, 175, 200), width=3)
+    an = t * 0.9; R.paste_c(img, R.planet_sprite(9, (180, 170, 160)), cx + rad * math.cos(an), cy + rad * math.sin(an), a)
+    if label: text(img, (cx, cy - rad - 40), "Mercury's orbit", 40, (210, 215, 235), w="ExtraBold", a=a, stroke=3)
+def _hook25(img, th, t):
+    cx, cy = SG_C; _orbit25(img, cx, cy, SG_RM, t); _bh25(img, cx, cy, SG_RH, t)
+    text(img, (cx, cy + SG_RM + 60), "same scale", 36, (230, 230, 240), w="Bold", stroke=3)
+_SITES25 = [(19.8, -155.5), (32.7, -109.9), (19.0, -97.3), (-23.0, -67.8), (37.1, -3.4), (-90.0, 0.0)]
+def sgra_vis(img, v, th, t, dur, bp):
+    """vis.mode = hook (Mercury's orbit + horizon to scale at the Sun's place) | mass (Suns spiral in, counter to 4.3 million, the hole
+    appears) | row (zoom: 18 Suns across the horizon, counter) | mercury (zoom out to the hook scale; 4.5 dashed horizons across the
+    orbit) | far (Earth with the radio sites linked = one Earth-sized telescope, 27,000 light-years) | tail (far, then hook)"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook"); cx, cy = SG_C
+    if mode == "hook" or (mode == "tail" and bp > 0.5):
+        _hook25(img, th, t); return
+    if mode == "mass":
+        q = easeio((t - 0.2) / max(0.8, dur * 0.8)); rng = random.Random(25)
+        for i in range(140):
+            r0 = rng.uniform(120, 620); ph = rng.uniform(0, 6.283); sp = rng.uniform(0.6, 1.4)
+            rr = r0 * (1 - min(1, q * sp * 1.1)) ; an = ph + t * (2.0 + 300 / max(40, rr))
+            if rr > 20: R.paste_c(img, R.sun_sprite(6), cx + rr * math.cos(an), cy + rr * 0.8 * math.sin(an))
+        _bh25(img, cx, cy, SG_RH * 1.6 * ease((q - 0.3) / 0.7) + 1, t)
+        text(img, (cx, cy + 420), f"{4.3e6 * q:,.0f}", 100, acc, stroke=5); text(img, (cx, cy + 500), "SUNS OF MASS", 44, (255, 255, 255), stroke=3)
+        return
+    if mode == "row":
+        rh = 430; rs = rh * 696000 / 12.7e6; _bh25(img, cx, cy, rh, t)
+        n = 18.3 * easeio((t - 0.3) / max(0.8, dur * 0.75))
+        for i in range(int(n)): R.paste_c(img, R.sun_sprite(int(rs)), cx - rh + rs + i * 2 * rs, cy)
+        if n < 18 and n % 1 > 0.05:
+            i = int(n); R.paste_c(img, R.sun_sprite(int(rs)), cx - rh + rs + i * 2 * rs, lerp(cy - 500, cy, ease(n % 1)))
+        d = ImageDraw.Draw(img); y = cy + rh + 50
+        d.line([(cx - rh, y), (cx + rh, y)], fill=(255, 255, 255), width=5)
+        text(img, (cx, y + 50), "≈ 25 million km", 46, (255, 255, 255), stroke=4)
+        text(img, (cx, cy - rh - 60), f"{min(18, int(n))} SUNS", 80, acc, stroke=5)
+        return
+    if mode == "mercury":
+        z = easeio((t - 0.2) / max(0.8, dur * 0.5)); k = math.exp(lerp(math.log(430 / SG_RH), 0.0, z))
+        _orbit25(img, cx, cy, SG_RM * k, t, a=ease(z * 3), label=z > 0.9); _bh25(img, cx, cy, SG_RH * k, t)
+        if z >= 1:
+            q = easeio((t - 0.2 - dur * 0.5) / max(0.6, dur * 0.3)); d = ImageDraw.Draw(img)
+            for i in range(5):
+                x0 = cx + (i - 2) * 2 * SG_RH - SG_RH
+                if i == 2 or abs(i - 2) > 2.5 * q: continue
+                for kk in range(0, 40, 2):
+                    a0, a1 = 2 * math.pi * kk / 40, 2 * math.pi * (kk + 1) / 40
+                    d.line([(x0 + SG_RH + SG_RH * math.cos(a0), cy + SG_RH * math.sin(a0)), (x0 + SG_RH + SG_RH * math.cos(a1), cy + SG_RH * math.sin(a1))], fill=acc2, width=3)
+            text(img, (cx, cy + SG_RM + 70), "4.5 of them fit across", 50, acc2, a=q, stroke=4)
+        return
+    if mode in ("far", "tail"):
+        er = 300; ecy = 860; R.paste_c(img, R.earth_sprite(er), cx, ecy)
+        lon0 = math.radians(-70); pts = []
+        for la, lo in _SITES25:
+            la, lo = math.radians(la), math.radians(lo)
+            if math.cos(la) * math.cos(lo - lon0) < -0.05: continue
+            pts.append((cx + er * math.cos(la) * math.sin(lo - lon0), ecy - er * math.sin(la)))
+        q = ease((t - 0.3) / 1.0); d = ImageDraw.Draw(img)
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                d.line([pts[i], (lerp(pts[i][0], pts[j][0], q), lerp(pts[i][1], pts[j][1], q))], fill=acc, width=4)
+        for p in pts: d.ellipse([p[0] - 12, p[1] - 12, p[0] + 12, p[1] + 12], fill=acc, outline=(255, 255, 255), width=3)
+        text(img, (cx, ecy + er + 60), "one telescope the size of Earth", 46, (255, 255, 255), stroke=4)
+        text(img, (cx, ecy + er + 125), "27,000 light-years away", 46, acc2, w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -2128,10 +2272,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

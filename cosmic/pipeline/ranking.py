@@ -66,6 +66,10 @@ vis.type == "dwarfs" / THEME.hook/outro == "dwarfs": cada planeta anão oficial 
   Lua (vis.kind = ceres | makemake | haumea (ovo girando + anel) | eris | pluto (coração), vis.km, vis.col) + faixa em raiz quadrada da
   distância média ao Sol (vis.au) com "a luz do Sol leva N h"; gancho = mundo escuro "?" do tamanho de Plutão dentro da Lua; outro = os 5 em
   fila na mesma escala ao lado da Lua (rank24).
+vis.type == "pressure" / THEME.hook/outro == "pressure": manômetro analógico com mostrador LOG (10 µbar -> 100 bar, 7 décadas em 270°, faixa
+  verde perto de 1 bar e vermelha acima de 10), o ponteiro varre até a pressão na superfície (vis.bar) com os ponteiros anteriores em
+  sombra + faixa do chão do mundo (vis.col) sob um céu cuja névoa segue o log da pressão (vis.sky) e um bonequinho; vis.eq = equivalente
+  do dia a dia; gancho = ponteiro se debatendo sobre "? ? ?"; outro = os 5 ponteiros no mesmo mostrador (rank25).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
@@ -1438,6 +1442,73 @@ def dwarfs_vis(img, it, th, t, dur):
     dw_strip(img, th, [o for o in ALL_ITEMS if o["rank"] >= it["rank"]], cur=it, prog=1.0, a=ease((t - 0.6) / 0.4))
     text(img, (W / 2, 1300), f"sunlight takes {hours:.1f} h to get there" if hours >= 1 else f"sunlight takes {hours * 60:.0f} min to get there", 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=3)
 
+# ---- rank25: "pressure" — an analog pressure gauge on a LOG dial (10 microbar -> 100 bar, 7 decades over 270°) whose needle sweeps to the
+# world's surface pressure, above a strip of that world's ground under a sky whose haze thickness follows the log pressure; vis.bar (bar),
+# vis.col (ground), vis.sky (sky tint), vis.note, vis.eq (an everyday equivalent). Hook = needle thrashing over "? ? ?"; outro = all 5 needles.
+PG_C, PG_R = (W / 2, 800), 270
+PG_LO, PG_HI, PG_A0, PG_SPAN = -5.0, 2.0, 135.0, 270.0  # angles in degrees, screen coords (0 = right, clockwise)
+def pg_ang(bar):
+    f = (math.log10(max(bar, 1e-6)) - PG_LO) / (PG_HI - PG_LO); return math.radians(PG_A0 + PG_SPAN * min(1.05, max(-0.03, f)))
+def pg_dial(img, th, a=1.0):
+    cx, cy = PG_C; r = PG_R; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([cx - r - 26, cy - r - 26, cx + r + 26, cy + r + 26], fill=(70, 74, 92, int(255 * a)))
+    d.ellipse([cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14], fill=(150, 156, 176, int(255 * a)))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(238, 234, 222, int(255 * a)))
+    # red zone above 10 bar
+    a10, a100 = math.degrees(pg_ang(10)), math.degrees(pg_ang(100))
+    d.arc([cx - r + 18, cy - r + 18, cx + r - 18, cy + r - 18], a10, a100, fill=(220, 60, 50, int(255 * a)), width=22)
+    a_e0, a_e1 = math.degrees(pg_ang(0.5)), math.degrees(pg_ang(2))
+    d.arc([cx - r + 18, cy - r + 18, cx + r - 18, cy + r - 18], a_e0, a_e1, fill=(70, 170, 110, int(255 * a)), width=22)
+    labs = {-5: "10µ", -4: "100µ", -3: "0.001", -2: "0.01", -1: "0.1", 0: "1", 1: "10", 2: "100"}
+    for k in range(-5, 3):
+        an = pg_ang(10 ** k)
+        d.line([(cx + (r - 48) * math.cos(an), cy + (r - 48) * math.sin(an)), (cx + (r - 6) * math.cos(an), cy + (r - 6) * math.sin(an))], fill=(30, 30, 40, int(255 * a)), width=6)
+        d.text((cx + (r - 84) * math.cos(an), cy + (r - 84) * math.sin(an)), labs[k], font=F(30, "Black"), fill=(30, 30, 40, int(255 * a)), anchor="mm")
+        if k < 2:
+            for s in (2, 3, 5, 7):
+                an2 = pg_ang(s * 10 ** k)
+                d.line([(cx + (r - 24) * math.cos(an2), cy + (r - 24) * math.sin(an2)), (cx + (r - 6) * math.cos(an2), cy + (r - 6) * math.sin(an2))], fill=(60, 60, 70, int(255 * a)), width=3)
+    d.text((cx, cy + 70), "BAR", font=F(40, "Black"), fill=(40, 40, 50, int(255 * a)), anchor="mm")
+    d.text((cx, cy + 106), "log scale", font=F(22, "SemiBold"), fill=(90, 90, 100, int(255 * a)), anchor="mm")
+    img.alpha_composite(lay)
+def pg_needle(img, ang, col, a=1.0, w=12, hub=True):
+    cx, cy = PG_C; L = PG_R - 40; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    tip = (cx + L * math.cos(ang), cy + L * math.sin(ang)); back = (cx - 50 * math.cos(ang), cy - 50 * math.sin(ang))
+    nx, ny = -math.sin(ang) * w / 2, math.cos(ang) * w / 2
+    d.polygon([(back[0] + nx, back[1] + ny), tip, (back[0] - nx, back[1] - ny)], fill=tuple(col) + (int(255 * a),))
+    if hub: d.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=(40, 40, 50, int(255 * a))); d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=(200, 200, 210, int(255 * a)))
+    img.alpha_composite(lay)
+def pg_ground(img, v, q, t, y0=1110, y1=1290, a=1.0):
+    """sky over the world's ground; haze opacity follows log pressure (thin air = black sky with stars, thick = glowing murk)"""
+    f = (math.log10(max(v["bar"], 1e-6)) - PG_LO) / (PG_HI - PG_LO) * q
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); sky = tuple(v.get("sky", (120, 170, 230)))
+    for y in range(y0, y1 - 46, 3):
+        k = (y - y0) / (y1 - 46 - y0); al = int(255 * a * min(1.0, f * (0.25 + 0.95 * k)))
+        d.line([(90, y), (W - 90, y)], fill=sky + (al,), width=3)
+    col = tuple(v["col"]); pts = [(90, y1)]
+    for i in range(0, 41):
+        x = lerp(90, W - 90, i / 40); pts.append((x, y1 - 46 + 10 * math.sin(i * 1.3 + v["bar"]) + 6 * math.sin(i * 0.4)))
+    pts.append((W - 90, y1)); d.polygon(pts, fill=col + (int(255 * a),))
+    # a little astronaut / person standing on it
+    px = W / 2 + 200; py = y1 - 46
+    d.ellipse([px - 9, py - 62, px + 9, py - 44], fill=(245, 245, 250, int(255 * a))); d.line([(px, py - 44), (px, py - 18)], fill=(245, 245, 250, int(255 * a)), width=6)
+    d.line([(px, py - 18), (px - 9, py)], fill=(245, 245, 250, int(255 * a)), width=5); d.line([(px, py - 18), (px + 9, py)], fill=(245, 245, 250, int(255 * a)), width=5)
+    d.line([(px - 14, py - 38), (px + 14, py - 38)], fill=(245, 245, 250, int(255 * a)), width=5)
+    d.rounded_rectangle([90, y0, W - 90, y1], 18, outline=(150, 160, 200, int(200 * a)), width=3)
+    img.alpha_composite(lay)
+def pressure_vis(img, it, th, t, dur):
+    v = it["vis"]; acc = tuple(th["accent"])
+    pg_dial(img, th, ease(t / 0.3))
+    q = easeio((t - 0.4) / max(1.0, dur * 0.45))
+    wob = 0.04 * math.sin(t * 9) * (1 - q) if q < 1 else 0.004 * math.sin(t * 7)
+    ang = lerp(pg_ang(1e-5) - 0.05, pg_ang(v["bar"]), q) + wob
+    for o in ALL_ITEMS:
+        if o["rank"] > it["rank"]: pg_needle(img, pg_ang(o["vis"]["bar"]), tuple(o["vis"]["col"]), 0.45, w=8, hub=False)
+    pg_needle(img, ang, acc)
+    pg_ground(img, v, q, t)
+    if v.get("note"): text(img, (W / 2, 470), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.4) / 0.4), stroke=3)
+    if v.get("eq"): text(img, (W / 2, 1150), v["eq"], 36, (255, 255, 255), w="ExtraBold", a=ease((t - 1.8) / 0.4), stroke=4)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1481,6 +1552,15 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
         text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
         text(img, (W / 2, 1420), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold")
+        return
+    if th.get("hook") == "pressure":
+        # frame 0: big number + the gauge with its needle thrashing across the whole dial, "? ? ?" on the face
+        pg_dial(img, th)
+        pg_needle(img, pg_ang(10 ** (-5 + 7 * (0.5 + 0.5 * math.sin(t * 5.5 + 1.2)))), tuple(th["accent"]))
+        text(img, (W / 2, PG_C[1] + PG_R + 80), "? ? ?", 70, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 220), sc.get("big", ""), 160, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 52, (255, 255, 255))
+        text(img, (W / 2, 1260), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold")
         return
     if th.get("hook") == "dwarfs":
         # frame 0: big number + our Moon's dashed outline with a dark "?" world inside it (Pluto-sized)
@@ -1798,6 +1878,8 @@ def seg_item(img, it, th, t, dur):
         swarm_vis(img, it, th, t, dur)
     if v["type"] == "dwarfs":
         dwarfs_vis(img, it, th, t, dur)
+    if v["type"] == "pressure":
+        pressure_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -1832,6 +1914,19 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1170), "SHOULD WE MEASURE NEXT?", 56, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1340), "SUBSCRIBE", 100, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
         text(img, (W / 2, 1430), "to Cosmic Scale", 50, (255, 255, 255), w="ExtraBold", a=ease((t - 1.0) / 0.5))
+        return
+    if th.get("outro") == "pressure":
+        # all five needles on one dial, each in its world's colour, labelled
+        pg_dial(img, th, a)
+        for o in sorted(ALL_ITEMS, key=lambda o: -o["rank"]):
+            an = pg_ang(o["vis"]["bar"]); pg_needle(img, an, tuple(o["vis"]["col"]), a, w=10, hub=False)
+            lx, ly = PG_C[0] + (PG_R + 70) * math.cos(an), PG_C[1] + (PG_R + 70) * math.sin(an) + {2: 26, 3: -26}.get(o["rank"], 0)
+            text(img, (lx, ly), o["name"], 34, tuple(o["vis"]["col"]), w="ExtraBold", a=a, stroke=3)
+        pg_needle(img, pg_ang(1e-9), (0, 0, 0), 0.0)
+        if th.get("outro_note"): text(img, (W / 2, 430), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1180), "WHICH SKY", 96, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1270), "SHOULD WE MEASURE NEXT?", 56, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1420), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "dwarfs":
         # all five to scale in a row, largest first, with the Moon's outline for reference
