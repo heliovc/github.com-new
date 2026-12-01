@@ -1,0 +1,282 @@
+{
+ "key": "c5-d09a-lula",
+ "title": "E se você fosse uma lula-gigante com o maior olho do mundo?",
+ "animal": "lula-gigante",
+ "grupo": "marinho",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "corpo",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "lula",
+ "accent": [
+  230,
+  50,
+  70
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "OLHO: 27 cm · O SEU: 2,4 cm",
+ "music": {
+  "bpm": 80,
+  "root": 50,
+  "prog": [
+   0,
+   5,
+   2,
+   3
+  ],
+  "seed": 103,
+  "inst": "pluck",
+  "density": 0.45
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho o maior olho do mundo animal: 27 *centímetros*."
+  },
+  {
+   "scene": "human",
+   "text": "O seu tem uns 2 centímetros e meio. O meu é maior que uma bola de *futebol*."
+  },
+  {
+   "scene": "deep",
+   "text": "Eu vivo a uns 700 metros de fundo, onde quase não chega *luz*."
+  },
+  {
+   "scene": "pupil",
+   "text": "Minha pupila tem 9 centímetros e junta cada pinguinho de luz que *sobra*."
+  },
+  {
+   "scene": "vision",
+   "text": "Mas eu não uso esse olho pra caçar. Eu procuro um *brilho*."
+  },
+  {
+   "scene": "plankton",
+   "text": "Quando um cachalote nada, o plâncton acende em volta *dele*."
+  },
+  {
+   "scene": "whale",
+   "text": "Eu vejo esse brilho a mais de 120 metros de *distância*."
+  },
+  {
+   "scene": "escape",
+   "text": "É o aviso que me dá tempo de sumir no *escuro*."
+  },
+  {
+   "scene": "loop",
+   "text": "Contra o maior caçador do fundo do mar, eu tenho o maior *olho*…",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "olho de *27 cm*",
+     "at": "27"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 55,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "olho",
+     "gain": -12
+    }
+   ]
+  },
+  "human": {
+   "labels": [
+    {
+     "text": "maior que uma *BOLA*",
+     "at": "bola"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "bola",
+     "gain": -10
+    }
+   ]
+  },
+  "deep": {
+   "labels": [
+    {
+     "text": "*700 m* de fundo",
+     "at": "700"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": 0,
+     "d": 1.6,
+     "f0": 600,
+     "f1": 120,
+     "gain": -20
+    }
+   ]
+  },
+  "pupil": {
+   "labels": [
+    {
+     "text": "pupila de *9 cm*",
+     "at": "pupila"
+    }
+   ],
+   "sfx_cut": "drip",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "junta",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *luz fraquinha*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "brilho",
+     "d": 1.0,
+     "gain": -24
+    }
+   ]
+  },
+  "plankton": {
+   "labels": [
+    {
+     "text": "plâncton *ACENDE*",
+     "at": "acende"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "acende",
+     "d": 1.2,
+     "gain": -22
+    }
+   ]
+  },
+  "whale": {
+   "labels": [
+    {
+     "text": "a *120 m*",
+     "at": "120"
+    }
+   ],
+   "sfx_cut": "thud",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 42,
+     "gain": -18
+    }
+   ]
+  },
+  "escape": {
+   "labels": [
+    {
+     "text": "*SUMIR* no escuro",
+     "at": "sumir"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "sumir",
+     "gain": -12
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "o maior *OLHO*",
+     "at": "olho"
+    }
+   ],
+   "sfx_cut": "door",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "olho",
+     "gain": -10
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1150
+  ],
+  "title": [
+   "*UMA LULA*",
+   "DE OLHÃO?"
+  ],
+  "hook": "MAIOR OLHO DO MUNDO",
+  "sprite_s": 780,
+  "sprite_rot": 18,
+  "you": [
+   470,
+   1080
+  ],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse uma lula-gigante com o maior olho do mundo? #shorts",
+  "description": "O olho da lula-gigante chega a 27 centímetros, maior que uma bola de futebol; o seu tem uns 2,4. Ela vive a centenas de metros de fundo, onde quase não chega luz, e a pupila de 9 centímetros junta cada pinguinho de luz que sobra. Mas o olho gigante não serve para caçar: quando um cachalote nada, o plâncton em volta dele acende, e a lula consegue ver esse brilho a mais de 120 metros, a tempo de fugir. Qual bicho do fundo do mar você quer ser no próximo?\n\nVisão do Bicho: o olho enorme junta luz fraquinha e enxerga o brilho azul do plâncton que nós não veríamos.\n\nFontes: Nilsson et al. (2012), Current Biology, \"A unique advantage for giant eyes in giant squid\"; Nilsson et al. (2013), BMC Evolutionary Biology. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #lulagigante #fundodomar #curiosidades #oceano",
+  "tags": [
+   "lula-gigante",
+   "olho",
+   "fundo do mar",
+   "cachalote",
+   "bioluminescência",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-02T12:00:00-03:00",
+  "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Nilsson, Warrant, Johnsen, Hanlon & Shashar (2012), \"A unique advantage for giant eyes in giant squid\", Current Biology 22(8): 683–688 — olho de ~27 cm com pupila de 9 cm; abaixo de ~600 m, olhos desse tamanho detectam um cachalote pelo plâncton luminoso a mais de 120 m: https://lup.lub.lu.se/record/2431696",
+  "Nilsson et al. (2013), \"The giant eyes of giant squid are indeed unexpectedly large, but not if used for spotting sperm whales\", BMC Evolutionary Biology 13: 187 — resposta às críticas; a conclusão se mantém: https://pmc.ncbi.nlm.nih.gov/articles/PMC3854791",
+  "Olho humano adulto: ~24 mm de diâmetro. Bola de futebol oficial: ~22 cm. Cachalote é o principal predador da lula-gigante (Duke Today, 2012): https://today.duke.edu/2012/03/squidsonke"
+ ]
+}

@@ -31,6 +31,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 7 | B | mariposa | inseto | mecânica do dia a dia · **curto** | lugar proibido | casa | varanda à noite, parede verde-oliva, céu ameixa, lâmpada âmbar × LED branco-gelo, ultravioleta violeta | close: a mariposa girando em volta da lâmpada acesa, rastro em espiral | ultravioleta (mundo violeta, flores e asas com desenhos que só aparecem no UV) | 35,9 s | 96 | agendado 27/11 19:00 |
 | 8 | A | beija-flor | ave | escala extrema · **curto** | número | corpo | jardim tropical ao meio-dia, céu turquesa, flores magenta, beija-flor esmeralda com garganta rubi; noite azul-marinho | beija-flor parado no ar na flor, coração piscando no peito e eletrocardiograma correndo | movimento (o mundo vira setas de fluxo em todas as direções; a flor fica parada na mira) | 36,5 s | 99 | agendado 28/11 12:00 |
 | 8 | B | capivara | mamífero | mecânica do dia a dia · **curto** | lugar proibido | cidade | manhã de neblina prata, concreto bege da barragem, rio verde-jade, capivara caramelo; raio-X azul-noite com água verde, corrente amarela, bobinas de cobre | rente à água: só a cabeça da capivara de fora e a parede de 196 m atrás, com régua | periscópio (olhos, orelhas e narinas na mesma linha no topo da cabeça; POV metade fora, metade dentro d'água) | 38,3 s | 108 | agendado 28/11 19:00 |
+| 9 | A | lula-gigante | marinho | escala extrema · **curto** | número | corpo | abismo tinta-índigo quase preto, lula carmim, olho prata-dourado, plâncton ciano-elétrico, cachalote cinza-ardósia | close no olho gigante com a pupila respirando e régua de 27 cm | luz fraquinha (o olho enorme junta a luz e mostra o brilho azul do plâncton que, para nós, é breu) | 35,2 s | 110 | agendado 02/12 12:00 |
+| 9 | B | aranha-saltadora | aracnídeo | mecânica do dia a dia · **curto** | lugar proibido | casa | teclado cinza-pérola sob luz ciano da TV, controle grafite, aranha preta com faixas brancas e quelíceras verde-metálico, infravermelho rubi, raio-X azul com eletricidade amarela | de cima: a aranha andando em cima dos botões do controle | 8 olhos (2 de zoom com campo estreito + 6 de vigia quase em volta toda) | 33,6 s | 102 | agendado 02/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -113,27 +115,39 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - EPE, Balanço Energético Nacional — hidráulica responde por mais da metade da geração elétrica do Brasil. Gerador: rotor com eletroímãs girando dentro de bobinas de cobre (indução).
 - Capivara: ~50–60 cm no ombro; olhos, orelhas e narinas no alto da cabeça (Smithsonian's National Zoo, "Capybara").
 
+**9A — lula-gigante (curto)**
+- Nilsson, Warrant, Johnsen, Hanlon & Shashar (2012), "A unique advantage for giant eyes in giant squid", Current Biology 22: 683–688 — olho de ~27 cm, pupila de 9 cm; abaixo de ~600 m, enxerga o plâncton luminoso em volta de um cachalote a mais de 120 m (modelo). https://lup.lub.lu.se/record/2431696
+- Nilsson et al. (2013), BMC Evolutionary Biology 13: 187 — resposta às críticas; a conclusão se mantém. https://pmc.ncbi.nlm.nih.gov/articles/PMC3854791
+- Olho humano ~24 mm; bola de futebol oficial ~22 cm. A lula-colossal tem olho do mesmo porte (empate no "maior olho do mundo animal").
+
+**9B — aranha-saltadora (curto)**
+- SparkFun, "IR Communication" — LED infravermelho pisca numa portadora de ~38 kHz; o código está no tempo dos pulsos (NEC). https://learn.sparkfun.com/tutorials/ir-communication/all
+- Adafruit, "IR Sensor" — receptor da TV escuta ~940 nm modulado em 38 kHz e ignora luz contínua (sol, lâmpada). https://learn.adafruit.com/ir-sensor/overview
+- Land (1969), J. Exp. Biol. 51: 443–470; UMass Amherst (2015) — olhos principais com campo estreito (~5°) e muito detalhe; olhos secundários detectam movimento, quase 360°. https://www.umass.edu/news/article/umass-amherst-research-shows-spider-eyes
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
 | Vídeo | Publicado em | Link | Continuaram assistindo | % visualizada | Views 48 h | Inscritos / 1.000 views |
 |---|---|---|---|---|---|---|
-| 1A formiga | 20/11 22:00 | https://youtube.com/shorts/Wcw5EPuTlpg | 54% (21/11 06h) | 62,5% (~131 h, média 0:30) | 1.798 (~131 h) | 2 inscritos (~1,1 / 1.000) |
-| 1B lagartixa | 20/11 23:00 | https://youtube.com/shorts/v88xGAAAzmw | 68% (21/11 06h) | 43,4% (~106 h, média 0:19) | 1.261 (~106 h) | 0 |
-| 2A mosquito (curto) | 22/11 12:00 | https://youtube.com/shorts/_34mq8-rs-Q | — | 42,9% (~93 h, média 0:14) | 1.501 (~93 h) | 1 inscrito (~0,7 / 1.000) |
-| 2B barata (atual) | 22/11 19:00 | https://youtube.com/shorts/RL1mco3U_fw | — | 53,2% (~86 h, média 0:23) | 1.840 (~86 h) | 2 inscritos (~1,1 / 1.000) |
-| 3A krill (curto) | 23/11 11:45 | https://youtube.com/shorts/UdUVK_LYYUQ | — | 74,3% (~69 h, média 0:26) | 2.580 (~69 h) | 9 inscritos (~3,5 / 1.000) |
-| 3B pombo (atual) | 23/11 18:45 | https://youtube.com/shorts/YFLRYfWb2ZU | — | 12,6% (~38 h, média 0:05) | 4 (~38 h, travado) | 0 |
-| 4A peixe-caracol (curto) | 24/11 12:45 | https://youtube.com/shorts/sSUEHRXF7l8 | — | 50,0% (~44 h, média 0:19) | 584 (~44 h) | 0 |
-| 4B rato (atual) | 24/11 19:45 | https://youtube.com/shorts/lfVnMg7h9ck | — | 46,7% (~37 h, média 0:22) | 1.338 (~37 h) | 0 |
-| 5A pulga (curto) | 25/11 11:30 | https://youtube.com/shorts/vI8lZkXR2TY | — | 66,2% (~22 h, média 0:24) | 177 (~22 h) | — |
-| 5B cachorro (atual) | 25/11 18:30 | https://youtube.com/shorts/TWjyaeNdNaQ | — | 33,8% (~15 h, média 0:16) | 1.199 (~15 h) | 3 inscritos (~2,5 / 1.000) |
-| 6A morcego (curto) | 26/11 12:45 | https://youtube.com/shorts/dc-YXJJlzRQ | — | — | — | — |
-| 6B sabiá (curto) | 26/11 19:45 | https://youtube.com/shorts/tM55H1YiTMY | — | — | — | — |
-| 7A elefante (curto) | 27/11 12:45 | https://youtube.com/shorts/nyg1qMX5Bt8 | — | — | — | — |
-| 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | — | — | — |
-| 8A beija-flor (curto) | 28/11 12:00 | — | — | — | — | — |
-| 8B capivara (curto) | 28/11 19:00 | — | — | — | — | — |
+| 1A formiga | 20/11 22:00 | https://youtube.com/shorts/Wcw5EPuTlpg | 54% (21/11 06h) | 62,5% (30/11, média 0:30) | 1.798 (30/11) | 2 inscritos (~1,1 / 1.000) |
+| 1B lagartixa | 20/11 23:00 | https://youtube.com/shorts/v88xGAAAzmw | 68% (21/11 06h) | 43,4% (30/11, média 0:19) | 1.268 (30/11) | 0 |
+| 2A mosquito (curto) | 22/11 12:00 | https://youtube.com/shorts/_34mq8-rs-Q | — | 43,0% (30/11, média 0:15) | 1.500 (30/11) | 1 inscrito (~0,7 / 1.000) |
+| 2B barata (atual) | 22/11 19:00 | https://youtube.com/shorts/RL1mco3U_fw | — | 53,2% (30/11, média 0:23) | 1.842 (30/11) | 2 inscritos (~1,1 / 1.000) |
+| 3A krill (curto) | 23/11 11:45 | https://youtube.com/shorts/UdUVK_LYYUQ | — | 74,1% (30/11, média 0:26) | 2.614 (30/11) | 9 inscritos (~3,4 / 1.000) |
+| 3B pombo (atual) | 23/11 18:45 | https://youtube.com/shorts/YFLRYfWb2ZU | — | 12,1% (30/11, média 0:05) | 5 (30/11, travado) | 0 |
+| 4A peixe-caracol (curto) | 24/11 12:45 | https://youtube.com/shorts/sSUEHRXF7l8 | — | 50,8% (30/11, média 0:19) | 622 (30/11) | 0 |
+| 4B rato (atual) | 24/11 19:45 | https://youtube.com/shorts/lfVnMg7h9ck | — | 46,3% (30/11, média 0:22) | 1.340 (30/11) | 0 |
+| 5A pulga (curto) | 25/11 11:30 | https://youtube.com/shorts/vI8lZkXR2TY | — | 53,4% (30/11, média 0:19) | 1.224 (30/11) | 2 inscritos (~1,6 / 1.000) |
+| 5B cachorro (atual) | 25/11 18:30 | https://youtube.com/shorts/TWjyaeNdNaQ | — | 33,9% (30/11, média 0:16) | 1.217 (30/11) | 4 inscritos (~3,3 / 1.000) |
+| 6A morcego (curto) | 26/11 12:45 | https://youtube.com/shorts/dc-YXJJlzRQ | — | 78,2% (30/11, média 0:27) | 15 (30/11, travado) | 0 |
+| 6B sabiá (curto) | 26/11 19:45 | https://youtube.com/shorts/tM55H1YiTMY | — | 58,2% (30/11, média 0:20) | 1.312 (30/11) | 2 inscritos (~1,5 / 1.000) |
+| 7A elefante (curto) | 27/11 12:45 | https://youtube.com/shorts/nyg1qMX5Bt8 | — | 50,2% (30/11, média 0:16) | 1.412 (30/11) | 5 inscritos (~3,5 / 1.000) |
+| 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | 66,3% (30/11, média 0:23) | 1.265 (30/11) | 1 inscrito (~0,8 / 1.000) |
+| 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (~46 h, média 0:17) | 1.065 (~46 h) | 2 inscritos (~1,9 / 1.000) |
+| 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 64,4% (~39 h, média 0:25) | 257 (~39 h) | 0 |
+| 9A lula-gigante (curto) | 02/12 12:00 | — | — | — | — | — |
+| 9B aranha (curto) | 02/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -173,3 +187,6 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 26/11 — Métricas: arquivo mais recente do robô é de 25/11 09h. Krill 2.547 views e 74,1% visualizada em ~45 h (9 inscritos), segue o melhor; barata 1.834 (53,2%); mosquito 1.498 (42,9%); rato 1.329 (46,7%) em ~13 h; peixe 369 (48,0%) em ~20 h; pombo travado em 4 views. Nenhum item c5 com erro no robô; morcego e sabiá foram agendados pelo robô para 12:45 e 19:45. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado). Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (a 1ª compilação é domingo 29/11).
 - 27/11 (rodada das 06:30) — Dia 8 produzido, os dois no formato CURTO: 8A beija-flor (36,5 s, 99 palavras, 2 passos: asas a até 80 batidas/s pedem oxigênio → coração bombeia 20 vezes por segundo (~20 s); virada = à noite entra em torpor, coração cai para ~50/min e o corpo esfria até perto do ar) e 8B capivara (38,3 s, 108 palavras, 2 passos: a água cai mais de 100 m pelo tubo e gira a turbina (1 piscina olímpica a cada 4 s, ~20 s) → a turbina gira o ímã dentro das bobinas de cobre e empurra os elétrons; virada = mais da metade da eletricidade do Brasil vem da água, e a água volta inteira pro rio). Checagem: 1.200 bpm é o máximo medido (beija-flor-de-garganta-azul, Lasiewski 1967); "pode despencar pra 50" é o piso da faixa de torpor; "17 vezes" = 1.200 ÷ 70. Represa = Itaipu (196 m; queda de projeto 118 m → "mais de 100 metros"; 645 m³/s por turbina). O gerador usa eletroímãs no rotor; no roteiro ficou "ímã gigante". Visão do Bicho do beija-flor = movimento (Gaede et al. 2017), escolhida para não repetir o ultravioleta do sabiá e da mariposa; a da capivara = periscópio (olhos, orelhas e narinas no topo da cabeça). A capivara fica sempre no rio, longe das turbinas.
 - 27/11 — Métricas: arquivo mais recente do robô é de 26/11 09h. Krill 2.580 views e 74,3% visualizada (9 inscritos), segue o melhor; barata 1.840 (53,2%); formiga 1.798 (62,5%); mosquito 1.501 (42,9%); rato 1.338 (46,7%); lagartixa 1.262 (43,4%); cachorro 1.199 em ~15 h mas só 33,8% visualizada (3 inscritos); peixe 584 (50,0%); pulga 177 em ~22 h com 66,2%; pombo travado em 4. Curtos seguem à frente dos atuais em % visualizada. Nenhum item c5 com erro no robô; elefante e mariposa saíram 12:45 e 19:45. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado). Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (a 1ª compilação é domingo 29/11; a rodada de amanhã faz a compilação e precisa criar `pipeline/compilacao.py`).
+- 01/12 (rodada das 06:30) — **Rotina parada 3 dias:** os últimos Shorts saíram em 28/11; 29/11, 30/11 e 01/12 ficaram sem vídeo e a 1ª compilação (domingo 29/11) não foi feita (as rodadas de 28 a 30/11 não deixaram nada no repositório). Causa achada hoje: o pacote da voz (edge-tts) foi atualizado para a versão 7.4 e mudou o lugar onde guarda o certificado; o ajuste para o proxy da nuvem não pegava mais e a voz falhava. Corrigido no motor e no setup (vale para as versões antigas e novas). Mesma voz Thalita.
+- 01/12 — Dia 9 produzido para 02/12, os dois no formato CURTO: 9A lula-gigante (35,2 s, 110 palavras, 2 passos: pupila de 9 cm junta a luz que sobra → o cachalote faz o plâncton acender e ela vê o brilho a mais de 120 m (~25 s); virada = contra o maior caçador do mar, o maior olho) e 9B aranha-saltadora no controle remoto (33,6 s, 102 palavras, 2 passos: cada botão faz o chip piscar um código em infravermelho → 38 mil piscadas/s (~17 s) e a TV só escuta esse ritmo; virada = a câmera do celular mostra a luz). Checagem: "olho do tamanho de uma bola" confere (27 cm × bola oficial 22 cm); "120 m" é estimativa de modelo (Nilsson 2012), por isso "vejo esse brilho" sem prometer número exato de profundidade (fala "uns 700 metros"); "maior olho do mundo animal" é empate com a lula-colossal. Aranha: a Visão do Bicho é a real (8 olhos com divisão de tarefas), e o roteiro diz que nem ela vê o infravermelho. A aranha nunca é apertada (ela anda em cima dos botões).
+- 01/12 — Métricas (robô de 30/11 09h): krill segue o melhor (2.614 views, 74,1% visualizada, 9 inscritos); elefante 1.412 (50,2%, 5 inscritos); sabiá 1.312 (58,2%); mariposa 1.265 (66,3%); beija-flor 1.065 (48,4%) em ~46 h; capivara 257 (64,4%) em ~39 h; morcego travou em 15 views (78,2%) e pombo em 5. "Continuaram assistindo" não vem na tabela do robô. Nenhum item c5 com erro. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).

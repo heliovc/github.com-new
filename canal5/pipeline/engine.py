@@ -117,7 +117,9 @@ def synth_edge(text, voice, rate, cache):
         import asyncio, io, ssl, edge_tts
         if os.environ.get("SSL_CERT_FILE"):  # nuvem com proxy: confia no certificado do proxy (edge-tts usa certifi fixo)
             import edge_tts.communicate as _etc
-            _etc._SSL_CTX = ssl.create_default_context(cafile=os.environ["SSL_CERT_FILE"])
+            _ctx = ssl.create_default_context(cafile=os.environ["SSL_CERT_FILE"])
+            _etc._SSL_CTX = _ctx  # edge-tts < 7.2
+            if hasattr(_etc, "SSL_CTX"): _etc.SSL_CTX = _ctx  # edge-tts >= 7.2 (vem de edge_tts.network)
 
         async def go():
             c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
