@@ -3091,5 +3091,24 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-01T12:56:50.224081-03:00"
+ },
+ "c5-d09b-aranha": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/R8shPoMyzy0",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-02T18:30:00-03:00",
+  "at": "2026-12-01T07:05:52.989701-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse uma aranha no controle remoto? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-02T18:30:00-03:00",
+  "pinned_comment": "Que aparelho da sua casa você quer ver por dentro?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-01T13:07:48.867954-03:00"
  }
 }
