@@ -2823,7 +2823,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d06a-morcego.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-01T04:52:21.012601-03:00",
+  "thumb_retry_after": "2026-12-01T11:02:47.514432-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-021132-erro-comment-c5-d06a-morcego.png)",
   "comment_retry_after": "2026-11-28T01:42:09.173547-03:00"
@@ -2845,7 +2845,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d06b-sabia.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-01T04:53:58.540080-03:00",
+  "thumb_retry_after": "2026-12-01T11:04:20.427870-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-030510-erro-comment-c5-d06b-sabia.png)",
   "comment_retry_after": "2026-11-28T02:32:07.319874-03:00"
