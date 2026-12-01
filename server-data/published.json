@@ -3166,5 +3166,20 @@
   "pinned_comment": "What should we shrink down to scale next? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
   "related_done": "2026-12-01T07:24:11.246889-03:00"
+ },
+ "c5-longo-20261202": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/kdUOsN1MdJI",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-02T10:30:00-03:00",
+  "at": "2026-12-01T07:49:04.376511-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida",
+  "kind": "long",
+  "publish_at": "2026-12-02T10:30:00-03:00",
+  "pinned_comment": "Qual fato do krill você achou mais absurdo? E qual bicho você quer ser no próximo episódio?"
  }
 }
