@@ -2822,8 +2822,8 @@
   "pinned_comment": "Que outro bicho você acha que enxerga sem usar os olhos?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d06a-morcego.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261201-173342-erro-thumb-c5-d06a-morcego.png)",
-  "thumb_retry_after": "2026-12-01T17:11:55.881115-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-01T23:42:55.127603-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-021132-erro-comment-c5-d06a-morcego.png)",
   "comment_retry_after": "2026-11-28T01:42:09.173547-03:00"
@@ -3149,7 +3149,9 @@
   "related_key": "cosmic-ep08-long",
   "pinned_comment": "Which number surprised you more: 50 or 81? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
-  "related_done": "2026-12-01T07:41:15.975493-03:00"
+  "related_done": "2026-12-01T07:41:15.975493-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261201-174440-erro-comment-cosmic-scale24-short.png)"
  },
  "cosmic-scale25-short": {
   "attempts": 1,
