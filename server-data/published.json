@@ -2363,7 +2363,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d03a-krill.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-01T11:52:39.657423-03:00",
+  "thumb_retry_after": "2026-12-01T18:02:42.301139-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-030203-erro-comment-c5-d03a-krill.png)",
   "comment_retry_after": "2026-11-28T02:31:24.268052-03:00"
@@ -2682,7 +2682,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d05a-pulga.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-01T11:53:43.886977-03:00",
+  "thumb_retry_after": "2026-12-01T18:04:08.975884-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-014208-erro-comment-c5-d05a-pulga.png)",
   "comment_retry_after": "2026-11-28T01:11:46.725496-03:00"
