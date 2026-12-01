@@ -3150,8 +3150,8 @@
   "pinned_comment": "Which number surprised you more: 50 or 81? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
   "related_done": "2026-12-01T07:41:15.975493-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261201-174440-erro-comment-cosmic-scale24-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261201-175235-erro-comment-cosmic-scale24-short.png)"
  },
  "cosmic-scale25-short": {
   "attempts": 1,
