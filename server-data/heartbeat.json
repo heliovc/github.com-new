@@ -1,6 +1,7 @@
 {
- "last_run": "2026-12-02T10:50:56.215643-03:00",
+ "last_run": "2026-12-02T11:42:46.044807-03:00",
  "pending": 0,
- "post_tasks": 0,
- "errors": []
+ "post_tasks": 1,
+ "errors": [],
+ "published_now": []
 }
