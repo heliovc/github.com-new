@@ -3088,8 +3088,8 @@
   "publish_at": "2026-12-02T11:30:00-03:00",
   "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261202-200023-erro-thumb-c5-d09a-lula.png)",
+  "thumb_attempts": 2,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261202-201342-erro-thumb-c5-d09a-lula.png)",
   "thumb_retry_after": "2026-12-02T19:42:37.878891-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -3270,8 +3270,8 @@
   "pinned_comment": "How deep do you think we'll ever drill? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-02T07:32:54.021088-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-200642-erro-comment-cosmic-scale26-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-201820-erro-comment-cosmic-scale26-short.png)"
  },
  "cosmic-ep21-short": {
   "attempts": 1,
