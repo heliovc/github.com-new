@@ -157,6 +157,19 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   scale_short.py: vis "hexagon" (scale21, Saturn's north-pole hexagon from above, 2 Earths to scale) and "moonmap" (scale22, the Moon on a
   hand-traced Australia at one scale + surface laid flat). Learned: on a day with 2 Scale Shorts the second file must be scale2.mp4
   (same folder); moon counts change often -> cite the Minor Planet Center date; NASA/earthsky hosts blocked -> verify via web search.
+2026-12-02 (Wednesday) EP21 added scenes: tally (chapter card "CONTAINER n OF 6": mechanical digit counter rolling (log) from v.c0 to
+  v.count, low digits spin while rolling, rows wrap every 21 digits, six container pips, boxes "digits in the count" + "counting 1 Earth
+  per second" via _span21), packjar (container disc with Earths TO SCALE: line = Earths strung across the diameter | fill = cached hex 2-D
+  slice of Earth discs rising like a liquid + volume counter, labelled "a 2-D slice" | gaps = magnified sphere packing, glowing gaps, 74%
+  Kepler/Hales box), nestzoom (concentric containers TO SCALE from OBJ21 true radii, log zoom v.z0 -> v.z1 km per 400 px: Earth, Jupiter,
+  Sun, Betelgeuse, Stephenson 2-18, Neptune's orbit rings, TON 618 horizon, face-on Milky Way, cosmic-web universe; v.focus ring+arrow on
+  a sub-pixel object, v.only, v.big overlay; scale bar). Helpers _digits21, _sci21 (unicode superscripts render fine in Inter), _span21,
+  _packlayer21, _bodyspr21, _galaxy21, _web21spr. Palette counter mint / amber / rose. Structure NEW: "six containers" (one Earth counter
+  that never resets + a one-per-second stopwatch). Learned: 1,346 words + 31 scenes = 8.1 min; in a log zoom between two objects of very
+  different size (Milky Way -> universe) nothing is visible mid-zoom -> tint the screen when the outer object exceeds the frame and keep a
+  focus ring on the inner one. EP21 promised EP22: how fast you are moving right now while sitting still.
+  ranking.py: vis "storm" (rank26, code-drawn storm from above TO SCALE with Earth; band = Saturn's 2011 storm wrapping the planet).
+  scale_short.py: vis "borehole" (scale26, Kola 12,262 m vs Challenger Deep, zoom out to Earth's layers, apple-sized Earth).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -5851,6 +5864,316 @@ def sc_fitinside(img, v, t, dur):
         alpha_text(img, (70, 400), "WE CAN SEE", F(80, "Black"), WHITE, a, anchor="lm")
         alpha_text(img, (70, 520), "inside the Sun's", F(48, "Bold"), SAND20, ease((t - 0.6) / 0.5), anchor="lm")
         alpha_text(img, (70, 580), "cloud of comets", F(48, "Bold"), ICE20, ease((t - 0.8) / 0.5), anchor="lm")
+
+
+# ---------------- scenes (EP21: how many Earths fit inside) ----------------
+MINT21, AMBER21, ROSE21 = (120, 240, 200), (255, 190, 80), (255, 110, 150)
+LY21 = 9.4607e12
+# nested containers, true radius in km (concentric on screen)
+OBJ21 = [("earth", "Earth", 6371.0), ("jupiter", "Jupiter", 69911.0), ("sun", "the Sun", 695700.0),
+         ("betel", "Betelgeuse", 700 * 695700.0), ("st218", "Stephenson 2-18", 2150 * 695700.0),
+         ("nep", "Neptune's orbit", 30.07 * 1.496e8), ("ton", "TON 618's horizon", 1.949e11),
+         ("mw", "the Milky Way", 5e4 * LY21), ("ou", "the observable universe", 46.5e9 * LY21)]
+SUP21 = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+def _sci21(x, sig=1):
+    e = int(math.floor(math.log10(x))); m = x / 10 ** e
+    return f"{m:.{sig}f} × 10" + str(e).translate(SUP21)
+
+def _span21(sec):
+    if sec < 3600: return f"{sec / 60:,.0f} minutes"
+    if sec < 2 * 86400: return f"{sec / 3600:,.1f} hours"
+    y = sec / 3.156e7
+    if y < 1: return f"{sec / 86400:,.0f} days"
+    if y < 1e6: return f"{y:,.0f} years"
+    for v_, w_ in ((1e15, "quadrillion"), (1e12, "trillion"), (1e9, "billion"), (1e6, "million")):
+        if y < v_ * 1000 and y >= v_: return f"{y / v_:,.0f} {w_} years"
+    return _sci21(y) + " years"
+
+def _digits21(n):
+    """approximate integer string: exact below 1e7, else 4 significant digits + zeros"""
+    if n < 1e7: return f"{int(round(n)):,}"
+    e = int(math.floor(math.log10(n))); m = int(round(n / 10 ** (e - 3)))
+    s = str(m) + "0" * (e - 3)
+    return f"{int(s):,}"
+
+def sc_tally(img, v, t, dur):
+    """chapter card 'CONTAINER n OF 6': mechanical counter of Earths that fit (log roll from v.c0 to v.count; the low digits spin
+    while rolling, rows wrap every 21 digits), number of digits, and how long counting one Earth per second would take"""
+    a = ease(t / 0.45); n = v.get("n", 0); cnt = float(v["count"]); c0 = float(v.get("c0", max(1.0, cnt / 1000)))
+    col = tuple(v.get("col", MINT21))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.rectangle([0, 0, W, H], fill=(4, 8, 14, int(150 * a)))
+    img.alpha_composite(lay)
+    if n: alpha_text(img, (120, 150), f"CONTAINER {n} OF 6", F(34, "Bold"), col, a, anchor="lm")
+    alpha_text(img, (120, 225), v.get("title", ""), F(78, "ExtraBold"), WHITE, a, anchor="lm")
+    if v.get("sub"): alpha_text(img, (120, 300), v["sub"], F(36, "SemiBold"), DIM, ease((t - 0.3) / 0.5), anchor="lm")
+    # six container pips
+    d = ImageDraw.Draw(img)
+    for i in range(6):
+        x = W - 560 + i * 80; on = i + 1 <= n
+        d.ellipse([x - 16, 210 - 16, x + 16, 210 + 16], fill=col if on else None, outline=col if not on else (255, 255, 255), width=3)
+        if i + 1 == n: d.ellipse([x - 26, 184, x + 26, 236], outline=col, width=2)
+    q = easeio((t - 0.4) / max(1.0, dur * 0.45))
+    cur = math.exp(lerp(math.log(c0), math.log(cnt), q))
+    s = _digits21(cur)
+    digs = [ch for ch in s]
+    # spin the low digits while rolling
+    if q < 1:
+        rng = random.Random(int(t * 30)); nd = sum(ch.isdigit() for ch in digs); k = 0
+        for i_, ch in enumerate(digs):
+            if ch.isdigit():
+                if k > max(0, nd - 6) and k > 0: digs[i_] = str(rng.randint(0, 9))
+                k += 1
+    groups = s.split(",")
+    rows, row = [], []
+    for g in [list(x) for x in "".join(digs).split(",")]:
+        if sum(len(x) for x in row) + len(g) > 21: rows.append(row); row = []
+        row.append(g)
+    if row: rows.append(row)
+    cw, ch_, gap = 52, 84, 22; y0 = 560 - (len(rows) - 1) * 52
+    for ri, rr in enumerate(rows):
+        tot = sum(len(g) for g in rr) * cw + (len(rr) - 1) * gap; x = W / 2 - tot / 2; y = y0 + ri * 104
+        for gi, g in enumerate(rr):
+            for dg in g:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+                dl.rounded_rectangle([x + 3, y - ch_ / 2, x + cw - 3, y + ch_ / 2], 8, fill=(18, 24, 34, int(235 * a)), outline=col + (int(90 * a),), width=2)
+                dl.line([(x + 6, y), (x + cw - 6, y)], fill=(0, 0, 0, int(120 * a)), width=2)
+                img.alpha_composite(lay)
+                alpha_text(img, (x + cw / 2, y + 2), dg, F(58, "Black"), WHITE, a, shadow=False)
+                x += cw
+            if gi < len(rr) - 1:
+                alpha_text(img, (x + gap / 2, y + 30), ",", F(48, "Black"), col, a, shadow=False); x += gap
+    # footer boxes
+    fa = ease((t - 0.8) / 0.5); yb = 860
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for bx in (160, 1000):
+        dl.rounded_rectangle([bx, yb, bx + 760, yb + 150], 22, fill=(10, 14, 24, int(220 * fa)), outline=col + (int(120 * fa),), width=2)
+    img.alpha_composite(lay)
+    nd = len(str(int(cnt))) if cnt < 1e15 else int(math.floor(math.log10(cnt))) + 1
+    alpha_text(img, (540, yb + 42), "DIGITS IN THE COUNT", F(26, "Bold"), DIM, fa, shadow=False)
+    alpha_text(img, (540, yb + 100), f"{nd}", F(58, "Black"), col, fa, shadow=False)
+    alpha_text(img, (1380, yb + 42), "COUNTING 1 EARTH PER SECOND", F(26, "Bold"), DIM, fa, shadow=False)
+    sp = _span21(cnt)
+    alpha_text(img, (1380, yb + 100), sp, F(52 if len(sp) < 22 else 40, "Black"), AMBER21, fa, shadow=False)
+    if v.get("approx", True) and cnt >= 1e7:
+        alpha_text(img, (W / 2, y0 - 90), "≈ about", F(30, "SemiBold"), DIM, a, shadow=False)
+
+_pack21 = {}
+def _packlayer21(k, R_, kind):
+    """hexagonal 2-D slice of Earth discs (radius R_/k) inside a disc of radius R_; cached"""
+    key = (round(k, 2), R_, kind)
+    if key in _pack21: return _pack21[key]
+    S = 2 * R_ + 8; lay = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    r = R_ / k; dx = 2 * r; dy = math.sqrt(3) * r; c = S / 2; rng = random.Random(21)
+    j = 0; y = c - R_ + r
+    while y < c + R_:
+        x = c - R_ + r + (r if j % 2 else 0)
+        while x < c + R_:
+            if math.hypot(x - c, y - c) <= R_ - r:
+                cc = mix((60, 120, 220), (90, 160, 120), rng.random() * 0.5)
+                if r >= 6:
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=cc + (255,))
+                    d.ellipse([x - r * 0.55, y - r * 0.6, x - r * 0.1, y - r * 0.2], fill=(255, 255, 255, 70))
+                else:
+                    d.ellipse([x - r * 0.9, y - r * 0.9, x + r * 0.9, y + r * 0.9], fill=cc + (255,))
+            x += dx
+        y += dy; j += 1
+    _pack21[key] = lay
+    return lay
+
+_spr21 = {}
+def _bodyspr21(kind, r):
+    r = max(2, int(r))
+    if kind not in _spr21:
+        if kind == "jupiter": _spr21[kind] = jup18(300) if "jup18" in globals() else planet_sprite(300, (215, 175, 130))
+        elif kind == "earth": _spr21[kind] = earth_sprite(300)
+        elif kind == "sun": _spr21[kind] = radial(600, [(0, (255, 250, 225, 255)), (0.7, (255, 210, 120, 255)), (0.97, (255, 160, 60, 255)), (1.0, (255, 150, 40, 0))])
+        elif kind == "betel": _spr21[kind] = radial(600, [(0, (255, 200, 150, 255)), (0.8, (235, 100, 60, 255)), (0.98, (190, 60, 40, 230)), (1.0, (160, 40, 30, 0))])
+        elif kind == "st218": _spr21[kind] = radial(600, [(0, (255, 170, 120, 230)), (0.85, (200, 70, 60, 200)), (0.98, (150, 40, 50, 160)), (1.0, (120, 30, 40, 0))])
+    s = _spr21[kind]
+    if kind in ("earth", "jupiter"):
+        f = r / 300.0; sz = max(4, int(s.width * f))
+    else:
+        sz = max(4, int(2 * r))
+    return s.resize((sz, sz), Image.LANCZOS if sz < s.width else Image.BILINEAR)
+
+def sc_packjar(img, v, t, dur):
+    """a container drawn as a disc (Jupiter / Sun) with Earths TO SCALE: mode line = Earths strung across the diameter, counter of
+    Earths across; mode fill = hexagonal 2-D slice of Earth discs rises like a liquid while the volume counter climbs to v.count
+    (labelled: a 2-D slice, the count is by volume); mode gaps = magnified packing, gaps glow, 74% box (Kepler, Hales)"""
+    mode = v.get("mode", "fill"); kind = v.get("body", "jupiter"); k = float(v["k"]); a = ease(t / 0.4)
+    cx, cy, R_ = 560, 570, 380; col = tuple(v.get("col", AMBER21))
+    if mode != "gaps":
+        if kind == "jupiter": spr = _bodyspr21("jupiter", R_)
+        else: spr = _bodyspr21("sun", R_)
+        sp = spr.copy(); al = sp.getchannel("A").point(lambda x: int(x * (0.35 if mode == "fill" else 0.9))); sp.putalpha(al)
+        paste_c(img, sp, cx, cy, a)
+        d = ImageDraw.Draw(img); d.ellipse([cx - R_, cy - R_, cx + R_, cy + R_], outline=col, width=3)
+    d = ImageDraw.Draw(img)
+    if mode == "line":
+        er = R_ / k; nacross = int(k)
+        p = easeio((t - 0.5) / max(1.0, dur * 0.55)); shown = int(nacross * p)
+        if er >= 3:
+            es = earth_sprite(max(2, int(er)))
+            for i in range(shown):
+                paste_c(img, es, cx - R_ + er + i * 2 * er, cy)
+        else:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            for i in range(shown):
+                x = cx - R_ + er + i * 2 * er; dl.ellipse([x - er, cy - er, x + er, cy + er], fill=(110, 170, 255, 255))
+            img.alpha_composite(lay)
+        num = f"{min(k, k * p):,.0f}" if p < 1 else v.get("across_txt", f"{k:,.0f}")
+        big, top, sub = num, "EARTHS ACROSS", v.get("sub", "")
+    elif mode == "fill":
+        lay = _packlayer21(k, R_, kind)
+        p = easeio((t - 0.4) / max(1.0, dur * 0.6))
+        lvl = int(lay.height * (1 - p))
+        if p > 0:
+            crop = lay.crop((0, lvl, lay.width, lay.height))
+            img.alpha_composite(crop, (int(cx - lay.width / 2), int(cy - lay.height / 2) + lvl))
+        cnt = float(v["count"]) * p ** 3 if p < 1 else float(v["count"])
+        big = f"{cnt:,.0f}" if cnt < 1e7 else _digits21(cnt)
+        top, sub = "EARTHS INSIDE, BY VOLUME", v.get("sub", "")
+        d = ImageDraw.Draw(img)
+        d.text((cx, cy + R_ + 50), "a 2-D slice · the count is by volume", font=F(26, "SemiBold"), fill=DIM, anchor="mm")
+    else:  # gaps
+        bx0, by0, bx1, by1 = 160, 190, 960, 950
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([bx0, by0, bx1, by1], 30, fill=(12, 16, 28, int(230 * a)), outline=col + (int(200 * a),), width=3)
+        pul = 0.55 + 0.45 * math.sin(t * 3)
+        gp = ease((t - 0.8) / 0.8)
+        dl.rounded_rectangle([bx0 + 10, by0 + 10, bx1 - 10, by1 - 10], 24, fill=ROSE21 + (int(150 * gp * pul),))
+        r = 70; dy = math.sqrt(3) * r; j = 0; y = by0 + 10 + r * 0.4
+        while y < by1:
+            x = bx0 + (r if j % 2 else 0) + 10
+            while x < bx1 + r:
+                dl.ellipse([x - r + 1, y - r + 1, x + r - 1, y + r - 1], fill=(70, 130, 230, int(255 * a)))
+                dl.ellipse([x - r * 0.5, y - r * 0.6, x - r * 0.05, y - r * 0.2], fill=(255, 255, 255, int(70 * a)))
+                x += 2 * r
+            y += dy; j += 1
+        mask = Image.new("L", img.size, 0); ImageDraw.Draw(mask).rounded_rectangle([bx0 + 6, by0 + 6, bx1 - 6, by1 - 6], 26, fill=255)
+        clip = Image.new("RGBA", img.size, (0, 0, 0, 0)); clip.paste(lay, (0, 0), mask); img.alpha_composite(clip)
+        d = ImageDraw.Draw(img); d.rounded_rectangle([bx0, by0, bx1, by1], 30, outline=col, width=3)
+        big, top, sub = v.get("big", "74%"), v.get("top", "THE MOST SPHERES CAN FILL"), v.get("sub", "")
+    # right column
+    x0 = 1080
+    alpha_text(img, (x0, 230), v.get("title", ""), F(64, "ExtraBold"), WHITE, a, anchor="lm")
+    alpha_text(img, (x0, 420), top, F(32, "Bold"), DIM, a, anchor="lm")
+    alpha_text(img, (x0, 520), big, F(110 if len(big) < 10 else 84, "Black"), col, a, anchor="lm")
+    for i, ln in enumerate(v.get("lines", [])):
+        alpha_text(img, (x0, 680 + i * 70), ln, F(40, "SemiBold"), WHITE, ease((t - 1.0 - i * 0.6) / 0.5), anchor="lm")
+    if sub: alpha_text(img, (x0, 960), sub, F(28, "SemiBold"), DIM, ease((t - 0.8) / 0.5), anchor="lm")
+
+_gal21 = None
+def _galaxy21():
+    global _gal21
+    if _gal21 is None:
+        S = 1000; arr = np.zeros((S, S, 4), np.float32); rng = np.random.default_rng(21)
+        yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); c = S / 2; rr = np.sqrt((xx - c) ** 2 + (yy - c) ** 2) / c
+        core = np.exp(-(rr / 0.12) ** 2); disc = np.clip(1 - rr, 0, 1) ** 1.5
+        th = np.arctan2(yy - c, xx - c); arm = (0.5 + 0.5 * np.cos(2 * th - 7 * np.log(rr + 0.05))) ** 3
+        lum = core * 1.0 + disc * (0.25 + 0.6 * arm)
+        arr[..., 0] = 200 + 55 * core; arr[..., 1] = 190 + 40 * core; arr[..., 2] = 255 - 60 * core
+        arr[..., 3] = np.clip(lum * 255, 0, 255) * (rr < 1)
+        img_ = Image.fromarray(arr.astype(np.uint8), "RGBA"); d = ImageDraw.Draw(img_)
+        for _ in range(1500):
+            r_ = rng.uniform(0.1, 0.95) ** 0.8; ang = rng.uniform(0, 6.283)
+            x, y = c + c * r_ * math.cos(ang), c + c * r_ * math.sin(ang)
+            d.point((x, y), fill=(255, 255, 255, 200))
+        _gal21 = img_.filter(ImageFilter.GaussianBlur(1.2))
+    return _gal21
+
+_web21 = None
+def _web21spr():
+    global _web21
+    if _web21 is None:
+        S = 1000; img_ = radial(S, [(0, (120, 70, 200, 120)), (0.92, (90, 50, 170, 110)), (0.99, (200, 150, 255, 220)), (1.0, (200, 150, 255, 0))])
+        d = ImageDraw.Draw(img_); rng = random.Random(210); c = S / 2
+        nodes = [(c + rng.uniform(-1, 1) * 420, c + rng.uniform(-1, 1) * 420) for _ in range(90)]
+        nodes = [p for p in nodes if math.hypot(p[0] - c, p[1] - c) < 460]
+        for p in nodes:
+            for q in nodes:
+                if p < q and math.hypot(p[0] - q[0], p[1] - q[1]) < 110: d.line([p, q], fill=(220, 190, 255, 90), width=2)
+            d.ellipse([p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4], fill=(255, 235, 255, 200))
+        _web21 = img_
+    return _web21
+
+def _drawobj21(img, key, name, rpx, cx, cy, a, label=True, col=WHITE):
+    d = ImageDraw.Draw(img)
+    if rpx < 2.5:
+        d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=col)
+        return
+    if key in ("earth", "jupiter", "sun", "betel", "st218"):
+        if rpx <= 700:
+            paste_c(img, _bodyspr21(key, rpx), cx, cy, a * (0.85 if key == "st218" else 1.0))
+        else:
+            cc = {"earth": (70, 130, 230), "jupiter": (200, 160, 110), "sun": (255, 200, 100), "betel": (220, 90, 55), "st218": (180, 60, 60)}[key]
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([cx - rpx, cy - rpx, cx + rpx, cy + rpx], fill=cc + (int(200 * a),)); img.alpha_composite(lay)
+    elif key == "nep":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for au, c_ in ((1.0, (90, 150, 255)), (5.2, (215, 175, 130)), (9.54, (225, 205, 150)), (30.07, (80, 110, 230))):
+            rr = rpx * au / 30.07
+            if rr > 2: dl.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=c_ + (int(200 * a),), width=2)
+        img.alpha_composite(lay)
+    elif key == "ton":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(8):
+            rr = rpx * (1 + 0.04 * i); dl.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(255, 160, 80, int(120 * a * (1 - i / 8))), width=4)
+        dl.ellipse([cx - rpx, cy - rpx, cx + rpx, cy + rpx], fill=(0, 0, 0, int(225 * a)))
+        img.alpha_composite(lay)
+    elif key == "mw":
+        if rpx <= 1400:
+            g = _galaxy21().resize((max(4, int(2 * rpx)), max(4, int(2 * rpx))), Image.BILINEAR); paste_c(img, g, cx, cy, a * 0.85)
+        else:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, 0, W, H], fill=(140, 130, 200, int(40 * a))); img.alpha_composite(lay)
+    elif key == "ou":
+        if rpx <= 1400:
+            g = _web21spr().resize((max(4, int(2 * rpx)), max(4, int(2 * rpx))), Image.BILINEAR); paste_c(img, g, cx, cy, a)
+        else:
+            ta = min(1.0, (rpx - 1400) / 4000 + 0.5)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, 0, W, H], fill=(90, 50, 170, int(70 * a * ta))); img.alpha_composite(lay)
+    if label and 30 < rpx < 1200:
+        ly = cy - rpx - 30
+        if ly < 120: ly = cy - rpx * 0.72
+        alpha_text(img, (cx, ly), name, F(36, "Bold"), col, a)
+
+def sc_nestzoom(img, v, t, dur):
+    """concentric containers TO SCALE (true radii from OBJ21), logarithmic zoom: v.z0 -> v.z1 = km per 400 px of screen radius;
+    every object between 2.5 px and screen-size is drawn (Earth / Jupiter sprites, star gradients, Neptune's orbit rings, TON 618 horizon,
+    Milky Way face-on, observable universe = violet cosmic-web sphere). v.big / v.top = number overlay; v.focus = ring + arrow on a key."""
+    a = ease(t / 0.4)
+    p = easeio((t - 0.3) / max(1.0, dur * v.get("speed", 0.75)))
+    z = math.exp(lerp(math.log(v["z0"]), math.log(v["z1"]), p))
+    ppk = 400.0 / z; cx, cy = W / 2 + v.get("dx", 0), H / 2 + 40
+    only = v.get("only")
+    for key, name, rk in reversed(OBJ21):
+        if only and key not in only: continue
+        rpx = rk * ppk
+        if rpx > 3 * W and key not in ("mw",): continue
+        if rpx < 0.3 and key != v.get("focus"): continue
+        _drawobj21(img, key, name, rpx, cx, cy, a, label=v.get("labels", True))
+    if v.get("focus"):
+        rk = dict((k_, r_) for k_, _, r_ in OBJ21)[v["focus"]]; rpx = rk * ppk
+        if rpx < 25:
+            d = ImageDraw.Draw(img); rr = 30 + 6 * math.sin(t * 4)
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=MINT21, width=4)
+            d.line([(cx + rr * 0.7, cy + rr * 0.7), (cx + 150, cy + 150)], fill=MINT21, width=4)
+            nm = dict((k_, n_) for k_, n_, _ in OBJ21)[v["focus"]]
+            alpha_text(img, (cx + 165, cy + 165), v.get("focus_txt", nm), F(38, "Bold"), MINT21, a, anchor="lm")
+    if v.get("big"):
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, 110, W, 330], fill=(0, 0, 0, int(140 * a))); img.alpha_composite(lay)
+        alpha_text(img, (W / 2, 190), v["big"], F(118, "Black"), tuple(v.get("col", AMBER21)), a)
+        if v.get("top"): alpha_text(img, (W / 2, 290), v["top"], F(40, "Bold"), WHITE, a)
+    # scale readout
+    sk = 2 * z
+    if sk < 1e9: s = f"{sk:,.0f} km"
+    elif sk < 0.05 * LY21: s = f"{sk / 1.496e8:,.0f} AU"
+    else: s = f"{sk / LY21:,.0f} light-years" if sk / LY21 < 1e9 else f"{sk / LY21 / 1e9:,.0f} billion light-years"
+    d = ImageDraw.Draw(img); d.line([(W - 460, H - 70), (W - 60, H - 70)], fill=DIM, width=3)
+    d.line([(W - 460, H - 80), (W - 460, H - 60)], fill=DIM, width=3); d.line([(W - 60, H - 80), (W - 60, H - 60)], fill=DIM, width=3)
+    d.text((W - 260, H - 100), s, font=F(26, "Bold"), fill=DIM, anchor="mm")
+    if v.get("caption"): caption(img, v["caption"], ease((t - 0.8) / 0.5), y=H - 170)
 
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}

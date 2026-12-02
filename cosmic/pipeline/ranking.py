@@ -54,6 +54,8 @@ vis.type == "tilt" / THEME.hook/outro == "tilt": inclinação do eixo. Planeta c
   plano da órbita, linha tracejada "reto para cima" + arco transferidor que varre até o eixo com contador de graus + eixo fantasma da
   Terra (23,4°); marcador na superfície mostra o sentido da rotação (vis.retro = gira ao contrário); vis.kind = gas | ice | rock | ringed;
   gancho = planeta "?" com o eixo virando até ficar de cabeça para baixo; outro = os 5 em fila, cada um na sua inclinação (rank21).
+vis.type == "storm" / THEME.hook/outro == "storm": tempestade vista de cima EM ESCALA com a Terra (vis.km, vis.kind = spiral | oval | hex | band,
+  vis.on_earth = desenhada sobre a Terra, vis.planet_km para band) + régua log 1.000 -> 1.000.000 km; gancho = espiral "?"; outro = as 5 (rank26).
 vis.type == "pair" / THEME.hook/outro == "pair": a lua do lado do SEU planeta, com o planeta sempre do mesmo tamanho (raio 300 px) e a lua
   em escala com ele (vis.ratio = diâmetro da lua / diâmetro do planeta); a lua sai de trás do planeta e para ao lado, contador "% da
   largura" + barra 0–60%; vis.kind = gas | ringed | earth | ice | dwarf, vis.col (planeta), vis.mcol (lua), vis.pname / vis.mname;
@@ -1509,6 +1511,99 @@ def pressure_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 470), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.4) / 0.4), stroke=3)
     if v.get("eq"): text(img, (W / 2, 1150), v["eq"], 36, (255, 255, 255), w="ExtraBold", a=ease((t - 1.8) / 0.4), stroke=4)
 
+# ---- rank26: "storm" — a code-drawn storm seen from above, spinning, TO SCALE with an Earth disc at the same km/px (scale chosen per item
+# so the bigger of the two fills ~640 px); vis.km = storm width, vis.kind = spiral | oval | hex | band (band = a white belt wrapped around
+# Saturn at 35°N, vis.planet_km), vis.col; bottom: log width bar 1,000 -> 1,000,000 km with revealed storms ticked.
+# Hook = a grey "?" spiral spinning under the big number; outro = the five widths on the bar + five mini-storms.
+_stc = {}
+def st_sprite(kind, col, S=520):
+    key = (kind, tuple(col))
+    if key in _stc: return _stc[key]
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); c = S / 2
+    if kind == "oval":
+        nx, ny = (xx - c) / c, (yy - c) / (c * 0.6)
+    else:
+        nx, ny = (xx - c) / c, (yy - c) / c
+    r = np.sqrt(nx ** 2 + ny ** 2) + 1e-4; th = np.arctan2(ny, nx)
+    arms = (0.5 + 0.5 * np.cos(3 * th + 5.0 * np.log(r))) ** 2
+    if kind == "oval": arms = (0.5 + 0.5 * np.cos(2 * th + 3.0 * np.log(r))) ** 1.5
+    body = np.clip(1 - r, 0, 1) ** 0.6
+    eye = 1 - np.exp(-(r / 0.07) ** 2) * (0.9 if kind == "spiral" else 0.3)
+    lum = (0.35 + 0.65 * arms) * body * eye
+    col = np.array(col, np.float32)
+    rgb = np.clip(col * (0.55 + 0.6 * lum[..., None]) + 40 * lum[..., None], 0, 255)
+    a = np.clip(lum * 330, 0, 255) * (r < 1)
+    img_ = Image.fromarray(np.dstack([rgb, a]).astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(1.5))
+    _stc[key] = img_
+    return img_
+
+def st_draw(img, kind, col, cx, cy, dpx, t, a=1.0):
+    dpx = max(6, int(dpx))
+    if kind == "hex":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rr = dpx / 2; rot = t * 0.15
+        for k_ in range(10):
+            f = 1 - k_ * 0.08
+            pts = [(cx + rr * f * math.cos(rot + i * math.pi / 3), cy + rr * f * math.sin(rot + i * math.pi / 3)) for i in range(6)]
+            d.polygon(pts, outline=tuple(col) + (int(255 * a * (1 - k_ / 10)),), width=max(2, int(dpx / 70)))
+        img.alpha_composite(lay)
+        spr = st_sprite("spiral", col).rotate(-t * 40, resample=Image.BILINEAR).resize((int(dpx * 0.12) + 4, int(dpx * 0.12) + 4))
+        R.paste_c(img, spr, cx, cy, a)
+        return
+    spr = st_sprite(kind, col).rotate(-t * (40 if kind == "spiral" else 18), resample=Image.BILINEAR)
+    R.paste_c(img, spr.resize((dpx, dpx), Image.BILINEAR), cx, cy, a)
+
+def st_x(km, x0=110, x1=W - 110): return lerp(x0, x1, (math.log10(km) - 3) / 3)
+def st_bar(img, th, items, cur=None, y=1250, a=1.0):
+    d = ImageDraw.Draw(img)
+    d.line([(110, y), (W - 110, y)], fill=(150, 160, 200), width=5)
+    for k_, lab in ((3, "1,000 km"), (4, "10,000"), (5, "100,000"), (6, "1 million")):
+        x = st_x(10 ** k_); d.line([(x, y - 14), (x, y + 14)], fill=(150, 160, 200), width=4)
+        d.text((x, y + 40), lab, font=F(26, "Bold"), fill=(170, 180, 210), anchor="mm")
+    xe = st_x(12742); d.line([(xe, y - 30), (xe, y)], fill=(110, 170, 255), width=4); d.text((xe, y - 46), "Earth", font=F(26, "ExtraBold"), fill=(110, 170, 255), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        x = st_x(o["vis"]["km"]); c = tuple(o["vis"]["col"]); big = (o["rank"] == cur)
+        d.ellipse([x - (13 if big else 9), y - (13 if big else 9), x + (13 if big else 9), y + (13 if big else 9)], fill=c, outline=(0, 0, 0), width=3)
+
+def storm_vis(img, it, th, t, dur):
+    v = it["vis"]; col = tuple(v["col"]); km = v["km"]; a = ease(t / 0.3)
+    q = easeio((t - 0.3) / max(1.0, dur * 0.4))
+    if v["kind"] == "band":
+        kpx = 620.0 / v["planet_km"]; cx, cy = W / 2 + 60, 780
+        pr = v["planet_km"] / 2 * kpx
+        R.paste_c(img, R.planet_sprite(int(pr), (215, 195, 150), light=(-0.7, -0.4)), cx, cy, a)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        yb = cy - pr * math.sin(math.radians(35)); hw = pr * math.cos(math.radians(35))
+        xe = lerp(cx - hw, cx + hw, q)
+        pts = [(x, yb + 0.10 * pr * (1 - ((x - cx) / hw) ** 2)) for x in np.linspace(cx - hw, xe, 40)]
+        for (x, y) in pts: d.ellipse([x - 26, y - 20, x + 26, y + 20], fill=(252, 252, 240, int(200 * a)))
+        lay = lay.filter(ImageFilter.GaussianBlur(5))
+        mask = Image.new("L", img.size, 0); ImageDraw.Draw(mask).ellipse([cx - pr, cy - pr, cx + pr, cy + pr], fill=255)
+        clip = Image.new("RGBA", img.size, (0, 0, 0, 0)); clip.paste(lay, (0, 0), mask); img.alpha_composite(clip)
+        er = 12742 / 2 * kpx; ex, ey = 110 + er, 1100 - er
+        R.paste_c(img, R.earth_sprite(max(3, int(er))), ex, ey, a)
+        text(img, (ex + 10, ey - er - 28), "Earth, same scale", 28, (130, 185, 255), w="ExtraBold", a=a, stroke=3)
+    elif v.get("on_earth"):
+        kpx = 620.0 / 12742; cx, cy = W / 2, 780
+        R.paste_c(img, R.earth_sprite(310), cx, cy, a)
+        st_draw(img, v["kind"], col, cx + 60, cy - 70, km * kpx * lerp(0.3, 1.0, q), t, a)
+        text(img, (cx, cy + 350), "drawn to scale on Earth", 30, (130, 185, 255), w="ExtraBold", a=a, stroke=3)
+    else:
+        ref = max(km, 12742); kpx = (520.0 if km < 25000 else 620.0) / ref
+        sr = km / 2 * kpx; er = 12742 / 2 * kpx
+        if km < 14000:  # about Earth-sized: storm inside an Earth outline
+            cx, cy = W / 2, 780
+            st_draw(img, v["kind"], col, cx, cy, 2 * sr * lerp(0.2, 1.0, q), t, a)
+            d = ImageDraw.Draw(img); d.ellipse([cx - er, cy - er, cx + er, cy + er], outline=(110, 170, 255), width=4)
+            text(img, (cx, cy + er + 34), "Earth's outline, same scale", 30, (130, 185, 255), w="ExtraBold", a=a, stroke=3)
+        else:
+            sx = W - 60 - sr; ex = 60 + er; cy = 800
+            st_draw(img, v["kind"], col, sx, cy, 2 * sr * lerp(0.2, 1.0, q), t, a)
+            R.paste_c(img, R.earth_sprite(max(3, int(er))), ex, cy + (sr - er) if km > 25000 else cy, a)
+            text(img, (ex, (cy + (sr - er) if km > 25000 else cy) - er - 30), "Earth, same scale", 28, (130, 185, 255), w="ExtraBold", a=a, stroke=3)
+    st_bar(img, th, ALL_ITEMS, cur=it["rank"], a=a)
+    if v.get("note"): text(img, (W / 2, 445), v["note"], 38, (240, 240, 250), w="Bold", a=ease((t - 1.2) / 0.4), stroke=3)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1552,6 +1647,14 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
         text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
         text(img, (W / 2, 1420), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold")
+        return
+    if th.get("hook") == "storm":
+        # frame 0: big number + a grey "?" storm spinning fast
+        st_draw(img, "spiral", (150, 160, 185), W / 2, 860, 640, t * 3 + 1)
+        text(img, (W / 2, 860), "?", 220, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
+        text(img, (W / 2, 1290), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold", stroke=3)
         return
     if th.get("hook") == "pressure":
         # frame 0: big number + the gauge with its needle thrashing across the whole dial, "? ? ?" on the face
@@ -1880,6 +1983,8 @@ def seg_item(img, it, th, t, dur):
         dwarfs_vis(img, it, th, t, dur)
     if v["type"] == "pressure":
         pressure_vis(img, it, th, t, dur)
+    if v["type"] == "storm":
+        storm_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -1914,6 +2019,19 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1170), "SHOULD WE MEASURE NEXT?", 56, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1340), "SUBSCRIBE", 100, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
         text(img, (W / 2, 1430), "to Cosmic Scale", 50, (255, 255, 255), w="ExtraBold", a=ease((t - 1.0) / 0.5))
+        return
+    if th.get("outro") == "storm":
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
+        for i, o in enumerate(its):
+            x = 130 + i * 205; dpx = 40 + 26 * (math.log10(o["vis"]["km"]) - 3) * 3
+            st_draw(img, o["vis"]["kind"] if o["vis"]["kind"] != "band" else "spiral", tuple(o["vis"]["col"]), x, 640, dpx, t + i, a)
+            text(img, (x, 470), f"#{o['rank']}", 44, tuple(th["accent"]), a=a, stroke=3)
+            text(img, (x, 800), o.get("short", o["name"]), 30, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        st_bar(img, th, ALL_ITEMS, cur=None, y=950, a=a)
+        if th.get("outro_note"): text(img, (W / 2, 400), th["outro_note"], 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1150), "WHICH STORM", 96, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1240), "SHOULD WE MEASURE NEXT?", 56, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1400), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "pressure":
         # all five needles on one dial, each in its world's colour, labelled

@@ -14,6 +14,8 @@ Visuais (vis.type):
   "thinring": anéis de Saturno, 273.000 km de largura x ~10 m de espessura; vis.mode = edge (linha + lupa com prédio de 3 andares) | wide
              (Saturno inclinado + barra Terra–Lua em escala) | zoom (zoom log na borda) | paper (anel fino como papel = 2,7 km sobre uma
              cidade em escala) | tilt (anéis ficando de perfil, 2017 -> 2025) (scale04).
+  "borehole": poço de Kola (12.262 m) EM ESCALA com a Terra; vis.mode = hook (corte da Terra + lupa no furo) | column (0–13 km: fossa
+             das Marianas x poço; temp = gradiente até 180 °C) | zoom (log do painel até a Terra inteira) | apple (Terra = maçã de 8 cm) | tail (scale26).
   "fillsun": o Sol EM ESCALA contra a Terra; vis.mode = hook (Sol + Terra minúscula ao lado) | row (109 Terras no diâmetro) | fill
              (Terras enchendo o disco + contador até 1,3 milhão por volume; fatia 2D ilustrativa) | door (Sol = porta de 2 m, Terra = 18 mm) (scale05); vis.count = alvo do contador.
   "mapfit": Plutão EM ESCALA contra o contorno simplificado dos EUA (48 estados, desenhado à mão em lon/lat); vis.mode = hook (mapa +
@@ -2199,6 +2201,110 @@ def sgra_vis(img, v, th, t, dur, bp):
         text(img, (cx, ecy + er + 125), "27,000 light-years away", 46, acc2, w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
 
 
+# ---- scale26: "borehole" — the Kola Superdeep Borehole (12,262 m) against Earth TO SCALE.
+KB_D, KB_R, KB_OCEAN = 12.262, 6371.0, 10.935
+KB_LAYERS = [(6371.0, (150, 110, 80)), (6336.0, (205, 95, 45)), (3480.0, (245, 165, 60)), (1221.0, (255, 235, 150))]  # crust / mantle / outer / inner
+def _earthcut26(img, cx, cy, Rpx, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for rk, c in KB_LAYERS:
+        r = Rpx * rk / KB_R; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c + (int(255 * a),))
+    d.ellipse([cx - Rpx, cy - Rpx, cx + Rpx, cy + Rpx], outline=(90, 150, 230, int(255 * a)), width=6)
+    img.alpha_composite(lay)
+def _hook26(img, th, t, cx=W / 2, cy=980, Rpx=430):
+    _earthcut26(img, cx, cy, Rpx)
+    d = ImageDraw.Draw(img); top = cy - Rpx
+    d.line([(cx, top), (cx, top + max(2, Rpx * KB_D / KB_R))], fill=(255, 60, 60), width=4)
+    d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=(255, 255, 255))
+    text(img, (cx, cy + 40), "the center", 34, (40, 30, 20), w="ExtraBold")
+    # lens on the hole
+    lx, ly, lr = cx + 300, top - 10, 120
+    dd = ImageDraw.Draw(img); dd.line([(cx + 8, top + 4), (lx - lr * 0.7, ly + lr * 0.7)], fill=tuple(th["accent2"]), width=4)
+    lens = Image.new("RGBA", (2 * lr, 2 * lr), (0, 0, 0, 0)); ld = ImageDraw.Draw(lens)
+    ld.rectangle([0, 0, 2 * lr, lr], fill=(30, 40, 70, 255)); ld.rectangle([0, lr, 2 * lr, 2 * lr], fill=(150, 110, 80, 255))
+    ld.line([(lr, lr), (lr, lr + 70 + 4 * math.sin(t * 3))], fill=(255, 60, 60), width=8)
+    m = Image.new("L", (2 * lr, 2 * lr), 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * lr - 1, 2 * lr - 1], fill=255)
+    lens.putalpha(m); img.alpha_composite(lens, (int(lx - lr), int(ly - lr)))
+    dd = ImageDraw.Draw(img); dd.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], outline=tuple(th["accent2"]), width=6)
+    text(img, (lx, ly + lr + 36), "12.3 km", 40, (255, 90, 90), stroke=4)
+    text(img, (cx, cy + Rpx + 70), "0.2% of the way to the center", 46, (255, 255, 255), stroke=4)
+
+def borehole_vis(img, v, th, t, dur, bp):
+    """vis.mode = hook (Earth cross-section TO SCALE, hole = a 1 px red tick + magnifier) | column (0–13 km depth panel: Challenger Deep
+    water column vs the borehole, a 23 cm hole drawn as a line, drill rig; v.temp = heat gradient + 180 °C) | zoom (log zoom from the
+    13 km panel out to the whole Earth; the surface curves, layers appear, %-of-the-way counter) | apple (Earth = 8 cm apple, hole 0.08 mm
+    vs a 0.1 mm sheet of paper in a magnifier) | tail (zoom ending on the hook composition, for the loop)"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.55):
+        _hook26(img, th, t); return
+    if mode == "column":
+        x0, x1, y0, y1 = 120, 960, 600, 1440; kpx = (y1 - y0) / 13.0
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        mid = (x0 + x1) / 2
+        d.rectangle([x0, y0, mid - 10, y1], fill=(15, 30, 60, 255))
+        qd = easeio((t - 0.3) / max(0.8, dur * 0.6))
+        d.rectangle([x0, y0, mid - 10, y0 + KB_OCEAN * kpx * min(1, qd * 1.2)], fill=(30, 90, 170, 255))
+        d.rectangle([mid + 10, y0, x1, y1], fill=(120, 85, 60, 255))
+        for k in range(0, 14):
+            y = y0 + k * kpx; d.line([(x0 - 20, y), (x0, y)], fill=(200, 205, 220, 255), width=3)
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        for k in range(0, 14, 2): d.text((x0 - 28, y0 + k * kpx), f"{k}", font=F(26, "Bold"), fill=(200, 205, 220), anchor="rm")
+        d.text((x0 - 28, y0 - 30), "km", font=F(26, "Bold"), fill=(200, 205, 220), anchor="rm")
+        hx = (mid + 10 + x1) / 2; hd = KB_D * kpx * qd
+        if v.get("temp"):
+            for i in range(int(hd)):
+                c = R.mix((120, 180, 255), (255, 60, 30), i / (KB_D * kpx)); d.line([(hx - 4, y0 + i), (hx + 4, y0 + i)], fill=c)
+            if qd > 0.95: text(img, (hx, y0 + hd + 40), "≈ 180 °C", 46, (255, 110, 80), stroke=4)
+        else:
+            d.line([(hx, y0), (hx, y0 + hd)], fill=(255, 60, 60), width=6)
+            if qd > 0.95: text(img, (hx, y0 + hd + 40), "12,262 m", 46, (255, 110, 80), stroke=4)
+        # rig
+        d.polygon([(hx - 40, y0), (hx, y0 - 110), (hx + 40, y0)], outline=(230, 230, 240), width=5)
+        d.line([(hx - 20, y0 - 55), (hx + 20, y0 - 55)], fill=(230, 230, 240), width=4)
+        cx_ = (x0 + mid) / 2
+        text(img, (cx_, y0 + KB_OCEAN * kpx + 40), "deepest ocean 10.9 km", 32, (150, 200, 255), w="ExtraBold", a=ease((qd - 0.8) * 5), stroke=3)
+        text(img, (cx_, 560), "OCEAN", 36, (150, 200, 255), w="ExtraBold", stroke=3)
+        text(img, (hx, 450), "KOLA, 1989", 36, (255, 200, 160), w="ExtraBold", stroke=3)
+        text(img, (W / 2 + 40, 1500), "the hole is only 23 cm wide", 36, (230, 230, 240), w="Bold", a=ease((t - 1.0) / 0.5), stroke=3)
+        return
+    if mode in ("zoom", "tail"):
+        q = easeio((t - 0.2) / max(0.8, dur * (0.75 if mode == "zoom" else 0.5)))
+        k0, k1 = 840 / 13.0, 430 / KB_R; kpx = math.exp(lerp(math.log(k0), math.log(k1), q))
+        top = lerp(600, 980 - 430, q); Rpx = KB_R * kpx; cx, cy = W / 2, top + Rpx
+        if Rpx < 6000:
+            _earthcut26(img, cx, cy, Rpx)
+        else:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            d.rectangle([0, top, W, H], fill=KB_LAYERS[0][1] + (255,))
+            yc = top + 35 * kpx
+            if yc < H: d.rectangle([0, yc, W, H], fill=KB_LAYERS[1][1] + (255,))
+            img.alpha_composite(lay)
+        d = ImageDraw.Draw(img); d.line([(cx, top), (cx, top + max(2, KB_D * kpx))], fill=(255, 60, 60), width=max(3, int(6 * (1 - q)) + 3))
+        pct = KB_D / KB_R * 100
+        text(img, (W / 2, 1480), f"{pct:.2f}% of the way to the center", 50, (255, 255, 255), a=ease((q - 0.7) * 4), stroke=4)
+        text(img, (W / 2, 400), f"{KB_R:,.0f} km to the center", 46, acc2, a=ease((q - 0.5) * 4), stroke=4)
+        return
+    if mode == "apple":
+        cx, cy, r = W / 2 - 60, 900, 330
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse([cx - r, cy - r * 0.95, cx + r, cy + r * 0.95], fill=(200, 40, 50, 255))
+        d.line([(cx, cy - r * 0.9), (cx + 20, cy - r * 1.2)], fill=(100, 70, 40, 255), width=14)
+        d.ellipse([cx + 25, cy - r * 1.3, cx + 120, cy - r * 1.12], fill=(80, 170, 70, 255))
+        img.alpha_composite(lay)
+        q = ease((t - 0.4) / 0.6)
+        lx, ly, lr = cx + 300, cy - 280, 170
+        lens = Image.new("RGBA", (2 * lr, 2 * lr), (0, 0, 0, 0)); ld = ImageDraw.Draw(lens)
+        ld.rectangle([0, 0, 2 * lr, lr], fill=(20, 25, 45, 255)); ld.rectangle([0, lr, 2 * lr, 2 * lr], fill=(200, 40, 50, 255))
+        ppmm = 900.0  # px per mm inside the lens
+        ld.rectangle([lr - 120, lr - 0.1 * ppmm, lr - 60, lr], fill=(245, 245, 240, 255))
+        ld.line([(lr + 60, lr), (lr + 60, lr + 0.077 * ppmm)], fill=(255, 230, 80), width=8)
+        m = Image.new("L", (2 * lr, 2 * lr), 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * lr - 1, 2 * lr - 1], fill=255)
+        lens.putalpha(m); R.paste_c(img, lens, lx, ly, q)
+        d = ImageDraw.Draw(img); d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], outline=acc2, width=6)
+        text(img, (lx - 90, ly - lr - 34), "paper 0.1 mm", 30, (240, 240, 240), w="ExtraBold", a=q, stroke=3)
+        text(img, (lx + 90, ly + lr + 34), "hole 0.08 mm", 30, (255, 230, 80), w="ExtraBold", a=q, stroke=3)
+        text(img, (W / 2, 1360), "Earth shrunk to an 8 cm apple", 46, (255, 255, 255), stroke=4)
+        return
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -2272,10 +2378,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
