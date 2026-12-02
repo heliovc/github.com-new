@@ -33,6 +33,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 8 | B | capivara | mamífero | mecânica do dia a dia · **curto** | lugar proibido | cidade | manhã de neblina prata, concreto bege da barragem, rio verde-jade, capivara caramelo; raio-X azul-noite com água verde, corrente amarela, bobinas de cobre | rente à água: só a cabeça da capivara de fora e a parede de 196 m atrás, com régua | periscópio (olhos, orelhas e narinas na mesma linha no topo da cabeça; POV metade fora, metade dentro d'água) | 38,3 s | 108 | agendado 28/11 19:00 |
 | 9 | A | lula-gigante | marinho | escala extrema · **curto** | número | corpo | abismo tinta-índigo quase preto, lula carmim, olho prata-dourado, plâncton ciano-elétrico, cachalote cinza-ardósia | close no olho gigante com a pupila respirando e régua de 27 cm | luz fraquinha (o olho enorme junta a luz e mostra o brilho azul do plâncton que, para nós, é breu) | 35,2 s | 110 | agendado 02/12 12:00 |
 | 9 | B | aranha-saltadora | aracnídeo | mecânica do dia a dia · **curto** | lugar proibido | casa | teclado cinza-pérola sob luz ciano da TV, controle grafite, aranha preta com faixas brancas e quelíceras verde-metálico, infravermelho rubi, raio-X azul com eletricidade amarela | de cima: a aranha andando em cima dos botões do controle | 8 olhos (2 de zoom com campo estreito + 6 de vigia quase em volta toda) | 33,6 s | 102 | agendado 02/12 19:00 |
+| 10 | A | abelha | inseto | escala extrema · **curto** | visão do bicho | natureza | manhã de campo, céu azul-cobalto claro, flor amarelo-limão com miolo laranja, abelha âmbar e chocolate; falsa cor ciano-gelo × índigo para o UV | tela dividida: a mesma flor como você vê (amarela) × como a abelha vê (alvo escuro), abelha pairando | ultravioleta em falsa cor (a flor amarela ganha um alvo escuro no meio; varredura + olho composto) | 33,9 s | 93 | agendado 03/12 12:00 |
+| 10 | B | cupim | inseto | mecânica do dia a dia · **curto** | número | natureza | savana de fim de tarde, céu pêssego, terra vermelho-tijolo, torre ocre, cupim creme e âmbar; raio-X café com ar verde, quente vermelho, frio azul; noite azul-petróleo | câmera rasteira: o cupim no pé da torre gigante, régua de 2 m | cego: cheiro (trilhas âmbar) e tremor (anéis do soldado batendo a cabeça) | 36,5 s | 103 | agendado 03/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -125,6 +127,16 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - Adafruit, "IR Sensor" — receptor da TV escuta ~940 nm modulado em 38 kHz e ignora luz contínua (sol, lâmpada). https://learn.adafruit.com/ir-sensor/overview
 - Land (1969), J. Exp. Biol. 51: 443–470; UMass Amherst (2015) — olhos principais com campo estreito (~5°) e muito detalhe; olhos secundários detectam movimento, quase 360°. https://www.umass.edu/news/article/umass-amherst-research-shows-spider-eyes
 
+**10A — abelha (curto)**
+- Fotorreceptores da abelha-melífera: picos em ~344 nm (UV), ~436 nm (azul) e ~544 nm (verde); sem receptor de vermelho. https://pmc.ncbi.nlm.nih.gov/articles/PMC4001241
+- Guias de néctar que absorvem ultravioleta e padrões em alvo nas flores. https://pmc.ncbi.nlm.nih.gov/articles/PMC5389994 · https://pmc.ncbi.nlm.nih.gov/articles/PMC9441241/
+- Papoula (Papaver rhoeas): vermelha para nós, reflete ultravioleta (Chittka & Waser 1997). Abelha-operária ~1,2–1,5 cm.
+
+**10B — cupim (curto)**
+- King, Ocko & Mahadevan (2015), PNAS 112(37): 11589–11593 — de dia os canais finos de fora esquentam mais que a chaminé: o ar sobe por fora e desce pelo meio; de noite inverte; o vai e vem tira o CO₂ do ninho (sem vento nem ventilador). https://seas.harvard.edu/news/how-termites-ventilate
+- Eastgate Centre (Harare, 1996, Mick Pearce) — ventilação inspirada em cupinzeiros, sem ar-condicionado comum (tem ventiladores e massa térmica). https://www.wikipedia.org/wiki/Eastgate_Centre,_Harare
+- Hager & Kirchner (2013), J. Exp. Biol. — soldados batem a cabeça no chão e o tremor dá o alarme; operários são cegos. Conta: 2 m ÷ 5 mm = 400× → 1,70 m × 400 ≈ 680 m ≈ 200 andares.
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
@@ -144,10 +156,12 @@ Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 | 6B sabiá (curto) | 26/11 19:45 | https://youtube.com/shorts/tM55H1YiTMY | — | 58,2% (30/11, média 0:20) | 1.312 (30/11) | 2 inscritos (~1,5 / 1.000) |
 | 7A elefante (curto) | 27/11 12:45 | https://youtube.com/shorts/nyg1qMX5Bt8 | — | 50,2% (30/11, média 0:16) | 1.412 (30/11) | 5 inscritos (~3,5 / 1.000) |
 | 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | 66,3% (30/11, média 0:23) | 1.265 (30/11) | 1 inscrito (~0,8 / 1.000) |
-| 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (~46 h, média 0:17) | 1.065 (~46 h) | 2 inscritos (~1,9 / 1.000) |
-| 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 64,4% (~39 h, média 0:25) | 257 (~39 h) | 0 |
+| 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (01/12, média 0:17) | 1.070 (01/12) | 2 inscritos (~1,9 / 1.000) |
+| 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 65,1% (01/12, média 0:25) | 276 (01/12, ~63 h) | 0 |
 | 9A lula-gigante (curto) | 02/12 12:00 | — | — | — | — | — |
 | 9B aranha (curto) | 02/12 19:00 | — | — | — | — | — |
+| 10A abelha (curto) | 03/12 12:00 | — | — | — | — | — |
+| 10B cupim (curto) | 03/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -195,3 +209,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 01/12 — **1º longo ORIGINAL** (quarta 02/12 11:00): "E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida", 8:12, 1.457 palavras, 6 partes com capítulos. Tema = krill (melhor Short da semana de 23 a 29/11 em % visualizada, 74,1%; "continuaram assistindo" não vem na tabela do robô; o morcego teve 78,2% mas com 15 views). Re-engajamento em ~3:15 ("o mais estranho acontece quando o sol se põe") e ~6:00 ("começa com o meu cocô"); payoff no fim (211 dias sem comida → encolhe). Checagem: 380 mi t ≈ peso da humanidade (Atkinson 2009: 379 mi t; ~8 bi × ~50 kg); 10–30 mil/m³ (Hamner 1983); fuga 57 cm/s = 17,3 corpos/s (Connor & Webster 2023) → 17 × 1,75 m ≈ 107 km/h; cocô ≈ 0,04 Gt C numa temporada na beira do gelo (Belcher 2019); função dos fotóforos dita como "ainda não se sabe direito"; ovos afundam centenas a mais de mil metros (fontes variam, ficou "às vezes até uns mil"); troca de casca "várias vezes por ano" (o intervalo exato não foi confirmado). Motor ganhou o modo horizontal (README), capítulos automáticos e corte em partes de 90 MiB para arquivos grandes. Sem miniatura (canal não verificado); `thumbnail.jpg` já está pronta para quando for.
 - 01/12 — Pendências do longo: cortar 1 Short novo do melhor trecho (sugestão: a fuga a 100 km/h ou "eu encolho"), com `related_key` = `c5-longo-20261202`, como vídeo extra às 15:00 de um dia da semana que vem. Compilação de domingo 06/12: criar `pipeline/compilacao.py` na rodada de sábado.
 - 01/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada).
+- 02/12 (rodada das 06:30) — Dia 10 produzido para 03/12, os dois no formato CURTO: 10A abelha (33,9 s, 93 palavras, 2 passos: o sol traz ultravioleta e o olho dela troca o vermelho pelo UV → a flor pinta o centro com tinta que engole UV e vira pista até o néctar; virada = a papoula vermelha, para ela, brilha em UV) e 10B cupim (36,5 s, 103 palavras, 2 passos: de dia os canais de fora esquentam e o ar sobe por fora e desce pelo meio → de noite inverte; virada = um prédio no Zimbábue copiou a ideia). Checagem: o "ar-condicionado do cupinzeiro" foi trocado pela explicação atual (King et al. 2015: a torre RESPIRA com a variação de temperatura do dia; a ideia antiga de vento não se confirmou); a torre ficou em 2 m (espécie do estudo) e "milhares de irmãos" (sem número exato de colônia); o Eastgate "vive sem ar-condicionado comum" (tem ventiladores; os números de economia de energia variam entre fontes e ficaram de fora). Visão do Bicho do cupim = cego, cheiro e tremor (o sentido real dos operários).
+- 02/12 — Métricas: o arquivo mais recente do robô ainda é o de 01/12 09h (capivara 276 views e 65,1% em ~63 h; beija-flor 1.070); nada novo de 48 h. Nenhum item c5 com erro no robô (inclusive o longo do krill e os Shorts de hoje, já enviados). Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
+
+- 02/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para sábado: criar `pipeline/compilacao.py` para o longo de domingo 06/12.

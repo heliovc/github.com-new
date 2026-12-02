@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-02T06:40:00-03:00",
+ "items": [
+  {
+   "key": "c5-d10a-abelha",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma abelha vendo ultravioleta? #shorts",
+   "description": "Uma abelha tem uns 1,5 centímetro e enxerga uma cor que a gente não vê: o ultravioleta. A luz do sol traz essa cor escondida. O nosso olho tem 3 tipos de sensor de cor (vermelho, verde e azul); o da abelha também tem 3, mas troca o vermelho pelo ultravioleta. Muitas flores têm no centro pigmentos que absorvem ultravioleta, enquanto a ponta das pétalas reflete: para a abelha, uma flor que para nós é só amarela tem um alvo no meio, como uma pista de pouso apontando para o néctar. E o vermelho, a abelha não vê; a papoula vermelha reflete ultravioleta, e é isso que ela enxerga. Que cor você queria ver como os bichos?\n\nVisão do Bicho: a abelha enxerga ultravioleta, azul e verde (e quase nada de vermelho).\n\nFontes: estudos sobre os fotorreceptores da abelha (picos em ~344, 436 e 544 nm); Koski & Ashman (2014) e outros sobre padrões ultravioleta das flores. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #abelha #ultravioleta #flores #comofunciona",
+   "tags": [
+    "abelha",
+    "ultravioleta",
+    "visão das abelhas",
+    "flores",
+    "como funciona",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-03T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Que cor você queria ver como os bichos?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
