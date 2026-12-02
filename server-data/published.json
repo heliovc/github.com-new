@@ -3090,7 +3090,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T07:21:53.597059-03:00"
+  "thumb_retry_after": "2026-12-02T13:38:51.709883-03:00"
  },
  "c5-d09b-aranha": {
   "attempts": 1,
@@ -3109,7 +3109,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T07:31:51.009004-03:00"
+  "thumb_retry_after": "2026-12-02T13:40:25.379481-03:00"
  },
  "cosmic-rank25-short": {
   "attempts": 2,
@@ -3273,5 +3273,12 @@
   "publish_at": "2026-12-02T21:30:00-03:00",
   "related_key": "cosmic-ep21-long",
   "pinned_comment": "Did you expect a black hole to be thinner than air? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits"
+ },
+ "c5-d10b-cupim": {
+  "attempts": 1,
+  "status": "error",
+  "error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/channel/UCO5Fa5_HJxd-aeTiyQcw0Sw/videos/short\", waiting until \"domcontentloaded\"\n",
+  "screenshot": "20261202-073707-erro-c5-d10b-cupim.png",
+  "at": "2026-12-02T07:37:14.744820-03:00"
  }
 }
