@@ -2483,8 +2483,8 @@
   "pinned_comment": "Qual é o lugar mais extremo onde você acha que existe vida?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261202-194409-erro-thumb-c5-d04a-peixe.png)",
-  "thumb_retry_after": "2026-12-02T19:31:59.077384-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-03T01:58:29.581957-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -3088,8 +3088,8 @@
   "publish_at": "2026-12-02T11:30:00-03:00",
   "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261202-200023-erro-thumb-c5-d09a-lula.png)",
   "thumb_retry_after": "2026-12-02T19:42:37.878891-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -3112,7 +3112,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T19:44:06.683124-03:00",
+  "thumb_retry_after": "2026-12-03T02:02:28.151933-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-03T00:43:54.977862-03:00"
@@ -3270,8 +3270,8 @@
   "pinned_comment": "How deep do you think we'll ever drill? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-02T07:32:54.021088-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-195438-erro-comment-cosmic-scale26-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-200642-erro-comment-cosmic-scale26-short.png)"
  },
  "cosmic-ep21-short": {
   "attempts": 1,
@@ -3309,6 +3309,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T19:54:09.019834-03:00"
+  "thumb_retry_after": "2026-12-03T02:11:26.783404-03:00"
  }
 }
