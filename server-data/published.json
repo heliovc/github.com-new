@@ -2845,7 +2845,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d06b-sabia.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T18:02:14.315554-03:00",
+  "thumb_retry_after": "2026-12-03T00:14:47.078079-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-030510-erro-comment-c5-d06b-sabia.png)",
   "comment_retry_after": "2026-11-28T02:32:07.319874-03:00"
@@ -3092,8 +3092,8 @@
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-02T19:42:37.878891-03:00",
   "comment_attempts": 2,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261202-180248-erro-comment-c5-d09a-lula.png)",
-  "comment_retry_after": "2026-12-02T17:42:43.143901-03:00"
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-03T00:16:24.694818-03:00"
  },
  "c5-d09b-aranha": {
   "attempts": 1,
