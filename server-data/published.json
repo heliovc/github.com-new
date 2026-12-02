@@ -3089,8 +3089,8 @@
   "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261202-201342-erro-thumb-c5-d09a-lula.png)",
-  "thumb_retry_after": "2026-12-02T19:42:37.878891-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-03T02:25:15.998632-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-03T00:16:24.694818-03:00"
