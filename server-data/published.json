@@ -3091,8 +3091,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-02T19:42:37.878891-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261202-175241-erro-comment-c5-d09a-lula.png)",
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261202-180248-erro-comment-c5-d09a-lula.png)",
   "comment_retry_after": "2026-12-02T17:42:43.143901-03:00"
  },
  "c5-d09b-aranha": {
