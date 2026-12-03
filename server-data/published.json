@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-03T16:02:16.880375-03:00"
+  "thumb_retry_after": "2026-12-03T22:13:01.414208-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -2299,8 +2299,8 @@
   "publish_at": "2026-11-22T12:30:00-03:00",
   "pinned_comment": "Qual bicho você quer ver levando um susto no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02a-mosquito.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261203-161532-erro-thumb-c5-d02a-mosquito.png)",
   "thumb_retry_after": "2026-12-03T16:03:49.531809-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-044132-erro-comment-c5-d02a-mosquito.png)",
