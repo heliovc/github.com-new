@@ -3112,7 +3112,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T14:21:51.879081-03:00",
+  "thumb_retry_after": "2026-12-03T20:32:36.105253-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-03T19:33:05.408377-03:00"
@@ -3213,8 +3213,8 @@
   "pinned_comment": "Que cor você queria ver como os bichos?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10a-abelha.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261203-142447-erro-thumb-c5-d10a-abelha.png)",
-  "thumb_retry_after": "2026-12-03T14:14:06.052608-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-03T20:34:32.499597-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-03T18:22:51.631218-03:00"
