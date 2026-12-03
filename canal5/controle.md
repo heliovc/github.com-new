@@ -35,6 +35,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 9 | B | aranha-saltadora | aracnídeo | mecânica do dia a dia · **curto** | lugar proibido | casa | teclado cinza-pérola sob luz ciano da TV, controle grafite, aranha preta com faixas brancas e quelíceras verde-metálico, infravermelho rubi, raio-X azul com eletricidade amarela | de cima: a aranha andando em cima dos botões do controle | 8 olhos (2 de zoom com campo estreito + 6 de vigia quase em volta toda) | 33,6 s | 102 | agendado 02/12 19:00 |
 | 10 | A | abelha | inseto | escala extrema · **curto** | visão do bicho | natureza | manhã de campo, céu azul-cobalto claro, flor amarelo-limão com miolo laranja, abelha âmbar e chocolate; falsa cor ciano-gelo × índigo para o UV | tela dividida: a mesma flor como você vê (amarela) × como a abelha vê (alvo escuro), abelha pairando | ultravioleta em falsa cor (a flor amarela ganha um alvo escuro no meio; varredura + olho composto) | 33,9 s | 93 | agendado 03/12 12:00 |
 | 10 | B | cupim | inseto | mecânica do dia a dia · **curto** | número | natureza | savana de fim de tarde, céu pêssego, terra vermelho-tijolo, torre ocre, cupim creme e âmbar; raio-X café com ar verde, quente vermelho, frio azul; noite azul-petróleo | câmera rasteira: o cupim no pé da torre gigante, régua de 2 m | cego: cheiro (trilhas âmbar) e tremor (anéis do soldado batendo a cabeça) | 36,5 s | 103 | agendado 03/12 19:00 |
+| 11 | A | jararaca | réptil | escala extrema · **curto** | visão do bicho | natureza | mata sem lua, verde-musgo quase preto, folhas oliva, jararaca castanho-areia com triângulos chocolate; falsa cor térmica "ferro" (roxo → vermelho → amarelo); raio-X com calor vermelho, ar verde, nervo amarelo | close da cabeça da jararaca de lado no breu, língua saindo, a fosseta pulsa e ondas de calor chegam do rato | calor (fossetas: o rato brilha em falsa cor térmica, o chão frio fica roxo) | 32,6 s | 100 | agendado 04/12 12:00 |
+| 11 | B | pardal | ave | mecânica do dia a dia · **curto** | lugar proibido | cidade | supermercado de luz fria, branco-gelo e verde-menta, piso de granilite, gôndolas coloridas, laser vermelho; pardal castanho com boné cinza e babador preto | do alto: o pardal em cima da placa "CAIXA" pendurada, os caixas lá embaixo e um BIP piscando | campo de visão quase em volta (olhos dos lados: caixa e porta ao mesmo tempo, pedacinho cego atrás) | 33,7 s | 91 | agendado 04/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -137,6 +139,16 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - Eastgate Centre (Harare, 1996, Mick Pearce) — ventilação inspirada em cupinzeiros, sem ar-condicionado comum (tem ventiladores e massa térmica). https://www.wikipedia.org/wiki/Eastgate_Centre,_Harare
 - Hager & Kirchner (2013), J. Exp. Biol. — soldados batem a cabeça no chão e o tremor dá o alarme; operários são cegos. Conta: 2 m ÷ 5 mm = 400× → 1,70 m × 400 ≈ 680 m ≈ 200 andares.
 
+**11A — jararaca (curto)**
+- Gracheva et al. (2010), "Molecular basis of infrared detection by snakes", Nature 464: 1006–1011 — a membrana da fosseta é uma antena de infravermelho; o aquecimento ativa o canal TRPA1. https://pmc.ncbi.nlm.nih.gov/articles/PMC2855400
+- Bakken & Krochmal (2007), J. Exp. Biol. 210: 2801–2810 — a fosseta responde a aquecimentos da membrana de milésimos de grau; AMNH, "Pit Vipers Can Detect Prey Via Heat". https://www.amnh.org/explore/news-blogs/news-posts/pit-vipers-can-detect-prey-via-heat
+- Noble & Schmidt (1937) — cascavéis de olhos vendados acertam o bote em alvos quentes; o tectum óptico junta infravermelho e visão (Hartline et al. 1978). Jararaca (Bothrops jararaca): ~1 m.
+
+**11B — pardal (curto)**
+- GS1 Brasil, "Conhecendo o Código de Barras" — leitura por reflexo (barras escuras absorvem, espaços claros refletem); prefixos 789–790 do Brasil. https://www.gs1br.org/conteudo/materiais-tecnicos/CadernoEficiencia/Conhecendo%20o%20C%C3%B3digo%20de%20Barras.pdf
+- EAN-13: 95 módulos; 13º dígito = verificador (módulo 10, pesos 1 e 3). https://www.da.isy.liu.se/vanheden/pdf/ean13.pdf — o código desenhado (7891234567895) tem o verificador certo (soma 135 + 5 = 140).
+- Tisdale & Fernández-Juricic (2009), Behavioral Ecology 20(5): 936–945; Fernández-Juricic et al. — pardal com olhos laterais, campo amplo e área cega atrás da cabeça. Pardal: ~15 cm, ~24–40 g.
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
@@ -158,10 +170,12 @@ Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 | 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | 66,3% (30/11, média 0:23) | 1.265 (30/11) | 1 inscrito (~0,8 / 1.000) |
 | 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (01/12, média 0:17) | 1.070 (01/12) | 2 inscritos (~1,9 / 1.000) |
 | 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 65,1% (01/12, média 0:25) | 276 (01/12, ~63 h) | 0 |
-| 9A lula-gigante (curto) | 02/12 12:00 | — | — | — | — | — |
-| 9B aranha (curto) | 02/12 19:00 | — | — | — | — | — |
-| 10A abelha (curto) | 03/12 12:00 | — | — | — | — | — |
-| 10B cupim (curto) | 03/12 19:00 | — | — | — | — | — |
+| 9A lula-gigante (curto) | 02/12 12:00 | https://youtube.com/shorts/9QBT5zhOpjo | — | — | — | — |
+| 9B aranha (curto) | 02/12 19:00 | https://youtube.com/shorts/R8shPoMyzy0 | — | — | — | — |
+| 10A abelha (curto) | 03/12 12:00 | https://youtube.com/shorts/g9L3QEzOSYY | — | — | — | — |
+| 10B cupim (curto) | 03/12 19:00 | https://youtube.com/shorts/eKzhwDwuFSE | — | — | — | — |
+| 11A jararaca (curto) | 04/12 12:00 | — | — | — | — | — |
+| 11B pardal (curto) | 04/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -169,7 +183,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 | Data | Tipo | Título | Duração | Shorts incluídos / tema | Link | CTR | Status |
 |---|---|---|---|---|---|---|---|
 | 29/11 | compilação | — | — | — | — | — | **não feita** (rotina parada de 28 a 30/11; a voz falhava) |
-| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | — | — | agendado 02/12 11:00 (sem miniatura: canal não verificado) |
+| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | — | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
 
 ## Decisões e desvios do plano
 - **20/11 — Visão do Bicho da lagartixa:** o roteiro pedia visão térmica, mas lagartixa não enxerga calor (quem enxerga é cobra, Dia 11A). Trocado pelo sentido real: enxergar cores no escuro (Roth & Kelber 2004). A cena de calor continua como raio-X explicativo.
@@ -213,3 +227,6 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 02/12 — Métricas: o arquivo mais recente do robô ainda é o de 01/12 09h (capivara 276 views e 65,1% em ~63 h; beija-flor 1.070); nada novo de 48 h. Nenhum item c5 com erro no robô (inclusive o longo do krill e os Shorts de hoje, já enviados). Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
 
 - 02/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para sábado: criar `pipeline/compilacao.py` para o longo de domingo 06/12.
+- 03/12 (rodada das 06:30) — Dia 11 produzido para 04/12 (sexta), os dois no formato CURTO: 11A jararaca (32,6 s, 100 palavras, 2 passos: a fosseta tem uma pele mais fina que papel com ar atrás e o calor do rato a esquenta → um sensor percebe milésimos de grau (~23 s) e o cérebro junta com a imagem dos olhos; virada = cobras de olhos tapados acertam o alvo) e 11B pardal (33,7 s, 91 palavras, 2 passos: o preto engole a luz e o branco devolve → o sensor vira isso em 13 números; 789 = Brasil; virada = o último número é uma conta e, se não fecha, não tem bip). Checagem: "cobra vendo calor" virou a jararaca (víbora brasileira com fosseta; o estudo do TRPA1 é com cascavel, do mesmo grupo); a distância de detecção varia entre fontes (1 m a alguns metros) e ficou de fora; "milésimos de grau" vem de Bakken & Krochmal 2007. Pardal: a Visão do Bicho é o campo de visão quase em volta (não o ultravioleta, para não repetir a abelha de ontem); "789 é Brasil" é simplificação de "código registrado no Brasil" (explicado na descrição, com o 790). O código de barras desenhado é um EAN-13 válido.
+- 03/12 — Métricas: o robô de 02/12 09h não conseguiu ler a tabela do canal "Na Pele De" ("tabela não carregou"); nada novo de 48 h desde 01/12. Os links de 9A, 9B, 10A, 10B e do longo do krill foram anotados (todos publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
+- 03/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para a rodada de sábado 05/12 (que prepara domingo 06/12): criar `pipeline/compilacao.py` e o longo de compilação; e o Short extra do longo do krill (15:00, semana que vem).
