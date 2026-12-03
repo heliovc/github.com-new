@@ -3372,7 +3372,9 @@
   "related_key": "cosmic-ep13-long",
   "pinned_comment": "Would you hike it? What should we fit inside it next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
-  "related_done": "2026-12-03T07:04:56.983926-03:00"
+  "related_done": "2026-12-03T07:04:56.983926-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=SHjmlBs03do\", waiting until \"domcontentloaded\"\n (20261203-182457-erro-comment-cosmic-scale28-short.png)"
  },
  "c5-d11a-cobra": {
   "attempts": 1,
