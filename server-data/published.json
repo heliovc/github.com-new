@@ -3090,7 +3090,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T02:25:15.998632-03:00",
+  "thumb_retry_after": "2026-12-03T08:32:43.060383-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-03T06:24:05.350470-03:00"
