@@ -3214,7 +3214,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T14:14:06.052608-03:00"
+  "thumb_retry_after": "2026-12-03T14:14:06.052608-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-03T18:22:51.631218-03:00"
  },
  "cosmic-rank26-short": {
   "attempts": 1,
@@ -3329,7 +3332,9 @@
   "related_key": "cosmic-ep12-long",
   "pinned_comment": "Did you know you were moving this fast? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
-  "related_done": "2026-12-03T06:58:26.016098-03:00"
+  "related_done": "2026-12-03T06:58:26.016098-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-122708-erro-comment-cosmic-rank27-short.png)"
  },
  "cosmic-scale27-short": {
   "attempts": 1,
