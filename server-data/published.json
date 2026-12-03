@@ -2323,7 +2323,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02b-barata.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T10:02:35.535996-03:00",
+  "thumb_retry_after": "2026-12-03T16:12:32.610596-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-055116-erro-comment-c5-d02b-barata.png)",
   "comment_retry_after": "2026-11-28T05:31:34.504298-03:00"
