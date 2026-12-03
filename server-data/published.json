@@ -3407,7 +3407,7 @@
   "pinned_comment": "Que objeto do dia a dia você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11b-pardal.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n    - locator resolved to visible <ytcp-video-thumbnail-editor class=\"ytcpVideoThumbnailEditorHost ytcpVideoThumbnailEdit (20261203-133822-erro-thumb-c5-d11b-pardal.png)",
-  "thumb_retry_after": "2026-12-03T13:22:48.344712-03:00"
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-03T19:42:55.514673-03:00"
  }
 }
