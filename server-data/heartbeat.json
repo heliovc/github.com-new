@@ -1,10 +1,6 @@
 {
- "last_run": "2026-12-03T07:22:52.739174-03:00",
- "pending": 2,
- "post_tasks": 1,
- "errors": [],
- "published_now": [
-  "c5-d11a-cobra: https://youtube.com/shorts/gbrZQjrsUes",
-  "c5-d11b-pardal: https://youtube.com/shorts/zGv6G0LTQzw"
- ]
+ "last_run": "2026-12-03T07:22:59.490267-03:00",
+ "pending": 0,
+ "post_tasks": 0,
+ "errors": []
 }
