@@ -3217,7 +3217,7 @@
   "thumb_retry_after": "2026-12-03T20:34:32.499597-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-03T18:22:51.631218-03:00"
+  "comment_retry_after": "2026-12-04T00:34:26.369788-03:00"
  },
  "cosmic-rank26-short": {
   "attempts": 1,
@@ -3373,8 +3373,8 @@
   "pinned_comment": "Would you hike it? What should we fit inside it next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
   "related_done": "2026-12-03T07:04:56.983926-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=SHjmlBs03do\", waiting until \"domcontentloaded\"\n (20261203-182457-erro-comment-cosmic-scale28-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-183910-erro-comment-cosmic-scale28-short.png)"
  },
  "c5-d11a-cobra": {
   "attempts": 1,
