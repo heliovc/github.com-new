@@ -3290,8 +3290,8 @@
   "pinned_comment": "Did you expect a black hole to be thinner than air? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
   "related_attempts": 1,
   "related_done": "2026-12-02T17:47:41.678653-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-215829-erro-comment-cosmic-ep21-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-220233-erro-comment-cosmic-ep21-short.png)"
  },
  "c5-d10b-cupim": {
   "attempts": 2,
