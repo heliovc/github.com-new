@@ -2299,8 +2299,8 @@
   "publish_at": "2026-11-22T12:30:00-03:00",
   "pinned_comment": "Qual bicho você quer ver levando um susto no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02a-mosquito.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261203-161532-erro-thumb-c5-d02a-mosquito.png)",
+  "thumb_attempts": 2,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261203-162316-erro-thumb-c5-d02a-mosquito.png)",
   "thumb_retry_after": "2026-12-03T16:03:49.531809-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-044132-erro-comment-c5-d02a-mosquito.png)",
@@ -2323,7 +2323,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02b-barata.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T16:12:32.610596-03:00",
+  "thumb_retry_after": "2026-12-03T22:25:26.034591-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-055116-erro-comment-c5-d02b-barata.png)",
   "comment_retry_after": "2026-11-28T05:31:34.504298-03:00"
@@ -3352,7 +3352,9 @@
   "related_key": "cosmic-ep14-long",
   "pinned_comment": "Did you expect the ball to be that small? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
-  "related_done": "2026-12-03T07:01:32.787484-03:00"
+  "related_done": "2026-12-03T07:01:32.787484-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-162948-erro-comment-cosmic-scale27-short.png)"
  },
  "cosmic-scale28-short": {
   "attempts": 1,
