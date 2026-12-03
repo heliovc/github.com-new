@@ -95,6 +95,14 @@ Visuais (vis.type):
              (57,9 milhões de km), mesma escala; vis.mode = hook | mass (Sóis espiralando para o centro, contador até 4,3 milhões) | row (zoom:
              18 Sóis atravessando o horizonte) | mercury (zoom log de volta à escala do hook; 4,5 horizontes tracejados no diâmetro da órbita)
              | far (Terra com os radiotelescópios ligados = um telescópio do tamanho da Terra, 27.000 anos-luz) | tail (far, depois hook = loop) (scale25).
+  "waterball": toda a água da Terra (USGS: 1,386 bilhão de km³) numa esfera de 1.385 km, EM ESCALA com a Terra; vis.mode = hook (Terra seca
+             + a bola sobre ela) | drain (oceanos viram fundo seco e a bola cresce por volume, contador) | moon (Ceres 939, bola 1.385, Lua 3.475 km
+             lado a lado) | fresh (esferas aninhadas: toda a água / água doce líquida 273 / lagos e rios 56 km, zoom log) | europa (Terra + bola x
+             Europa + oceano estimado ~1.720 km, mesma escala) | tail (europa, depois o hook = loop) (scale27).
+  "canyon": Valles Marineris (ESA: 4.000 x 200 km, até 7 km) visto de cima sobre chão marciano desenhado por código, com 9 Grand Canyons
+             (NPS: 446 km) EM ESCALA dentro dele; vis.mode = hook | mars (Marte girando, arco de 67,6° no equador = 1/5 da volta) | row (Grand
+             Canyons caem um a um, contador até 9) | depth (corte, profundidade esticada 20×: VM 200 × 7 km, GC 29 × 1,8 km, Everest em pé no
+             fundo) | usa (barras: Nova York -> Los Angeles 3.936 km x o cânion 4.000 km + 9 GCs) | tail (usa, depois o hook = loop) (scale28).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
 """
 import sys, os, math, json, subprocess, importlib.util, random
@@ -2305,6 +2313,196 @@ def borehole_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1360), "Earth shrunk to an 8 cm apple", 46, (255, 255, 255), stroke=4)
         return
 
+# ---- scale27: "waterball" — all of Earth's water (USGS: 1.386 billion km³) pulled into one sphere 1,385 km wide, TO SCALE with Earth.
+EARTH_R27 = 360; WB_C27 = (W / 2, 1010)
+def _wball27(r, a=1.0):
+    return R.planet_sprite(max(3, int(r)), (55, 135, 235), light=(-0.8, -0.6), glow=(140, 200, 255))
+def _dry27(r):
+    return R.planet_sprite(int(r), (112, 92, 74), light=(-1, -0.2), earth=True, glow=(200, 170, 130))
+def _hook27(img, th, t, dry=1.0):
+    cx, cy = WB_C27; er = EARTH_R27
+    if dry < 1: R.paste_c(img, R.earth_sprite(er), cx, cy, 1.0)
+    if dry > 0: R.paste_c(img, _dry27(er), cx, cy, dry)
+    br = er * 1385 / 12742; bx, by = cx - 70, cy - er * 0.48 + 3 * math.sin(t * 2.2)
+    R.paste_c(img, R.radial(int(br * 7), [(0, (120, 190, 255, 120)), (1, (80, 150, 255, 0))]), bx, by)
+    R.paste_c(img, _wball27(br), bx, by)
+    d = ImageDraw.Draw(img); acc = tuple(th["accent"])
+    d.line([(bx + br + 10, by - br - 6), (bx + 190, by - 150)], fill=acc, width=5)
+    text(img, (bx + 300, by - 180), "ALL the water", 50, acc, stroke=4)
+    text(img, (bx + 300, by - 128), "oceans, ice, rivers, rain", 30, (235, 240, 250), w="Bold", stroke=3)
+def waterball_vis(img, v, th, t, dur, bp):
+    """vis.mode = hook (dried-out Earth + the 1,385 km water ball sitting on it, to scale) | drain (the oceans fade to bare seafloor while
+    the ball grows by volume, counter 0 -> 1.386 billion km³) | moon (Ceres 939, water ball 1,385, Moon 3,475 km side by side TO SCALE) |
+    fresh (nested spheres, bottom-aligned: all water 1,385 / liquid fresh water 273 / lakes and rivers 56 km; log zoom into the small ones)
+    | europa (Earth + its ball vs Europa + its estimated ocean ball, ~1,720 km, all to the same scale) | tail (europa, then the hook = loop)"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.5):
+        _hook27(img, th, t); return
+    if mode == "drain":
+        cx, cy = WB_C27; er = EARTH_R27; q = bp
+        R.paste_c(img, R.earth_sprite(er), cx, cy)
+        R.paste_c(img, _dry27(er), cx, cy, q)
+        br = er * 1385 / 12742 * q ** (1 / 3); bx, by = cx - 70, cy - er * 0.48
+        if br > 2: R.paste_c(img, _wball27(br), bx, by)
+        text(img, (W / 2, 470), f"{1.386 * q:.3f} billion km³", 64, acc2, stroke=4)
+        text(img, (W / 2, 535), "pulled into one ball", 34, (235, 240, 250), w="Bold", stroke=3)
+        return
+    if mode == "moon":
+        k = 300 / 1737.4; y = 1000; q = bp
+        objs = [("Ceres", 939.4, (140, 135, 128), 150), ("all of Earth's water", 1385, None, 390), ("the Moon", 3474.8, (178, 176, 170), 770)]
+        for i, (nm, km, col, x) in enumerate(objs):
+            a = ease((t + 0.3 - 0.45 * i) / 0.3); r = km / 2 * k
+            if a <= 0: continue
+            spr = _wball27(r) if col is None else R.planet_sprite(int(r), col, light=(-0.8, -0.5))
+            R.paste_c(img, spr, x, y + 300 - r, a)
+            text(img, (x, y + 330), nm, 34 if col else 32, acc2 if col is None else (235, 235, 245), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, y + 380), f"{km:,.0f} km", 40, (255, 255, 255), a=a, stroke=3)
+        d = ImageDraw.Draw(img); d.line([(60, y + 300), (W - 60, y + 300)], fill=(150, 160, 190), width=3)
+        text(img, (W / 2, 520), "same scale", 36, (200, 205, 225), w="Bold", a=ease((t - 0.2) / 0.4), stroke=3)
+        return
+    if mode == "fresh":
+        base_y = 1430; z = math.exp(math.log(2.4) * bp)  # zoom into the small spheres
+        k0 = 470 / 1385
+        balls = [(1385, (55, 135, 235), "all water", "1,385 km"), (272.8, (90, 220, 210), "liquid fresh water", "273 km"),
+                 (56.2, (150, 255, 160), "lakes and rivers", "56 km")]
+        cx = W / 2
+        for i, (km, col, nm, lab) in enumerate(balls):
+            r = km / 2 * k0 * z; cy = base_y - r
+            if r > 1500: continue
+            a = ease((t + 0.3 - 0.35 * i) / 0.3)
+            if r > 420:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(int(c * 0.8) for c in col) + (int(120 * a),), outline=col + (int(255 * a),), width=6); img.alpha_composite(lay)
+            else: R.paste_c(img, R.planet_sprite(max(3, int(r)), col, light=(-0.8, -0.6)), cx, cy, a)
+            if i == 2:
+                ImageDraw.Draw(img).line([(cx + r + 6, cy), (cx + 190, cy - 40)], fill=col, width=4)
+                text(img, (cx + 300, cy - 80), nm, 34, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+                text(img, (cx + 300, cy - 40), lab, 38, col, a=a, stroke=3)
+            elif r * 2 < 1300 and r > 6:
+                ly = cy - r - 34 if i else max(380, cy - r - 34)
+                text(img, (cx, ly - 34), nm, 34, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+                text(img, (cx, ly + 6), lab, 38, col, a=a, stroke=3)
+        return
+    if mode == "europa" or mode == "tail":
+        k = 330 / 6371; y = 1000
+        R.paste_c(img, R.earth_sprite(330), 360, y)
+        brE = 1385 / 2 * k; R.paste_c(img, _wball27(brE), 360 + 330 + brE + 14, y + 330 - brE)
+        rE = 3121.6 / 2 * k; ex = 940
+        R.paste_c(img, R.planet_sprite(int(rE), (215, 200, 178), light=(-0.8, -0.4)), ex, y + 330 - rE)
+        q = bp if mode == "europa" else 1.0
+        brU = 1722 / 2 * k * max(0.05, q) ** (1 / 3); R.paste_c(img, _wball27(brU), ex, y + 330 - 2 * rE - brU - 20)
+        d = ImageDraw.Draw(img); d.line([(40, y + 333), (W - 40, y + 333)], fill=(150, 160, 190), width=3)
+        text(img, (360, y + 385), "Earth", 40, (130, 185, 255), stroke=3)
+        text(img, (360 + 330 + brE + 14, y + 290 - 2 * brE), "1,385 km", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (ex, y + 385), "Europa", 40, (230, 215, 190), stroke=3)
+        text(img, (ex, y + 330 - 2 * rE - 2 * brU - 60), "~1,720 km", 38, acc2, a=ease((t - 0.8) / 0.4), stroke=3)
+        text(img, (ex - 60, y + 440), "its hidden ocean (estimate)", 28, (235, 235, 245), w="Bold", stroke=3)
+        return
+
+# ---- scale28: "canyon" — Valles Marineris (ESA: 4,000 km long, 200 km wide, up to 7 km deep) with the Grand Canyon (NPS: 446 km long,
+# up to 29 km wide, ~1.8 km deep) TO SCALE inside it: 9 end to end.
+CY_Y0, CY_Y1 = 400, 1480; CY_K = (CY_Y1 - CY_Y0) / 4000.0  # px per km along the canyon
+_terr28 = {}
+def _terrain28():
+    if "t" not in _terr28:
+        rng = np.random.default_rng(28); acc = np.zeros((H, W), np.float32)
+        for k in range(5):
+            n = 6 * 2 ** k; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+            acc += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.8 ** k)
+        rgb = np.zeros((H, W, 3), np.float32); rgb[:] = (168, 84, 50); rgb *= (0.86 + 0.5 * acc)[..., None]
+        _terr28["t"] = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.full((H, W), 255, np.float32)]).astype(np.uint8), "RGBA")
+    return _terr28["t"]
+def _cx28(y): return W / 2 + 70 * math.sin((y - CY_Y0) * 0.0062) + 24 * math.sin((y - CY_Y0) * 0.019 + 1)
+def _cw28(y):  # half-width in px; 200 km nominal, wider in the middle (Melas / Candor region, illustrative)
+    u = (y - CY_Y0) / (CY_Y1 - CY_Y0); return 100 * CY_K * (0.75 + 0.9 * math.exp(-((u - 0.45) / 0.18) ** 2))
+def _panel28(img, a=1.0):
+    ter = _terrain28().crop((0, 0, W, H)); m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([40, CY_Y0 - 50, W - 40, CY_Y1 + 50], 30, fill=int(255 * a))
+    img.paste(ter, (0, 0), m)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    ys = list(range(CY_Y0, CY_Y1 + 1, 6))
+    L = [(_cx28(y) - _cw28(y), y) for y in ys]; Rr = [(_cx28(y) + _cw28(y), y) for y in reversed(ys)]
+    d.polygon(L + Rr, fill=(52, 22, 16, int(255 * a)))
+    L2 = [(_cx28(y) - _cw28(y) * 0.45, y) for y in ys]; R2 = [(_cx28(y) + _cw28(y) * 0.45, y) for y in reversed(ys)]
+    d.polygon(L2 + R2, fill=(30, 12, 10, int(255 * a)))
+    d.line(L, fill=(230, 150, 100, int(200 * a)), width=3); d.line(Rr, fill=(120, 50, 30, int(220 * a)), width=3)
+    img.alpha_composite(lay)
+def _gcs28(img, n, th, t, drop_p=1.0):
+    """n Grand Canyons end to end inside the canyon, each 446 km long, 29 km wide (to scale)"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); seg = 446 * CY_K; gap = (CY_Y1 - CY_Y0 - 9 * seg) / 8
+    for i in range(int(math.ceil(n))):
+        f = 1.0 if i < int(n) else (n - int(n)); y0 = CY_Y0 + i * (seg + gap) - (1 - ease(f)) * 300
+        ys = np.linspace(y0, y0 + seg, 14); hw = 14.5 * CY_K * 1.6 + 2
+        pts = [(_cx28(y) - hw, y) for y in ys] + [(_cx28(y) + hw, y) for y in reversed(ys)]
+        al = int(255 * ease(f) * drop_p)
+        d.polygon(pts, fill=tuple(th["accent"]) + (al,), outline=(255, 255, 255, al))
+    img.alpha_composite(lay)
+def _hook28(img, th, t):
+    _panel28(img); _gcs28(img, 9, th, t)
+    text(img, (W - 170, 760), "Valles", 40, (255, 225, 200), stroke=3); text(img, (W - 170, 805), "Marineris", 40, (255, 225, 200), stroke=3)
+    text(img, (W - 170, 855), "Mars, 4,000 km", 30, (255, 255, 255), w="Bold", stroke=3)
+    text(img, (190, 1100), "Grand", 40, tuple(th["accent"]), stroke=3); text(img, (190, 1145), "Canyon", 40, tuple(th["accent"]), stroke=3)
+    text(img, (190, 1195), "same scale", 30, (255, 255, 255), w="Bold", stroke=3)
+def canyon_vis(img, v, th, t, dur, bp):
+    """vis.mode = hook (canyon seen from above on code-drawn Martian ground, 9 Grand Canyons inside it end to end, to scale) | mars
+    (rotating Mars with the canyon arc across the equator, 67.6° of longitude = a fifth of the way around) | row (Grand Canyons drop in one
+    by one, counter to 9) | depth (cross-section, depth stretched 20×: Valles Marineris 200 km × 7 km, Grand Canyon 29 × 1.8 km, and
+    Everest 8.85 km standing on the floor, its summit just above the rim) | usa (bars: New York -> Los Angeles 3,936 km vs the canyon 4,000 km)
+    | tail (usa, then the hook = loop)"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.5):
+        _hook28(img, th, t); return
+    if mode == "row":
+        _panel28(img); n = 9 * min(1.0, bp * 1.15); _gcs28(img, n, th, t)
+        text(img, (180, 900), f"× {int(n)}", 110, acc, stroke=5)
+        text(img, (180, 990), "Grand Canyons", 34, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "mars":
+        cx, cy, r = W / 2, 950, 400
+        R.paste_c(img, R.planet_sprite(r, (196, 96, 58), light=(-0.8, -0.4)), cx, cy)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        rot = 0.55 - 0.5 * bp; lat = math.radians(-8); hw = 100 / 3389.5 * r
+        pts = []
+        for k in range(60):
+            lon = rot - 0.59 + 1.18 * k / 59; wig = 0.025 * math.sin(k * 0.21)
+            if math.cos(lon) <= 0: continue
+            pts.append((cx + r * math.cos(lat + wig) * math.sin(lon), cy - r * math.sin(lat + wig)))
+        if len(pts) > 1: d.line(pts, fill=(45, 18, 12, 255), width=int(2 * hw)); d.line(pts, fill=(25, 8, 6, 255), width=max(2, int(hw)))
+        img.alpha_composite(lay)
+        text(img, (W / 2, 480), "a fifth of the way around Mars", 44, acc2, a=ease((t - 0.6) / 0.4), stroke=4)
+        return
+    if mode == "depth":
+        x0, ytop = 90, 760; kx, ky = 3.6, 72.0  # px/km horizontal, vertical (20× stretch)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.rectangle([40, ytop, W - 40, ytop + 8 * ky + 60], fill=(150, 72, 44, 255))
+        vx0 = x0 + 20 * kx; vx1 = vx0 + 200 * kx; fl = 7 * ky
+        d.polygon([(vx0, ytop), (vx0 + 30 * kx, ytop + fl), (vx1 - 30 * kx, ytop + fl), (vx1, ytop)], fill=(18, 14, 30, 255))
+        d.line([(40, ytop), (W - 40, ytop)], fill=(230, 150, 100, 255), width=4)
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        gx = x0 + 240 * kx - 40
+        gq = ease((t - 0.5) / 0.6)
+        if gq > 0:
+            d.polygon([(gx - 14.5 * kx, ytop), (gx - 4 * kx, ytop + 1.8 * ky * gq), (gx + 4 * kx, ytop + 1.8 * ky * gq), (gx + 14.5 * kx, ytop)], fill=acc)
+            text(img, (gx, ytop - 60), "Grand Canyon", 32, acc, w="ExtraBold", stroke=3); text(img, (gx, ytop - 24), "1.8 km", 30, (255, 255, 255), w="Bold", stroke=3)
+        eq = ease((bp - 0.35) / 0.4); ex = (vx0 + vx1) / 2; eh = 8.849 * ky * eq
+        if eq > 0:
+            d.polygon([(ex - 26 * kx, ytop + fl), (ex - 6 * kx, ytop + fl - eh * 0.75), (ex, ytop + fl - eh), (ex + 9 * kx, ytop + fl - eh * 0.7), (ex + 26 * kx, ytop + fl)], fill=(235, 238, 248))
+            text(img, (ex, ytop + fl - eh - 40), "Everest, 8.8 km", 34, (255, 255, 255), w="ExtraBold", a=eq, stroke=3)
+        text(img, ((vx0 + vx1) / 2, ytop + fl + 40), "Valles Marineris: up to 7 km deep", 30, (255, 225, 200), w="ExtraBold", stroke=3)
+        text(img, (W / 2, 470), "depth stretched 20× so you can see it", 32, (220, 220, 235), w="Bold", stroke=3)
+        return
+    if mode == "usa" or mode == "tail":
+        q = bp if mode == "usa" else 1.0; x0, x1 = 90, 990; k = (x1 - x0) / 4000
+        d = ImageDraw.Draw(img)
+        for i, (lab, km, col, y) in enumerate((("New York to Los Angeles", 3936, (130, 185, 255), 760), ("Valles Marineris", 4000, (230, 120, 80), 1060))):
+            p = ease((q - 0.25 * i) / 0.6)
+            d.rounded_rectangle([x0, y, x0 + max(24, (x1 - x0) * km / 4000 * p), y + 60], 30, fill=col)
+            text(img, (x0, y - 46), lab, 40, col, w="ExtraBold", anchor="lm", stroke=3)
+            text(img, (x1, y + 110), f"{km * p:,.0f} km", 54, (255, 255, 255), anchor="rm", stroke=4)
+        _gcs = 446 * k
+        for i in range(9):
+            d.rounded_rectangle([x0 + i * (x1 - x0) / 9 + 4, 1300, x0 + i * (x1 - x0) / 9 + _gcs - 4, 1326], 12, fill=acc)
+        text(img, (W / 2, 1375), "= 9 Grand Canyons", 40, acc, stroke=3)
+        return
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -2378,10 +2576,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

@@ -72,6 +72,10 @@ vis.type == "pressure" / THEME.hook/outro == "pressure": manômetro analógico c
   verde perto de 1 bar e vermelha acima de 10), o ponteiro varre até a pressão na superfície (vis.bar) com os ponteiros anteriores em
   sombra + faixa do chão do mundo (vis.col) sob um céu cuja névoa segue o log da pressão (vis.sky) e um bonequinho; vis.eq = equivalente
   do dia a dia; gancho = ponteiro se debatendo sobre "? ? ?"; outro = os 5 ponteiros no mesmo mostrador (rank25).
+vis.type == "lap" / THEME.hook/outro == "lap": velocidade orbital. Órbitas vistas de cima (inclinadas, raio ∝ raiz de UA); o planeta corre a volta com
+  rastro, velocidade LINEAR na tela proporcional aos km/s reais (vis.kms, vis.au, vis.col, vis.r, vis.ph; vis.you = "YOU ARE HERE"); fantasmas dos
+  já revelados nas suas raias + barra 0–50 km/s (bala ~1, estação espacial 7,7) + "Nova York -> Londres em N min"; gancho = 5 "?" correndo em volta
+  de um Sol minúsculo; outro = os 5 correndo juntos com km/h (rank27).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
@@ -1604,6 +1608,77 @@ def storm_vis(img, it, th, t, dur):
     st_bar(img, th, ALL_ITEMS, cur=it["rank"], a=a)
     if v.get("note"): text(img, (W / 2, 445), v["note"], 38, (240, 240, 250), w="Bold", a=ease((t - 1.2) / 0.4), stroke=3)
 
+# ---- rank27: "lap" — orbital speed. A top-down (tilted) view of the orbits, radius ∝ sqrt(AU) so Mercury and Jupiter both fit; the
+# item's planet runs its lap with a fading trail, its LINEAR speed on screen proportional to the real km/s (LP_PX px/s per km/s), so the
+# inner planets visibly race; ghosts of the planets already revealed keep running in their own lanes. Below: a speed bar 0–50 km/s with
+# the space station (7.7 km/s) and a rifle bullet (~1 km/s) as references + "New York -> London: N min" (5,570 km / speed).
+# Hook = five "?" dots racing around a tiny Sun; outro = all five lapping at once, labelled with km/h.
+LP_C = (W / 2, 800); LP_SQ = 0.46; LP_K = 198.0; LP_PX = 9.0
+LP_X0, LP_X1, LP_MAX = 110, 970, 50.0
+def lp_r(au): return LP_K * math.sqrt(au)
+def lp_pos(au, ang):
+    r = lp_r(au); return LP_C[0] + r * math.cos(ang), LP_C[1] + r * LP_SQ * math.sin(ang)
+def lp_ang(au, kms, t, ph=0.0):
+    r = lp_r(au); circ = 2 * math.pi * r * (1 + LP_SQ) / 2
+    return ph + 2 * math.pi * (kms * LP_PX * t) / circ
+def lp_orbit(img, au, col, a=1.0, w=3):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); r = lp_r(au)
+    d.ellipse([LP_C[0] - r, LP_C[1] - r * LP_SQ, LP_C[0] + r, LP_C[1] + r * LP_SQ], outline=tuple(col) + (int(110 * a),), width=w)
+    img.alpha_composite(lay)
+def lp_runner(img, au, kms, t, col, rad, a=1.0, ph=0.0, trail=True, label=None, q=False):
+    ang = lp_ang(au, kms, t, ph)
+    if trail:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        n = 26; span = min(2.6, kms / 14.0)
+        for k in range(n):
+            x, y = lp_pos(au, ang - span * k / n); rr = rad * (1 - k / n) * 0.9
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(col) + (int(150 * (1 - k / n) * a),))
+        img.alpha_composite(lay)
+    x, y = lp_pos(au, ang)
+    if q:
+        d = ImageDraw.Draw(img); d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=(40, 40, 60), outline=tuple(col), width=4)
+        text(img, (x, y), "?", int(rad * 1.6), tuple(col), a=a, stroke=2)
+    else:
+        R.paste_c(img, R.planet_sprite(max(4, int(rad)), tuple(col), light=(LP_C[0] - x, LP_C[1] - y)), x, y, a)
+    if label: text(img, (x, y - rad - 30), label, 30, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+    return x, y
+def lp_sun(img, a=1.0): R.paste_c(img, R.sun_sprite(26), LP_C[0], LP_C[1], a)
+def lp_x(kms): return lerp(LP_X0, LP_X1, min(kms, LP_MAX) / LP_MAX)
+def lp_bar(img, th, items, cur=None, prog=1.0, y=1205, a=1.0):
+    acc = tuple(th["accent"]); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([LP_X0 - 10, y - 16, LP_X1 + 10, y + 16], 16, fill=(20, 24, 40, int(220 * a)), outline=(120, 130, 170, int(200 * a)), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for kv in range(0, 51, 10):
+        x = lp_x(kv); d.line([(x, y + 18), (x, y + 30)], fill=(150, 160, 190), width=2)
+        d.text((x, y + 48), f"{kv}", font=F(24, "Bold"), fill=(150, 160, 190), anchor="mm")
+    d.text((LP_X1 + 4, y + 78), "km per second", font=F(24, "Bold"), fill=(150, 160, 190), anchor="rm")
+    for ref, lab in ((1.0, "bullet"), (7.66, "space station")):
+        x = lp_x(ref); d.line([(x, y - 34), (x, y - 16)], fill=(200, 200, 210), width=3)
+        d.text((x, y - 50), lab, font=F(22, "Bold"), fill=(200, 200, 210), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; k = v["kms"] * (prog if o["rank"] == cur else 1.0); x = lp_x(k); c = tuple(v["col"])
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=c, outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=3)
+        if o["rank"] != cur and cur is not None:
+            d.text((x, y - 82), o.get("short", o["name"]), font=F(22, "ExtraBold"), fill=c, anchor="mm")
+def lap_vis(img, it, th, t, dur):
+    v = it["vis"]; acc = tuple(th["accent"]); q = easeio((t - 0.3) / max(1.0, dur * 0.4))
+    lp_sun(img)
+    for o in ALL_ITEMS:
+        lp_orbit(img, o["vis"]["au"], tuple(o["vis"]["col"]) if o["rank"] >= it["rank"] else (110, 115, 140), 1.0 if o is it else 0.6)
+    for o in ALL_ITEMS:
+        if o["rank"] > it["rank"]:
+            vv = o["vis"]; lp_runner(img, vv["au"], vv["kms"], t, tuple(vv["col"]), 9, a=0.55, ph=vv.get("ph", 0), trail=False)
+    lp_runner(img, v["au"], v["kms"], t, tuple(v["col"]), v.get("r", 22), ph=v.get("ph", 0), label=it.get("short"))
+    if v.get("you"):
+        x, y = lp_pos(v["au"], lp_ang(v["au"], v["kms"], t, v.get("ph", 0)))
+        text(img, (x, y + 52), "YOU ARE HERE", 30, acc, a=ease((t - 1.0) / 0.4), stroke=3)
+    trip = 5570 / v["kms"] / 60
+    text(img, (W / 2, 1045), f"New York to London in {trip:.0f} minutes" if trip >= 2.5 else f"New York to London in {trip * 60:.0f} seconds",
+         40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
+    lp_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+    if v.get("note"): text(img, (W / 2, 450), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.6) / 0.4), stroke=3)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1655,6 +1730,16 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
         text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
         text(img, (W / 2, 1290), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
+    if th.get("hook") == "lap":
+        # frame 0: big number + five "?" runners racing around a tiny Sun (inner ones visibly faster)
+        lp_sun(img)
+        for o in ALL_ITEMS:
+            vv = o["vis"]; lp_orbit(img, vv["au"], (140, 145, 175), 0.8)
+            lp_runner(img, vv["au"], vv["kms"], t + 2.0, tuple(th["accent"]), 20 if o["rank"] == 1 else 13, ph=vv.get("ph", 0), q=(o["rank"] == 1))
+        text(img, (W / 2, 220), sc.get("big", ""), 128, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
+        text(img, (W / 2, 1180), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold", stroke=3)
         return
     if th.get("hook") == "pressure":
         # frame 0: big number + the gauge with its needle thrashing across the whole dial, "? ? ?" on the face
@@ -1983,6 +2068,8 @@ def seg_item(img, it, th, t, dur):
         dwarfs_vis(img, it, th, t, dur)
     if v["type"] == "pressure":
         pressure_vis(img, it, th, t, dur)
+    if v["type"] == "lap":
+        lap_vis(img, it, th, t, dur)
     if v["type"] == "storm":
         storm_vis(img, it, th, t, dur)
     # number
@@ -1997,6 +2084,23 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "lap":
+        # all five lapping at once, each labelled with its speed in km/h
+        lp_sun(img, a)
+        for o in sorted(ALL_ITEMS, key=lambda o: o["rank"]):
+            vv = o["vis"]; lp_orbit(img, vv["au"], tuple(vv["col"]), a)
+            lp_runner(img, vv["au"], vv["kms"], t + 1.0, tuple(vv["col"]), 15, a=a, ph=vv.get("ph", 0))
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
+            vv = o["vis"]; y = 1050 + i * 0 
+            x = 130 + i * 205
+            text(img, (x, 1065), o["short"], 32, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 1110), f"{vv['kms'] * 3600:,.0f}", 32, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        if th.get("outro_note"): text(img, (W / 2, 430), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1160), "km/h around the Sun", 32, (200, 205, 225), w="Bold", a=a, stroke=3)
+        text(img, (W / 2, 1260), "WHAT SHOULD WE", 88, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1350), "CLOCK NEXT?", 64, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 52, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "swarm":
         y = sw_waffle(img, th, ALL_ITEMS, t, a)
         others = sum(o["vis"]["n"] for o in ALL_ITEMS if o["rank"] != 1) + 1

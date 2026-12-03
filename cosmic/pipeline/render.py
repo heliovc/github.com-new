@@ -170,6 +170,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   focus ring on the inner one. EP21 promised EP22: how fast you are moving right now while sitting still.
   ranking.py: vis "storm" (rank26, code-drawn storm from above TO SCALE with Earth; band = Saturn's 2011 storm wrapping the planet).
   scale_short.py: vis "borehole" (scale26, Kola 12,262 m vs Challenger Deep, zoom out to Earth's layers, apple-sized Earth).
+2026-12-03 (Shorts-only Thursday): ranking.py vis "lap" (rank27, orbital speed: planets lapping the Sun from above, on-screen speed ∝ real
+  km/s, speed bar with bullet / space station, New York -> London time). scale_short.py: vis "waterball" (scale27, all of Earth's water in a
+  1,385 km ball on a dried Earth, vs Ceres / Moon, nested fresh-water balls, Europa's estimated ocean) and "canyon" (scale28, Valles Marineris
+  from above on code-drawn Martian ground with 9 Grand Canyons to scale, Mars arc, depth section with Everest, New York -> LA bar).
+  Learned: a hook line that reads a big number aloud ("one hundred seventy thousand...") runs 2.6 s -> say a short contrast line and let
+  the number sit on screen; rank27 (Earth 107,000 km/h) works as a teaser for EP22 (how fast you move while sitting still).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

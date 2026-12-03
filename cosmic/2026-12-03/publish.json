@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-03T06:11:15-03:00",
+ "items": [
+  {
+   "key": "cosmic-rank27-short",
+   "kind": "short",
+   "video": "ranking.mp4",
+   "title": "Top 5 Fastest Planets (#3 Is Carrying You at 107,000 km/h) #shorts",
+   "description": "The five fastest planets around the Sun, each running its lap at a speed you can see. Earth is #3, and you're riding it right now.\n\nFull video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)\n\nSources\n- NASA Planetary Fact Sheet (NSSDCA): mean orbital velocity Mercury 47.4 km/s, Venus 35.0 km/s, Earth 29.8 km/s, Mars 24.1 km/s, Jupiter 13.1 km/s; orbital periods Mercury 88 days, Jupiter 4,331 days (11.9 years)\n- NASA: the International Space Station orbits at about 7.66 km/s\n- Own calculations: km/h = km/s × 3,600 (Mercury 170,640, Venus 126,000, Earth 107,280, Mars 86,760, Jupiter 47,160 km/h); New York to London about 5,570 km: Mercury about 2 minutes, Mars about 3.9 minutes\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #science",
+   "tags": [
+    "fastest planets",
+    "orbital speed",
+    "mercury",
+    "venus",
+    "earth speed",
+    "solar system",
+    "how fast is earth moving",
+    "space",
+    "shorts",
+    "cosmic scale"
+   ],
+   "publish_at": "2026-12-03T13:00:00-03:00",
+   "related_key": "cosmic-ep12-long",
+   "pinned_comment": "Did you know you were moving this fast? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  },
+  {
+   "key": "cosmic-scale27-short",
+   "kind": "short",
+   "video": "scale.mp4",
+   "title": "All of Earth's Water Fits in a Ball 1,385 km Wide #shorts",
+   "description": "Every ocean, glacier, river and cloud pulled into one sphere, drawn to scale next to Earth, the Moon, Ceres and Europa.\n\nFull video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor\n\nSources\n- USGS Water Science School, How Much Water Is There on Earth?: all water on, in and above the Earth is about 1,386,000,000 km³, a sphere about 1,385 km (860 miles) in diameter; liquid fresh water about 10,633,450 km³, a sphere about 272.8 km across; fresh water in lakes and rivers forms a sphere about 56.2 km across\n- NASA: Earth mean diameter 12,742 km; Moon diameter 3,474.8 km; Europa diameter 3,121.6 km; NASA / Dawn: Ceres about 940 km across\n- NASA Europa Clipper: Europa's ocean, 60 to 150 km deep under an ice shell, may hold about twice as much water as all of Earth's oceans\n- Own calculations: 12,742 / 1,385 = 9.2 times narrower than Earth; 3,474.8 / 1,385 = 2.5; twice Earth's oceans (about 1,338 million km³, USGS) would make a sphere about 1,720 km wide\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #science",
+   "tags": [
+    "all of earth's water",
+    "water sphere",
+    "earth water ball",
+    "europa ocean",
+    "size comparison",
+    "scale",
+    "space",
+    "shorts",
+    "cosmic scale"
+   ],
+   "publish_at": "2026-12-03T17:00:00-03:00",
+   "related_key": "cosmic-ep14-long",
+   "pinned_comment": "Did you expect the ball to be that small? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  },
+  {
+   "key": "cosmic-scale28-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "9 Grand Canyons Fit Inside This Canyon on Mars #shorts",
+   "description": "Valles Marineris on Mars, with the Grand Canyon drawn to scale inside it: nine end to end, and deep enough to almost swallow Everest.\n\nFull video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years\n\nSources\n- ESA, Mars Express (2022): Valles Marineris is about 4,000 km long, 200 km wide and up to 7 km deep\n- US National Park Service: the Grand Canyon is 277 river miles (446 km) long, up to 18 miles (29 km) wide and about a mile (1.6 to 1.8 km) deep\n- NASA: Mars mean radius 3,389.5 km\n- Nepal and China (2020): Mount Everest 8,849 m above sea level\n- Own calculations: 4,000 / 446 = 9 Grand Canyons end to end; 7 / 1.8 = about 4 times deeper; 4,000 km is 67.6° of longitude on Mars, about a fifth of the way around; New York to Los Angeles is about 3,936 km in a straight line\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #science",
+   "tags": [
+    "valles marineris",
+    "grand canyon",
+    "mars canyon",
+    "biggest canyon",
+    "mars",
+    "size comparison",
+    "scale",
+    "space",
+    "shorts",
+    "cosmic scale"
+   ],
+   "publish_at": "2026-12-03T19:00:00-03:00",
+   "related_key": "cosmic-ep13-long",
+   "pinned_comment": "Would you hike it? What should we fit inside it next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  }
+ ]
+}
