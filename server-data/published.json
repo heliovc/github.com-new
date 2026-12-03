@@ -3333,8 +3333,8 @@
   "pinned_comment": "Did you know you were moving this fast? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
   "related_done": "2026-12-03T06:58:26.016098-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-123324-erro-comment-cosmic-rank27-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-124237-erro-comment-cosmic-rank27-short.png)"
  },
  "cosmic-scale27-short": {
   "attempts": 1,
