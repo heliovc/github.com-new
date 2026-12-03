@@ -3115,7 +3115,7 @@
   "thumb_retry_after": "2026-12-03T20:32:36.105253-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-03T19:33:05.408377-03:00"
+  "comment_retry_after": "2026-12-04T01:41:52.285475-03:00"
  },
  "cosmic-rank25-short": {
   "attempts": 2,
@@ -3396,7 +3396,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T19:35:17.285521-03:00"
+  "thumb_retry_after": "2026-12-04T01:43:23.466705-03:00"
  },
  "c5-d11b-pardal": {
   "attempts": 1,
