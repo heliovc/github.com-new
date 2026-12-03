@@ -3373,8 +3373,8 @@
   "pinned_comment": "Would you hike it? What should we fit inside it next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
   "related_done": "2026-12-03T07:04:56.983926-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-183910-erro-comment-cosmic-scale28-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261203-184247-erro-comment-cosmic-scale28-short.png)"
  },
  "c5-d11a-cobra": {
   "attempts": 1,
