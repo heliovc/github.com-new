@@ -2323,7 +2323,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d02b-barata.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-02T21:42:41.876277-03:00",
+  "thumb_retry_after": "2026-12-03T03:54:41.668565-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-055116-erro-comment-c5-d02b-barata.png)",
   "comment_retry_after": "2026-11-28T05:31:34.504298-03:00"
@@ -3290,8 +3290,8 @@
   "pinned_comment": "Did you expect a black hole to be thinner than air? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
   "related_attempts": 1,
   "related_done": "2026-12-02T17:47:41.678653-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-214813-erro-comment-cosmic-ep21-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261202-215829-erro-comment-cosmic-ep21-short.png)"
  },
  "c5-d10b-cupim": {
   "attempts": 2,
