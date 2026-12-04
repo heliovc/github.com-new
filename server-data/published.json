@@ -3193,8 +3193,8 @@
   "kind": "long",
   "publish_at": "2026-12-02T10:30:00-03:00",
   "pinned_comment": "Qual fato do krill você achou mais absurdo? E qual bicho você quer ser no próximo episódio?",
-  "comment_attempts": 2,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=kdUOsN1MdJI\", waiting until \"domcontentloaded\"\n (20261204-121547-erro-comment-c5-longo-20261202.png)",
+  "comment_attempts": 3,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=kdUOsN1MdJI\", waiting until \"domcontentloaded\"\n (20261204-122250-erro-comment-c5-longo-20261202.png)",
   "comment_retry_after": "2026-12-04T11:52:35.332802-03:00"
  },
  "c5-d10a-abelha": {
@@ -3433,7 +3433,9 @@
   "related_key": "cosmic-ep18-long",
   "pinned_comment": "Jupiter's equator does 45,000 km/h. Which planet should we spin next? Full video: What If You Fell Into Jupiter?",
   "related_attempts": 1,
-  "related_done": "2026-12-04T07:15:56.504701-03:00"
+  "related_done": "2026-12-04T07:15:56.504701-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-122526-erro-comment-cosmic-rank28-short.png)"
  },
  "cosmic-ep22-long": {
   "attempts": 1,
