@@ -3113,8 +3113,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-04T08:52:07.806902-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=R8shPoMyzy0\", waiting until \"domcontentloaded\"\n (20261204-075716-erro-comment-c5-d09b-aranha.png)",
+  "comment_attempts": 3,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-081053-erro-comment-c5-d09b-aranha.png)",
   "comment_retry_after": "2026-12-04T07:52:33.320577-03:00"
  },
  "cosmic-rank25-short": {
@@ -3315,8 +3315,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-04T09:02:22.346683-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-080020-erro-comment-c5-d10b-cupim.png)",
+  "comment_attempts": 3,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
  },
  "cosmic-rank27-short": {
@@ -3394,8 +3394,8 @@
   "publish_at": "2026-12-04T12:30:00-03:00",
   "pinned_comment": "Que outro sentido de bicho você queria ter?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 2,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-081706-erro-thumb-c5-d11a-cobra.png)",
   "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00"
  },
  "c5-d11b-pardal": {
@@ -3413,8 +3413,8 @@
   "publish_at": "2026-12-04T19:30:00-03:00",
   "pinned_comment": "Que objeto do dia a dia você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11b-pardal.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 2,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-082141-erro-thumb-c5-d11b-pardal.png)",
   "thumb_retry_after": "2026-12-04T08:04:07.446417-03:00"
  },
  "cosmic-rank28-short": {
