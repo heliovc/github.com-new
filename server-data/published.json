@@ -3497,8 +3497,8 @@
   "pinned_comment": "What speed did you think we were moving at? Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It",
   "related_attempts": 1,
   "related_done": "2026-12-04T16:31:44.055761-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261204-202442-erro-comment-cosmic-ep22-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261204-203316-erro-comment-cosmic-ep22-short.png)"
  },
  "c5-d12a-cachalote": {
   "attempts": 1,
