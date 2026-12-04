@@ -3396,7 +3396,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
   "thumb_attempts": 3,
   "thumb_error": "o seletor de arquivo da miniatura não abriu (20261204-082748-erro-thumb-c5-d11a-cobra.png)",
-  "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00"
+  "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-04T18:44:59.630110-03:00"
  },
  "c5-d11b-pardal": {
   "attempts": 1,
@@ -3434,8 +3437,8 @@
   "pinned_comment": "Jupiter's equator does 45,000 km/h. Which planet should we spin next? Full video: What If You Fell Into Jupiter?",
   "related_attempts": 1,
   "related_done": "2026-12-04T07:15:56.504701-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261204-123527-erro-comment-cosmic-rank28-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261204-124917-erro-comment-cosmic-rank28-short.png)"
  },
  "cosmic-ep22-long": {
   "attempts": 1,
