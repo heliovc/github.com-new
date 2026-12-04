@@ -3090,7 +3090,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09a-lula.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-03T20:52:56.027696-03:00",
+  "thumb_retry_after": "2026-12-04T03:02:46.066008-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=9QBT5zhOpjo\", waiting until \"domcontentloaded\"\n (20261203-130546-erro-comment-c5-d09a-lula.png)",
   "comment_retry_after": "2026-12-03T12:53:37.952268-03:00"
