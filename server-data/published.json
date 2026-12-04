@@ -3434,8 +3434,8 @@
   "pinned_comment": "Jupiter's equator does 45,000 km/h. Which planet should we spin next? Full video: What If You Fell Into Jupiter?",
   "related_attempts": 1,
   "related_done": "2026-12-04T07:15:56.504701-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-122526-erro-comment-cosmic-rank28-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261204-123527-erro-comment-cosmic-rank28-short.png)"
  },
  "cosmic-ep22-long": {
   "attempts": 1,
