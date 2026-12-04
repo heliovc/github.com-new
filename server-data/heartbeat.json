@@ -1,6 +1,11 @@
 {
- "last_run": "2026-12-04T16:00:45.419796-03:00",
+ "last_run": "2026-12-04T16:31:47.928807-03:00",
  "pending": 0,
- "post_tasks": 0,
- "errors": []
+ "post_tasks": 3,
+ "errors": [],
+ "published_now": [
+  "cosmic-ep22-long: comment comentário fixado",
+  "cosmic-scale29-short: related vinculado a ziS6_fHmJ_Q",
+  "cosmic-ep22-short: related vinculado a ziS6_fHmJ_Q"
+ ]
 }
