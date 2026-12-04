@@ -3113,8 +3113,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-04T08:52:07.806902-03:00",
-  "comment_attempts": 1,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=R8shPoMyzy0\", waiting until \"domcontentloaded\"\n (20261204-075716-erro-comment-c5-d09b-aranha.png)",
   "comment_retry_after": "2026-12-04T07:52:33.320577-03:00"
  },
  "cosmic-rank25-short": {
@@ -3315,8 +3315,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-04T09:02:22.346683-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-074545-erro-comment-c5-d10b-cupim.png)",
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-080020-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
  },
  "cosmic-rank27-short": {
@@ -3497,8 +3497,8 @@
   "publish_at": "2026-12-05T12:45:00-03:00",
   "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d12a-cachalote.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-074950-erro-thumb-c5-d12a-cachalote.png)"
+  "thumb_attempts": 3,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)"
  },
  "c5-d12b-gaivota": {
   "attempts": 1,
@@ -3515,7 +3515,7 @@
   "publish_at": "2026-12-05T19:45:00-03:00",
   "pinned_comment": "Que outra coisa gigante você quer entender por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d12b-gaivota.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-075336-erro-thumb-c5-d12b-gaivota.png)"
+  "thumb_attempts": 3,
+  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)"
  }
 }
