@@ -3115,7 +3115,7 @@
   "thumb_retry_after": "2026-12-04T02:42:49.911280-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-04T01:41:52.285475-03:00"
+  "comment_retry_after": "2026-12-04T07:52:33.320577-03:00"
  },
  "cosmic-rank25-short": {
   "attempts": 2,
@@ -3394,8 +3394,8 @@
   "publish_at": "2026-12-04T12:30:00-03:00",
   "pinned_comment": "Que outro sentido de bicho você queria ter?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261204-015438-erro-thumb-c5-d11a-cobra.png)",
   "thumb_retry_after": "2026-12-04T01:43:23.466705-03:00"
  },
  "c5-d11b-pardal": {
