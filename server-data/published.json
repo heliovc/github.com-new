@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-04T11:42:03.310049-03:00",
+  "thumb_retry_after": "2026-12-04T17:52:23.603063-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3067,8 +3067,8 @@
   "publish_at": "2026-11-28T18:30:00-03:00",
   "pinned_comment": "Qual máquina da cidade você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08b-capivara.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-115427-erro-thumb-c5-d08b-capivara.png)",
   "thumb_retry_after": "2026-12-04T11:43:34.534935-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-190138-erro-comment-c5-d08b-capivara.png)"
