@@ -1,0 +1,300 @@
+{
+ "key": "c5-d12a-cachalote",
+ "title": "E se você fosse um cachalote mergulhando 2 km?",
+ "animal": "cachalote",
+ "grupo": "marinho",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "corpo",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "cachalote",
+ "accent": [
+  255,
+  90,
+  160
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 16 m · FUNDO: 2 km",
+ "music": {
+  "bpm": 70,
+  "root": 45,
+  "prog": [
+   0,
+   2,
+   5,
+   3
+  ],
+  "seed": 139,
+  "inst": "pluck",
+  "density": 0.4
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 16 metros e vou descer 2 *quilômetros* sem respirar."
+  },
+  {
+   "scene": "dark",
+   "text": "Lá embaixo é breu, e a pressão é *200* vezes maior."
+  },
+  {
+   "scene": "vision",
+   "text": "Pra enxergar, eu solto *cliques*: o som mais alto do mundo animal."
+  },
+  {
+   "scene": "echo",
+   "text": "O eco volta e desenha a *lula* na minha cabeça."
+  },
+  {
+   "scene": "muscle",
+   "text": "Meu oxigênio não fica no pulmão. Fica guardado no *músculo*."
+  },
+  {
+   "scene": "meat",
+   "text": "Tenho 10 vezes mais proteína que segura oxigênio. Minha carne é quase *preta*."
+  },
+  {
+   "scene": "lung",
+   "text": "E o pulmão? A pressão esmaga, e ele *murcha*."
+  },
+  {
+   "scene": "protect",
+   "text": "Murchar me protege: sem ar no pulmão, o gás não entra no *sangue*."
+  },
+  {
+   "scene": "loop",
+   "text": "Quase uma hora depois, eu subo, respiro e desço de *novo*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*2 km* pra baixo",
+     "at": "quilômetros"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 2.0,
+     "gain": -24
+    },
+    {
+     "type": "whoosh_lo",
+     "at": "descer",
+     "gain": -14
+    }
+   ]
+  },
+  "dark": {
+   "labels": [
+    {
+     "text": "pressão *200×*",
+     "at": "200"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 3.0,
+     "f0": 60,
+     "gain": -22
+    },
+    {
+     "type": "thud",
+     "at": "200",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *eco*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "cliques",
+     "d": 2.2,
+     "rate": 6,
+     "gain": -14
+    }
+   ]
+  },
+  "echo": {
+   "labels": [
+    {
+     "text": "o eco desenha a *LULA*",
+     "at": "lula"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "eco",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 900,
+     "gain": -20
+    }
+   ]
+  },
+  "muscle": {
+   "labels": [
+    {
+     "text": "oxigênio no *MÚSCULO*",
+     "at": "músculo"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "músculo",
+     "gain": -12
+    }
+   ]
+  },
+  "meat": {
+   "labels": [
+    {
+     "text": "*10×* mais",
+     "at": "10"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "10",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "preta",
+     "gain": -14
+    }
+   ]
+  },
+  "lung": {
+   "labels": [
+    {
+     "text": "o pulmão *MURCHA*",
+     "at": "murcha"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "esmaga",
+     "d": 1.0,
+     "gain": -18
+    }
+   ]
+  },
+  "protect": {
+   "labels": [
+    {
+     "text": "sem gás no *SANGUE*",
+     "at": "sangue"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "protege",
+     "gain": -12
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "e desço de *NOVO*",
+     "at": "respiro"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "respiro",
+     "d": 0.9,
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": "novo",
+     "d": 1.2,
+     "gain": -24
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   560,
+   1150
+  ],
+  "title": [
+   "*UM CACHALOTE*",
+   "A 2 KM DE FUNDO?"
+  ],
+  "hook": "QUASE 1 HORA SEM AR",
+  "sprite_s": 900,
+  "sprite_rot": 18,
+  "you": [
+   200,
+   1250
+  ],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse um cachalote mergulhando 2 km? #shorts",
+  "description": "Um cachalote mede uns 16 metros e mergulha a mais de 2 quilômetros, por quase uma hora, sem respirar. Lá embaixo é breu, e a pressão passa de 200 vezes a da superfície. O oxigênio do mergulho não fica no pulmão: fica guardado no sangue e no músculo, que tem cerca de 10 vezes mais mioglobina (a proteína que segura oxigênio) que o músculo humano. Por isso a carne dele é quase preta. Com a pressão, o pulmão murcha, e isso ajuda: o ar sai de onde o gás passa para o sangue, então entra muito menos nitrogênio. Qual bicho do fundo do mar você quer ser no próximo?\n\nVisão do Bicho: no escuro, o cachalote enxerga com o eco dos próprios cliques, o som mais alto já medido num animal (mais de 230 decibéis debaixo d'água).\n\nFontes: Ponganis (2011), \"Diving Mammals\", Comprehensive Physiology; Kooyman & Ponganis, mioglobina de mamíferos mergulhadores (cachalote ~5 g/100 g × humano ~0,4); Møhl et al. (2003), J. Acoust. Soc. Am. 114: 1143–1154 (cliques de até ~236 dB re 1 µPa); Universidade do Havaí, Exploring Our Fluid Earth (mergulho máximo ~2.250 m). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #cachalote #baleia #fundodomar #curiosidades",
+  "tags": [
+   "cachalote",
+   "baleia",
+   "mergulho",
+   "fundo do mar",
+   "pressão",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-05T12:00:00-03:00",
+  "pinned_comment": "Qual bicho do fundo do mar você quer ser no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Ponganis (2011), \"Diving Mammals\", Comprehensive Physiology 1: 447–465 — o pulmão dos mergulhadores profundos se comprime e colapsa; o oxigênio do mergulho fica no sangue e no músculo; colapso limita a entrada de nitrogênio: https://pmc.ncbi.nlm.nih.gov/articles/PMC3267154",
+  "Mioglobina no músculo: cachalote ~5,0 g/100 g × humano ~0,44 g/100 g (≈ 11×) — tabela em University of Western Australia, \"Challenges of diving to depth\": https://www.uwa.edu.au/study/-/media/faculties/science/docs/challenges-of-diving-to-depth.pdf · National Geographic (2013), mioglobina dos mamíferos mergulhadores",
+  "Møhl, Wahlberg, Madsen, Heerfordt & Lund (2003), J. Acoust. Soc. Am. 114(2): 1143–1154 — cliques do cachalote até ~236 dB re 1 µPa, o som animal mais alto medido; usados na ecolocalização. Guinness World Records, \"Loudest animal sound\".",
+  "University of Hawai'i, Exploring Our Fluid Earth, \"Deep Divers\" — cachalote: mergulho máximo ~2.250 m; mergulhos de ~45–60 min. Pressão ≈ 1 atm a cada 10 m (2 km ≈ 200 atm). Macho adulto ~16 m."
+ ]
+}

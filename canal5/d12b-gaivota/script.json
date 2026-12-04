@@ -1,0 +1,300 @@
+{
+ "key": "c5-d12b-gaivota",
+ "title": "E se você fosse uma gaivota no porto?",
+ "animal": "gaivota",
+ "grupo": "ave",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "cidade",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "gaivota",
+ "accent": [
+  40,
+  150,
+  255
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 60 cm · NAVIO: 300 m",
+ "music": {
+  "bpm": 116,
+  "root": 55,
+  "prog": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "seed": 149,
+  "inst": "marimba",
+  "density": 0.65
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu peso 1 quilo e pouso num navio de *aço* de 300 metros."
+  },
+  {
+   "scene": "steel",
+   "text": "O aço é 8 vezes mais pesado que a água. E mesmo assim, *boia*."
+  },
+  {
+   "scene": "vision",
+   "text": "No mar, eu vejo uma cor a mais que você: o *ultravioleta*."
+  },
+  {
+   "scene": "push",
+   "text": "O segredo é o formato: o casco empurra muita água pro *lado*."
+  },
+  {
+   "scene": "back",
+   "text": "E a água empurra de volta, com o peso da água *afastada*."
+  },
+  {
+   "scene": "air",
+   "text": "Por dentro, o navio é quase todo *ar*."
+  },
+  {
+   "scene": "avg",
+   "text": "Aço com ar, na média, fica mais leve que a *água*."
+  },
+  {
+   "scene": "salt",
+   "text": "A água do mar é mais pesada, então empurra *mais* forte."
+  },
+  {
+   "scene": "loop",
+   "text": "Por isso, no rio, o mesmo navio afunda *mais*. E eu pouso de novo.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "navio de *300 m*",
+     "at": "navio"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 2.0,
+     "gain": -24
+    },
+    {
+     "type": "pop",
+     "at": "pouso",
+     "f0": 1600,
+     "f1": 2400,
+     "gain": -16
+    }
+   ]
+  },
+  "steel": {
+   "labels": [
+    {
+     "text": "aço *8×* mais pesado",
+     "at": "8"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pesado",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "boia",
+     "gain": -12
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *ultravioleta*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "cor",
+     "d": 1.0,
+     "f0": 500,
+     "f1": 1200,
+     "gain": -20
+    }
+   ]
+  },
+  "push": {
+   "labels": [
+    {
+     "text": "o casco *EMPURRA*",
+     "at": "casco"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "empurra",
+     "gain": -16
+    }
+   ]
+  },
+  "back": {
+   "labels": [
+    {
+     "text": "a água *EMPURRA DE VOLTA*",
+     "at": "volta"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "volta",
+     "d": 0.8,
+     "f0": 200,
+     "f1": 600,
+     "gain": -18
+    }
+   ]
+  },
+  "air": {
+   "labels": [
+    {
+     "text": "quase todo *AR*",
+     "at": "ar"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "dentro",
+     "d": 1.0,
+     "gain": -22
+    }
+   ]
+  },
+  "avg": {
+   "labels": [
+    {
+     "text": "aço + ar < *ÁGUA*",
+     "at": "média"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "aço",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "água",
+     "gain": -12
+    }
+   ]
+  },
+  "salt": {
+   "labels": [
+    {
+     "text": "mar *EMPURRA MAIS*",
+     "at": "pesada"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "mar",
+     "gain": -14
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "no rio, *AFUNDA MAIS*",
+     "at": "rio"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "afunda",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": "pouso",
+     "d": 1.2,
+     "gain": -24
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   520,
+   1180
+  ],
+  "title": [
+   "*UMA GAIVOTA*",
+   "NO NAVIO?"
+  ],
+  "hook": "AÇO QUE BOIA",
+  "sprite_s": 680,
+  "sprite_rot": 0,
+  "you": [
+   760,
+   1000
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma gaivota no porto? #shorts",
+  "description": "Uma gaivota pesa cerca de 1 quilo e pousa em navios de aço de 300 metros. O aço é quase 8 vezes mais denso que a água, e mesmo assim o navio boia. O segredo é o formato: o casco afasta muita água, e a água empurra de volta com uma força igual ao peso da água afastada (o princípio de Arquimedes). Por dentro, o navio é quase todo ar, então a média de aço, carga e ar fica mais leve que a mesma quantidade de água. A água do mar é um pouco mais densa que a do rio; por isso o mesmo navio afunda mais no rio, e o casco tem marcas pintadas (a linha de carga) para cada tipo de água. Que outra coisa gigante você quer entender por dentro?\n\nVisão do Bicho: as gaivotas estão entre as poucas aves do mar com visão ajustada ao ultravioleta; os cientistas acham que isso pode ajudar a achar comida perto da superfície.\n\nFontes: Britannica, \"Naval architecture: weight and buoyancy\"; Gard, \"Why do ships float?\"; Håstad, Ernstdotter & Ödeen (2005), Biology Letters 1: 306–309 (visão ultravioleta das gaivotas). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #gaivota #navio #fisica #comofunciona",
+  "tags": [
+   "gaivota",
+   "navio",
+   "por que o navio flutua",
+   "Arquimedes",
+   "empuxo",
+   "como funciona",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-05T19:00:00-03:00",
+  "pinned_comment": "Que outra coisa gigante você quer entender por dentro?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Britannica, \"Naval architecture — Weight and buoyancy\" — o navio afunda até o empuxo (peso da água deslocada pelo casco) igualar o peso dele: https://www.britannica.com/technology/naval-architecture/Weight-and-buoyancy",
+  "Gard, \"Why do ships float?\" — a densidade do navio é o peso total dividido pelo volume externo do casco; como o interior é quase todo ar, a média fica menor que a da água; água salgada é mais densa (linha de carga com marcas para água doce e salgada): https://gard.no/en/insights/why-do-ships-float · Aço ≈ 7,85 g/cm³ × água 1,0 (doce) e ~1,025 (mar).",
+  "Håstad, Ernstdotter & Ödeen (2005), \"Ultraviolet vision and foraging in dip and plunge diving birds\", Biology Letters 1: 306–309 — entre aves que mergulham ou catam na superfície, só as gaivotas têm visão do tipo ultravioleta: https://doi.org/10.1098/rsbl.2005.0320 · Gaivotão (Larus dominicanus), comum no litoral do Brasil: ~55–65 cm, ~0,9–1,3 kg."
+ ]
+}

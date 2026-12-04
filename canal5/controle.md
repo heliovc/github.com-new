@@ -37,6 +37,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 10 | B | cupim | inseto | mecânica do dia a dia · **curto** | número | natureza | savana de fim de tarde, céu pêssego, terra vermelho-tijolo, torre ocre, cupim creme e âmbar; raio-X café com ar verde, quente vermelho, frio azul; noite azul-petróleo | câmera rasteira: o cupim no pé da torre gigante, régua de 2 m | cego: cheiro (trilhas âmbar) e tremor (anéis do soldado batendo a cabeça) | 36,5 s | 103 | agendado 03/12 19:00 |
 | 11 | A | jararaca | réptil | escala extrema · **curto** | visão do bicho | natureza | mata sem lua, verde-musgo quase preto, folhas oliva, jararaca castanho-areia com triângulos chocolate; falsa cor térmica "ferro" (roxo → vermelho → amarelo); raio-X com calor vermelho, ar verde, nervo amarelo | close da cabeça da jararaca de lado no breu, língua saindo, a fosseta pulsa e ondas de calor chegam do rato | calor (fossetas: o rato brilha em falsa cor térmica, o chão frio fica roxo) | 32,6 s | 100 | agendado 04/12 12:00 |
 | 11 | B | pardal | ave | mecânica do dia a dia · **curto** | lugar proibido | cidade | supermercado de luz fria, branco-gelo e verde-menta, piso de granilite, gôndolas coloridas, laser vermelho; pardal castanho com boné cinza e babador preto | do alto: o pardal em cima da placa "CAIXA" pendurada, os caixas lá embaixo e um BIP piscando | campo de visão quase em volta (olhos dos lados: caixa e porta ao mesmo tempo, pedacinho cego atrás) | 33,7 s | 91 | agendado 04/12 19:00 |
+| 12 | A | cachalote | marinho | escala extrema · **curto** | número | corpo | pôr do sol magenta e dourado sobre o mar, água verde-petróleo até o breu, cachalote cinza-chumbo com rugas, cliques rosa-choque; raio-X azul-noite com oxigênio verde, sangue vermelho, pressão em setas brancas | a cauda gigante saindo da água contra o pôr do sol, pingando, e o corpo afundando de cabeça | eco (no breu, os cliques saem da cabeça em arcos e acendem a lula e os peixes) | 37,3 s | 100 | agendado 05/12 12:00 |
+| 12 | B | gaivota | ave | mecânica do dia a dia · **curto** | número | cidade | manhã de porto, céu azul-claro, mar azul-marinho, casco vermelho-ferrugem, contêineres coloridos, gaivotão branco e preto com bico amarelo; raio-X azul-noite com água verde e ar verde-menta; ultravioleta violeta | a gaivota batendo as asas, de pata aberta, na frente do navio de 300 m | ultravioleta (o mar em violeta e o cardume brilhando perto da superfície) | 35,6 s | 107 | agendado 05/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -149,6 +151,16 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - EAN-13: 95 módulos; 13º dígito = verificador (módulo 10, pesos 1 e 3). https://www.da.isy.liu.se/vanheden/pdf/ean13.pdf — o código desenhado (7891234567895) tem o verificador certo (soma 135 + 5 = 140).
 - Tisdale & Fernández-Juricic (2009), Behavioral Ecology 20(5): 936–945; Fernández-Juricic et al. — pardal com olhos laterais, campo amplo e área cega atrás da cabeça. Pardal: ~15 cm, ~24–40 g.
 
+**12A — cachalote (curto)**
+- Ponganis (2011), "Diving Mammals", Comprehensive Physiology 1: 447–465 — pulmão dos mergulhadores profundos se comprime e colapsa; o oxigênio do mergulho fica no sangue e no músculo; o colapso limita a entrada de nitrogênio. https://pmc.ncbi.nlm.nih.gov/articles/PMC3267154
+- Mioglobina no músculo: cachalote ~5,0 g/100 g × humano ~0,44 (≈ 11×) — UWA, "Challenges of diving to depth". https://www.uwa.edu.au/study/-/media/faculties/science/docs/challenges-of-diving-to-depth.pdf
+- Møhl et al. (2003), J. Acoust. Soc. Am. 114: 1143–1154 — cliques até ~236 dB re 1 µPa (som animal mais alto; ecolocalização). Univ. do Havaí, Exploring Our Fluid Earth — mergulho máximo ~2.250 m, ~45–60 min. 2 km ≈ 200 atm. Macho ~16 m.
+
+**12B — gaivota (curto)**
+- Britannica, "Naval architecture — Weight and buoyancy" — o navio afunda até o empuxo (peso da água deslocada) igualar o peso. https://www.britannica.com/technology/naval-architecture/Weight-and-buoyancy
+- Gard, "Why do ships float?" — densidade média (peso ÷ volume externo do casco) menor que a da água porque o interior é quase todo ar; água salgada mais densa (linha de carga). https://gard.no/en/insights/why-do-ships-float · Aço ≈ 7,85 g/cm³ (≈ 8×); mar ~1,025.
+- Håstad, Ernstdotter & Ödeen (2005), Biology Letters 1: 306–309 — entre aves que mergulham/catam na superfície, só as gaivotas têm visão ultravioleta (UVS). https://doi.org/10.1098/rsbl.2005.0320 · Gaivotão (Larus dominicanus): ~55–65 cm, ~0,9–1,3 kg.
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
@@ -170,12 +182,14 @@ Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 | 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | 66,3% (30/11, média 0:23) | 1.265 (30/11) | 1 inscrito (~0,8 / 1.000) |
 | 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (01/12, média 0:17) | 1.070 (01/12) | 2 inscritos (~1,9 / 1.000) |
 | 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 65,1% (01/12, média 0:25) | 276 (01/12, ~63 h) | 0 |
-| 9A lula-gigante (curto) | 02/12 12:00 | https://youtube.com/shorts/9QBT5zhOpjo | — | — | — | — |
-| 9B aranha (curto) | 02/12 19:00 | https://youtube.com/shorts/R8shPoMyzy0 | — | — | — | — |
+| 9A lula-gigante (curto) | 02/12 12:00 | https://youtube.com/shorts/9QBT5zhOpjo | — | 54,3% (03/12, ~21 h, média 0:19) | 914 (03/12, ~21 h) | 3 inscritos (~3,3 / 1.000) |
+| 9B aranha (curto) | 02/12 19:00 | https://youtube.com/shorts/R8shPoMyzy0 | — | 62,4% (03/12, ~14 h, média 0:21) | 64 (03/12, ~14 h) | — |
 | 10A abelha (curto) | 03/12 12:00 | https://youtube.com/shorts/g9L3QEzOSYY | — | — | — | — |
 | 10B cupim (curto) | 03/12 19:00 | https://youtube.com/shorts/eKzhwDwuFSE | — | — | — | — |
-| 11A jararaca (curto) | 04/12 12:00 | — | — | — | — | — |
-| 11B pardal (curto) | 04/12 19:00 | — | — | — | — | — |
+| 11A jararaca (curto) | 04/12 12:00 | https://youtube.com/shorts/gbrZQjrsUes | — | — | — | — |
+| 11B pardal (curto) | 04/12 19:00 | https://youtube.com/shorts/zGv6G0LTQzw | — | — | — | — |
+| 12A cachalote (curto) | 05/12 12:00 | — | — | — | — | — |
+| 12B gaivota (curto) | 05/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -183,7 +197,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 | Data | Tipo | Título | Duração | Shorts incluídos / tema | Link | CTR | Status |
 |---|---|---|---|---|---|---|---|
 | 29/11 | compilação | — | — | — | — | — | **não feita** (rotina parada de 28 a 30/11; a voz falhava) |
-| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | — | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
+| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | 0,9% (03/12, 330 impressões, 4 views, 17,2% visualizada) | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
 
 ## Decisões e desvios do plano
 - **20/11 — Visão do Bicho da lagartixa:** o roteiro pedia visão térmica, mas lagartixa não enxerga calor (quem enxerga é cobra, Dia 11A). Trocado pelo sentido real: enxergar cores no escuro (Roth & Kelber 2004). A cena de calor continua como raio-X explicativo.
@@ -230,3 +244,6 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 03/12 (rodada das 06:30) — Dia 11 produzido para 04/12 (sexta), os dois no formato CURTO: 11A jararaca (32,6 s, 100 palavras, 2 passos: a fosseta tem uma pele mais fina que papel com ar atrás e o calor do rato a esquenta → um sensor percebe milésimos de grau (~23 s) e o cérebro junta com a imagem dos olhos; virada = cobras de olhos tapados acertam o alvo) e 11B pardal (33,7 s, 91 palavras, 2 passos: o preto engole a luz e o branco devolve → o sensor vira isso em 13 números; 789 = Brasil; virada = o último número é uma conta e, se não fecha, não tem bip). Checagem: "cobra vendo calor" virou a jararaca (víbora brasileira com fosseta; o estudo do TRPA1 é com cascavel, do mesmo grupo); a distância de detecção varia entre fontes (1 m a alguns metros) e ficou de fora; "milésimos de grau" vem de Bakken & Krochmal 2007. Pardal: a Visão do Bicho é o campo de visão quase em volta (não o ultravioleta, para não repetir a abelha de ontem); "789 é Brasil" é simplificação de "código registrado no Brasil" (explicado na descrição, com o 790). O código de barras desenhado é um EAN-13 válido.
 - 03/12 — Métricas: o robô de 02/12 09h não conseguiu ler a tabela do canal "Na Pele De" ("tabela não carregou"); nada novo de 48 h desde 01/12. Os links de 9A, 9B, 10A, 10B e do longo do krill foram anotados (todos publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
 - 03/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para a rodada de sábado 05/12 (que prepara domingo 06/12): criar `pipeline/compilacao.py` e o longo de compilação; e o Short extra do longo do krill (15:00, semana que vem).
+- 04/12 (rodada das 06:30) — Dia 12 produzido para sábado 05/12, os dois no formato CURTO: 12A cachalote (37,3 s, 100 palavras, 2 passos: o oxigênio fica no músculo (10× mais mioglobina, carne quase preta, ~22 s) → o pulmão murcha com a pressão; virada = murchar protege, o gás não entra no sangue) e 12B gaivota no porto (35,6 s, 107 palavras, 2 passos: o casco afasta água e a água empurra de volta com o peso da água afastada → por dentro é quase todo ar, a média fica mais leve que a água; virada = a água do mar é mais pesada, então no rio o mesmo navio afunda mais — as marcas da linha de carga). Checagem: "2 km" confere (máximo ~2.250 m); "quase uma hora" (mergulhos de 45–60 min); "som mais alto do mundo animal" = 230–236 dB conforme a medida (Møhl 2003); "10 vezes" = 5,0 ÷ 0,44 g/100 g de mioglobina. Aço ≈ 7,85 vezes a água ("8 vezes" no roteiro, "quase 8" na descrição). Visão do Bicho do cachalote = eco dos cliques; da gaivota = ultravioleta (gaivotas são as únicas aves desse grupo com visão UV; o uso para achar peixe é hipótese e está dito como "pode ajudar" na descrição).
+- 04/12 — Métricas (robô de 03/12 09h): lula 914 views e 54,3% visualizada em ~21 h (3 inscritos); aranha 64 views e 62,4% em ~14 h; krill segue o melhor Short (2.622 views, 74,1%). Longo do krill: 330 impressões, CTR 0,9%, 4 views, 17,2% visualizada em ~22 h (sem miniatura). Links de 11A e 11B anotados (publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
+- 04/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado. Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para a rodada de amanhã (05/12, que prepara domingo 06/12): criar `pipeline/compilacao.py` e o longo de compilação; e o Short extra do longo do krill (15:00, semana que vem).

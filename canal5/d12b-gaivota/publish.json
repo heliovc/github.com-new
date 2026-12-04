@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-04T06:43:46-03:00",
+ "items": [
+  {
+   "key": "c5-d12b-gaivota",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma gaivota no porto? #shorts",
+   "description": "Uma gaivota pesa cerca de 1 quilo e pousa em navios de aço de 300 metros. O aço é quase 8 vezes mais denso que a água, e mesmo assim o navio boia. O segredo é o formato: o casco afasta muita água, e a água empurra de volta com uma força igual ao peso da água afastada (o princípio de Arquimedes). Por dentro, o navio é quase todo ar, então a média de aço, carga e ar fica mais leve que a mesma quantidade de água. A água do mar é um pouco mais densa que a do rio; por isso o mesmo navio afunda mais no rio, e o casco tem marcas pintadas (a linha de carga) para cada tipo de água. Que outra coisa gigante você quer entender por dentro?\n\nVisão do Bicho: as gaivotas estão entre as poucas aves do mar com visão ajustada ao ultravioleta; os cientistas acham que isso pode ajudar a achar comida perto da superfície.\n\nFontes: Britannica, \"Naval architecture: weight and buoyancy\"; Gard, \"Why do ships float?\"; Håstad, Ernstdotter & Ödeen (2005), Biology Letters 1: 306–309 (visão ultravioleta das gaivotas). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #gaivota #navio #fisica #comofunciona",
+   "tags": [
+    "gaivota",
+    "navio",
+    "por que o navio flutua",
+    "Arquimedes",
+    "empuxo",
+    "como funciona",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-05T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Que outra coisa gigante você quer entender por dentro?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
