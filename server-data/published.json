@@ -3395,8 +3395,8 @@
   "pinned_comment": "Que outro sentido de bicho você queria ter?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261204-015438-erro-thumb-c5-d11a-cobra.png)",
-  "thumb_retry_after": "2026-12-04T01:43:23.466705-03:00"
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00"
  },
  "c5-d11b-pardal": {
   "attempts": 1,
@@ -3415,6 +3415,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11b-pardal.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-04T01:52:04.589192-03:00"
+  "thumb_retry_after": "2026-12-04T08:04:07.446417-03:00"
  }
 }
