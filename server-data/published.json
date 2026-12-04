@@ -3394,8 +3394,8 @@
   "publish_at": "2026-12-04T12:30:00-03:00",
   "pinned_comment": "Que outro sentido de bicho você queria ter?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11a-cobra.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-081706-erro-thumb-c5-d11a-cobra.png)",
+  "thumb_attempts": 3,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261204-082748-erro-thumb-c5-d11a-cobra.png)",
   "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00"
  },
  "c5-d11b-pardal": {
@@ -3413,8 +3413,8 @@
   "publish_at": "2026-12-04T19:30:00-03:00",
   "pinned_comment": "Que objeto do dia a dia você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d11b-pardal.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-082141-erro-thumb-c5-d11b-pardal.png)",
+  "thumb_attempts": 3,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-083109-erro-thumb-c5-d11b-pardal.png)",
   "thumb_retry_after": "2026-12-04T08:04:07.446417-03:00"
  },
  "cosmic-rank28-short": {
