@@ -3067,8 +3067,8 @@
   "publish_at": "2026-11-28T18:30:00-03:00",
   "pinned_comment": "Qual máquina da cidade você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08b-capivara.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-120329-erro-thumb-c5-d08b-capivara.png)",
+  "thumb_attempts": 3,
+  "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-121332-erro-thumb-c5-d08b-capivara.png)",
   "thumb_retry_after": "2026-12-04T11:43:34.534935-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-190138-erro-comment-c5-d08b-capivara.png)"
@@ -3193,8 +3193,8 @@
   "kind": "long",
   "publish_at": "2026-12-02T10:30:00-03:00",
   "pinned_comment": "Qual fato do krill você achou mais absurdo? E qual bicho você quer ser no próximo episódio?",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-120650-erro-comment-c5-longo-20261202.png)",
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=kdUOsN1MdJI\", waiting until \"domcontentloaded\"\n (20261204-121547-erro-comment-c5-longo-20261202.png)",
   "comment_retry_after": "2026-12-04T11:52:35.332802-03:00"
  },
  "c5-d10a-abelha": {
