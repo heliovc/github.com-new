@@ -176,6 +176,21 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   from above on code-drawn Martian ground with 9 Grand Canyons to scale, Mars arc, depth section with Everest, New York -> LA bar).
   Learned: a hook line that reads a big number aloud ("one hundred seventy thousand...") runs 2.6 s -> say a short contrast line and let
   the number sit on screen; rank27 (Earth 107,000 km/h) works as a teaser for EP22 (how fast you move while sitting still).
+2026-12-04 (Friday) EP22 added scenes: speedo (chapter card "ANCHOR n OF 6": log speedometer 1 km/h -> 10 million km/h, 270° sweep,
+  needle swings to the speed RELATIVE TO the chapter's anchor with a small settle wobble; anchor name + note + 7 pips; odometer of km
+  travelled since the video started at 369.8 km/s, read from the global video time GT22 set in frame(); mode hook = centred dial + headline),
+  spinmap (Earth from above the North Pole, azimuthal to 30°S, turning; cities ride their latitude circles with arrows ∝ 1,670 × cos lat +
+  side panel of speeds), cabin (jet window with clouds streaking past + coffee pouring straight into a cup; readouts vs the ground / vs the
+  cup: Galileo's ship updated), dawnside (Earth from above, Sun at left, orbital motion up the screen: the 6 AM side is the windshield;
+  mode meteors = head-on streaks on the dawn side, a few slow ones catching up on the evening side), helix (3-D projected corkscrew of
+  Earth around the moving Sun, orbit tilted 60° to a galactic-plane grid, camera follows the Sun; labelled stretched/not to scale; hook mode
+  shows the odometer), dipole (mode sky = Mollweide all-sky map in galactic coordinates: uniform 2.7255 K, then the dipole toward
+  (l, b) = (264°, 48°) fades in with ±3.36 mK labels, illustrative noise; mode annual = Earth orbiting the Sun + one-year curve of speed vs
+  the background 370 ± 29 km/s). Palette dashboard red / chrome / CMB azure / dawn amber. Structure NEW: "relative to what?" (one
+  speedometer, six anchors; the needle even goes DOWN at anchor 3). Learned: 1,258 words = 7.4 min -> added 3 scenes, 1,402 words + 32
+  scenes = 8.3 min; a say that mentions "this video" can't go into the Short; Andromeda's approach speed is quoted by NASA in mph only.
+  EP22 promised EP23: which planet is really closest to Earth (on average it is Mercury). ranking.py: vis "equator" (rank28, ground speed
+  at each planet's equator). scale_short.py: vis "ownwidth" (scale29, Earth moves its own width every 7 min 8 s).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -6182,6 +6197,396 @@ def sc_nestzoom(img, v, t, dur):
     if v.get("caption"): caption(img, v["caption"], ease((t - 0.8) / 0.5), y=H - 170)
 
 
+# ---------------- scenes (EP22: how fast are you moving) ----------------
+GT22 = [0.0]          # global video time, set by frame(); used by the odometer
+CMB_KMS22 = 369.8
+def _lay22(): l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); return l, ImageDraw.Draw(l)
+
+def _fmtkmh22(x):
+    return f"{int(round(x)):,}"
+
+def _dial22(img, cx, cy, R, val, col, a=1.0):
+    """log speedometer 0 / 1 km/h -> 10 million km/h, 270° sweep (135° -> 405°, clockwise through the top)"""
+    l, d = _lay22()
+    d.ellipse([cx - R - 26, cy - R - 26, cx + R + 26, cy + R + 26], fill=(12, 14, 20, int(235 * a)), outline=(205, 214, 228, int(160 * a)), width=6)
+    d.ellipse([cx - R - 12, cy - R - 12, cx + R + 12, cy + R + 12], outline=(60, 66, 80, int(255 * a)), width=2)
+    p = 0 if val < 1 else min(1.0, math.log10(val) / 7)
+    d.arc([cx - R + 18, cy - R + 18, cx + R - 18, cy + R - 18], 135, 405, fill=(40, 44, 56, int(255 * a)), width=22)
+    if p > 0.002: d.arc([cx - R + 18, cy - R + 18, cx + R - 18, cy + R - 18], 135, 135 + 270 * p, fill=tuple(col) + (int(255 * a),), width=22)
+    labs = ["1", "10", "100", "1k", "10k", "100k", "1M", "10M"]
+    for k in range(8):
+        for m in range(1, 10):
+            if k == 7 and m > 1: break
+            q = (k + math.log10(m)) / 7; ang = math.radians(135 + 270 * q)
+            r0 = R - 50 if m == 1 else R - 38
+            d.line([(cx + r0 * math.cos(ang), cy + r0 * math.sin(ang)), (cx + (R - 4) * math.cos(ang), cy + (R - 4) * math.sin(ang))],
+                   fill=(230, 235, 245, int(255 * a)) if m == 1 else (130, 138, 155, int(220 * a)), width=5 if m == 1 else 2)
+            if m == 1:
+                d.text((cx + (R - 92) * math.cos(ang), cy + (R - 92) * math.sin(ang)), labs[k], font=F(max(20, R // 10), "Bold"),
+                       fill=(230, 235, 245, int(255 * a)), anchor="mm")
+    d.text((cx, cy + R * 0.30), "km/h · log scale", font=F(max(16, R // 16), "SemiBold"), fill=(130, 138, 155, int(255 * a)), anchor="mm")
+    ang = math.radians(135 + 270 * p)
+    tip = (cx + (R - 30) * math.cos(ang), cy + (R - 30) * math.sin(ang))
+    back = (cx - 40 * math.cos(ang), cy - 40 * math.sin(ang))
+    side = (-math.sin(ang) * 9, math.cos(ang) * 9)
+    d.polygon([tip, (back[0] + side[0], back[1] + side[1]), (back[0] - side[0], back[1] - side[1])], fill=(255, 80, 60, int(255 * a)))
+    d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], fill=(205, 214, 228, int(255 * a)))
+    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(30, 32, 40, int(255 * a)))
+    img.alpha_composite(l)
+    rd = _fmtkmh22(val)
+    alpha_text(img, (cx, cy + R * 0.62), rd, F(max(28, R // 6.6), "Black"), WHITE, a, shadow=False)
+
+def _odo22(img, x, y, a, col):
+    km = CMB_KMS22 * GT22[0]
+    s = f"{int(km):>7,}".replace(" ", "0")
+    l, d = _lay22()
+    d.rounded_rectangle([x, y, x + 560, y + 150], 18, fill=(10, 12, 18, int(230 * a)), outline=tuple(col) + (int(140 * a),), width=2)
+    img.alpha_composite(l)
+    alpha_text(img, (x + 28, y + 36), "SINCE YOU PRESSED PLAY", F(24, "Bold"), DIM, a, anchor="lm", shadow=False)
+    xx = x + 28
+    for ch in s:
+        if ch == ",":
+            alpha_text(img, (xx + 8, y + 104), ",", F(40, "Black"), tuple(col), a, shadow=False); xx += 16; continue
+        l, d = _lay22(); d.rounded_rectangle([xx, y + 66, xx + 46, y + 132], 6, fill=(28, 30, 38, int(255 * a))); img.alpha_composite(l)
+        alpha_text(img, (xx + 23, y + 100), ch, F(44, "Black"), WHITE, a, shadow=False); xx += 52
+    alpha_text(img, (xx + 18, y + 100), "km", F(34, "Bold"), tuple(col), a, anchor="lm", shadow=False)
+
+def sc_speedo(img, v, t, dur):
+    """chapter card 'ANCHOR n OF 6': a log speedometer (1 km/h -> 10 million km/h) whose needle swings to the speed RELATIVE TO the
+    chapter's anchor; anchor name + note at right; 7 pips (anchors 0..6); odometer = km travelled since the video started at 369.8 km/s
+    against the cosmic background (uses the global video time). mode hook = centred dial + big headline."""
+    a = ease(t / 0.4); col = tuple(v.get("col", (255, 85, 70))); kmh = float(v.get("kmh", 0))
+    l, d = _lay22(); d.rectangle([0, 0, W, H], fill=(6, 7, 12, int(170 * a))); img.alpha_composite(l)
+    q = easeio((t - 0.25) / 1.7)
+    wob = math.sin((t - 0.25) * 9) * math.exp(-max(0, t - 1.9) * 2.5) * 0.015 if t > 1.9 else 0
+    if kmh >= 1: val = 10 ** (math.log10(kmh) * min(1, q + wob)) if q > 0 else 0
+    if kmh >= 1 and t > 2.8: val = kmh
+    else: val = 0
+    if v.get("mode") == "hook":
+        _dial22(img, W / 2, 640, 330, val, col, a)
+        big = v.get("big", "")
+        alpha_text(img, (W / 2, 175), big, F(118 if len(big) < 16 else 96, "Black"), col, ease((t - 0.1) / 0.4))
+        alpha_text(img, (W / 2, 1010), "relative to " + v.get("anchor", ""), F(34, "SemiBold"), DIM, ease((t - 0.6) / 0.5), shadow=False)
+        return
+    _dial22(img, 560, 560, 380, val, col, a)
+    n = v.get("n", 0); x0 = 1080
+    alpha_text(img, (x0, 170), f"ANCHOR {n} OF 6", F(34, "Bold"), col, a, anchor="lm")
+    alpha_text(img, (x0, 250), "RELATIVE TO", F(30, "SemiBold"), DIM, a, anchor="lm", shadow=False)
+    an = v.get("anchor", ""); fs = 64 if len(an) < 20 else 52
+    alpha_text(img, (x0, 320), an, F(fs, "ExtraBold"), WHITE, ease((t - 0.15) / 0.5), anchor="lm")
+    if v.get("note"): alpha_text(img, (x0, 395), v["note"], F(36, "SemiBold"), col, ease((t - 0.9) / 0.5), anchor="lm", shadow=False)
+    d = ImageDraw.Draw(img)
+    for i in range(7):
+        x = x0 + 20 + i * 92; y = 500; on = i <= n
+        d.ellipse([x - 15, y - 15, x + 15, y + 15], fill=col if on else (24, 26, 34), outline=col, width=3)
+        if i == n: d.ellipse([x - 25, y - 25, x + 25, y + 25], outline=WHITE, width=2)
+        if i < 6: d.line([(x + 18, y), (x + 74, y)], fill=(70, 75, 90), width=2)
+    _odo22(img, x0, 640, ease((t - 0.6) / 0.5), (90, 170, 255))
+    alpha_text(img, (x0 + 280, 830), "at 370 km/s vs the cosmic background", F(24, "Medium"), DIM, ease((t - 0.8) / 0.5), shadow=False)
+
+SPIN_CITIES22 = [("Quito", -0.2, -78.5), ("São Paulo", -23.55, -46.6), ("New York", 40.71, -74.0), ("London", 51.51, -0.13), ("Oslo", 59.91, 10.75), ("North Pole", 90.0, 0.0)]
+def sc_spinmap(img, v, t, dur):
+    """Earth seen from above the North Pole (azimuthal map out to 30°S), turning counter-clockwise; each city rides its latitude circle
+    with a velocity arrow ∝ 1,670 × cos(latitude); a side panel lists the speeds one by one."""
+    col = tuple(v.get("col", (255, 180, 70))); a = ease(t / 0.5)
+    cx, cy, R = 620, 560, 430; rot = t * 0.16
+    l, d = _lay22()
+    for k in range(40, 0, -1):
+        rr = R * k / 40
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(mix((20, 60, 120), (10, 30, 70), k / 40)) + (int(255 * a),))
+    for lat in (60, 30, 0, -20):
+        rr = R * (90 - lat) / 120
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(255, 255, 255, int((150 if lat == 0 else 55) * a)), width=3 if lat == 0 else 1)
+    for k in range(12):
+        th = rot + k * math.pi / 6
+        d.line([(cx, cy), (cx + R * math.cos(th), cy - R * math.sin(th))], fill=(255, 255, 255, int(40 * a)), width=1)
+    img.alpha_composite(l)
+    alpha_text(img, (cx + R * 0.75 * 0.7071 + 40, cy + R * 0.75 * 0.7071 + 10), "equator", F(26, "SemiBold"), (200, 215, 235), a * 0.8, shadow=False)
+    d = ImageDraw.Draw(img)
+    # rotation arrow
+    d.arc([cx - R - 30, cy - R - 30, cx + R + 30, cy + R + 30], 200, 250, fill=col, width=5)
+    ang = math.radians(200); ax, ay = cx + (R + 30) * math.cos(ang), cy + (R + 30) * math.sin(ang)
+    d.polygon([(ax - 14, ay - 18), (ax + 12, ay - 10), (ax - 6, ay + 14)], fill=col)
+    n_show = min(len(SPIN_CITIES22), int(max(0, t - 0.6) / max(0.6, dur * 0.7 / len(SPIN_CITIES22))) + 1)
+    for i, (name, lat, lon) in enumerate(SPIN_CITIES22):
+        rr = R * (90 - lat) / 120; th = math.radians(lon) + rot + 1.2
+        x, y = cx + rr * math.cos(th), cy - rr * math.sin(th)
+        sp = 1670 * math.cos(math.radians(lat)); on = i < n_show
+        cc = col if on else (150, 160, 180)
+        if sp > 5 and on:
+            L = sp / 1670 * 150; tx, ty = -math.sin(th), -math.cos(th)
+            ex, ey = x + tx * L, y + ty * L
+            d.line([(x, y), (ex, ey)], fill=cc, width=6)
+            nx, ny = -ty, tx
+            d.polygon([(ex + tx * 18, ey + ty * 18), (ex + nx * 11, ey + ny * 11), (ex - nx * 11, ey - ny * 11)], fill=cc)
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=WHITE if on else (120, 130, 150), outline=(0, 0, 0), width=2)
+        if on: d.text((x + 16, y - 22), name, font=F(28, "Bold"), fill=WHITE, anchor="lm")
+    # panel
+    x0 = 1200
+    alpha_text(img, (x0, 170), "SPIN SPEED BY CITY", F(36, "Bold"), col, a, anchor="lm")
+    for i, (name, lat, lon) in enumerate(SPIN_CITIES22):
+        q = ease((t - 0.6 - i * max(0.6, dur * 0.7 / len(SPIN_CITIES22))) / 0.4)
+        if q <= 0: continue
+        sp = 1670 * math.cos(math.radians(lat)); y = 260 + i * 120
+        l, dd = _lay22()
+        dd.rounded_rectangle([x0, y + 34, x0 + 560 * (sp / 1670) * q + 4, y + 54], 8, fill=col + (int(255 * q),))
+        img.alpha_composite(l)
+        alpha_text(img, (x0, y), name, F(38, "SemiBold"), WHITE, q, anchor="lm", shadow=False)
+        alpha_text(img, (x0 + 640, y), f"{int(round(sp, -0) if sp > 1 else 0):,} km/h", F(38, "Black"), col if sp > 1 else WHITE, q, anchor="rm", shadow=False)
+    alpha_text(img, (x0 + 320, 1000), "1,670 km/h × cos(latitude)", F(28, "Medium"), DIM, ease((t - 1.5) / 0.6), shadow=False)
+
+def sc_cabin(img, v, t, dur):
+    """inside a jet: oval window with clouds streaking past (900 km/h vs the ground), a coffee pot pouring a perfectly straight stream
+    into a cup on the tray table; two readouts: speed vs the ground / speed vs the cup."""
+    col = tuple(v.get("col", (255, 180, 70))); a = ease(t / 0.4)
+    l, d = _lay22()
+    for y in range(0, H, 6):
+        d.rectangle([0, y, W, y + 6], fill=mix((214, 210, 200), (170, 166, 158), y / H) + (255,))
+    img.alpha_composite(l)
+    # window
+    wx, wy, ww, wh = 430, 420, 250, 330
+    sky = Image.new("RGBA", (ww * 2, wh * 2), (0, 0, 0, 255)); ds = ImageDraw.Draw(sky)
+    for y in range(wh * 2):
+        ds.line([(0, y), (ww * 2, y)], fill=mix((70, 130, 220), (180, 210, 245), y / (wh * 2)) + (255,))
+    rng = random.Random(22)
+    for k in range(26):
+        y0 = rng.uniform(0.35, 1.0) * wh * 2; sz = rng.uniform(40, 140); spd = 900 * (0.4 + y0 / (wh * 2))
+        x = (rng.uniform(0, 3000) - t * spd) % 1600 - 300
+        ds.ellipse([x, y0 - sz * 0.3, x + sz * 2.2, y0 + sz * 0.3], fill=(250, 250, 255, 255))
+    mask = Image.new("L", sky.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, ww * 2, wh * 2], 200, fill=255)
+    img.paste(sky.convert("RGB"), (wx - ww, wy - wh), mask)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([wx - ww - 26, wy - wh - 26, wx + ww + 26, wy + wh + 26], 220, outline=(150, 146, 138), width=26)
+    d.rounded_rectangle([wx - ww, wy - wh, wx + ww, wy + wh], 200, outline=(110, 106, 100), width=4)
+    # tray table
+    d.polygon([(860, 860), (1760, 860), (1880, 990), (760, 990)], fill=(120, 124, 132))
+    d.line([(860, 860), (1760, 860)], fill=(160, 165, 172), width=4)
+    # cup
+    cxp, cyp = 1300, 800
+    d.polygon([(cxp - 80, cyp - 90), (cxp + 80, cyp - 90), (cxp + 62, cyp + 60), (cxp - 62, cyp + 60)], fill=(245, 245, 240))
+    fill = min(1, max(0, (t - 0.8) / max(2.0, dur * 0.7)))
+    d.ellipse([cxp - 80, cyp - 104, cxp + 80, cyp - 76], fill=(245, 245, 240), outline=(200, 200, 195), width=3)
+    d.ellipse([cxp - 70, cyp - 100 + 2, cxp + 70, cyp - 80], fill=mix((60, 35, 20), (90, 55, 30), fill))
+    d.arc([cxp + 50, cyp - 60, cxp + 120, cyp + 10], -90, 90, fill=(245, 245, 240), width=14)
+    # pot
+    px, py = 1340, 380
+    d.polygon([(px, py), (px + 230, py - 40), (px + 260, py + 120), (px + 30, py + 160)], fill=(60, 64, 72))
+    d.polygon([(px, py + 10), (px - 90, py + 60), (px - 80, py + 80), (px + 20, py + 60)], fill=(70, 74, 82))
+    d.rectangle([px + 70, py - 70, px + 180, py - 40], fill=(40, 42, 48))
+    # straight stream
+    sx = px - 70
+    if t > 0.5:
+        for k in range(14):
+            yy0 = py + 80 + k * 22
+            if yy0 > cyp - 90: break
+            wobb = math.sin(t * 20 + k) * 1.5
+            d.line([(sx + wobb, yy0), (sx + wobb, min(cyp - 90, yy0 + 20))], fill=(90, 55, 30), width=12)
+    sx2 = sx  # stream lands at cup centre
+    # readouts
+    for i, (lab, val, c) in enumerate([("vs the ground", f"{v.get('kmh', 900):,} km/h", col), ("vs the cup", "0 km/h", (40, 44, 56))]):
+        q = ease((t - 0.6 - i * 1.0) / 0.5)
+        l, dl = _lay22(); y = 150 + i * 150
+        dl.rounded_rectangle([1000, y, 1840, y + 120], 20, fill=(15, 18, 26, int(225 * q)))
+        img.alpha_composite(l)
+        alpha_text(img, (1040, y + 60), lab.upper(), F(32, "Bold"), (180, 186, 200), q, anchor="lm", shadow=False)
+        alpha_text(img, (1800, y + 60), val, F(56, "Black"), c if i == 0 else WHITE, q, anchor="rm", shadow=False)
+    alpha_text(img, (wx, wy + wh + 90), "clouds: 900 km/h", F(32, "Bold"), (60, 60, 64), a, shadow=False)
+    alpha_text(img, (W / 2, 1040), "Galileo's ship, 1632, updated", F(28, "SemiBold"), (70, 70, 76), ease((t - 1.5) / 0.6), shadow=False)
+
+def sc_dawnside(img, v, t, dur):
+    """Earth from above the North Pole with the Sun off-screen at left; Earth's orbital motion points up the screen. The leading half
+    (local time ~6 AM, the 'windshield') glows; mode meteors = specks pour in head-on on the dawn side, a few slow ones catch up from
+    behind on the evening side."""
+    col = tuple(v.get("col", (255, 180, 70))); a = ease(t / 0.5)
+    cx, cy, R = 820, 600, 250
+    d = ImageDraw.Draw(img)
+    # orbit arc (Sun far to the left)
+    Ro = 2600; sxx = cx - Ro
+    d.arc([sxx - Ro, cy - Ro, sxx + Ro, cy + Ro], -14, 14, fill=(90, 100, 130), width=3)
+    l, dl = _lay22()
+    for k in range(9):
+        dl.polygon([(0, 0), (0, H), (120 + k * 20, H), (120 + k * 20, 0)], fill=(255, 220, 140, 6))
+    img.alpha_composite(l)
+    alpha_text(img, (90, 120), "← to the Sun", F(32, "Bold"), (255, 210, 120), a, anchor="lm", shadow=False)
+    # windshield glow (top half)
+    q = ease((t - 0.8) / 0.7)
+    l, dl = _lay22()
+    dl.pieslice([cx - R - 40, cy - R - 40, cx + R + 40, cy + R + 40], 180, 360, fill=col + (int(70 * q),))
+    img.alpha_composite(l)
+    paste_c(img, earth_sprite(R, light=(-1, 0)), cx, cy)
+    # night shading on the right half
+    l, dl = _lay22(); dl.pieslice([cx - R, cy - R, cx + R, cy + R], -90, 90, fill=(0, 0, 10, 150)); img.alpha_composite(l)
+    d = ImageDraw.Draw(img)
+    for txt, ang in [("NOON", 180), ("MIDNIGHT", 0), ("6 AM", 270), ("6 PM", 90)]:
+        r_ = R + 75; x, y = cx + r_ * math.cos(math.radians(ang)), cy + r_ * math.sin(math.radians(ang))
+        hl = txt == "6 AM"
+        d.text((x, y), txt, font=F(40 if hl else 32, "Black" if hl else "Bold"), fill=col if hl else (200, 210, 225), anchor="mm")
+    # direction-of-travel arrow
+    p = ease((t - 0.3) / 0.6)
+    ay0, ay1 = cy - R - 140, cy - R - 140 - 200 * p
+    d.line([(cx + 380, cy + 100), (cx + 380, cy + 100 - 330 * p)], fill=WHITE, width=8)
+    if p > 0.1: d.polygon([(cx + 380, cy + 100 - 330 * p - 34), (cx + 360, cy + 100 - 330 * p), (cx + 400, cy + 100 - 330 * p)], fill=WHITE)
+    alpha_text(img, (cx + 410, cy + 40), "Earth's motion", F(32, "Bold"), WHITE, p, anchor="lm", shadow=False)
+    alpha_text(img, (cx + 410, cy + 85), "107,000 km/h", F(40, "Black"), col, p, anchor="lm", shadow=False)
+    # spin arrow
+    d.arc([cx - R + 40, cy - R + 40, cx + R - 40, cy + R - 40], 110, 160, fill=(255, 255, 255), width=4)
+    if v.get("mode") == "meteors":
+        rng = random.Random(7)
+        for k in range(70):
+            ph = (t * 0.7 + rng.random()) % 1.0
+            xx = cx + rng.uniform(-R * 0.95, R * 0.95)
+            ytop = cy - math.sqrt(max(0, R * R - (xx - cx) ** 2))
+            y = lerp(cy - R - 520, ytop, ph)
+            if ph > 0.97:
+                d.ellipse([xx - 9, ytop - 9, xx + 9, ytop + 9], fill=(255, 240, 200))
+            else:
+                d.line([(xx, y - 40), (xx, y)], fill=(255, 230, 170), width=3)
+        for k in range(8):
+            ph = (t * 0.25 + rng.random()) % 1.0
+            xx = cx + rng.uniform(-R * 0.8, R * 0.8)
+            ybot = cy + math.sqrt(max(0, R * R - (xx - cx) ** 2))
+            y = lerp(cy + R + 360, ybot, ph)
+            d.line([(xx, y), (xx, y + 26)], fill=(170, 180, 210), width=2)
+        alpha_text(img, (cx - R - 60, cy - R - 40), "more, faster meteors", F(34, "Bold"), col, ease((t - 0.5) / 0.5), anchor="rm")
+        alpha_text(img, (cx - R - 60, cy + R + 40), "fewer, slower", F(34, "Bold"), (170, 180, 210), ease((t - 1.0) / 0.5), anchor="rm")
+    else:
+        alpha_text(img, (cx - R - 70, cy - R + 10), "THE WINDSHIELD", F(44, "Black"), col, q, anchor="rm")
+        alpha_text(img, (cx - R - 70, cy - R + 62), "morning side", F(32, "SemiBold"), WHITE, q, anchor="rm", shadow=False)
+        alpha_text(img, (cx - R - 70, cy + R - 10), "THE REAR WINDOW", F(40, "Black"), (170, 180, 210), ease((t - 1.4) / 0.6), anchor="rm")
+        alpha_text(img, (cx - R - 70, cy + R + 40), "evening side", F(32, "SemiBold"), WHITE, ease((t - 1.4) / 0.6), anchor="rm", shadow=False)
+
+def sc_helix(img, v, t, dur):
+    """Earth's path as a corkscrew: the Sun moves to the right (around the galaxy), Earth loops around it in a plane tilted ~60° to the
+    galactic disc; 3-D projected, the camera follows the Sun. Labelled 'stretched to show the loops' (real pitch is ~100× the loop size).
+    mode hook = odometer + 'YOU ARE HERE' tag."""
+    col = tuple(v.get("col", (255, 85, 70))); a = ease(t / 0.5)
+    yrs = t * 0.55 + 0.2; pitch = 300.0; Rl = 120.0; tilt = math.radians(60)
+    def P(s):
+        X = pitch * s; ph = 2 * math.pi * s
+        x = X + Rl * math.cos(ph); yy = Rl * math.sin(ph) * math.cos(tilt); z = Rl * math.sin(ph) * math.sin(tilt)
+        return x, yy, z
+    camx = pitch * yrs
+    def proj(x, y, z): return (W * 0.62 + (x - camx) + 0.45 * y, 560 - z - 0.28 * y)
+    d = ImageDraw.Draw(img)
+    # galactic plane grid
+    l, dl = _lay22()
+    for gx in range(-12, 14):
+        X = math.floor(camx / 150) * 150 + gx * 150
+        p0 = proj(X, -500, -200); p1 = proj(X, 500, -200); dl.line([p0, p1], fill=(120, 90, 200, int(50 * a)), width=1)
+    for gy in range(-4, 5):
+        p0 = proj(camx - 1700, gy * 120, -200); p1 = proj(camx + 1400, gy * 120, -200); dl.line([p0, p1], fill=(120, 90, 200, int(50 * a)), width=1)
+    img.alpha_composite(l)
+    # Sun path
+    d.line([proj(camx - 1800, 0, 0), proj(camx + 1500, 0, 0)], fill=(255, 200, 90), width=2)
+    pts = [proj(*P(s)) for s in np.linspace(max(-2.0, yrs - 5.5), yrs, 400)]
+    for i in range(1, len(pts)):
+        f = i / len(pts)
+        d.line([pts[i - 1], pts[i]], fill=mix((30, 40, 70), col, f), width=int(2 + 4 * f))
+    sx, sy = proj(camx, 0, 0)
+    paste_c(img, sun_sprite(26), sx, sy)
+    ex, ey = proj(*P(yrs))
+    paste_c(img, earth_sprite(16, light=(-1, 0)), ex, ey)
+    d = ImageDraw.Draw(img)
+    d.line([(sx + 60, sy - 160), (sx + 260, sy - 160)], fill=(255, 210, 120), width=6)
+    d.polygon([(sx + 280, sy - 160), (sx + 252, sy - 174), (sx + 252, sy - 146)], fill=(255, 210, 120))
+    alpha_text(img, (sx + 170, sy - 200), "the Sun: 230 km/s", F(32, "Bold"), (255, 210, 120), a, shadow=False)
+    if v.get("mode") == "hook":
+        alpha_text(img, (ex, ey + 54), "YOU ARE HERE", F(30, "Black"), WHITE, ease((t - 0.4) / 0.5))
+        _odo22(img, 120, 820, ease((t - 0.3) / 0.5), (90, 170, 255))
+    else:
+        alpha_text(img, (160, 170), "Earth's real path: a corkscrew", F(58, "ExtraBold"), WHITE, a, anchor="lm")
+        alpha_text(img, (160, 240), "orbit tilted about 60° to the galaxy's disc", F(34, "SemiBold"), col, ease((t - 0.6) / 0.5), anchor="lm", shadow=False)
+    alpha_text(img, (W - 80, 1010), "stretched to show the loops · not to scale", F(26, "SemiBold"), DIM, a, anchor="rm", shadow=False)
+
+_dip22 = {}
+def _dipmap22(aw, bh):
+    """Mollweide all-sky map (galactic coords, l=0 centre, l grows to the left) of the CMB dipole toward (l, b) = (264°, 48°), plus faint
+    illustrative fluctuations; returns float array in -1..1 (nan outside) and the apex pixel."""
+    key = (aw, bh)
+    if key in _dip22: return _dip22[key]
+    yy, xx = np.mgrid[0:2 * bh, 0:2 * aw].astype(np.float32)
+    X = (xx - aw) / aw * 2 * math.sqrt(2); Y = -(yy - bh) / bh * math.sqrt(2)
+    inside = (X / (2 * math.sqrt(2))) ** 2 + (Y / math.sqrt(2)) ** 2 <= 1
+    th = np.arcsin(np.clip(Y / math.sqrt(2), -1, 1))
+    lat = np.arcsin(np.clip((2 * th + np.sin(2 * th)) / math.pi, -1, 1))
+    lon = -math.pi * X / (2 * math.sqrt(2) * np.maximum(np.cos(th), 1e-6))
+    lp, bp = math.radians(264), math.radians(48)
+    dot = np.cos(lat) * np.cos(bp) * np.cos(lon - lp) + np.sin(lat) * np.sin(bp)
+    rng = np.random.default_rng(22); noise = np.zeros_like(dot)
+    for k in range(4):
+        n = 6 * 2 ** k; lo = Image.fromarray((rng.random((n, 2 * n)) * 255).astype(np.uint8)).resize((2 * aw, 2 * bh), Image.BICUBIC)
+        noise += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.6 ** k)
+    val = np.where(inside, dot + noise * 0.12, np.nan)
+    lo_ = lp if lp <= math.pi else lp - 2 * math.pi
+    ax = aw - lo_ * aw / math.pi * math.cos(0) * 1.0  # approximate apex pixel (Mollweide x at that latitude)
+    thp = bp
+    for _ in range(20): thp = thp - (2 * thp + math.sin(2 * thp) - math.pi * math.sin(bp)) / (2 + 2 * math.cos(2 * thp))
+    ax = aw - (lo_ / math.pi) * aw * math.cos(thp); ay = bh - math.sin(thp) * bh
+    _dip22[key] = (val, (ax, ay)); return _dip22[key]
+
+def sc_dipole(img, v, t, dur):
+    """mode sky: an all-sky (Mollweide) map of the microwave background: first uniform 2.7255 K, then the dipole appears (warmer ahead,
+    cooler behind, ±3.36 mK) with an arrow 'we're heading this way'; illustrative noise, labelled an illustration. mode annual: Earth's
+    orbit around the moving Sun + a one-year curve of speed vs the background (370 ± ~30 km/s, own calculation)."""
+    col = tuple(v.get("col", (90, 170, 255))); a = ease(t / 0.5)
+    if v.get("mode") == "annual":
+        cx, cy, R = 470, 580, 250
+        d = ImageDraw.Draw(img)
+        d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(90, 100, 130), width=3)
+        paste_c(img, sun_sprite(34), cx, cy)
+        ph = t / max(4.0, dur * 0.85) * 2 * math.pi
+        ex, ey = cx + R * math.cos(ph), cy - R * math.sin(ph)
+        paste_c(img, earth_sprite(22, light=(-math.cos(ph), math.sin(ph))), ex, ey)
+        d = ImageDraw.Draw(img)
+        vx, vy = -math.sin(ph), -math.cos(ph)
+        al = 110 * (0.55 + 0.45 * (-vy))
+        d.line([(ex, ey), (ex + vx * al, ey + vy * al)], fill=WHITE, width=6)
+        d.line([(cx - 40, 220), (cx - 40, 130)], fill=col, width=10)
+        d.polygon([(cx - 40, 100), (cx - 64, 140), (cx - 16, 140)], fill=col)
+        alpha_text(img, (cx + 0, 150), "flow of the Sun vs the background", F(28, "Bold"), col, a, anchor="lm", shadow=False)
+        x0, x1, y0, y1 = 900, 1800, 300, 820
+        d.line([(x0, y1), (x1, y1)], fill=(90, 100, 130), width=2); d.line([(x0, y0), (x0, y1)], fill=(90, 100, 130), width=2)
+        def Y(kms): return lerp(y1, y0, (kms - 330) / 80)
+        for k in (340, 370, 400):
+            d.line([(x0, Y(k)), (x1, Y(k))], fill=(50, 56, 72), width=1)
+            d.text((x0 - 16, Y(k)), f"{k}", font=F(26, "SemiBold"), fill=DIM, anchor="rm")
+        alpha_text(img, (x0, y0 - 50), "your speed vs the background (km/s)", F(30, "Bold"), WHITE, a, anchor="lm", shadow=False)
+        alpha_text(img, ((x0 + x1) / 2, y1 + 40), "one orbit = one year", F(28, "SemiBold"), DIM, a, shadow=False)
+        frac = (ph / (2 * math.pi)) % 1.0
+        pts = [(lerp(x0, x1, s), Y(369.8 + 29.3 * math.cos(2 * math.pi * s))) for s in np.linspace(0, frac, 120)]
+        if len(pts) > 1: d.line(pts, fill=col, width=6)
+        kms = 369.8 + 29.3 * math.cos(ph)
+        px, py = pts[-1]; d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=WHITE)
+        alpha_text(img, (1350, 950), f"{kms:.0f} km/s", F(60, "Black"), col, a, shadow=False)
+        return
+    aw, bh = 760, 380; val, (ax, ay) = _dipmap22(aw, bh)
+    cx, cy = W / 2, 520
+    q = ease((t - 1.0) / 1.4)
+    v2 = np.nan_to_num(val * q, nan=-9)
+    rgb = np.zeros(val.shape + (3,), np.float32)
+    cold, mid, hot = np.array([40, 90, 230], np.float32), np.array([235, 225, 210], np.float32), np.array([230, 60, 40], np.float32)
+    s = np.clip(v2, -1, 1)[..., None]
+    rgb = np.where(s >= 0, mid + (hot - mid) * s, mid + (mid - cold) * s)
+    if q < 0.02: rgb[:] = (200, 170, 120)
+    else: rgb = rgb * min(1, q * 1.5) + np.array([200, 170, 120], np.float32) * (1 - min(1, q * 1.5))
+    alpha_ = np.where(np.isnan(val), 0, 255 * a).astype(np.uint8)
+    spr = Image.fromarray(np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), alpha_]), "RGBA")
+    img.alpha_composite(spr, (int(cx - aw), int(cy - bh)))
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - aw, cy - bh, cx + aw, cy + bh], outline=(220, 225, 235), width=3)
+    alpha_text(img, (cx, 85), "THE WHOLE SKY IN MICROWAVES", F(44, "Black"), WHITE, a)
+    if q < 0.3: alpha_text(img, (cx, cy), "2.7255 K everywhere?", F(60, "Black"), (40, 30, 20), a * (1 - q / 0.3), shadow=False)
+    if q > 0.5:
+        hx, hy = cx - aw + ax, cy - bh + ay
+        b_ = ease((t - 2.4) / 0.6)
+        d.ellipse([hx - 30, hy - 30, hx + 30, hy + 30], outline=WHITE, width=4)
+        alpha_text(img, (hx, hy - 62), "AHEAD: +0.00336 K", F(34, "Black"), WHITE, b_)
+        oxp, oyp = 2 * cx - hx, 2 * cy - hy
+        d.ellipse([oxp - 30, oyp - 30, oxp + 30, oyp + 30], outline=WHITE, width=4)
+        alpha_text(img, (oxp, oyp + 62), "BEHIND: −0.00336 K", F(34, "Black"), WHITE, b_)
+        alpha_text(img, (cx, 980), "we move at about 370 km/s toward the warm spot", F(40, "Bold"), col, ease((t - 3.0) / 0.6))
+    alpha_text(img, (W - 70, 1040), "illustration of the measured dipole · galactic coordinates", F(22, "SemiBold"), DIM, a, anchor="rm", shadow=False)
+
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 
 # ---------------- voice ----------------
@@ -6230,6 +6635,7 @@ def frame(scenes, durs, gt):
         if gt < acc + d: break
         acc += d
     t = gt - acc
+    GT22[0] = gt
     img = background(gt)
     SC[s["vis"]["type"]](img, s["vis"], t, d)
     chrome(img, gt / total)

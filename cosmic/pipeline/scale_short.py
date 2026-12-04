@@ -4,6 +4,9 @@ Roteiro: TITLE, THEME {accent, accent2, tint}, BIG {num, top, sub} (número gran
 - O 1º beat é o gancho (≤ 2 s falado); o último termina com uma pergunta e emenda no 1º (loop): o frame final repete a composição do frame 0.
 - Sem fade no início; legenda grande queimada (3 palavras por bloco); narração Kokoro af_heart.
 Visuais (vis.type):
+  "ownwidth": a Terra anda a própria largura a cada 7 min 8 s (29,78 km/s); cronômetro acelerado; vis.mode = hook (Terra + 4 fantasmas
+             a uma largura de distância) | clock (desliza 12.742 km, 0 -> 7:08) | moon (régua de 30 Terras até a Lua, 3 h 35 min) | sun
+             (atravessa o diâmetro do Sol, 109 Terras, ~13 h) | tail (sun, depois o gancho = loop) (scale29).
   "gap"    : Terra no topo e Lua embaixo EM ESCALA; os planetas caem e empilham no vão (vis.add = nomes que entram neste beat,
              vis.moon = "apogee" | "mean"; vis.show_total = mostra a soma) (scale01).
   "inside" : corpo grande Y (vis.big_r_km, vis.big_col) e o pequeno X (vis.small_r_km) com contador de quantos X cabem em Y (vis.count).
@@ -2503,6 +2506,96 @@ def canyon_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1375), "= 9 Grand Canyons", 40, acc, stroke=3)
         return
 
+# ---- scale29: "ownwidth" — Earth moves its own width every 7 min 8 s (12,742 km ÷ 29.78 km/s). A stopwatch HUD (_watch29) runs in
+# "sped-up" time while Earth slides; hook = Earth with 4 ghost copies one diameter apart along a dashed orbit arc + 7:08 watch |
+# clock = Earth slides exactly one diameter while the watch runs 0 -> 7:08, 12,742 km bracket | moon = Earth -> Moon ruler of 30.2 Earth
+# widths filling while the watch runs to 3 h 35 min | sun = Earth dot crossing the Sun's diameter (109 Earths) in ~13 h | tail = sun,
+# then the hook (loop).
+OW_Y29 = 1000
+def _watch29(img, th, secs, x=W / 2, y=560, a=1.0, label="stopwatch (sped up)"):
+    acc = tuple(th["accent"]); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([x - 250, y - 70, x + 250, y + 70], 30, fill=(8, 10, 22, int(225 * a)), outline=acc + (int(200 * a),), width=4)
+    d.rectangle([x - 30, y - 96, x + 30, y - 72], fill=acc + (int(255 * a),))
+    img.alpha_composite(lay)
+    h, m_, s = int(secs // 3600), int(secs % 3600 // 60), int(secs % 60)
+    txt = f"{h} h {m_:02d} min" if h else f"{m_}:{s:02d}"
+    text(img, (x, y + 4), txt, 92 if not h else 70, (255, 255, 255), a=a, stroke=0)
+    text(img, (x, y + 104), label, 28, (200, 205, 225), w="Bold", a=a, stroke=3)
+def _arc29(img, y, a=1.0, col=(150, 160, 200)):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for k in range(0, W, 36):
+        yy0 = y + ((k - W / 2) / 1400) ** 2 * 900; yy1 = y + ((k + 18 - W / 2) / 1400) ** 2 * 900
+        d.line([(k, yy0), (k + 18, yy1)], fill=col + (int(170 * a),), width=4)
+    img.alpha_composite(lay)
+def _ey29(x, y): return y + ((x - W / 2) / 1400) ** 2 * 900
+def _hook29(img, th, t):
+    er = 95; _arc29(img, OW_Y29)
+    x0 = 150 + 10 * math.sin(t * 1.5)
+    for k in range(4):
+        x = x0 + k * 2 * er; a = 0.18 + 0.12 * k
+        R.paste_c(img, R.earth_sprite(er, light=(-1, 0.2)), x, _ey29(x, OW_Y29), a)
+    x = x0 + 4 * 2 * er; R.paste_c(img, R.earth_sprite(er, light=(-1, 0.2)), x, _ey29(x, OW_Y29))
+    d = ImageDraw.Draw(img); acc = tuple(th["accent"])
+    for k in range(4):
+        xa, xb = x0 + k * 2 * er, x0 + (k + 1) * 2 * er; yy = OW_Y29 + er + 60
+        d.line([(xa + 6, yy), (xb - 6, yy)], fill=acc, width=5)
+        text(img, ((xa + xb) / 2, yy + 36), "7 min", 28, acc, w="ExtraBold", stroke=3)
+    _watch29(img, th, 428, label="per Earth width")
+def ownwidth_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.6):
+        _hook29(img, th, t); return
+    if mode == "clock":
+        er = 150; q = min(1.0, bp * 1.08); x0 = 260; x = x0 + 2 * er * q; y = OW_Y29
+        _arc29(img, y - 50)
+        R.paste_c(img, R.earth_sprite(er, light=(-1, 0.2)), x0, _ey29(x0, y - 50), 0.22)
+        R.paste_c(img, R.earth_sprite(er, light=(-1, 0.2)), x, _ey29(x, y - 50))
+        d = ImageDraw.Draw(img); yy = y + er + 40
+        d.line([(x0, yy), (x0 + 2 * er, yy)], fill=acc2, width=5)
+        for xx in (x0, x0 + 2 * er): d.line([(xx, yy - 18), (xx, yy + 18)], fill=acc2, width=5)
+        text(img, (x0 + er, yy + 50), "12,742 km", 44, acc2, stroke=3)
+        text(img, (W / 2, yy + 120), "30 km every second", 40, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.4), stroke=3)
+        _watch29(img, th, 428 * q); return
+    if mode == "moon":
+        ex, mx, y = 110, 980, 1000; er = (mx - ex) / 30.17 / 2
+        q = min(1.0, bp * 1.08)
+        R.paste_c(img, R.earth_sprite(max(6, int(er * 1.6)), light=(-1, 0.2)), ex, y)
+        R.paste_c(img, R.planet_sprite(10, (190, 188, 182), light=(-1, 0.2)), mx, y)
+        d = ImageDraw.Draw(img)
+        n = int(30.17 * q)
+        for k in range(n):
+            xa = ex + k * 2 * er; d.ellipse([xa + 2, y + 60, xa + 2 * er - 2, y + 60 + 2 * er - 4], fill=(70, 130, 230))
+        d.line([(ex, y - 60), (ex + (mx - ex) * q, y - 60)], fill=acc, width=6)
+        text(img, (ex, y + 60 + 2 * er + 40), f"{n} Earth widths", 40, (130, 185, 255), anchor="lm", stroke=3)
+        text(img, (mx, y - 40), "Moon", 36, (220, 220, 225), w="ExtraBold", stroke=3)
+        text(img, (W / 2, y - 120), "384,400 km", 50, acc2, stroke=3)
+        _watch29(img, th, 12908 * q); return
+    if mode == "day":
+        q = min(1.0, bp * 1.08); n = int(202 * q); r = 20; cols = 14
+        d = ImageDraw.Draw(img)
+        for k in range(n):
+            x = 120 + (k % cols) * 64; y = 720 + (k // cols) * 46
+            R.paste_c(img, R.planet_sprite(r, (70, 130, 230), light=(-0.6, -0.5)), x, y)
+        text(img, (W / 2, 1435), f"{n} Earth widths", 50, acc2, stroke=4)
+        _watch29(img, th, 86400 * q); return
+    if mode == "sun" or mode == "tail":
+        q = min(1.0, bp * 1.1) if mode == "sun" else 1.0
+        sr = 470; cx, cy = W / 2, 1060
+        R.paste_c(img, R.sun_sprite(sr // 3) .resize((sr * 2, sr * 2)), cx, cy) if False else None
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(30, 0, -1):
+            rr = sr * k / 30; d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=mix((255, 150, 40), (255, 245, 210), 1 - k / 30) + (255,))
+        img.alpha_composite(lay)
+        er = sr / 109.2; x = cx - sr + 2 * sr * q
+        d = ImageDraw.Draw(img)
+        d.line([(cx - sr, cy), (x, cy)], fill=(30, 40, 90), width=4)
+        d.ellipse([x - er - 2, cy - er - 2, x + er + 2, cy + er + 2], fill=(40, 110, 230), outline=(255, 255, 255), width=1)
+        sg = 1 if x < W - 200 else -1
+        d.line([(x, cy - er - 4), (x + 40 * sg, cy - 90)], fill=(20, 30, 70), width=4)
+        text(img, (x + 70 * sg, cy - 120), "Earth", 36, (20, 30, 70), w="Black", stroke=0)
+        text(img, (W / 2, cy + sr - 120), "109 Earths wide", 44, (120, 50, 10), w="Black", stroke=0)
+        _watch29(img, th, 46767 * q, y=470); return
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -2576,10 +2669,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

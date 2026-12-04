@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "created_at": "2026-12-04T06:27:13-03:00",
+  "items": [
+    {
+      "key": "cosmic-rank28-short",
+      "kind": "short",
+      "video": "ranking.mp4",
+      "title": "Top 5 Fastest-Spinning Planets at the Equator (Earth Is #5 at 1,670 km/h) #shorts",
+      "description": "The ground at Jupiter's equator moves at 45,000 km/h. Yours does 1,670, and you can't feel it. Top 5 planets ranked by how fast their equator spins.\n\nFull video on the channel: \"What If You Fell Into Jupiter? You'd Fall 70,000 km and Never Land\"\n\nSources: NASA Planetary Fact Sheet (NSSDCA): equatorial radius and sidereal rotation period — Jupiter 71,492 km and 9.925 h; Saturn 60,268 km and 10.656 h; Neptune 24,764 km and 16.11 h; Uranus 25,559 km and 17.24 h; Earth 6,378 km and 23.93 h; NASA: Saturn's equatorial diameter is about 10 percent larger than its polar diameter; NASA: the International Space Station orbits at about 27,600 km/h; Own calculations: equator speed = 2π × equatorial radius ÷ sidereal day: Jupiter 45,259 km/h, Saturn 35,536 km/h, Neptune 9,658 km/h, Uranus 9,315 km/h, Earth 1,674 km/h (usually quoted as 1,670).\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+      "tags": [
+        "space",
+        "universe",
+        "science",
+        "astronomy",
+        "cosmic scale",
+        "planets",
+        "jupiter",
+        "saturn",
+        "earth rotation",
+        "top 5",
+        "shorts"
+      ],
+      "publish_at": "2026-12-04T13:00:00-03:00",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true,
+      "related_key": "cosmic-ep18-long",
+      "pinned_comment": "Jupiter's equator does 45,000 km/h. Which planet should we spin next? Full video: What If You Fell Into Jupiter?"
+    },
+    {
+      "key": "cosmic-ep22-long",
+      "kind": "long",
+      "video": "video.mp4",
+      "title": "You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It",
+      "description": "Sit perfectly still, and you are still moving at about 1.3 million km/h. But a speed only means something if you say what it is measured against. So we build one speedometer and keep changing its anchor: the floor, Earth's axis, the Sun, the nearby stars, the centre of the Milky Way, Andromeda, and the oldest light in the universe. Six anchors, six speeds, and a final number that isn't their sum.\n\nChapters\n0:00 Sitting still at 1.3 million km/h\n0:32 Anchor 0: the floor (and Galileo's ship)\n1:19 Anchor 1: Earth's spin\n2:20 Anchor 2: the Sun (and the morning windshield)\n3:17 Anchor 3: the nearby stars\n3:44 Anchor 4: around the Milky Way\n4:55 Anchor 5: Andromeda\n5:50 Anchor 6: the cosmic microwave background\n6:55 Why the speeds don't add up\n7:36 Recap\n8:01 Next episode\n\nSources and calculations\n• Galileo Galilei (1632), Dialogue Concerning the Two Chief World Systems: the ship's cabin thought experiment\n• NASA Earth Fact Sheet: sidereal rotation period 23.9345 hours, equatorial radius 6,378 km, mean orbital velocity 29.78 km/s\n• Earth's rotation speed: about 1,670 km/h at the equator, multiplied by the cosine of the latitude elsewhere\n• NRAO / OpenStax Astronomy: more meteors are seen after midnight because the observer is then on the leading side of Earth's orbital motion\n• Schönrich, Binney and Dehnen (2010) and standard solar-apex values: the Sun moves about 20 km/s relative to nearby stars, toward Hercules near Vega\n• NASA StarChild: the solar system moves around the Milky Way at about 828,000 km/h and one orbit takes about 230 million years\n• NASA: the International Space Station orbits at about 7.66 km/s (about 27,600 km/h)\n• NASA / ESA Planck: the cosmic microwave background was released about 380,000 years after the Big Bang at about 3,000 K and is now 2.7255 K\n• NASA / Hubble (2012): Andromeda approaches the Milky Way at about 250,000 mph (about 110 km/s); distance about 2.5 million light-years\n• Sawala et al. (2025), Nature Astronomy: about a 50 percent chance of a Milky Way-Andromeda merger in the next 10 billion years\n• Planck Collaboration (2014, 2020): the Sun moves about 369.8 km/s relative to the cosmic microwave background; dipole about 3.36 mK on 2.7255 K\n• Kogut et al. (1993) and later reviews: the Local Group moves about 620 km/s relative to the cosmic microwave background\n• Own calculations (Python): São Paulo 1,531 km/h, New York 1,266, London 1,039, Oslo 837; spin tug at the equator 0.034 m/s² = 0.35 percent of g; orbit 107,208 km/h, 2.57 million km per day, tug 0.06 percent of g; galaxy 230 km/s at 8.2 kiloparsecs = about 2.1 × 10^-10 m/s², 47 billion times weaker than g; Earth's 4.54 billion years = about 20 galactic laps, 66 million years = 0.29 lap; 369.8 km/s = 1,331,280 km/h; 8.3 minutes (498 s) = 184,000 km = 48 percent of the Earth-Moon distance; Andromeda 110 km/s = 396,000 km/h; Local Group 620 km/s = 2.2 million km/h; Earth's speed against the background swings by up to about 30 km/s over a year\n\n—\nCosmic Scale: the universe, measured in a way you can feel.\nSubscribe for a new space video every week.\nVisuals and animations are original. Narration uses a synthetic voice.\n#space #universe #science",
+      "tags": [
+        "space",
+        "universe",
+        "science",
+        "astronomy",
+        "cosmic scale",
+        "how fast is earth moving",
+        "earth speed",
+        "speed of the sun",
+        "milky way",
+        "cosmic microwave background",
+        "andromeda",
+        "galileo",
+        "what if"
+      ],
+      "thumbnail": "thumbnail.jpg",
+      "captions": "legendas.srt",
+      "publish_at": "2026-12-04T17:00:00-03:00",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true,
+      "pinned_comment": "Which of the six speeds surprised you the most: the spin, the orbit, the galaxy, or the 1.3 million km/h?"
+    },
+    {
+      "key": "cosmic-scale29-short",
+      "kind": "short",
+      "video": "scale.mp4",
+      "title": "Earth Moves Its Own Width Every 7 Minutes #shorts",
+      "description": "12,742 km of planet, gone from its own spot in 7 minutes and 8 seconds. The Moon's distance in 3.5 hours. The Sun's width in 13.\n\nFull video on the channel: \"You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It\"\n\nSources: NASA Earth Fact Sheet: mean orbital velocity 29.78 km/s, mean diameter 12,742 km; NASA: mean Earth-Moon distance 384,400 km; NASA Sun Fact Sheet: Sun diameter about 1,392,700 km, about 109 times Earth's; Own calculations: 12,742 ÷ 29.78 = 428 seconds = 7 min 8 s; 384,400 ÷ 29.78 = 3 h 35 min (30 Earth widths); 1,392,700 ÷ 29.78 = about 13 hours; 29.78 km/s × 86,400 s = 2.57 million km per day = 202 Earth widths.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+      "tags": [
+        "space",
+        "universe",
+        "science",
+        "astronomy",
+        "cosmic scale",
+        "earth orbit",
+        "how fast is earth moving",
+        "scale",
+        "shorts"
+      ],
+      "publish_at": "2026-12-04T19:00:00-03:00",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true,
+      "related_key": "cosmic-ep22-long",
+      "pinned_comment": "Where will you be in 7 minutes? One Earth away. Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It"
+    },
+    {
+      "key": "cosmic-ep22-short",
+      "kind": "short",
+      "video": "vertical.mp4",
+      "title": "You're Moving 1.3 Million km/h Right Now. Here's How We Know #shorts",
+      "description": "You can't feel speed, only changes in speed. But the oldest light in the universe can: the sky ahead of us is 0.003 degrees warmer.\n\nFull video on the channel: \"You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It\"\n\nSources: Planck Collaboration: the Sun moves about 369.8 km/s relative to the cosmic microwave background, dipole about 3.36 mK; Galileo (1632), Dialogue Concerning the Two Chief World Systems; own calculation: 369.8 km/s = 1.33 million km/h.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+      "tags": [
+        "space",
+        "universe",
+        "science",
+        "astronomy",
+        "cosmic scale",
+        "how fast is earth moving",
+        "cosmic microwave background",
+        "shorts"
+      ],
+      "publish_at": "2026-12-04T21:00:00-03:00",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true,
+      "related_key": "cosmic-ep22-long",
+      "pinned_comment": "What speed did you think we were moving at? Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It"
+    }
+  ]
+}

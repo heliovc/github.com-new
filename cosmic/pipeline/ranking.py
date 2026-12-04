@@ -54,6 +54,8 @@ vis.type == "tilt" / THEME.hook/outro == "tilt": inclinação do eixo. Planeta c
   plano da órbita, linha tracejada "reto para cima" + arco transferidor que varre até o eixo com contador de graus + eixo fantasma da
   Terra (23,4°); marcador na superfície mostra o sentido da rotação (vis.retro = gira ao contrário); vis.kind = gas | ice | rock | ringed;
   gancho = planeta "?" com o eixo virando até ficar de cabeça para baixo; outro = os 5 em fila, cada um na sua inclinação (rank21).
+vis.type == "equator" / THEME.hook/outro == "equator": velocidade do chão no equador (2π R / dia sideral); planeta em escala de raiz
+  quadrada, ponto correndo no equador com velocidade na tela ∝ km/h + barra 0–50.000 km/h com avião e estação espacial (rank28).
 vis.type == "storm" / THEME.hook/outro == "storm": tempestade vista de cima EM ESCALA com a Terra (vis.km, vis.kind = spiral | oval | hex | band,
   vis.on_earth = desenhada sobre a Terra, vis.planet_km para band) + régua log 1.000 -> 1.000.000 km; gancho = espiral "?"; outro = as 5 (rank26).
 vis.type == "pair" / THEME.hook/outro == "pair": a lua do lado do SEU planeta, com o planeta sempre do mesmo tamanho (raio 300 px) e a lua
@@ -1679,6 +1681,69 @@ def lap_vis(img, it, th, t, dur):
     lp_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
     if v.get("note"): text(img, (W / 2, 450), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.6) / 0.4), stroke=3)
 
+# ---- rank28: "equator" — how fast the ground at each planet's equator moves as it spins (2π × equatorial radius / sidereal day).
+# Planets drawn on one square-root size scale (Jupiter r = 330 px); an equator line wraps the front of the disc and a glowing "runner"
+# rides it at an on-screen speed proportional to the real km/h (EQ_PX px/s at 45,000 km/h); revealed planets leave a dot on a speed bar
+# 0–50,000 km/h with an airliner (900) and the space station (27,600) as references. Hook = dark "?" planet with a runner racing;
+# outro = the five spinning side by side with their speeds.
+EQ_C = (W / 2, 790); EQ_MAX = 50000.0; EQ_X0, EQ_X1 = 110, 970
+def eq_r(km_r): return 260 * math.sqrt(km_r / 71492)
+def eq_runner(img, cx, cy, r, kmh, t, col, a=1.0, trail=True):
+    """runner on the front half of the equator (an ellipse squashed to 0.16 r); speed on screen ∝ kmh"""
+    pxs = 60 + 900 * kmh / 45300; half = math.pi * r
+    s = (pxs * t) % (2 * half)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.arc([cx - r, cy - r * 0.16, cx + r, cy + r * 0.16], 0, 180, fill=(255, 255, 255, int(120 * a)), width=3)
+    n = 22 if trail else 1
+    for k in range(n):
+        ss = s - k * pxs * 0.012
+        if ss < 0 or ss > half: continue
+        th_ = math.pi - ss / r  # left -> right across the front
+        x, y = cx + r * math.cos(th_), cy + r * 0.16 * math.sin(th_)
+        rr = 13 * (1 - k / n) + 3
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(col) + (int(255 * (1 - k / n) * a),))
+    img.alpha_composite(lay)
+def eq_x(kmh): return lerp(EQ_X0, EQ_X1, min(kmh, EQ_MAX) / EQ_MAX)
+def eq_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([EQ_X0 - 10, y - 16, EQ_X1 + 10, y + 16], 16, fill=(20, 24, 40, int(220 * a)), outline=(120, 130, 170, int(200 * a)), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for kv in range(0, 50001, 10000):
+        x = eq_x(kv); d.line([(x, y + 18), (x, y + 30)], fill=(150, 160, 190), width=2)
+        d.text((x, y + 48), f"{kv // 1000}k", font=F(24, "Bold"), fill=(150, 160, 190), anchor="mm")
+    d.text((EQ_X1 + 4, y + 80), "km/h at the equator", font=F(24, "Bold"), fill=(150, 160, 190), anchor="rm")
+    for ref, lab in ((900, "airliner"), (27600, "space station")):
+        x = eq_x(ref); d.line([(x, y - 34), (x, y - 16)], fill=(200, 200, 210), width=3)
+        d.text((x + (14 if ref < 5000 else 0), y - 50), lab, font=F(22, "Bold"), fill=(200, 200, 210), anchor="lm" if ref < 5000 else "mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; k = v["kmh"] * (prog if o["rank"] == cur else 1.0); x = eq_x(k); c = tuple(v["col"])
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=c, outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=3)
+        if o["rank"] != cur and cur is not None:
+            d.text((x, y - 84 - (30 if o["rank"] in (2, 4) else 0)), o.get("short", o["name"]), font=F(22, "ExtraBold"), fill=c, anchor="mm")
+def eq_planet(img, kind, col, cx, cy, r, a=1.0):
+    if kind == "earth": R.paste_c(img, R.earth_sprite(max(4, int(r))), cx, cy, a); return
+    if kind == "ringed":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(4):
+            rr = r * (1.35 + k * 0.12); d.arc([cx - rr, cy - rr * 0.2, cx + rr, cy + rr * 0.2], 180, 360, fill=(225, 205, 160, int(190 * a)), width=max(2, int(r * 0.05)))
+        img.alpha_composite(lay)
+    R.paste_c(img, tl_body("gas" if kind == "ringed" else kind, r, col), cx, cy, a)
+    if kind == "ringed":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(4):
+            rr = r * (1.35 + k * 0.12); d.arc([cx - rr, cy - rr * 0.2, cx + rr, cy + rr * 0.2], 0, 180, fill=(240, 220, 175, int(220 * a)), width=max(2, int(r * 0.05)))
+        img.alpha_composite(lay)
+def equator_vis(img, it, th, t, dur):
+    v = it["vis"]; acc = tuple(th["accent"]); q = easeio((t - 0.3) / max(1.0, dur * 0.4)); a = ease(t / 0.35)
+    r = eq_r(v["km_r"]); cx, cy = EQ_C
+    eq_planet(img, v["kind"], tuple(v["col"]), cx, cy, r, a)
+    eq_runner(img, cx, cy, r, v["kmh"], t, acc, a)
+    if v.get("you"): text(img, (cx, cy + r + 50), "YOU ARE ON THIS LINE", 34, acc, a=ease((t - 1.0) / 0.4), stroke=3)
+    text(img, (W / 2, 505), f"one spin: {v['day']}", 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.1) / 0.4), stroke=4)
+    eq_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+    if v.get("note"): text(img, (W / 2, 440), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.6) / 0.4), stroke=3)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1730,6 +1795,16 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
         text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
         text(img, (W / 2, 1290), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
+    if th.get("hook") == "equator":
+        # frame 0: big number + a dark "?" giant with a runner racing along its equator
+        cx, cy = EQ_C; r = 260
+        R.paste_c(img, R.planet_sprite(r, (60, 55, 85), light=(-0.7, -0.5)), cx, cy)
+        eq_runner(img, cx, cy, r, 45300, t + 0.4, tuple(th["accent"]))
+        text(img, (cx, cy - 60), "?", 220, tuple(th["accent"]), stroke=4)
+        text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
+        text(img, (W / 2, 1240), sc["sub"], 46, tuple(th["accent2"]), w="ExtraBold", stroke=3)
         return
     if th.get("hook") == "lap":
         # frame 0: big number + five "?" runners racing around a tiny Sun (inner ones visibly faster)
@@ -2072,6 +2147,8 @@ def seg_item(img, it, th, t, dur):
         lap_vis(img, it, th, t, dur)
     if v["type"] == "storm":
         storm_vis(img, it, th, t, dur)
+    if v["type"] == "equator":
+        equator_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2084,6 +2161,20 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "equator":
+        # all five spinning side by side, same square-root scale, each with its km/h
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
+            vv = o["vis"]; x = 130 + i * 205; r = eq_r(vv["km_r"]) * 0.36
+            eq_planet(img, vv["kind"], tuple(vv["col"]), x, 760, r, a)
+            eq_runner(img, x, 760, r, vv["kmh"], t + i, tuple(th["accent"]), a, trail=False)
+            text(img, (x, 900), o["short"], 32, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 945), f"{vv['kmh']:,}", 34, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        text(img, (W / 2, 1000), "km/h at the equator", 32, (200, 205, 225), w="Bold", a=a, stroke=3)
+        if th.get("outro_note"): text(img, (W / 2, 450), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1230), "WHICH PLANET", 92, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1320), "SHOULD WE SPIN NEXT?", 60, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1450), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "lap":
         # all five lapping at once, each labelled with its speed in km/h
         lp_sun(img, a)
