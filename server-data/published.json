@@ -3554,8 +3554,8 @@
   "publish_at": "2026-12-06T11:45:00-03:00",
   "pinned_comment": "Qual bicho você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261205-130203-erro-thumb-c5-d13a-mosca.png)",
   "thumb_retry_after": "2026-12-05T12:56:33.948477-03:00"
  },
  "c5-d13b-minhoca": {
