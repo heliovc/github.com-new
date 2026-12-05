@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-05T03:33:56.653787-03:00",
+  "thumb_retry_after": "2026-12-05T09:41:53.556924-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -3112,7 +3112,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-05T03:35:17.740868-03:00",
+  "thumb_retry_after": "2026-12-05T09:43:11.108148-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-081053-erro-comment-c5-d09b-aranha.png)",
   "comment_retry_after": "2026-12-04T07:52:33.320577-03:00"
@@ -3214,7 +3214,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10a-abelha.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-05T03:36:51.671705-03:00",
+  "thumb_retry_after": "2026-12-05T09:44:37.732515-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-05T07:41:44.907699-03:00"
@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-05T03:38:14.922274-03:00",
+  "thumb_retry_after": "2026-12-05T09:46:13.455494-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
