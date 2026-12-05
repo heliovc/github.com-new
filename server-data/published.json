@@ -3217,7 +3217,7 @@
   "thumb_retry_after": "2026-12-05T09:44:37.732515-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-05T07:41:44.907699-03:00"
+  "comment_retry_after": "2026-12-05T13:47:25.195467-03:00"
  },
  "cosmic-rank26-short": {
   "attempts": 1,
@@ -3627,5 +3627,20 @@
   "pinned_comment": "How small would Earth look from the nearest star? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
   "related_attempts": 1,
   "related_done": "2026-12-05T07:38:25.445594-03:00"
+ },
+ "c5-longo-20261206": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/EIufD43nGxM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-06T10:45:00-03:00",
+  "at": "2026-12-05T07:45:36.430702-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro",
+  "kind": "long",
+  "publish_at": "2026-12-06T10:45:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?"
  }
 }
