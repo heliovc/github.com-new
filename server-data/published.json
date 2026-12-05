@@ -3590,7 +3590,9 @@
   "related_key": "cosmic-ep17-long",
   "pinned_comment": "The Sun's air is 360x hotter than its surface. Where should we take the temperature next? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
-  "related_done": "2026-12-05T07:32:52.941701-03:00"
+  "related_done": "2026-12-05T07:32:52.941701-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261205-122340-erro-comment-cosmic-rank29-short.png)"
  },
  "cosmic-scale30-short": {
   "attempts": 1,
