@@ -1,0 +1,65 @@
+{
+ "key": "c5-longo-20261206",
+ "format": "compilation",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "music": {"bpm": 100, "root": 55, "prog": [0, 4, 5, 3], "seed": 161, "inst": "marimba", "density": 0.55},
+ "intro": {
+  "headline": "12 BICHOS",
+  "text": [
+   "Uma lula com o olho *maior* que uma bola de futebol.",
+   "Um coração que bate *1.200* vezes por minuto.",
+   "Uma cobra que enxerga o *calor* no escuro.",
+   "Hoje você vai ser *12* bichos diferentes.",
+   "E cada um mostra como uma coisa funciona *por dentro*."
+  ]
+ },
+ "items": [
+  {"dir": "d07b-mariposa", "name": "MARIPOSA", "chapter": "Mariposa na lâmpada",
+   "bridge": ["Começando pela varanda, à noite.", "Você é uma *mariposa* girando em volta da lâmpada."]},
+  {"dir": "d08b-capivara", "name": "CAPIVARA", "chapter": "Capivara na represa",
+   "bridge": ["Da lâmpada da varanda para a usina que acende ela.", "Agora você é uma *capivara* na represa."]},
+  {"dir": "d08a-beijaflor", "name": "BEIJA-FLOR", "chapter": "Beija-flor parado no ar",
+   "bridge": ["Da calma da capivara para um coração que não para.", "Você é um *beija-flor*."]},
+  {"dir": "d10a-abelha", "name": "ABELHA", "chapter": "Abelha vendo ultravioleta",
+   "bridge": ["O beija-flor acha o néctar pelo olho.", "A *abelha* também, mas vê cores que você nunca viu."]},
+  {"dir": "d10b-cupim", "name": "CUPIM", "chapter": "Cupim na torre que respira",
+   "bridge": ["Da colmeia para outro prédio de inseto:", "a torre do *cupim*, que respira sozinha."]},
+  {"dir": "d07a-elefante", "name": "ELEFANTE", "chapter": "Elefante ouvindo pelos pés",
+   "bridge": ["Ainda na savana, o maior bicho da terra escuta pelos pés.", "Você é um *elefante*."]},
+  {"dir": "d11a-cobra", "name": "JARARACA", "chapter": "Jararaca vendo calor",
+   "bridge": ["Do tremor no chão para o calor no escuro.", "Agora você é uma *jararaca* caçando de noite."]},
+  {"dir": "d09b-aranha", "name": "ARANHA", "chapter": "Aranha no controle remoto",
+   "bridge": ["A cobra sente o infravermelho do calor.", "O seu controle remoto também usa essa luz.", "Você é uma *aranha* em cima dele."]},
+  {"dir": "d11b-pardal", "name": "PARDAL", "chapter": "Pardal no supermercado",
+   "bridge": ["Mais uma luz escondida: o leitor do caixa.", "Você é um *pardal* dentro do supermercado."]},
+  {"dir": "d12b-gaivota", "name": "GAIVOTA", "chapter": "Gaivota no porto",
+   "bridge": ["Do pardal da cidade para a ave do porto.", "Você é uma *gaivota* na frente de um navio de 300 metros."]},
+  {"dir": "d12a-cachalote", "name": "CACHALOTE", "chapter": "Cachalote a 2 km de fundo",
+   "bridge": ["A gaivota fica na superfície.", "Agora você desce 2 quilômetros: você é um *cachalote*."]},
+  {"dir": "d09a-lula", "name": "LULA-GIGANTE", "chapter": "Lula-gigante de olhão",
+   "bridge": ["Lá embaixo, o cachalote caça.", "E a presa dele tem um olho maior que uma bola.", "Você é uma *lula-gigante*."]}
+ ],
+ "outro": {
+  "ranking": [
+   {"dir": "d12a-cachalote", "at": "terceiro"},
+   {"dir": "d08a-beijaflor", "at": "segundo"},
+   {"dir": "d09a-lula", "at": "primeiro"}
+  ],
+  "text": [
+   "E o bicho mais extremo da semana?",
+   "Em terceiro, o cachalote, que mergulha *2 quilômetros* sem respirar.",
+   "Em segundo, o beija-flor, com o coração a *1.200* batidas por minuto.",
+   "E em primeiro, a lula-gigante, com o olho do tamanho de uma *bola*.",
+   "Qual desses você queria ser?",
+   "Escreve aqui embaixo qual bicho vem na *próxima* semana."
+  ]
+ },
+ "publish": {
+  "title": "E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro",
+  "description": "Doze bichos, doze máquinas por dentro: a mariposa e a lâmpada, a capivara e a hidrelétrica, o coração do beija-flor, a abelha que vê ultravioleta, a torre do cupim que respira, o elefante que ouve pelos pés, a jararaca que vê calor, a aranha no controle remoto, o pardal e o código de barras, a gaivota e o navio de aço, o cachalote a 2 km de fundo e a lula-gigante de olho maior que uma bola.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n{CAPITULOS}\n\nFontes (de cada episódio):\n- Mariposa: Fabian et al. (2024), Nature Communications (voam de costas para a luz); U.S. Department of Energy (LED usa ~75% menos energia).\n- Capivara: Itaipu Binacional (barragem de 196 m, queda ~118 m, vazão por turbina); EPE, Balanço Energético Nacional (hidrelétricas = mais da metade da eletricidade do Brasil).\n- Beija-flor: Lasiewski et al. (1967) (até ~1.200 bpm); Bech, Abe, Steffensen et al. (torpor noturno).\n- Abelha: Chittka & Raine (2006); Peitsch et al. (1992) (visão de cor das abelhas, UV); padrões de néctar em ultravioleta.\n- Cupim: King, Ocko & Mahadevan (2015), PNAS (a torre respira com a variação de temperatura do dia).\n- Elefante: O'Connell-Rodwell (2007), Physiology (ouvir pelos pés; corpúsculos de Pacini).\n- Jararaca: Gracheva et al. (2010), Nature (TRPA1 na fosseta); Bakken & Krochmal (2007), J. Exp. Biol.\n- Aranha: Land (1969); Harland & Jackson (olhos das saltadoras); controle remoto infravermelho a 38 kHz.\n- Pardal: GS1 (código EAN-13, dígito verificador, prefixo 789 do Brasil).\n- Gaivota: princípio de Arquimedes; marcas de linha de carga (Plimsoll); Håstad et al. (2005) (visão UV das gaivotas).\n- Cachalote: Ponganis (2011), Comprehensive Physiology; Møhl et al. (2003), J. Acoust. Soc. Am.\n- Lula-gigante: Nilsson et al. (2012), Current Biology (olho de ~27 cm e pupila de ~9 cm).\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+  "tags": ["e se você fosse", "animais", "como funciona", "curiosidades", "ciência", "bichos", "compilação"],
+  "publish_at": "2026-12-06T11:00:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ }
+}

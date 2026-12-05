@@ -1,0 +1,177 @@
+{
+ "total": 543.02125,
+ "segments": [
+  {
+   "kind": "intro",
+   "t0": 0.0,
+   "dur": 15.9095,
+   "dir": null
+  },
+  {
+   "kind": "bridge",
+   "t0": 15.9095,
+   "dur": 6.4116875,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 22.3211875,
+   "dur": 35.88,
+   "dir": "d07b-mariposa"
+  },
+  {
+   "kind": "bridge",
+   "t0": 58.2011875,
+   "dur": 6.6609791666666665,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 64.86216666666667,
+   "dur": 38.25,
+   "dir": "d08b-capivara"
+  },
+  {
+   "kind": "bridge",
+   "t0": 103.11216666666667,
+   "dur": 5.634229166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 108.74639583333334,
+   "dur": 36.53,
+   "dir": "d08a-beijaflor"
+  },
+  {
+   "kind": "bridge",
+   "t0": 145.27639583333334,
+   "dur": 7.025333333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 152.30172916666666,
+   "dur": 33.91,
+   "dir": "d10a-abelha"
+  },
+  {
+   "kind": "bridge",
+   "t0": 186.21172916666666,
+   "dur": 6.265458333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 192.47718749999999,
+   "dur": 36.54,
+   "dir": "d10b-cupim"
+  },
+  {
+   "kind": "bridge",
+   "t0": 229.01718749999998,
+   "dur": 6.468833333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 235.4860208333333,
+   "dur": 32.47,
+   "dir": "d07a-elefante"
+  },
+  {
+   "kind": "bridge",
+   "t0": 267.9560208333333,
+   "dur": 6.4898541666666665,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 274.44587499999994,
+   "dur": 32.64,
+   "dir": "d11a-cobra"
+  },
+  {
+   "kind": "bridge",
+   "t0": 307.08587499999993,
+   "dur": 8.5315625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 315.61743749999994,
+   "dur": 33.6,
+   "dir": "d09b-aranha"
+  },
+  {
+   "kind": "bridge",
+   "t0": 349.21743749999996,
+   "dur": 6.761104166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 355.9785416666666,
+   "dur": 33.72,
+   "dir": "d11b-pardal"
+  },
+  {
+   "kind": "bridge",
+   "t0": 389.69854166666664,
+   "dur": 7.1979375,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 396.89647916666667,
+   "dur": 35.64,
+   "dir": "d12b-gaivota"
+  },
+  {
+   "kind": "bridge",
+   "t0": 432.53647916666665,
+   "dur": 7.066791666666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 439.60327083333334,
+   "dur": 37.35,
+   "dir": "d12a-cachalote"
+  },
+  {
+   "kind": "bridge",
+   "t0": 476.95327083333336,
+   "dur": 8.194791666666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 485.14806250000004,
+   "dur": 35.22,
+   "dir": "d09a-lula"
+  },
+  {
+   "kind": "outro",
+   "t0": 520.3680625000001,
+   "dur": 22.6531875,
+   "dir": null
+  }
+ ],
+ "chapters": [
+  "00:00 Abertura",
+  "00:15 1. Mariposa na lâmpada",
+  "00:58 2. Capivara na represa",
+  "01:43 3. Beija-flor parado no ar",
+  "02:25 4. Abelha vendo ultravioleta",
+  "03:06 5. Cupim na torre que respira",
+  "03:49 6. Elefante ouvindo pelos pés",
+  "04:27 7. Jararaca vendo calor",
+  "05:07 8. Aranha no controle remoto",
+  "05:49 9. Pardal no supermercado",
+  "06:29 10. Gaivota no porto",
+  "07:12 11. Cachalote a 2 km de fundo",
+  "07:56 12. Lula-gigante de olhão",
+  "08:40 Ranking da semana"
+ ]
+}
