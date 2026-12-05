@@ -10,7 +10,7 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - **Semana-tipo v2 (21/11, pedido do Hélio):** Shorts todo dia · longo ORIGINAL quarta 11:00 (1º 02/12) · longo COMPILAÇÃO domingo 11:00 (1º 29/11). Teste de duração A curto × B atual nos Dias 2–5 (plano.md seção 3).
 - **Telefone do canal:** NÃO verificado (21/11). Bloqueia miniatura personalizada (Shorts e longos) e comentário fixado; o robô tenta de novo a cada 6 h e resolve sozinho quando o Hélio verificar.
 - Replicação: Facebook (Página "Napeledebicho") via Buffer — aguardando o Hélio conectar a Página. TikTok @napeledebicho bloqueado (recurso em análise desde 20/11). Instagram: não existe.
-- Modo horizontal do motor (longo original 16:9): PRONTO em 01/12 (README). Pendente: ferramenta da compilação (`pipeline/compilacao.py`) para domingo 06/12.
+- Modo horizontal do motor (longo original 16:9): PRONTO em 01/12 (README). Ferramenta da compilação (`pipeline/compilacao.py`): PRONTA em 05/12 (README); 1ª compilação em 06/12.
 
 ## Animais e temas usados
 | Dia | Vídeo | Animal | Grupo | Tipo | Gancho | Tema | Paleta | Abertura | Visão do Bicho | Duração | Palavras | Status |
@@ -39,6 +39,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 11 | B | pardal | ave | mecânica do dia a dia · **curto** | lugar proibido | cidade | supermercado de luz fria, branco-gelo e verde-menta, piso de granilite, gôndolas coloridas, laser vermelho; pardal castanho com boné cinza e babador preto | do alto: o pardal em cima da placa "CAIXA" pendurada, os caixas lá embaixo e um BIP piscando | campo de visão quase em volta (olhos dos lados: caixa e porta ao mesmo tempo, pedacinho cego atrás) | 33,7 s | 91 | agendado 04/12 19:00 |
 | 12 | A | cachalote | marinho | escala extrema · **curto** | número | corpo | pôr do sol magenta e dourado sobre o mar, água verde-petróleo até o breu, cachalote cinza-chumbo com rugas, cliques rosa-choque; raio-X azul-noite com oxigênio verde, sangue vermelho, pressão em setas brancas | a cauda gigante saindo da água contra o pôr do sol, pingando, e o corpo afundando de cabeça | eco (no breu, os cliques saem da cabeça em arcos e acendem a lula e os peixes) | 37,3 s | 100 | agendado 05/12 12:00 |
 | 12 | B | gaivota | ave | mecânica do dia a dia · **curto** | número | cidade | manhã de porto, céu azul-claro, mar azul-marinho, casco vermelho-ferrugem, contêineres coloridos, gaivotão branco e preto com bico amarelo; raio-X azul-noite com água verde e ar verde-menta; ultravioleta violeta | a gaivota batendo as asas, de pata aberta, na frente do navio de 300 m | ultravioleta (o mar em violeta e o cardume brilhando perto da superfície) | 35,6 s | 107 | agendado 05/12 19:00 |
+| 13 | A | mosca-doméstica | inseto | escala extrema · **curto** | visão do bicho | casa | cozinha de manhã, parede amarelo-manteiga, toalha xadrez vermelho-tomate e creme, mosca cinza-chumbo de olhos vermelho-tijolo; raio-X azul-noite com o sinal do nervo em amarelo | POV rente à toalha: a mão gigante descendo devagar sobre a mosca | câmera lenta (olho composto; a lâmpada que pisca 120 vezes/s e a mão quase parada) | 33,9 s | 102 | agendado 06/12 12:00 |
+| 13 | B | minhoca | anelídeo | mecânica do dia a dia · **curto** | lugar proibido | cidade | tarde de chuva, céu chumbo-lilás, asfalto azul-ardósia, terra chocolate em corte, minhoca rosa-salmão, concreto bege, água verde-água | corte da rua: chuva em cima, a minhoca na terra e a galeria com um rio correndo embaixo | pele que sente (sem olhos: luz na ponta da frente e tremor do carro passando) | 34,8 s | 104 | agendado 06/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -161,6 +163,16 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - Gard, "Why do ships float?" — densidade média (peso ÷ volume externo do casco) menor que a da água porque o interior é quase todo ar; água salgada mais densa (linha de carga). https://gard.no/en/insights/why-do-ships-float · Aço ≈ 7,85 g/cm³ (≈ 8×); mar ~1,025.
 - Håstad, Ernstdotter & Ödeen (2005), Biology Letters 1: 306–309 — entre aves que mergulham/catam na superfície, só as gaivotas têm visão ultravioleta (UVS). https://doi.org/10.1098/rsbl.2005.0320 · Gaivotão (Larus dominicanus): ~55–65 cm, ~0,9–1,3 kg.
 
+**13A — mosca (curto)**
+- Card & Dickinson (2008), "Visually mediated motor planning in the escape response of Drosophila", Current Biology 18: 1300–1307 — a mosca ajusta a postura ~200 ms antes de decolar e pula para longe da ameaça. https://resolver.caltech.edu/CaltechAUTHORS:CARcb08
+- Healy, McNally, Ruxton, Cooper & Jackson (2013), Animal Behaviour 86: 685–696 — animais menores e mais acelerados percebem mais informação por segundo. https://pmc.ncbi.nlm.nih.gov/articles/PMC3791410
+- Autrum (1950); Smallegange (2003, tese, Wageningen) — insetos diurnos rápidos (abelha, libélula, mosca-doméstica) só fundem a luz acima de 200–300 piscadas/s; pessoas ~50–60. Lâmpada na rede de 60 Hz pisca 120 vezes/s. Mosca-doméstica ~6–7 mm, ~3–4 mil omatídios por olho.
+
+**13B — minhoca (curto)**
+- Ministério das Cidades, SNIS Águas Pluviais, Glossário Técnico (2022) — sarjeta, boca de lobo, galeria; rede separada do esgoto. https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis/area-do-prestador-e-municipios/coleta-de-dados-do-snis-aguas-pluviais-1/Glossario_Tecnico_AP2022.pdf
+- Poli-USP, drenagem urbana (e-Disciplinas) — sistema separador absoluto; água da chuva vai por gravidade aos córregos, sem tratamento. https://edisciplinas.usp.br/mod/resource/view.php?id=3953528
+- Hess (1924–1925), Lumbricus terrestris — pele toda sensível à luz, mais na ponta da frente; a minhoca foge da luz. 1 mm de chuva = 1 L/m² (100 m × 10 m × 50 mm = 50.000 L).
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
@@ -188,8 +200,10 @@ Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 | 10B cupim (curto) | 03/12 19:00 | https://youtube.com/shorts/eKzhwDwuFSE | — | — | — | — |
 | 11A jararaca (curto) | 04/12 12:00 | https://youtube.com/shorts/gbrZQjrsUes | — | — | — | — |
 | 11B pardal (curto) | 04/12 19:00 | https://youtube.com/shorts/zGv6G0LTQzw | — | — | — | — |
-| 12A cachalote (curto) | 05/12 12:00 | — | — | — | — | — |
-| 12B gaivota (curto) | 05/12 19:00 | — | — | — | — | — |
+| 12A cachalote (curto) | 05/12 12:00 | https://youtube.com/shorts/VvzPN4FaxyY | — | — | — | — |
+| 12B gaivota (curto) | 05/12 19:00 | https://youtube.com/shorts/Lz0MwOLvFaA | — | — | — | — |
+| 13A mosca (curto) | 06/12 12:00 | — | — | — | — | — |
+| 13B minhoca (curto) | 06/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -198,6 +212,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 |---|---|---|---|---|---|---|---|
 | 29/11 | compilação | — | — | — | — | — | **não feita** (rotina parada de 28 a 30/11; a voz falhava) |
 | 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | 0,9% (03/12, 330 impressões, 4 views, 17,2% visualizada) | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
+| 06/12 | compilação | E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro | 9:03 | 12 Shorts dos Dias 7–12 (mariposa, capivara, beija-flor, abelha, cupim, elefante, jararaca, aranha, pardal, gaivota, cachalote, lula-gigante); abertura 15 s, 12 pontes, ranking (1º lula, 2º beija-flor, 3º cachalote) | — | — | agendado 06/12 11:00 (sem miniatura: canal não verificado) |
 
 ## Decisões e desvios do plano
 - **20/11 — Visão do Bicho da lagartixa:** o roteiro pedia visão térmica, mas lagartixa não enxerga calor (quem enxerga é cobra, Dia 11A). Trocado pelo sentido real: enxergar cores no escuro (Roth & Kelber 2004). A cena de calor continua como raio-X explicativo.
@@ -247,3 +262,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 04/12 (rodada das 06:30) — Dia 12 produzido para sábado 05/12, os dois no formato CURTO: 12A cachalote (37,3 s, 100 palavras, 2 passos: o oxigênio fica no músculo (10× mais mioglobina, carne quase preta, ~22 s) → o pulmão murcha com a pressão; virada = murchar protege, o gás não entra no sangue) e 12B gaivota no porto (35,6 s, 107 palavras, 2 passos: o casco afasta água e a água empurra de volta com o peso da água afastada → por dentro é quase todo ar, a média fica mais leve que a água; virada = a água do mar é mais pesada, então no rio o mesmo navio afunda mais — as marcas da linha de carga). Checagem: "2 km" confere (máximo ~2.250 m); "quase uma hora" (mergulhos de 45–60 min); "som mais alto do mundo animal" = 230–236 dB conforme a medida (Møhl 2003); "10 vezes" = 5,0 ÷ 0,44 g/100 g de mioglobina. Aço ≈ 7,85 vezes a água ("8 vezes" no roteiro, "quase 8" na descrição). Visão do Bicho do cachalote = eco dos cliques; da gaivota = ultravioleta (gaivotas são as únicas aves desse grupo com visão UV; o uso para achar peixe é hipótese e está dito como "pode ajudar" na descrição).
 - 04/12 — Métricas (robô de 03/12 09h): lula 914 views e 54,3% visualizada em ~21 h (3 inscritos); aranha 64 views e 62,4% em ~14 h; krill segue o melhor Short (2.622 views, 74,1%). Longo do krill: 330 impressões, CTR 0,9%, 4 views, 17,2% visualizada em ~22 h (sem miniatura). Links de 11A e 11B anotados (publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
 - 04/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado. Limpeza: nada a apagar (nenhum Short entrou ainda numa compilação publicada). Pendente para a rodada de amanhã (05/12, que prepara domingo 06/12): criar `pipeline/compilacao.py` e o longo de compilação; e o Short extra do longo do krill (15:00, semana que vem).
+- 05/12 (rodada das 06:30) — Dia 13 produzido para domingo 06/12, os dois no formato CURTO: 13A mosca (33,9 s, 102 palavras, 2 passos: milhares de olhinhos com células de luz mais rápidas → quando a sombra cresce, pula para o lado contrário em ~0,2 s; fato mais forte "60 × mais de 200 por segundo" aos ~4 s; virada = bicho pequeno e acelerado vê o mundo mais devagar, "a sua mão nunca chega") e 13B minhoca (34,8 s, 104 palavras, 2 passos: o asfalto não deixa a água entrar e a sarjeta inclinada leva até o bueiro → a galeria de concreto leva tudo só pela descida até o rio; 50 mil litros aos ~20 s; virada = sem tratamento, o lixo da calçada vai parar no rio). Checagem: "câmera lenta" = fusão de luz acima de 200–300 piscadas/s (fonte antiga, Autrum, e revisões; o número de 250 Hz que circula não foi confirmado, por isso "mais de 200"); o tempo de 0,2 s é da mosca-das-frutas (Card & Dickinson 2008); "60" para o olho humano é a faixa típica (50–60). Minhoca: Visão do Bicho = pele sensível à luz e ao tremor (ela não tem olhos); fica sempre na terra, fora do tubo; "sem tratamento" vale para a rede de chuva do sistema separador (na prática há esgoto clandestino na rede — fora do roteiro).
+- 05/12 — **1ª compilação de domingo** (06/12 11:00): `pipeline/compilacao.py` criado e documentado no README. 12 Shorts dos Dias 7–12 (nenhum tinha entrado numa compilação; a de 29/11 não foi feita), 9:03, abertura de 15 s, ponte narrada antes de cada Short, ranking no final + pergunta. Ordem: mariposa primeiro (maior % visualizada do grupo com dados, 66,3%; "continuaram assistindo" não vem na tabela do robô), depois uma corrente de ligações (lâmpada → usina → coração → néctar → prédio de inseto → savana → calor → infravermelho → leitor do caixa → aves → mar → presa do cachalote). Dias 1–6 ficaram de fora (já têm mais de 10 dias; podem virar uma compilação "melhores do mês"). Sem miniatura (canal não verificado).
+- 05/12 — Métricas: o robô de 04/12 09h não conseguiu ler a tabela do canal ("tabela não carregou"); nada novo de 48 h desde 03/12. Links de 12A e 12B anotados (publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
+- 05/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (a 1ª compilação só sai amanhã; os mp4 dos Dias 7–12 ficam até ela estar publicada). Pendente: o Short extra cortado do longo do krill (15:00, semana que vem).

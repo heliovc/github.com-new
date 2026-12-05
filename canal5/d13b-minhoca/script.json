@@ -1,0 +1,301 @@
+{
+ "key": "c5-d13b-minhoca",
+ "title": "E se você fosse uma minhoca embaixo da rua?",
+ "animal": "minhoca",
+ "grupo": "anelídeo",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "cidade",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "minhoca",
+ "accent": [
+  60,
+  190,
+  130
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 10 cm · GALERIA: 1 m",
+ "music": {
+  "bpm": 84,
+  "root": 52,
+  "prog": [
+   0,
+   5,
+   2,
+   4
+  ],
+  "seed": 157,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 10 centímetros, e embaixo da sua rua passa um *rio*."
+  },
+  {
+   "scene": "asphalt",
+   "text": "Quando chove, o asfalto não deixa a água *entrar* no chão."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu não tenho olhos. Minha pele sente a *luz* e o tremor."
+  },
+  {
+   "scene": "gutter",
+   "text": "Então a água corre pela beira inclinada da rua até o *bueiro*."
+  },
+  {
+   "scene": "liter",
+   "text": "Cada milímetro de chuva é 1 litro em cada metro *quadrado*."
+  },
+  {
+   "scene": "street",
+   "text": "Rua de 100 metros, chuva de 50 milímetros: 50 mil *litros*."
+  },
+  {
+   "scene": "pipe",
+   "text": "O bueiro joga tudo num tubo de concreto: a galeria de *chuva*."
+  },
+  {
+   "scene": "slope",
+   "text": "Sem bomba nenhuma: só a descida leva a água até o *rio*."
+  },
+  {
+   "scene": "loop",
+   "text": "E sem tratamento: o lixo da calçada vai parar no *rio*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "um *RIO* embaixo da rua",
+     "at": "rio"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": 0,
+     "d": 3.0,
+     "gain": -22
+    },
+    {
+     "type": "whoosh_lo",
+     "at": "rio",
+     "gain": -14
+    }
+   ]
+  },
+  "asphalt": {
+   "labels": [
+    {
+     "text": "asfalto *não absorve*",
+     "at": "entrar"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 3.0,
+     "rate": 18,
+     "seed": 11,
+     "gain": -20
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *pele que sente*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "tremor",
+     "d": 1.5,
+     "f0": 45,
+     "gain": -16
+    }
+   ]
+  },
+  "gutter": {
+   "labels": [
+    {
+     "text": "*sarjeta* → bueiro",
+     "at": "bueiro"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "corre",
+     "d": 2.0,
+     "gain": -18
+    },
+    {
+     "type": "drip",
+     "at": "bueiro",
+     "gain": -12
+    }
+   ]
+  },
+  "liter": {
+   "labels": [
+    {
+     "text": "1 mm = *1 litro* por m²",
+     "at": "litro"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "milímetro",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "litro",
+     "gain": -12
+    }
+   ]
+  },
+  "street": {
+   "labels": [
+    {
+     "text": "*50 MIL* litros",
+     "at": "mil"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "50",
+     "d": 1.6,
+     "f0": 200,
+     "f1": 900,
+     "gain": -18
+    },
+    {
+     "type": "thud",
+     "at": "litros",
+     "gain": -14
+    }
+   ]
+  },
+  "pipe": {
+   "labels": [
+    {
+     "text": "galeria de *CHUVA*",
+     "at": "galeria"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": 0,
+     "d": 3.0,
+     "gain": -18
+    }
+   ]
+  },
+  "slope": {
+   "labels": [
+    {
+     "text": "só a *DESCIDA*",
+     "at": "descida"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "descida",
+     "gain": -14
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "direto pro *RIO*",
+     "at": "tratamento"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "lixo",
+     "d": 1.5,
+     "gain": -18
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UMA MINHOCA*",
+   "EMBAIXO DA RUA?"
+  ],
+  "hook": "50 MIL LITROS DE CHUVA",
+  "sprite_s": 900,
+  "sprite_rot": -10,
+  "you": [
+   950,
+   1170
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma minhoca embaixo da rua? #shorts",
+  "description": "Para onde vai a água da chuva? O asfalto não deixa a água entrar no chão, então ela escorre pela sarjeta, que é inclinada, até o bueiro (a boca de lobo). Cada milímetro de chuva é 1 litro em cada metro quadrado: numa rua de 100 metros por 10 de largura, uma chuva de 50 mm vira 50 mil litros. O bueiro joga tudo na galeria de águas pluviais, tubos de concreto que levam a água só pela descida até o córrego ou o rio. No sistema brasileiro, essa rede é separada do esgoto e a água da chuva não passa por tratamento: o lixo jogado na rua vai junto para o rio. Você já viu bueiro entupido na sua rua?\n\nVisão do Bicho: a minhoca não tem olhos. Células da pele, principalmente na ponta da frente, percebem a luz, e o corpo sente o tremor do chão.\n\nFontes: Glossário técnico do SNIS – Águas Pluviais (Ministério das Cidades); Poli-USP, disciplinas de drenagem urbana (sarjeta, boca de lobo, galeria, sistema separador absoluto); Hess (1924–1925), J. Comp. Neurology, células sensíveis à luz na pele da minhoca. 1 mm de chuva = 1 L/m² (definição da medida de chuva). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #minhoca #chuva #comofunciona #cidade",
+  "tags": [
+   "minhoca",
+   "bueiro",
+   "boca de lobo",
+   "água da chuva",
+   "drenagem",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-06T19:00:00-03:00",
+  "pinned_comment": "Você já viu bueiro entupido na sua rua?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Ministério das Cidades, SNIS – Águas Pluviais, Glossário Técnico (2022) — sarjeta, boca de lobo, galeria e sistema de drenagem separado do esgoto: https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis/area-do-prestador-e-municipios/coleta-de-dados-do-snis-aguas-pluviais-1/Glossario_Tecnico_AP2022.pdf",
+  "Poli-USP, material de drenagem urbana (e-Disciplinas) — no sistema separador absoluto as águas pluviais não se misturam com o esgoto e são lançadas nos córregos sem tratamento; escoamento por gravidade: https://edisciplinas.usp.br/mod/resource/view.php?id=3953528",
+  "Hess (1924–1925), estudos com Lumbricus terrestris — toda a pele é sensível à luz, mais na ponta da frente; células fotorreceptoras na epiderme; a minhoca foge da luz. Univ. of Illinois Extension, \"The Adventures of Herman: anatomy\": https://web.extension.illinois.edu/worms/anatomy/anatomy12.html",
+  "1 mm de chuva = 1 litro por m² (definição do pluviômetro). Conta: 100 m × 10 m = 1.000 m² × 50 L = 50.000 L."
+ ]
+}

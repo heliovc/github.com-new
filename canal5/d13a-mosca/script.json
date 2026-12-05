@@ -1,0 +1,306 @@
+{
+ "key": "c5-d13a-mosca",
+ "title": "E se você fosse uma mosca vendo em câmera lenta?",
+ "animal": "mosca",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "visão do bicho",
+ "tema": "casa",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "mosca",
+ "accent": [
+  225,
+  50,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 7 mm · MÃO: 18 cm",
+ "music": {
+  "bpm": 128,
+  "root": 60,
+  "prog": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "seed": 151,
+  "inst": "marimba",
+  "density": 0.7
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 7 milímetros e vejo a sua *mão* em câmera lenta."
+  },
+  {
+   "scene": "count",
+   "text": "Seu olho junta umas 60 imagens por segundo. O meu, mais de *200*."
+  },
+  {
+   "scene": "vision",
+   "text": "A lâmpada que pra você é lisa, pra mim *pisca* sem parar."
+  },
+  {
+   "scene": "eyes",
+   "text": "Cada olho meu tem milhares de *olhinhos*, um do lado do outro."
+  },
+  {
+   "scene": "nerve",
+   "text": "E cada um avisa o cérebro bem mais *rápido* que o seu."
+  },
+  {
+   "scene": "shadow",
+   "text": "Quando uma sombra cresce, eu nem preciso *pensar*."
+  },
+  {
+   "scene": "legs",
+   "text": "Em 2 décimos de segundo, já pulei pro lado *contrário*."
+  },
+  {
+   "scene": "clocks",
+   "text": "Bicho pequeno e acelerado vê o mundo mais *devagar*."
+  },
+  {
+   "scene": "loop",
+   "text": "Por isso, pra mim, cada segundo dura mais. E a sua mão nunca *chega*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "sua mão em *CÂMERA LENTA*",
+     "at": "câmera"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.5,
+     "f0": 70,
+     "gain": -24
+    },
+    {
+     "type": "whoosh_lo",
+     "at": "mão",
+     "gain": -14
+    }
+   ]
+  },
+  "count": {
+   "labels": [
+    {
+     "text": "60 × *200* por segundo",
+     "at": "200"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "60",
+     "d": 1.2,
+     "rate": 6,
+     "gain": -18
+    },
+    {
+     "type": "steps",
+     "at": "200",
+     "d": 1.4,
+     "rate": 24,
+     "seed": 7,
+     "gain": -16
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *câmera lenta*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "vision": {
+    "type": "compound",
+    "from": 0.25,
+    "cell": 30
+   },
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "pisca",
+     "d": 2.0,
+     "rate": 12,
+     "seed": 4,
+     "gain": -18
+    }
+   ]
+  },
+  "eyes": {
+   "labels": [
+    {
+     "text": "*milhares* de olhinhos",
+     "at": "milhares"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "olhinhos",
+     "d": 0.9,
+     "f0": 400,
+     "f1": 1200,
+     "gain": -20
+    }
+   ]
+  },
+  "nerve": {
+   "labels": [
+    {
+     "text": "sinal *MAIS RÁPIDO*",
+     "at": "rápido"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "rápido",
+     "gain": -12
+    }
+   ]
+  },
+  "shadow": {
+   "labels": [
+    {
+     "text": "a sombra *CRESCE*",
+     "at": "cresce"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.5,
+     "f0": 55,
+     "gain": -18
+    }
+   ]
+  },
+  "legs": {
+   "labels": [
+    {
+     "text": "*0,2 s* e já pulei",
+     "at": "décimos"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "pulei",
+     "gain": -12
+    },
+    {
+     "type": "whoosh",
+     "at": "contrário",
+     "gain": -14
+    }
+   ]
+  },
+  "clocks": {
+   "labels": [
+    {
+     "text": "o mundo mais *DEVAGAR*",
+     "at": "devagar"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.5,
+     "rate": 3,
+     "seed": 9,
+     "gain": -18
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "a mão nunca *CHEGA*",
+     "at": "chega"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "chega",
+     "gain": -16
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1200
+  ],
+  "title": [
+   "*UMA MOSCA*",
+   "VÊ TUDO LENTO?"
+  ],
+  "hook": "200 IMAGENS POR SEGUNDO",
+  "sprite_s": 820,
+  "sprite_rot": -8,
+  "you": [
+   330,
+   1050
+  ],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse uma mosca vendo em câmera lenta? #shorts",
+  "description": "Por que é tão difícil pegar uma mosca? Porque, para ela, a sua mão vem em câmera lenta. O olho humano junta umas 60 imagens por segundo; o da mosca-doméstica separa mais de 200 piscadas por segundo. Cada olho dela tem milhares de olhinhos, e as células de luz respondem muito mais rápido que as nossas. Quando uma sombra cresce, ela ajusta as pernas e pula para o lado contrário em cerca de 2 décimos de segundo, sem precisar \"pensar\". Bichos pequenos e acelerados percebem mais detalhes por segundo, então o mundo parece passar mais devagar. Qual bicho você quer ser no próximo?\n\nVisão do Bicho: em câmera lenta. Uma lâmpada fluorescente ou um LED barato que pisca 120 vezes por segundo parece luz contínua para você, mas para a mosca pisca.\n\nFontes: Card & Dickinson (2008), Current Biology 18: 1300–1307 (a mosca planeja o pulo para longe da ameaça ~200 ms antes de decolar); Healy et al. (2013), Animal Behaviour 86: 685–696 (animais menores e de metabolismo mais rápido percebem mais informação por segundo); Autrum (1950) e revisões: olhos de insetos diurnos rápidos, como a mosca-doméstica, só fundem a luz acima de 200–300 piscadas por segundo. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #mosca #insetos #curiosidades #ciencia",
+  "tags": [
+   "mosca",
+   "câmera lenta",
+   "visão dos insetos",
+   "olho composto",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-06T12:00:00-03:00",
+  "pinned_comment": "Qual bicho você quer ser no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Card & Dickinson (2008), \"Visually mediated motor planning in the escape response of Drosophila\", Current Biology 18: 1300–1307 — a mosca ajusta a postura ~200 ms antes de decolar e pula para longe da ameaça que cresce: https://resolver.caltech.edu/CaltechAUTHORS:CARcb08",
+  "Healy, McNally, Ruxton, Cooper & Jackson (2013), \"Metabolic rate and body size are linked with perception of temporal information\", Animal Behaviour 86: 685–696 — animais menores e mais acelerados percebem mais informação por segundo: https://pmc.ncbi.nlm.nih.gov/articles/PMC3791410",
+  "Autrum (1950); Smallegange (2003, tese, Wageningen) — insetos diurnos rápidos (abelha, libélula, mosca-doméstica): os fotorreceptores só fundem acima de 200–300 piscadas/s; pessoas ~50–60 Hz. Lâmpada na rede de 60 Hz pisca 120 vezes/s.",
+  "Mosca-doméstica (Musca domestica): ~6–7 mm; olho composto com milhares de omatídios (~3–4 mil por olho)."
+ ]
+}

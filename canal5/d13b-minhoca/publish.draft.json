@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-05T06:43:25-03:00",
+ "items": [
+  {
+   "key": "c5-d13b-minhoca",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma minhoca embaixo da rua? #shorts",
+   "description": "Para onde vai a água da chuva? O asfalto não deixa a água entrar no chão, então ela escorre pela sarjeta, que é inclinada, até o bueiro (a boca de lobo). Cada milímetro de chuva é 1 litro em cada metro quadrado: numa rua de 100 metros por 10 de largura, uma chuva de 50 mm vira 50 mil litros. O bueiro joga tudo na galeria de águas pluviais, tubos de concreto que levam a água só pela descida até o córrego ou o rio. No sistema brasileiro, essa rede é separada do esgoto e a água da chuva não passa por tratamento: o lixo jogado na rua vai junto para o rio. Você já viu bueiro entupido na sua rua?\n\nVisão do Bicho: a minhoca não tem olhos. Células da pele, principalmente na ponta da frente, percebem a luz, e o corpo sente o tremor do chão.\n\nFontes: Glossário técnico do SNIS – Águas Pluviais (Ministério das Cidades); Poli-USP, disciplinas de drenagem urbana (sarjeta, boca de lobo, galeria, sistema separador absoluto); Hess (1924–1925), J. Comp. Neurology, células sensíveis à luz na pele da minhoca. 1 mm de chuva = 1 L/m² (definição da medida de chuva). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #minhoca #chuva #comofunciona #cidade",
+   "tags": [
+    "minhoca",
+    "bueiro",
+    "boca de lobo",
+    "água da chuva",
+    "drenagem",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-06T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Você já viu bueiro entupido na sua rua?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

@@ -11,6 +11,7 @@ canal5/
   pipeline/art.py         kit de desenho (superamostragem, setas, etiquetas, gradientes, olho composto, visão noturna)
   pipeline/audio.py       trilha (marimba/pluck), efeitos (whoosh, vento, tic, baque, zumbido…) e mixagem
   pipeline/scenes/*.py    cenas de cada episódio (uma função por cena: fn(ctx, lt) -> imagem 1080x1920)
+  pipeline/compilacao.py  longo COMPILAÇÃO de domingo (16:9): abertura, pontes e ranking narrados + Shorts com painéis da marca
   pipeline/scenes/common.py  peças reaproveitáveis (calçada portuguesa, nuvens, borrão de movimento)
   fonts/                  Anton + Montserrat (licença OFL junto)
   assets/emoji/           emojis Noto (Apache 2.0) usados nas etiquetas
@@ -33,6 +34,12 @@ canal5/
 - Miniatura: `thumbnail.jpg` 1280×720 (bicho grande recortado + objeto gigante no `cover_bg` + 2–4 palavras de `"thumb": {"words", "at", "sprite_s", "sprite_rot", "text_side", "size"}`). Só vai para o publish com `"publish": {"thumbnail": true}` (canal verificado).
 - `publish.draft.json` sai com `"kind": "long"`. Se o vídeo passar de ~95 MB, o motor corta em `video.part00`, `video.part01`… (90 MiB cada, o robô junta) e apaga o `video.mp4`.
 - Revisão: `--sheet` (folha de contato 16:9, pode ficar alta: corte em partes para olhar) e `--stills`. Render de ~8 min leva ~30–40 min com 4 núcleos.
+
+### Longo COMPILAÇÃO (domingo, 16:9) — `pipeline/compilacao.py`
+- Pasta `longo-AAAAMMDD/` com `comp.json` (modelo: `longo-20261206/comp.json`): `key`, `tts` (mesma voz), `music`, `intro.text` (frases da abertura de 15–20 s; `*palavra*` = amarelo na legenda), `items` na ordem do vídeo (o 1º = Short com maior "continuaram assistindo"; cada um com `dir`, `name`, `chapter` e `bridge` = 1–3 frases da ponte de 5–10 s ligando um bicho ao próximo), `outro.ranking` (3º, 2º, 1º com `dir` e `at` = palavra da narração que faz a capa aparecer) + `outro.text` (ranking + pergunta, sem despedida) e `publish` (descrição com `{CAPITULOS}`; `"thumbnail": true` só com o canal verificado).
+- O que faz: narra abertura, pontes e final com a voz dos Shorts (edge-tts, legenda palavra a palavra embaixo), desenha essas telas na marca (fundo teal/azul, capas dos Shorts) e põe cada Short inteiro no centro (608×1080) com painéis laterais: "NA PELE DE", capítulo N/total, nome do animal, bolinhas de progresso; do outro lado "E SE VOCÊ FOSSE…" e o HUD de escala do `script.json` do Short. Capítulos mm:ss automáticos (Abertura, 1 por Short, Ranking). Saída: `video.mp4` (ou `video.partNN` acima de ~95 MB), `publish.draft.json` com `"kind": "long"`, `legendas.srt` (só a narração nova) e `timeline.json`.
+- Revisão sem render: `python3 -I canal5/pipeline/compilacao.py canal5/longo-AAAAMMDD --sheet` (gera a voz, imprime os capítulos e salva telas e painéis em `.cache/`). Render: sem `--sheet` (~10–15 min para 9 min de vídeo).
+- Precisa do `video.mp4` de cada Short: por isso a limpeza só apaga os mp4 depois que a compilação foi publicada.
 
 ### Regras que o motor já cumpre
 - 1080×1920, 30 fps, H.264 + AAC; volume final ≈ −16 dB médio.
