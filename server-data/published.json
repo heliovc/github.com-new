@@ -3633,7 +3633,9 @@
   "related_key": "cosmic-ep15-long",
   "pinned_comment": "How small would Earth look from the nearest star? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
   "related_attempts": 1,
-  "related_done": "2026-12-05T07:38:25.445594-03:00"
+  "related_done": "2026-12-05T07:38:25.445594-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261205-182433-erro-comment-cosmic-scale31-short.png)"
  },
  "c5-longo-20261206": {
   "attempts": 1,
