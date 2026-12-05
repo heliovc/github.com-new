@@ -3537,7 +3537,10 @@
   "pinned_comment": "Que outra coisa gigante você quer entender por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d12b-gaivota.jpg",
   "thumb_attempts": 3,
-  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)"
+  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-06T01:52:47.181936-03:00"
  },
  "c5-d13a-mosca": {
   "attempts": 1,
@@ -3574,8 +3577,8 @@
   "pinned_comment": "Você já viu bueiro entupido na sua rua?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13b-minhoca.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261205-194418-erro-thumb-c5-d13b-minhoca.png)",
-  "thumb_retry_after": "2026-12-05T19:34:26.475482-03:00"
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-06T01:54:15.721550-03:00"
  },
  "cosmic-rank29-short": {
   "attempts": 1,
