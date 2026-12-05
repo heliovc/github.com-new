@@ -3614,8 +3614,8 @@
   "pinned_comment": "31 asteroid belts = 1 Moon. What should we weigh next? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-05T07:35:48.116477-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261205-162427-erro-comment-cosmic-scale30-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261205-163229-erro-comment-cosmic-scale30-short.png)"
  },
  "cosmic-scale31-short": {
   "attempts": 1,
