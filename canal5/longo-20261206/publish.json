@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-05T06:55:18-03:00",
+ "items": [
+  {
+   "key": "c5-longo-20261206",
+   "kind": "long",
+   "video": "video.mp4",
+   "title": "E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro",
+   "description": "Doze bichos, doze máquinas por dentro: a mariposa e a lâmpada, a capivara e a hidrelétrica, o coração do beija-flor, a abelha que vê ultravioleta, a torre do cupim que respira, o elefante que ouve pelos pés, a jararaca que vê calor, a aranha no controle remoto, o pardal e o código de barras, a gaivota e o navio de aço, o cachalote a 2 km de fundo e a lula-gigante de olho maior que uma bola.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n00:00 Abertura\n00:15 1. Mariposa na lâmpada\n00:58 2. Capivara na represa\n01:43 3. Beija-flor parado no ar\n02:25 4. Abelha vendo ultravioleta\n03:06 5. Cupim na torre que respira\n03:49 6. Elefante ouvindo pelos pés\n04:27 7. Jararaca vendo calor\n05:07 8. Aranha no controle remoto\n05:49 9. Pardal no supermercado\n06:29 10. Gaivota no porto\n07:12 11. Cachalote a 2 km de fundo\n07:56 12. Lula-gigante de olhão\n08:40 Ranking da semana\n\nFontes (de cada episódio):\n- Mariposa: Fabian et al. (2024), Nature Communications (voam de costas para a luz); U.S. Department of Energy (LED usa ~75% menos energia).\n- Capivara: Itaipu Binacional (barragem de 196 m, queda ~118 m, vazão por turbina); EPE, Balanço Energético Nacional (hidrelétricas = mais da metade da eletricidade do Brasil).\n- Beija-flor: Lasiewski et al. (1967) (até ~1.200 bpm); Bech, Abe, Steffensen et al. (torpor noturno).\n- Abelha: Chittka & Raine (2006); Peitsch et al. (1992) (visão de cor das abelhas, UV); padrões de néctar em ultravioleta.\n- Cupim: King, Ocko & Mahadevan (2015), PNAS (a torre respira com a variação de temperatura do dia).\n- Elefante: O'Connell-Rodwell (2007), Physiology (ouvir pelos pés; corpúsculos de Pacini).\n- Jararaca: Gracheva et al. (2010), Nature (TRPA1 na fosseta); Bakken & Krochmal (2007), J. Exp. Biol.\n- Aranha: Land (1969); Harland & Jackson (olhos das saltadoras); controle remoto infravermelho a 38 kHz.\n- Pardal: GS1 (código EAN-13, dígito verificador, prefixo 789 do Brasil).\n- Gaivota: princípio de Arquimedes; marcas de linha de carga (Plimsoll); Håstad et al. (2005) (visão UV das gaivotas).\n- Cachalote: Ponganis (2011), Comprehensive Physiology; Møhl et al. (2003), J. Acoust. Soc. Am.\n- Lula-gigante: Nilsson et al. (2012), Current Biology (olho de ~27 cm e pupila de ~9 cm).\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+   "tags": [
+    "e se você fosse",
+    "animais",
+    "como funciona",
+    "curiosidades",
+    "ciência",
+    "bichos",
+    "compilação"
+   ],
+   "publish_at": "2026-12-06T11:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual bicho vem na próxima semana?"
+  }
+ ]
+}
