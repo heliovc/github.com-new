@@ -191,6 +191,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   scenes = 8.3 min; a say that mentions "this video" can't go into the Short; Andromeda's approach speed is quoted by NASA in mph only.
   EP22 promised EP23: which planet is really closest to Earth (on average it is Mercury). ranking.py: vis "equator" (rank28, ground speed
   at each planet's equator). scale_short.py: vis "ownwidth" (scale29, Earth moves its own width every 7 min 8 s).
+2026-12-05 (Saturday, Shorts only): ranking.py vis "heatlog" (rank29, hottest MEASURED places: log heat bar 100 °C -> 10M °C coloured
+  like glowing metal + places drawn by code with heat shimmer; the Sun's core is the outro twist because it is calculated, not measured).
+  scale_short.py vis "beltball" (scale30, the whole asteroid belt = 3.3% of the Moon; balance, pie, gap ruler) and "pixel" (scale31,
+  Pale Blue Dot = 0.12 pixel; deterministic pixel grid in pixel units so the zoom stays consistent). Learned: at a 480 px zoom a wide
+  "light ray" band fills the whole screen in one flat colour -> keep the band ~1 pixel wide and the base noise contrasty; Io lava is
+  quoted by JPL in kelvin (1,700 K = ~1,430 °C), some NASA kids' pages mislabel it as °C.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

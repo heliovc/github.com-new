@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-05T06:50:00-03:00",
+ "items": [
+  {
+   "key": "cosmic-rank29-short",
+   "kind": "short",
+   "video": "ranking.mp4",
+   "title": "Top 5 Hottest Places Ever Measured (#1 Is 2,000,000 °C) #shorts",
+   "description": "The hottest place ever measured in the solar system isn't the Sun's surface. It's the Sun's thin outer air: up to 2 million °C. Top 5 hottest measured places, from Mercury to the corona.\n\nFull video on the channel: \"What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It\"\n\nSources: NASA (Mercury): day-side temperatures reach about 430 °C (800 °F); Mercury orbits at 0.39 AU; NASA (Venus): surface about 475 °C (900 °F) day and night, under a thick carbon dioxide atmosphere; Venus orbits at 0.72 AU; NASA/JPL, Galileo spacecraft (1997–1998): lava at Io's Pillan Patera above 1,700 kelvin (about 1,430 °C), hotter than lava erupting on Earth today; NASA Sun lithograph: photosphere about 5,500 °C; corona up to about 2 million °C; core about 15 million °C (calculated); Lead melts at 327 °C; Own calculations: 0.72 / 0.39 = 1.85 times farther; 2,000,000 / 5,500 = about 360 times hotter.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+   "tags": [
+    "space",
+    "universe",
+    "science",
+    "astronomy",
+    "cosmic scale",
+    "sun",
+    "corona",
+    "venus",
+    "io",
+    "hottest place",
+    "top 5",
+    "shorts"
+   ],
+   "publish_at": "2026-12-05T13:00:00-03:00",
+   "related_key": "cosmic-ep17-long",
+   "pinned_comment": "The Sun's air is 360x hotter than its surface. Where should we take the temperature next? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  },
+  {
+   "key": "cosmic-scale30-short",
+   "kind": "short",
+   "video": "scale.mp4",
+   "title": "Every Asteroid in the Belt Combined Weighs 3% of the Moon #shorts",
+   "description": "Pull every rock between Mars and Jupiter into one ball and it weighs about 3% of our Moon. It would take 31 asteroid belts to make one Moon, and half of it is just Ceres and Vesta.\n\nFull video on the channel: \"What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor\"\n\nSources: Pitjeva & Pitjev (2018), Astronomy Letters: total mass of the main asteroid belt about 2.39 × 10^21 kg; NASA Moon Fact Sheet: Moon mass 7.342 × 10^22 kg, diameter 3,474.8 km; NASA/JPL, Dawn mission: Ceres mass about 9.38 × 10^20 kg (939 km wide), Vesta about 2.59 × 10^20 kg; Astronomy magazine: average distance between asteroids about 600,000 miles (965,600 km); NASA: mean Earth-Moon distance 384,400 km; Own calculations: 2.39e21 / 7.342e22 = 3.3% (about 31 belts per Moon); Ceres 39% and Vesta 11% of the belt; all of it as one ball at Ceres' density (2.16 g/cm³) is about 1,280 km wide.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+   "tags": [
+    "space",
+    "universe",
+    "science",
+    "astronomy",
+    "cosmic scale",
+    "asteroid belt",
+    "asteroids",
+    "moon",
+    "ceres",
+    "vesta",
+    "scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-05T17:00:00-03:00",
+   "related_key": "cosmic-ep14-long",
+   "pinned_comment": "31 asteroid belts = 1 Moon. What should we weigh next? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  },
+  {
+   "key": "cosmic-scale31-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "Voyager Saw Earth as 0.12 of a Pixel #shorts",
+   "description": "In 1990, from 6 billion km away, Voyager 1 photographed Earth. Our whole planet was 0.12 of a single pixel. Today Voyager is more than 4 times farther. (The visuals here are an illustration drawn by code, not the NASA photo.)\n\nFull video on the channel: \"Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours\"\n\nSources: NASA/JPL, PIA00452 \"Pale Blue Dot\": taken by Voyager 1 on 14 February 1990 from about 6 billion km; Earth is a crescent only 0.12 pixel in size, in a ray of scattered sunlight; NASA: Voyager 1 is about one light-day (about 25.9 billion km) from Earth in November 2026; Own calculations: 25.9 / 6 = 4.3 times farther; 0.12 / 4.3 = about 0.03 pixel; Illustration drawn by code; it is not the NASA photograph.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+   "tags": [
+    "space",
+    "universe",
+    "science",
+    "astronomy",
+    "cosmic scale",
+    "voyager 1",
+    "pale blue dot",
+    "earth",
+    "nasa",
+    "scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-05T19:00:00-03:00",
+   "related_key": "cosmic-ep15-long",
+   "pinned_comment": "How small would Earth look from the nearest star? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  }
+ ]
+}

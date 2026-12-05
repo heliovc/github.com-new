@@ -56,6 +56,9 @@ vis.type == "tilt" / THEME.hook/outro == "tilt": inclinação do eixo. Planeta c
   gancho = planeta "?" com o eixo virando até ficar de cabeça para baixo; outro = os 5 em fila, cada um na sua inclinação (rank21).
 vis.type == "equator" / THEME.hook/outro == "equator": velocidade do chão no equador (2π R / dia sideral); planeta em escala de raiz
   quadrada, ponto correndo no equador com velocidade na tela ∝ km/h + barra 0–50.000 km/h com avião e estação espacial (rank28).
+vis.type == "heatlog" / THEME.hook/outro == "heatlog": lugares mais quentes já medidos; barra log 100 °C -> 10 milhões °C colorida como metal em brasa
+  (lead 327 / ferro 1.538 de referência, núcleo do Sol tracejado), marcador desliza em log; lugar desenhado por código (vis.kind = mercury | venus |
+  io (fonte de lava) | surface | corona (disco escuro de eclipse com raios)) + linhas de calor que tremem mais quanto mais quente; vis.c em °C (rank29).
 vis.type == "storm" / THEME.hook/outro == "storm": tempestade vista de cima EM ESCALA com a Terra (vis.km, vis.kind = spiral | oval | hex | band,
   vis.on_earth = desenhada sobre a Terra, vis.planet_km para band) + régua log 1.000 -> 1.000.000 km; gancho = espiral "?"; outro = as 5 (rank26).
 vis.type == "pair" / THEME.hook/outro == "pair": a lua do lado do SEU planeta, com o planeta sempre do mesmo tamanho (raio 300 px) e a lua
@@ -1744,6 +1747,105 @@ def equator_vis(img, it, th, t, dur):
     eq_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
     if v.get("note"): text(img, (W / 2, 440), v["note"], 36, (235, 235, 245), w="Bold", a=ease((t - 1.6) / 0.4), stroke=3)
 
+# ---- rank29: "heatlog" — hottest measured places. A log heat bar 100 °C -> 10 million °C (HL_X0..HL_X1) filled like glowing metal
+# (dark red -> orange -> yellow -> white -> blue-white); a marker slides in log space to the item's °C, earlier items stay as dots, with
+# references (lead melts 327 °C, iron melts 1,538 °C) and the Sun's core (15 million °C, calculated) as a dashed ghost. The place is drawn by
+# code at HL_C (vis.kind = mercury | venus | io | surface | corona) with heat-shimmer lines whose wobble grows with log(°C).
+# Hook = eclipse-like dark disc with a "?" and corona streamers; outro = the five icons on the bar + the core ghost.
+HL_C = (W / 2, 790); HL_X0, HL_X1 = 110, 970
+def hl_x(c): return lerp(HL_X0, HL_X1, (math.log10(max(100, c)) - 2) / 5)
+def hl_heat(lg):
+    stops = [(2, (90, 10, 6)), (2.7, (200, 40, 10)), (3.2, (255, 130, 20)), (3.7, (255, 225, 120)), (4.3, (255, 250, 235)), (6, (205, 222, 255)), (7, (160, 190, 255))]
+    for (a0, c0), (a1, c1) in zip(stops, stops[1:]):
+        if lg <= a1: return mix(c0, c1, (lg - a0) / (a1 - a0))
+    return stops[-1][1]
+def hl_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0, labels=True):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for x in range(HL_X0, HL_X1, 3):
+        lg = 2 + 5 * (x - HL_X0) / (HL_X1 - HL_X0); d.rectangle([x, y - 14, x + 3, y + 14], fill=hl_heat(lg) + (int(235 * a),))
+    d.rounded_rectangle([HL_X0 - 8, y - 18, HL_X1 + 8, y + 18], 14, outline=(255, 255, 255, int(150 * a)), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for c, lab in ((100, "100°"), (1000, "1,000°"), (10000, "10,000°"), (100000, "100k°"), (1000000, "1M°"), (10000000, "10M°")):
+        x = hl_x(c); d.line([(x, y + 20), (x, y + 32)], fill=(170, 160, 160), width=2)
+        d.text((x, y + 52), lab, font=F(24, "Bold"), fill=(185, 175, 175), anchor="mm")
+    for c, lab in ((327, "lead melts"), (1538, "iron melts")):
+        x = hl_x(c); d.line([(x, y - 36), (x, y - 18)], fill=(220, 215, 215), width=3)
+        d.text((x, y - 52), lab, font=F(22, "Bold"), fill=(220, 215, 215), anchor="mm")
+    x = hl_x(15e6); K_ = ImageDraw.Draw(img)
+    for yy in range(int(y - 30), int(y + 30), 10): K_.line([(x, yy), (x, yy + 5)], fill=(180, 200, 255), width=3)
+    d.text((x - 4, y - 52), "core?", font=F(22, "Bold"), fill=(180, 200, 255), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; c = 10 ** (2 + (math.log10(v["c"]) - 2) * (prog if o["rank"] == cur else 1.0)); x = hl_x(c)
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=tuple(v["col"]), outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=4)
+        if labels and cur is not None and o["rank"] != cur:
+            d.text((x, y - 90 - (32 if o["rank"] in (4, 2) else 0)), o["short"], font=F(22, "ExtraBold"), fill=tuple(v["col"]), anchor="mm")
+def hl_shimmer(img, cx, top, wdt, c, t, a=1.0):
+    k = max(0.0, (math.log10(max(100, c)) - 2) / 5); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(7):
+        x0 = cx - wdt / 2 + wdt * (i + 0.5) / 7; pts = []
+        for j in range(26):
+            yy = top - j * 9 - (t * 60 % 9); pts.append((x0 + (6 + 22 * k) * math.sin(j * 0.55 + t * (3 + 4 * k) + i), yy))
+        d.line(pts, fill=hl_heat(2 + 5 * k) + (int(70 * a * (0.4 + k)),), width=3)
+    img.alpha_composite(lay)
+def hl_place(img, kind, cx, cy, r, t, a=1.0):
+    if kind == "mercury":
+        R.paste_c(img, R.planet_sprite(int(r), (150, 146, 142), light=(-1, -0.1)), cx, cy, a)
+        rng = random.Random(29); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for _ in range(16):
+            ang = rng.uniform(0, 2 * math.pi); rr = r * math.sqrt(rng.random()) * 0.85; cr = r * rng.uniform(0.04, 0.12)
+            x, y = cx + rr * math.cos(ang), cy + rr * math.sin(ang); d.ellipse([x - cr, y - cr, x + cr, y + cr], outline=(95, 92, 90, int(170 * a)), width=3)
+        img.alpha_composite(lay)
+        R.paste_c(img, R.radial(int(r * 1.2), [(0, (255, 120, 40, 120)), (1, (255, 80, 20, 0))]), cx - r * 0.55, cy, a)
+        R.paste_c(img, R.sun_sprite(70), 40, cy - 60, a)
+    elif kind == "venus":
+        R.paste_c(img, R.radial(int(r * 1.3), [(0, (255, 210, 140, 90)), (1, (255, 180, 90, 0))]), cx, cy, a)
+        R.paste_c(img, R.planet_sprite(int(r), (225, 195, 130), light=(-0.8, -0.3)), cx, cy, a)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(9):
+            yy = cy - r + (k + 0.5) * 2 * r / 9; hw = math.sqrt(max(0, r * r - (yy - cy) ** 2))
+            pts = [(cx - hw + u * 2 * hw / 30, yy + 8 * math.sin(u * 0.6 + t * 0.8 + k)) for u in range(31)]
+            d.line(pts, fill=(250, 235, 190, int(80 * a)), width=10)
+        img.alpha_composite(lay)
+    elif kind == "io":
+        R.paste_c(img, R.planet_sprite(int(r), (225, 200, 95), light=(-0.8, -0.4)), cx, cy, a)
+        rng = random.Random(9); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for _ in range(14):
+            ang = rng.uniform(0, 2 * math.pi); rr = r * math.sqrt(rng.random()) * 0.8; cr = r * rng.uniform(0.04, 0.1)
+            x, y = cx + rr * math.cos(ang), cy + rr * math.sin(ang)
+            d.ellipse([x - cr, y - cr, x + cr, y + cr], fill=(60, 30, 20, int(200 * a))); d.ellipse([x - cr * 0.45, y - cr * 0.45, x + cr * 0.45, y + cr * 0.45], fill=(255, 90 + int(60 * (0.5 + 0.5 * math.sin(t * 4 + x))), 30, int(255 * a)))
+        img.alpha_composite(lay)
+        d = ImageDraw.Draw(img)  # lava fountain on the limb
+        bx, by = cx + r * math.cos(-2.2), cy + r * math.sin(-2.2)
+        for k in range(60):
+            u = (t * 0.6 + k / 60) % 1.0; vx = (-60 + 120 * ((k * 37) % 60) / 60) * r / 200; h = 1.15 * r
+            x = bx + vx * u; y = by - h * (2 * u - u * u) * 1.0; s_ = (6 * (1 - u) + 2) * max(0.5, r / 200)
+            d.ellipse([x - s_, y - s_, x + s_, y + s_], fill=mix((255, 240, 160), (230, 60, 20), u))
+    elif kind == "surface":
+        R.paste_c(img, star_sprite(r, (255, 190, 70)), cx, cy, a)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(5):
+            ang = t * 0.2 + k * 1.3; rr = r * (0.3 + 0.12 * k); x, y = cx + rr * math.cos(ang), cy + rr * math.sin(ang) * 0.6
+            d.ellipse([x - 10, y - 7, x + 10, y + 7], fill=(90, 30, 10, int(160 * a)))
+        img.alpha_composite(lay)
+    elif kind == "corona":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(48):
+            ang = k * 2 * math.pi / 48 + 0.07 * math.sin(t * 0.7 + k); L = r * (1.5 + 0.9 * abs(math.sin(k * 1.7))) * (1 + 0.04 * math.sin(t * 2 + k))
+            for s_ in range(8):
+                u0, u1 = s_ / 8, (s_ + 1) / 8
+                d.line([(cx + (r + (L - r) * u0) * math.cos(ang), cy + (r + (L - r) * u0) * math.sin(ang)),
+                        (cx + (r + (L - r) * u1) * math.cos(ang), cy + (r + (L - r) * u1) * math.sin(ang))], fill=(220, 232, 255, int(150 * (1 - u0) * a)), width=max(2, int(r * 0.07 * (1 - u0))))
+        img.alpha_composite(lay)
+        R.paste_c(img, R.radial(int(r * 1.6), [(0, (255, 255, 255, 230)), (0.6, (210, 225, 255, 120)), (1, (200, 220, 255, 0))]), cx, cy, a)
+        d = ImageDraw.Draw(img); d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(6, 6, 12))
+def heatlog_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.45)); a = ease(t / 0.35); cx, cy = HL_C
+    r = {"mercury": 200, "venus": 230, "io": 200, "surface": 250, "corona": 170}[v["kind"]]
+    hl_place(img, v["kind"], cx, cy, r, t, a)
+    hl_shimmer(img, cx, cy - r - 10, r * 1.6, 10 ** (2 + (math.log10(v["c"]) - 2) * q), t, a)
+    hl_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1766,6 +1868,14 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "heatlog":
+        # frame 0: big number + an eclipse-like dark disc with corona streamers and a "?"
+        hl_place(img, "corona", HL_C[0], HL_C[1], 170, t)
+        text(img, HL_C, "?", 200, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 52, (255, 255, 255))
+        text(img, (W / 2, 1240), sc["sub"], 44, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
     if th.get("hook") == "swarm":
         # frame 0: the big number + a dark planet with 285 dots already swarming around it, "?" on the planet
         cx, cy = W / 2, 930; r = 170
@@ -2149,6 +2259,8 @@ def seg_item(img, it, th, t, dur):
         storm_vis(img, it, th, t, dur)
     if v["type"] == "equator":
         equator_vis(img, it, th, t, dur)
+    if v["type"] == "heatlog":
+        heatlog_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2161,6 +2273,20 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "heatlog":
+        # the five places as icons on the heat bar, the core as a dashed ghost
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
+            vv = o["vis"]; x = 130 + (4 - i) * 205
+            hl_place(img, vv["kind"], x, 760, 62 if vv["kind"] != "corona" else 44, t, a) if vv["kind"] != "mercury" else R.paste_c(img, R.planet_sprite(62, (150, 146, 142), light=(-1, -0.1)), x, 760, a)
+            text(img, (x, 875), o["short"], 32, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 918), f"{o['num']:,}{o['suffix']}".replace("2,000,000", "2M"), 30, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        hl_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1060, labels=False)
+        text(img, (W / 2, 440), "Sun's core: ~15,000,000 °C", 50, (190, 210, 255), a=ease((t - 0.3) / 0.5), stroke=3)
+        text(img, (W / 2, 500), "calculated, never measured", 36, (200, 205, 225), w="Bold", a=ease((t - 0.5) / 0.5), stroke=3)
+        text(img, (W / 2, 1240), "WHERE SHOULD WE", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1330), "TAKE THE TEMPERATURE NEXT?", 54, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1450), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "equator":
         # all five spinning side by side, same square-root scale, each with its km/h
         for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
