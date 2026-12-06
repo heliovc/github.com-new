@@ -3519,7 +3519,7 @@
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-06T13:22:50.264285-03:00"
+  "comment_retry_after": "2026-12-06T19:32:22.386786-03:00"
  },
  "c5-d12b-gaivota": {
   "attempts": 1,
@@ -3678,8 +3678,8 @@
   "pinned_comment": "Have you ever spotted the space station with your own eyes? Full video: Why Is Space Black If There Are Billions of Stars? (Olbers' Paradox)",
   "related_attempts": 1,
   "related_done": "2026-12-06T06:48:19.017330-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-132623-erro-comment-cosmic-rank30-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-133607-erro-comment-cosmic-rank30-short.png)"
  },
  "cosmic-scale33-short": {
   "attempts": 1,
