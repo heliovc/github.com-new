@@ -3538,8 +3538,8 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d12b-gaivota.jpg",
   "thumb_attempts": 3,
   "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=Lz0MwOLvFaA\", waiting until \"domcontentloaded\"\n (20261206-142150-erro-comment-c5-d12b-gaivota.png)",
   "comment_retry_after": "2026-12-06T14:12:18.592614-03:00"
  },
  "c5-d13a-mosca": {
@@ -3581,7 +3581,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13b-minhoca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T14:13:44.141708-03:00"
+  "thumb_retry_after": "2026-12-06T20:23:43.588343-03:00"
  },
  "cosmic-rank29-short": {
   "attempts": 1,
