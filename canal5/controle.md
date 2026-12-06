@@ -41,6 +41,8 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 | 12 | B | gaivota | ave | mecânica do dia a dia · **curto** | número | cidade | manhã de porto, céu azul-claro, mar azul-marinho, casco vermelho-ferrugem, contêineres coloridos, gaivotão branco e preto com bico amarelo; raio-X azul-noite com água verde e ar verde-menta; ultravioleta violeta | a gaivota batendo as asas, de pata aberta, na frente do navio de 300 m | ultravioleta (o mar em violeta e o cardume brilhando perto da superfície) | 35,6 s | 107 | agendado 05/12 19:00 |
 | 13 | A | mosca-doméstica | inseto | escala extrema · **curto** | visão do bicho | casa | cozinha de manhã, parede amarelo-manteiga, toalha xadrez vermelho-tomate e creme, mosca cinza-chumbo de olhos vermelho-tijolo; raio-X azul-noite com o sinal do nervo em amarelo | POV rente à toalha: a mão gigante descendo devagar sobre a mosca | câmera lenta (olho composto; a lâmpada que pisca 120 vezes/s e a mão quase parada) | 33,9 s | 102 | agendado 06/12 12:00 |
 | 13 | B | minhoca | anelídeo | mecânica do dia a dia · **curto** | lugar proibido | cidade | tarde de chuva, céu chumbo-lilás, asfalto azul-ardósia, terra chocolate em corte, minhoca rosa-salmão, concreto bege, água verde-água | corte da rua: chuva em cima, a minhoca na terra e a galeria com um rio correndo embaixo | pele que sente (sem olhos: luz na ponta da frente e tremor do carro passando) | 34,8 s | 104 | agendado 06/12 19:00 |
+| 14 | A | tartaruga-cabeçuda | réptil | escala extrema · **curto** | número | natureza | praia de lua cheia, céu índigo, areia lavanda-prateada, mar índigo com espuma branca, filhote castanho-oliva com barriga creme; campo magnético em magenta-rosa; mapa azul-petróleo | rente à areia: o filhote correndo para o mar sob a lua, a seta do giro do Atlântico no céu | campo magnético (linhas magenta em volta da Terra; anéis saindo da cabeça do filhote) | 34,0 s | 101 | agendado 07/12 12:00 |
+| 14 | B | hamster | mamífero | mecânica do dia a dia · **curto** | número | casa | gaiola à noite, parede verde-garrafa de bolinhas, serragem creme, rodinha tangerina, hamster dourado; raio-X azul-marinho com cobre, ímã vermelho × azul, elétrons amarelos; flashback sépia 1831 | o hamster correndo na rodinha com o dínamo encostado e o LED piscando na parede | tudo borrado e quase sem cor; os bigodes acendem o que tocam | 35,4 s | 98 | agendado 07/12 19:00 |
 
 ## Fontes por vídeo
 **1A — formiga**
@@ -173,6 +175,17 @@ Ler antes de cada vídeo (plano.md, seção 8). Atualizar depois de produzir e 4
 - Poli-USP, drenagem urbana (e-Disciplinas) — sistema separador absoluto; água da chuva vai por gravidade aos córregos, sem tratamento. https://edisciplinas.usp.br/mod/resource/view.php?id=3953528
 - Hess (1924–1925), Lumbricus terrestris — pele toda sensível à luz, mais na ponta da frente; a minhoca foge da luz. 1 mm de chuva = 1 L/m² (100 m × 10 m × 50 mm = 50.000 L).
 
+**14A — tartaruga-cabeçuda (curto)**
+- Lohmann, Cain, Dodge & Lohmann (2001), Science 294: 364–366; Lohmann et al. (2012), PNAS 109: 4086–4091 — filhotes sentem intensidade e inclinação do campo e mudam a direção de nado em pontos-chave do giro do Atlântico Norte, sem nunca terem ido ao mar.
+- Putman et al. (2011), Current Biology 21: 463–466 — inclinação + intensidade dão a posição ("GPS"). NPR (2011): https://www.npr.org/2011/03/02/134175104/for-turtles-earths-magnetism-is-a-built-in-gps
+- Brothers & Lohmann (2015), Current Biology 25: 392–396 — 19 anos de ninhos na Flórida acompanham as mudanças do campo (impressão magnética da praia natal); (2018), Current Biology 28: 1325–1329. https://www.nationalgeographic.com/animals/article/150115-loggerheads-sea-turtles-navigation-magnetic-field-science
+- Filhote ~4–5 cm; fêmeas maduras com ~20–35 anos (NOAA). Campo da Terra 25–65 µT × ímã de geladeira ~5 mT (≈ 100×).
+
+**14B — hamster (curto)**
+- Beaulieu & Reebs (2009), Laboratory Animals — hamsters-sírios correm até ~9 km por noite na rodinha. https://www.umoncton.ca/sites/prof.prod.umoncton.ca/files/users/user109/wheel%20choice%20hamster.pdf
+- Faraday (1831) — indução: só o campo variando gera corrente; ímã parado não. Dínamo de bicicleta = ímã girando numa bobina fixa (6 V, 3 W).
+- Emerson (1980), Brain Research — acuidade do hamster-dourado ~0,5 ciclo/grau (humano ~30–60); um só tipo de cone ativo na luz do dia. https://pubmed.ncbi.nlm.nih.gov/10022478/ · Hamster-sírio adulto ~100–150 g.
+
 ## Métricas (48 h após publicar)
 Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 
@@ -194,16 +207,18 @@ Metas: continuaram assistindo ≥ 70% · % visualizada ≥ 80%.
 | 7B mariposa (curto) | 27/11 19:45 | https://youtube.com/shorts/hfnQs8Uc59s | — | 66,3% (30/11, média 0:23) | 1.265 (30/11) | 1 inscrito (~0,8 / 1.000) |
 | 8A beija-flor (curto) | 28/11 11:30 | https://youtube.com/shorts/aFRrbPczaxI | — | 48,4% (01/12, média 0:17) | 1.070 (01/12) | 2 inscritos (~1,9 / 1.000) |
 | 8B capivara (curto) | 28/11 18:30 | https://youtube.com/shorts/VIjVlthk5KQ | — | 65,1% (01/12, média 0:25) | 276 (01/12, ~63 h) | 0 |
-| 9A lula-gigante (curto) | 02/12 12:00 | https://youtube.com/shorts/9QBT5zhOpjo | — | 54,3% (03/12, ~21 h, média 0:19) | 914 (03/12, ~21 h) | 3 inscritos (~3,3 / 1.000) |
-| 9B aranha (curto) | 02/12 19:00 | https://youtube.com/shorts/R8shPoMyzy0 | — | 62,4% (03/12, ~14 h, média 0:21) | 64 (03/12, ~14 h) | — |
-| 10A abelha (curto) | 03/12 12:00 | https://youtube.com/shorts/g9L3QEzOSYY | — | — | — | — |
-| 10B cupim (curto) | 03/12 19:00 | https://youtube.com/shorts/eKzhwDwuFSE | — | — | — | — |
-| 11A jararaca (curto) | 04/12 12:00 | https://youtube.com/shorts/gbrZQjrsUes | — | — | — | — |
-| 11B pardal (curto) | 04/12 19:00 | https://youtube.com/shorts/zGv6G0LTQzw | — | — | — | — |
+| 9A lula-gigante (curto) | 02/12 12:00 | https://youtube.com/shorts/9QBT5zhOpjo | — | 69,6% (05/12, ~69 h, média 0:25) | 1.063 (05/12, ~69 h) | 3 inscritos (~2,8 / 1.000) |
+| 9B aranha (curto) | 02/12 19:00 | https://youtube.com/shorts/R8shPoMyzy0 | — | 60,4% (05/12, ~62 h, média 0:20) | 205 (05/12, ~62 h) | 0 |
+| 10A abelha (curto) | 03/12 12:00 | https://youtube.com/shorts/g9L3QEzOSYY | — | 64,9% (05/12, ~45 h, média 0:22) | 1.017 (05/12, ~45 h) | 3 inscritos (~2,9 / 1.000) |
+| 10B cupim (curto) | 03/12 19:00 | https://youtube.com/shorts/eKzhwDwuFSE | — | **84,0%** (05/12, ~38 h, média 0:31) | 1.181 (05/12, ~38 h) | 1 inscrito (~0,8 / 1.000) |
+| 11A jararaca (curto) | 04/12 12:00 | https://youtube.com/shorts/gbrZQjrsUes | — | 54,8% (05/12, ~21 h, média 0:18) | 946 (05/12, ~21 h) | 3 inscritos |
+| 11B pardal (curto) | 04/12 19:00 | https://youtube.com/shorts/zGv6G0LTQzw | — | 73,3% (05/12, ~14 h, média 0:24) | 982 (05/12, ~14 h) | 2 inscritos |
 | 12A cachalote (curto) | 05/12 12:00 | https://youtube.com/shorts/VvzPN4FaxyY | — | — | — | — |
 | 12B gaivota (curto) | 05/12 19:00 | https://youtube.com/shorts/Lz0MwOLvFaA | — | — | — | — |
-| 13A mosca (curto) | 06/12 12:00 | — | — | — | — | — |
-| 13B minhoca (curto) | 06/12 19:00 | — | — | — | — | — |
+| 13A mosca (curto) | 06/12 12:00 | https://youtube.com/shorts/difhf07ZSs4 | — | — | — | — |
+| 13B minhoca (curto) | 06/12 19:00 | https://youtube.com/shorts/tW9xNhJcFzA | — | — | — | — |
+| 14A tartaruga (curto) | 07/12 12:00 | — | — | — | — | — |
+| 14B hamster (curto) | 07/12 19:00 | — | — | — | — | — |
 
 Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou de distribuir (1–2 views/h). O gancho funciona; as pessoas saem no meio → teste de duração nos Dias 2–5.
 
@@ -211,8 +226,8 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 | Data | Tipo | Título | Duração | Shorts incluídos / tema | Link | CTR | Status |
 |---|---|---|---|---|---|---|---|
 | 29/11 | compilação | — | — | — | — | — | **não feita** (rotina parada de 28 a 30/11; a voz falhava) |
-| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | 0,9% (03/12, 330 impressões, 4 views, 17,2% visualizada) | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
-| 06/12 | compilação | E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro | 9:03 | 12 Shorts dos Dias 7–12 (mariposa, capivara, beija-flor, abelha, cupim, elefante, jararaca, aranha, pardal, gaivota, cachalote, lula-gigante); abertura 15 s, 12 pontes, ranking (1º lula, 2º beija-flor, 3º cachalote) | — | — | agendado 06/12 11:00 (sem miniatura: canal não verificado) |
+| 02/12 | original | E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida | 8:12 | krill (3A, melhor % visualizada da semana anterior: 74,1%); 6 partes, 5 Visões do Bicho (olho azul, antenas, luz dos vizinhos, pelos sensores, neve escura) | https://youtu.be/kdUOsN1MdJI | 1,0% (05/12, 703 impressões, 9 views, 10,6% visualizada) | publicado 02/12 11:00 (sem miniatura: canal não verificado) |
+| 06/12 | compilação | E se você fosse um bicho? 12 animais mostram como as coisas funcionam por dentro | 9:03 | 12 Shorts dos Dias 7–12 (mariposa, capivara, beija-flor, abelha, cupim, elefante, jararaca, aranha, pardal, gaivota, cachalote, lula-gigante); abertura 15 s, 12 pontes, ranking (1º lula, 2º beija-flor, 3º cachalote) | https://youtu.be/EIufD43nGxM | — | enviado, sai 06/12 11:00 (sem miniatura: canal não verificado) |
 
 ## Decisões e desvios do plano
 - **20/11 — Visão do Bicho da lagartixa:** o roteiro pedia visão térmica, mas lagartixa não enxerga calor (quem enxerga é cobra, Dia 11A). Trocado pelo sentido real: enxergar cores no escuro (Roth & Kelber 2004). A cena de calor continua como raio-X explicativo.
@@ -266,3 +281,7 @@ Leitura do Dia 1 (21/11): o YouTube mostrou cada um a ~1,1 mil pessoas e parou d
 - 05/12 — **1ª compilação de domingo** (06/12 11:00): `pipeline/compilacao.py` criado e documentado no README. 12 Shorts dos Dias 7–12 (nenhum tinha entrado numa compilação; a de 29/11 não foi feita), 9:03, abertura de 15 s, ponte narrada antes de cada Short, ranking no final + pergunta. Ordem: mariposa primeiro (maior % visualizada do grupo com dados, 66,3%; "continuaram assistindo" não vem na tabela do robô), depois uma corrente de ligações (lâmpada → usina → coração → néctar → prédio de inseto → savana → calor → infravermelho → leitor do caixa → aves → mar → presa do cachalote). Dias 1–6 ficaram de fora (já têm mais de 10 dias; podem virar uma compilação "melhores do mês"). Sem miniatura (canal não verificado).
 - 05/12 — Métricas: o robô de 04/12 09h não conseguiu ler a tabela do canal ("tabela não carregou"); nada novo de 48 h desde 03/12. Links de 12A e 12B anotados (publicados). Nenhum item c5 com erro no robô. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
 - 05/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: nada a apagar (a 1ª compilação só sai amanhã; os mp4 dos Dias 7–12 ficam até ela estar publicada). Pendente: o Short extra cortado do longo do krill (15:00, semana que vem).
+
+- 06/12 (rodada das 06:30) — Dia 14 produzido para segunda 07/12, os dois no formato CURTO: 14A tartaruga-cabeçuda (34,0 s, 101 palavras, 2 passos: o campo magnético tem força e ângulo diferentes em cada ponto do mar → juntos viram um endereço e ela guarda o da praia onde nasceu; fato mais forte ~22 s: volta mais de 20 anos depois para a mesma praia; virada = esse ímã é ~100× mais fraco que um de geladeira; loop pelos filhotes de 5 cm) e 14B hamster na rodinha (35,4 s, 98 palavras, 2 passos: um ímã gira perto do rolo de cobre → o campo muda e empurra os elétrons = corrente; fato forte ~24 s: Faraday 1831, ímã parado não gera nada; virada = a luz só acende enquanto ele corre; loop nos 9 km). Checagem: o calendário dizia "navegando pelo campo magnético" — confere (Lohmann; Brothers & Lohmann 2015); não usei distância em km da migração (as fontes não dão um número firme), só "a volta no Atlântico". Visão do Bicho da tartaruga = sentido magnético (real; o órgão ainda é estudado); do hamster = vista borrada e quase sem cor (~0,5 ciclo/grau) + bigodes. Mesma voz Thalita, respondeu de primeira.
+- 06/12 — Métricas (robô de 05/12 09h): **cupim 84,0% visualizada** em ~38 h (1.181 views) — o melhor % do canal até agora; lula 69,6% (1.063, 3 inscritos); pardal 73,3% em ~14 h; abelha 64,9%; aranha 60,4% mas só 205 views; jararaca 54,8%. Krill segue o mais visto (2.623). Longo do krill: 703 impressões, CTR 1,0%, 9 views. Links de 13A e 13B anotados. Compilação de 06/12 enviada pelo robô (https://youtu.be/EIufD43nGxM). Nenhum item c5 com erro. Telefone ainda não verificado (nenhum c5 com capa ou comentário fixado).
+- 06/12 — Facebook: a Página "Napeledebicho" ainda não aparece no Buffer → replicação pulada. TikTok segue bloqueado (e desconectado no Buffer). Limpeza: apagados video.mp4 e capa.jpg dos Dias 7–12 (publicados, dentro da compilação já enviada, Facebook pulado). Pendentes: o Short extra cortado do longo do krill (15:00, esta semana) e o longo ORIGINAL de quarta 09/12 (rodada de terça 08/12; tema = melhor Short da semana: cupim, 84,0% visualizada).

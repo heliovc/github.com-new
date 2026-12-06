@@ -1,0 +1,301 @@
+{
+ "key": "c5-d14b-hamster",
+ "title": "E se você fosse um hamster na rodinha?",
+ "animal": "hamster",
+ "grupo": "mamífero",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "casa",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "hamster",
+ "accent": [
+  255,
+  140,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 15 cm · RODINHA: 20 cm",
+ "music": {
+  "bpm": 136,
+  "root": 64,
+  "prog": [
+   0,
+   4,
+   3,
+   5
+  ],
+  "seed": 167,
+  "inst": "marimba",
+  "density": 0.75
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu peso 120 gramas e corro 9 *quilômetros* sem sair do lugar."
+  },
+  {
+   "scene": "dynamo_sc",
+   "text": "E alguém prendeu um *dínamo* na minha rodinha, igual o da bicicleta."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu enxergo tudo borrado. O mundo, eu leio com os *bigodes*."
+  },
+  {
+   "scene": "magnet_sc",
+   "text": "Dentro do dínamo, um *ímã* gira perto de um rolo de cobre."
+  },
+  {
+   "scene": "change",
+   "text": "Cada vez que o ímã passa, o campo no fio *muda*."
+  },
+  {
+   "scene": "current",
+   "text": "E campo mudando empurra os elétrons do fio: isso é *corrente*."
+  },
+  {
+   "scene": "faraday",
+   "text": "Faraday descobriu isso em 1831: ímã parado não gera *nada*."
+  },
+  {
+   "scene": "light",
+   "text": "Por isso a luzinha só acende enquanto eu *corro*."
+  },
+  {
+   "scene": "loop",
+   "text": "Quer luz a noite toda? Então eu corro 9 *quilômetros*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*9 KM* sem sair do lugar",
+     "at": "quilômetros"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 3.0,
+     "rate": 22,
+     "seed": 3,
+     "gain": -18
+    },
+    {
+     "type": "whoosh",
+     "at": "quilômetros",
+     "gain": -14
+    }
+   ]
+  },
+  "dynamo_sc": {
+   "labels": [
+    {
+     "text": "um *DÍNAMO*",
+     "at": "dínamo"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.5,
+     "f0": 110,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "bicicleta",
+     "gain": -12
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *bigodes*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "bigodes",
+     "gain": -12
+    }
+   ]
+  },
+  "magnet_sc": {
+   "labels": [
+    {
+     "text": "*ÍMÃ* + cobre",
+     "at": "ímã"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "gira",
+     "d": 2.0,
+     "f0": 90,
+     "gain": -18
+    }
+   ]
+  },
+  "change": {
+   "labels": [
+    {
+     "text": "o campo *MUDA*",
+     "at": "muda"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "passa",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 900,
+     "gain": -20
+    }
+   ]
+  },
+  "current": {
+   "labels": [
+    {
+     "text": "isso é *CORRENTE*",
+     "at": "corrente"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "elétrons",
+     "d": 1.2,
+     "gain": -20
+    },
+    {
+     "type": "blip_up",
+     "at": "corrente",
+     "gain": -12
+    }
+   ]
+  },
+  "faraday": {
+   "labels": [
+    {
+     "text": "parado = *ZERO*",
+     "at": "parado"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "nada",
+     "gain": -14
+    }
+   ]
+  },
+  "light": {
+   "labels": [
+    {
+     "text": "corre = *ACENDE*",
+     "at": "acende"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "corro",
+     "d": 1.5,
+     "rate": 22,
+     "seed": 9,
+     "gain": -18
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "*9 KM* de luz",
+     "at": "corro"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.5,
+     "rate": 22,
+     "seed": 3,
+     "gain": -18
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1250
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UM HAMSTER*",
+   "FAZENDO LUZ?"
+  ],
+  "hook": "9 KM POR NOITE",
+  "sprite_s": 900,
+  "sprite_rot": -4,
+  "you": [
+   800,
+   1050
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um hamster na rodinha? #shorts",
+  "description": "Dá para acender uma luz com a rodinha do hamster? Um hamster-sírio pesa uns 120 gramas e pode correr até 9 km numa noite na rodinha. Prenda um dínamo nela, igual o de bicicleta: dentro dele, um ímã gira perto de um rolo de fio de cobre. Cada vez que o ímã passa, o campo magnético no fio muda, e campo mudando empurra os elétrons do fio: isso é corrente elétrica, e o LED acende. Michael Faraday descobriu isso em 1831: ímã parado perto do fio não gera nada; só o movimento gera corrente. É o mesmo princípio dos geradores das usinas. Qual objeto da sua casa você quer ver por dentro no próximo?\n\nVisão do Bicho: hamsters enxergam muito pouco detalhe (uns 50 vezes menos que nós) e quase sem cores; bigodes e olfato contam mais.\n\nFontes: Beaulieu & Reebs (2009), Laboratory Animals — hamsters-sírios correm até ~9 km por noite; Faraday (1831), indução eletromagnética (Royal Institution); Emerson (1980), Grating acuity of the golden hamster (~0,5 ciclo por grau; humano ~30). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #hamster #eletricidade #comofunciona #ciencia",
+  "tags": [
+   "hamster",
+   "rodinha",
+   "dínamo",
+   "indução",
+   "Faraday",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-07T19:00:00-03:00",
+  "pinned_comment": "Qual objeto da sua casa você quer ver por dentro no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Beaulieu & Reebs (2009), Laboratory Animals — hamsters-sírios com rodinha correm até ~9 km por noite: https://www.umoncton.ca/sites/prof.prod.umoncton.ca/files/users/user109/wheel%20choice%20hamster.pdf",
+  "Faraday (1831), Experimental Researches in Electricity — indução eletromagnética: só o campo magnético variando (ímã em movimento) gera corrente; ímã parado não. Dínamo de bicicleta: ímã girando dentro de uma bobina fixa (6 V, 3 W).",
+  "Emerson (1980), \"Grating acuity of the golden hamster\", Brain Research — ~0,5 ciclo/grau (humano ~30–60); hamster-sírio com um só tipo de cone ativo na luz do dia (visão de cores muito limitada): https://pubmed.ncbi.nlm.nih.gov/10022478/",
+  "Hamster-sírio adulto: ~100–150 g, ~15 cm."
+ ]
+}

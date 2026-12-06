@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-06T06:42:07-03:00",
+ "items": [
+  {
+   "key": "c5-d14b-hamster",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um hamster na rodinha? #shorts",
+   "description": "Dá para acender uma luz com a rodinha do hamster? Um hamster-sírio pesa uns 120 gramas e pode correr até 9 km numa noite na rodinha. Prenda um dínamo nela, igual o de bicicleta: dentro dele, um ímã gira perto de um rolo de fio de cobre. Cada vez que o ímã passa, o campo magnético no fio muda, e campo mudando empurra os elétrons do fio: isso é corrente elétrica, e o LED acende. Michael Faraday descobriu isso em 1831: ímã parado perto do fio não gera nada; só o movimento gera corrente. É o mesmo princípio dos geradores das usinas. Qual objeto da sua casa você quer ver por dentro no próximo?\n\nVisão do Bicho: hamsters enxergam muito pouco detalhe (uns 50 vezes menos que nós) e quase sem cores; bigodes e olfato contam mais.\n\nFontes: Beaulieu & Reebs (2009), Laboratory Animals — hamsters-sírios correm até ~9 km por noite; Faraday (1831), indução eletromagnética (Royal Institution); Emerson (1980), Grating acuity of the golden hamster (~0,5 ciclo por grau; humano ~30). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #hamster #eletricidade #comofunciona #ciencia",
+   "tags": [
+    "hamster",
+    "rodinha",
+    "dínamo",
+    "indução",
+    "Faraday",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-07T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual objeto da sua casa você quer ver por dentro no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

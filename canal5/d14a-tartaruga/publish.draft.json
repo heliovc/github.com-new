@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-06T06:38:50-03:00",
+ "items": [
+  {
+   "key": "c5-d14a-tartaruga",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma tartaruga marinha sem mapa? #shorts",
+   "description": "Como uma tartaruga recém-nascida dá a volta no Atlântico e volta para a praia onde nasceu? O campo magnético da Terra tem, em cada ponto do oceano, uma força e um ângulo (a inclinação das linhas do campo) diferentes. Filhotes de tartaruga-cabeçuda da Flórida, testados em laboratório com campos magnéticos de outros pontos do oceano, nadam na direção que os mantém na rota do giro do Atlântico Norte, mesmo sem nunca terem visto o mar. Adultas, mais de 20 anos depois, as fêmeas voltam para a região onde nasceram: os ninhos acompanham até as mudanças lentas do campo magnético. E esse campo é fraquinho: uns 100 vezes mais fraco que um ímã de geladeira. Qual bicho com GPS natural você quer ver no próximo?\n\nVisão do Bicho: o sentido magnético. As tartarugas percebem a força e a inclinação do campo magnético da Terra (como o órgão funciona ainda é estudado).\n\nFontes: Lohmann et al. (2001), Nature 414: 41–42 e (2012), PNAS; Putman et al. (2011), Current Biology; Brothers & Lohmann (2015), Current Biology 25: 392–396 e (2018), Current Biology 28: 1325–1329. Campo da Terra ~25–65 microtesla × ímã de geladeira ~5 militesla. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #tartaruga #tartarugamarinha #oceano #curiosidades",
+   "tags": [
+    "tartaruga marinha",
+    "tartaruga-cabeçuda",
+    "campo magnético",
+    "migração",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-07T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual bicho com GPS natural você quer ver no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

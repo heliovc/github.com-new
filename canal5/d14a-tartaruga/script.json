@@ -1,0 +1,311 @@
+{
+ "key": "c5-d14a-tartaruga",
+ "title": "E se você fosse uma tartaruga marinha sem mapa?",
+ "animal": "tartaruga-cabeçuda",
+ "grupo": "réptil",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "tartaruga",
+ "accent": [
+  255,
+  90,
+  200
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 5 cm · ATLÂNTICO: 6.000 km",
+ "music": {
+  "bpm": 92,
+  "root": 50,
+  "prog": [
+   0,
+   2,
+   4,
+   5
+  ],
+  "seed": 163,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Com 5 centímetros, eu vou dar a volta no *Atlântico* sem mapa."
+  },
+  {
+   "scene": "egg",
+   "text": "Acabei de sair do ovo, de noite, numa *praia*."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu sinto o que você não sente: o campo *magnético* da Terra."
+  },
+  {
+   "scene": "angle",
+   "text": "Em cada ponto do mar, ele tem força e ângulo *diferentes*."
+  },
+  {
+   "scene": "address",
+   "text": "Juntos, viram um endereço: eu sei onde estou e pra onde *virar*."
+  },
+  {
+   "scene": "memory",
+   "text": "O endereço da praia onde eu nasci, eu guardo na *memória*."
+  },
+  {
+   "scene": "back",
+   "text": "Mais de 20 anos depois, eu volto pra mesma praia botar *ovos*."
+  },
+  {
+   "scene": "fridge",
+   "text": "E esse ímã é 100 vezes mais fraco que o da *geladeira*."
+  },
+  {
+   "scene": "loop",
+   "text": "Lá, os meus filhotes saem do ovo, com 5 *centímetros*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "a volta no *ATLÂNTICO*",
+     "at": "atlântico"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 3.0,
+     "gain": -24
+    },
+    {
+     "type": "whoosh_lo",
+     "at": "atlântico",
+     "gain": -14
+    }
+   ]
+  },
+  "egg": {
+   "labels": [
+    {
+     "text": "saindo do *OVO*",
+     "at": "ovo"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "ovo",
+     "gain": -12
+    },
+    {
+     "type": "steps",
+     "at": "noite",
+     "d": 1.5,
+     "rate": 14,
+     "seed": 5,
+     "gain": -20
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *campo magnético*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "magnético",
+     "d": 2.0,
+     "f0": 60,
+     "gain": -18
+    }
+   ]
+  },
+  "angle": {
+   "labels": [
+    {
+     "text": "força + *ÂNGULO*",
+     "at": "ângulo"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "força",
+     "gain": -14
+    },
+    {
+     "type": "blip_up",
+     "at": "diferentes",
+     "gain": -12
+    }
+   ]
+  },
+  "address": {
+   "labels": [
+    {
+     "text": "um *ENDEREÇO* no mar",
+     "at": "endereço"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "sei",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1000,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "virar",
+     "gain": -12
+    }
+   ]
+  },
+  "memory": {
+   "labels": [
+    {
+     "text": "gravado na *MEMÓRIA*",
+     "at": "memória"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "memória",
+     "gain": -14
+    }
+   ]
+  },
+  "back": {
+   "labels": [
+    {
+     "text": "*20 ANOS* depois",
+     "at": "20"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "20",
+     "d": 1.4,
+     "f0": 200,
+     "f1": 800,
+     "gain": -18
+    },
+    {
+     "type": "thud",
+     "at": "ovos",
+     "gain": -14
+    }
+   ]
+  },
+  "fridge": {
+   "labels": [
+    {
+     "text": "*100×* mais fraco",
+     "at": "100"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "door",
+     "at": 0.1,
+     "gain": -16
+    },
+    {
+     "type": "tic",
+     "at": "geladeira",
+     "gain": -12
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "e tudo *DE NOVO*",
+     "at": "filhotes"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 2.5,
+     "gain": -24
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UMA TARTARUGA*",
+   "SEM MAPA?"
+  ],
+  "hook": "VOLTA NO ATLÂNTICO",
+  "sprite_s": 900,
+  "sprite_rot": -6,
+  "you": [
+   880,
+   1100
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma tartaruga marinha sem mapa? #shorts",
+  "description": "Como uma tartaruga recém-nascida dá a volta no Atlântico e volta para a praia onde nasceu? O campo magnético da Terra tem, em cada ponto do oceano, uma força e um ângulo (a inclinação das linhas do campo) diferentes. Filhotes de tartaruga-cabeçuda da Flórida, testados em laboratório com campos magnéticos de outros pontos do oceano, nadam na direção que os mantém na rota do giro do Atlântico Norte, mesmo sem nunca terem visto o mar. Adultas, mais de 20 anos depois, as fêmeas voltam para a região onde nasceram: os ninhos acompanham até as mudanças lentas do campo magnético. E esse campo é fraquinho: uns 100 vezes mais fraco que um ímã de geladeira. Qual bicho com GPS natural você quer ver no próximo?\n\nVisão do Bicho: o sentido magnético. As tartarugas percebem a força e a inclinação do campo magnético da Terra (como o órgão funciona ainda é estudado).\n\nFontes: Lohmann et al. (2001), Nature 414: 41–42 e (2012), PNAS; Putman et al. (2011), Current Biology; Brothers & Lohmann (2015), Current Biology 25: 392–396 e (2018), Current Biology 28: 1325–1329. Campo da Terra ~25–65 microtesla × ímã de geladeira ~5 militesla. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #tartaruga #tartarugamarinha #oceano #curiosidades",
+  "tags": [
+   "tartaruga marinha",
+   "tartaruga-cabeçuda",
+   "campo magnético",
+   "migração",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-07T12:00:00-03:00",
+  "pinned_comment": "Qual bicho com GPS natural você quer ver no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Lohmann, Cain, Dodge & Lohmann (2001), \"Regional magnetic fields as navigational markers for sea turtles\", Science 294: 364–366; Lohmann et al. (2012), PNAS 109: 4086–4091 \"Magnetic maps in animals\" — filhotes de tartaruga-cabeçuda sentem intensidade e inclinação do campo e mudam a direção de nado em pontos-chave do giro do Atlântico Norte, sem nunca terem ido ao mar.",
+  "Putman, Endres, Lohmann & Lohmann (2011), \"Longitude perception and bicoordinate magnetic maps in sea turtles\", Current Biology 21: 463–466 — inclinação + intensidade juntas dão posição (latitude e longitude). NPR, \"For Turtles, Earth's Magnetism Is A Built-In GPS\" (2011): https://www.npr.org/2011/03/02/134175104/for-turtles-earths-magnetism-is-a-built-in-gps",
+  "Brothers & Lohmann (2015), \"Evidence for geomagnetic imprinting and magnetic navigation in the natal homing of sea turtles\", Current Biology 25: 392–396 — 19 anos de ninhos na Flórida acompanham as mudanças do campo; Brothers & Lohmann (2018), Current Biology 28: 1325–1329. https://www.nationalgeographic.com/animals/article/150115-loggerheads-sea-turtles-navigation-magnetic-field-science",
+  "Filhote de tartaruga-cabeçuda: casco de ~4–5 cm; maturidade das fêmeas com ~20–35 anos (NOAA Fisheries). Campo da Terra 25–65 µT; ímã de geladeira ~5 mT (≈ 100× 50 µT)."
+ ]
+}
