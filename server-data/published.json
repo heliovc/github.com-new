@@ -3678,8 +3678,8 @@
   "pinned_comment": "Have you ever spotted the space station with your own eyes? Full video: Why Is Space Black If There Are Billions of Stars? (Olbers' Paradox)",
   "related_attempts": 1,
   "related_done": "2026-12-06T06:48:19.017330-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-133607-erro-comment-cosmic-rank30-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-134313-erro-comment-cosmic-rank30-short.png)"
  },
  "cosmic-scale33-short": {
   "attempts": 1,
