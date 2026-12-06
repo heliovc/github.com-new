@@ -3540,7 +3540,7 @@
   "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-06T01:52:47.181936-03:00"
+  "comment_retry_after": "2026-12-06T08:02:29.749723-03:00"
  },
  "c5-d13a-mosca": {
   "attempts": 1,
@@ -3578,7 +3578,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13b-minhoca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T01:54:15.721550-03:00"
+  "thumb_retry_after": "2026-12-06T08:04:03.265505-03:00"
  },
  "cosmic-rank29-short": {
   "attempts": 1,
