@@ -3720,7 +3720,9 @@
   "related_key": "cosmic-ep17-long",
   "pinned_comment": "Which star should we shrink next? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
-  "related_done": "2026-12-06T06:53:46.808567-03:00"
+  "related_done": "2026-12-06T06:53:46.808567-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-192420-erro-comment-cosmic-scale32-short.png)"
  },
  "c5-d14a-tartaruga": {
   "attempts": 1,
@@ -3739,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T19:11:49.596956-03:00"
+  "thumb_retry_after": "2026-12-07T01:27:51.020561-03:00"
  },
  "c5-d14b-hamster": {
   "attempts": 1,
