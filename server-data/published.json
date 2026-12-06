@@ -3698,8 +3698,8 @@
   "pinned_comment": "Jupiter gets 9.5 beads, Earth gets 0.03. What should we split next? Full video: What If Jupiter Became a Star? It Would Need 80 Jupiters",
   "related_attempts": 1,
   "related_done": "2026-12-06T06:51:19.734401-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-173215-erro-comment-cosmic-scale33-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-174227-erro-comment-cosmic-scale33-short.png)"
  },
  "cosmic-scale32-short": {
   "attempts": 1,
