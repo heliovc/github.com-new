@@ -114,6 +114,17 @@ Visuais (vis.type):
              em unidades de pixel, igual em qualquer zoom); vis.mode = hook (pixel de 480 px + ponto azul + colchete) | trip (Sol, Terra e Voyager;
              contador 0 -> 6 bilhões de km, cone da câmera virando para casa) | photo (moldura de câmera, zoom log 14 -> 480 px) | speck (rótulos
              apontando para o ponto) | now (ponto encolhe 0,12 -> 0,028, distância 6 -> 25,9 bilhões de km) | tail (now, depois hook) (scale31).
+  "marathon": estrela de nêutrons (NASA/NICER, PSR J0030+0451: 1,4 Sóis, ~26 km) vista de cima sobre uma cidade desenhada por código
+             (1 quadra = 1 km) + barra reta de maratona (42,195 km) NA MESMA ESCALA; vis.mode = hook | mass (1 Sol + 0,4 Sol escorrendo
+             para a bola) | squeeze (zoom log 1.391.400 -> 26 km, cor amarela -> azul) | map (a barra da maratona é desenhada com corredor)
+             | run (bonequinho atravessa o diâmetro, relógio até 1:14 h) | drop (vista lateral: caneta cai 1 m, contador até 1.480 km/s)
+             | tail (drop, depois o hook = loop) (scale32).
+  "beadjar": a massa do Sistema Solar em 10.000 contas num pote de vidro (100 × 100, desenhado por código); vis.mode = hook (pote cheio,
+             as 13 contas dos planetas brilhando no topo) | pour (enche de baixo para cima, contador) | sun (varredura dourada até 9.987)
+             | rest (as 13 contas ampliadas como pizzas fracionárias: Júpiter 9,5, Saturno 2,9, Netuno 0,5, Urano 0,4) | earth (uma conta
+             gigante com fatias Terra 3%, Vênus, Marte, Mercúrio) | big (pote com 333.500 contas e a única da Terra) | tail (big, depois hook) (scale33).
+Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
+  (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
 """
 import sys, os, math, json, subprocess, importlib.util, random
@@ -2820,6 +2831,240 @@ def pixel_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1450), f"{frac:.2f} pixel", 60, acc, stroke=4)
         text(img, (W / 2, 1525), f"from {lerp(6.0, 25.9, q):.1f} billion km", 38, (220, 222, 238), w="ExtraBold", stroke=3); return
 
+# ---- scale32: "marathon" — a neutron star (NASA NICER, PSR J0030+0451: ~1.4 Suns, ~26 km across) top-down on a code-drawn city grid
+# (1 block = 1 km = MR_K px) with a straight 42.195 km marathon bar at the SAME scale below it. Modes: hook | mass | squeeze (log zoom of
+# the Sun's width down to 26 km) | map (the marathon bar is drawn, km ticks, runner dot) | run (runner across the star, clock to 1:14) |
+# drop (side view: pen falls 1 m onto the surface, counter to 1,480 km/s) | tail (drop, then hook = loop).
+MR_K = 21.0; MR_C = (W / 2, 800); MR_D = 26.0; MR_BAR = 1250; MR_X0 = (W - 42.195 * 21.0) / 2
+_mr_cache = {}
+def _map32():
+    if "map" in _mr_cache: return _mr_cache["map"]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rectangle([0, 380, W, 1420], fill=(24, 32, 32, 255))
+    rng = random.Random(32); k = int(MR_K)
+    for i in range(0, W, k):
+        for j in range(380, 1420, k):
+            g = rng.randint(0, 12); d.rectangle([i + 2, j + 2, i + k - 2, j + k - 2], fill=(36 + g, 45 + g, 44 + g, 255))
+    pts = [(x, 470 + 60 * math.sin(x * 0.006) + 30 * math.sin(x * 0.017)) for x in range(-20, W + 40, 10)]
+    d.line(pts, fill=(40, 80, 130, 255), width=20)
+    a_ = np.zeros((H, W), np.uint8); yy = np.arange(H)[:, None]
+    a_[:] = (np.clip(np.minimum(yy - 380, 1420 - yy), 0, 85) * 3).astype(np.uint8)
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay)[..., 3], a_)))
+    _mr_cache["map"] = lay; return lay
+def _ns32(img, cx, cy, r, t, a=1.0):
+    R.paste_c(img, R.radial(int(r * 2.8), [(0, (200, 225, 255, 190)), (0.4, (120, 170, 255, 80)), (1, (80, 120, 255, 0))]), cx, cy, a)
+    R.paste_c(img, K.star_sprite(r, (175, 205, 255)), cx, cy, a)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for k in (-1, 1):  # faint hot spots at the magnetic poles, turning
+        ang = t * 2.2 + (0 if k > 0 else math.pi); x, y = cx + 0.5 * r * math.cos(ang), cy + 0.25 * r * math.sin(ang); rr = r * 0.07
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 255, 255, int(120 * a)))
+    img.alpha_composite(lay)
+def _bar32(img, th, q=1.0, a=1.0, runner=False, t=0.0):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); d = ImageDraw.Draw(img); y = MR_BAR; x1 = MR_X0 + 42.195 * MR_K * q
+    d.rounded_rectangle([MR_X0, y - 12, MR_X0 + 42.195 * MR_K, y + 12], 10, outline=acc2, width=2)
+    if q > 0: d.rounded_rectangle([MR_X0, y - 12, x1, y + 12], 10, fill=acc2)
+    for km in range(0, 43, 10):
+        x = MR_X0 + km * MR_K
+        if km <= 42.195 * q + 0.01: d.text((x, y + 36), f"{km}", font=F(24, "Bold"), fill=(230, 220, 215), anchor="mm")
+    text(img, (W / 2, y - 46), "MARATHON · 42.2 km", 36, acc2, stroke=3, a=a)
+    if runner and 0 < q < 1: d.ellipse([x1 - 12, y - 12, x1 + 12, y + 12], fill=(255, 255, 255))
+def _star26(img, th, t, a=0.97, ruler=True):
+    acc = tuple(th["accent"]); cx, cy = MR_C; r = MR_D / 2 * MR_K
+    _ns32(img, cx, cy, r, t, a)
+    if ruler:
+        y = cy + r + 40; x0 = MR_X0; d = ImageDraw.Draw(img); d.line([(x0, y), (x0 + MR_D * MR_K, y)], fill=acc, width=6)
+        for x in (x0, x0 + MR_D * MR_K): d.line([(x, y - 14), (x, y + 14)], fill=acc, width=6)
+        d.line([(cx - r, y - 26), (x0, y - 8)], fill=acc + (0,), width=1)
+        text(img, (x0 + MR_D * MR_K / 2, y + 40), "STAR · 26 km", 36, acc, stroke=3)
+def _hook32(img, th, t, bar_q=1.0):
+    img.alpha_composite(_map32()); _star26(img, th, t); _bar32(img, th, bar_q)
+    text(img, (W / 2, 1385), "same scale · 1 block = 1 km", 28, (205, 210, 225), w="Bold", stroke=3)
+def marathon_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook"); cx, cy = MR_C; r = MR_D / 2 * MR_K
+    if mode == "hook" or (mode == "tail" and bp > 0.5): _hook32(img, th, t); return
+    if mode == "map":
+        img.alpha_composite(_map32()); _star26(img, th, t); _bar32(img, th, easeio(bp * 1.2), runner=True)
+        if bp > 0.85: text(img, (W / 2, 1385), "the whole star fits inside a marathon", 32, (255, 255, 255), w="ExtraBold", stroke=3, a=ease((bp - 0.85) * 6))
+        return
+    if mode == "mass":
+        q = easeio(bp * 1.2)
+        for k, (x, frac) in enumerate(((330, 1.0), (760, 0.4))):
+            R.paste_c(img, R.sun_sprite(150), x, 560, 0.35)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.pieslice([x - 150, 560 - 150, x + 150, 560 + 150], -90, -90 + 360 * frac, fill=(255, 190, 70, 230)); img.alpha_composite(lay)
+            text(img, (x, 760), "1 Sun" if frac == 1 else "+ 0.4 Sun", 46, (255, 220, 150), stroke=4)
+            for j in range(14):
+                u = (t * 0.5 + j / 14 + k * 0.03) % 1.0; u2 = u * q
+                px, py = lerp(x, cx, u2), lerp(800, 1180, u2)
+                ImageDraw.Draw(img).ellipse([px - 7, py - 7, px + 7, py + 7], fill=(255, 210, 120))
+        _ns32(img, cx, 1200, 90, t)
+        text(img, (cx, 1360), "all that mass, in a ball 26 km wide", 38, acc2, w="ExtraBold", stroke=3); return
+    if mode == "squeeze":
+        q = easeio(bp * 1.15); D = 1391400 ** (1 - q) * MR_D ** q
+        rr = 620 * (r / 620) ** q
+        if q > 0.8: img.alpha_composite(Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), _map32(), ease((q - 0.8) * 5)))
+        col = mix((255, 190, 80), (175, 205, 255), ease((q - 0.45) * 2.2))
+        R.paste_c(img, R.radial(int(rr * 2.6), [(0, col + (120,)), (1, col + (0,))]), cx, cy)
+        R.paste_c(img, K.star_sprite(rr, col), cx, cy)
+        text(img, (W / 2, 1440), f"{D:,.0f} km wide", 64, acc, stroke=4)
+        text(img, (W / 2, 1510), "same mass, squeezed (log zoom)", 30, (220, 222, 238), w="Bold", stroke=3); return
+    if mode == "run":
+        img.alpha_composite(_map32()); _star26(img, th, t, ruler=False)
+        q = min(1.0, max(0.0, (bp - 0.05) / 0.85)); x = lerp(cx - r, cx + r, q); y = cy
+        d = ImageDraw.Draw(img); d.line([(cx - r, y), (x, y)], fill=(255, 255, 255), width=6)
+        ph = t * 9; s = 1.6
+        d.ellipse([x - 9 * s, y - 50 * s, x + 9 * s, y - 32 * s], fill=acc2)
+        d.line([(x, y - 32 * s), (x, y - 12 * s)], fill=acc2, width=7)
+        for sg in (1, -1):
+            d.line([(x, y - 12 * s), (x + sg * 10 * s * math.sin(ph), y + 6 * s)], fill=acc2, width=7)
+            d.line([(x, y - 27 * s), (x - sg * 10 * s * math.sin(ph), y - 16 * s)], fill=acc2, width=6)
+        mins = 74 * q
+        text(img, (W / 2, 1200), f"{int(mins) // 60}:{int(mins) % 60:02d} h", 80, acc, stroke=4)
+        text(img, (W / 2, 1280), "at 2-hour marathon pace (21 km/h)", 32, (220, 222, 238), w="Bold", stroke=3); return
+    if mode == "drop" or mode == "tail":
+        q = 1.0 if mode == "tail" else easeio(min(1.0, bp * 1.3))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse([W / 2 - 3000, 1260, W / 2 + 3000, 1260 + 6000], fill=(70, 95, 160, 255))
+        d.ellipse([W / 2 - 3000, 1260, W / 2 + 3000, 1260 + 6000], outline=(190, 215, 255, 255), width=8)
+        img.alpha_composite(lay); R.paste_c(img, R.radial(900, [(0, (160, 200, 255, 90)), (1, (100, 150, 255, 0))]), W / 2, 1270)
+        d = ImageDraw.Draw(img); top, bot = 560, 1262
+        d.line([(250, top), (250, bot)], fill=(230, 230, 240), width=5)
+        for yy in (top, bot): d.line([(225, yy), (275, yy)], fill=(230, 230, 240), width=5)
+        text(img, (180, (top + bot) / 2), "1 m", 48, (255, 255, 255), stroke=4)
+        fall = q; py = lerp(top + 70, bot - 100, fall * fall); px = 560
+        d.rounded_rectangle([px - 12, py - 70, px + 12, py + 70], 8, fill=acc2); d.polygon([(px - 12, py + 70), (px + 12, py + 70), (px, py + 100)], fill=(240, 240, 240))
+        if fall > 0.6:
+            for k in range(8): d.line([(px - 30 + k * 8, py - 90 - k * 5), (px - 30 + k * 8, py - 220 - k * 10)], fill=(255, 255, 255), width=2)
+        if fall >= 0.999: R.paste_c(img, R.radial(420, [(0, (255, 255, 255, 255)), (1, (180, 210, 255, 0))]), px, bot, 0.6 + 0.3 * math.sin(t * 20))
+        text(img, (W / 2, 1400), f"{1480 * fall:,.0f} km/s", 76, acc, stroke=4)
+        text(img, (W / 2, 1478), "on Earth: 16 km/h", 34, (225, 228, 240), w="Bold", stroke=3); return
+# ---- scale33: "beadjar" — the solar system's mass split into 10,000 equal beads in a glass jar (100 × 100 beads of BJ_S px). NASA masses:
+# Sun 9,986.6 beads, Jupiter 9.53, Saturn 2.85, Neptune 0.51, Uranus 0.44, Earth 0.030, Venus 0.024, Mars 0.003, Mercury 0.002 (own calc).
+# Modes: hook (full jar, the 13 planet beads glowing at the top) | pour (rows fill bottom-up, counter 0 -> 10,000) | sun (gold sweep, counter
+# to 9,987) | rest (the 13 beads lifted out and enlarged as fractional pies) | earth (one giant bead: wedges for Earth 3%, Venus, Mars,
+# Mercury) | big (jar grows to 333,000 beads, the one Earth bead) | tail (big, then hook = loop).
+BJ_S = 7; BJ_X0 = (W - 100 * BJ_S) / 2; BJ_Y1 = 1360; BJ_Y0 = BJ_Y1 - 100 * BJ_S
+BJ_GOLD = (255, 196, 70)
+BJ_REST = [("Jupiter", 9.53, (225, 160, 110)), ("Saturn", 2.85, (235, 215, 150)), ("Neptune", 0.51, (90, 130, 255)), ("Uranus", 0.44, (140, 220, 230))]
+_bj_cache = {}
+def _beads33(n_rows=100):
+    key = ("beads", n_rows)
+    if key in _bj_cache: return _bj_cache[key]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(33)
+    for j in range(n_rows):
+        y = BJ_Y1 - (j + 1) * BJ_S
+        for i in range(100):
+            x = BJ_X0 + i * BJ_S + (BJ_S / 2 if j % 2 else 0) * 0
+            g = rng.randint(-25, 20); c = tuple(max(0, min(255, v + g)) for v in BJ_GOLD)
+            d.ellipse([x + 0.5, y + 0.5, x + BJ_S - 0.5, y + BJ_S - 0.5], fill=c + (255,))
+    _bj_cache[key] = lay; return lay
+BJ_SPOTS = [(37 + (k * 7) % 26, 99 - (k * 3) % 4) for k in range(14)]  # where the 13-14 planet beads sit (top rows)
+def _jar33(img, th, rows=100, a=1.0, glow=0.0, t=0.0):
+    d = ImageDraw.Draw(img)
+    if rows > 0:
+        lay = _beads33(rows) if rows in (100,) else None
+        if lay is None:
+            full = _beads33(100); y_cut = BJ_Y1 - rows * BJ_S
+            m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([0, y_cut, W, H], fill=255)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.paste(full, (0, 0), m)
+        img.alpha_composite(lay)
+    if glow > 0 and rows >= 100:
+        k = 0
+        for nm, n, col in BJ_REST:
+            for _ in range(int(math.ceil(n))):
+                if k >= 14: break
+                i, j = BJ_SPOTS[k]; x = BJ_X0 + i * BJ_S + BJ_S / 2; y = BJ_Y1 - (j + 1) * BJ_S + BJ_S / 2; k += 1
+                R.paste_c(img, R.radial(70, [(0, (255, 255, 255, int(255 * glow))), (0.3, col + (int(230 * glow),)), (1, col + (0,))]), x, y)
+                d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=col, outline=(255, 255, 255))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)  # glass
+    dl.rounded_rectangle([BJ_X0 - 22, BJ_Y0 - 60, BJ_X0 + 100 * BJ_S + 22, BJ_Y1 + 20], 46, outline=(220, 235, 255, int(200 * a)), width=8)
+    dl.rectangle([BJ_X0 - 10, BJ_Y0 - 92, BJ_X0 + 100 * BJ_S + 10, BJ_Y0 - 60], fill=(150, 160, 190, int(220 * a)))
+    dl.line([(BJ_X0 + 10, BJ_Y0 - 20), (BJ_X0 + 10, BJ_Y1 - 40)], fill=(255, 255, 255, int(70 * a)), width=14)
+    img.alpha_composite(lay)
+def _pie33(img, cx, cy, r, frac, col, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(200, 205, 225, int(160 * a)), width=3)
+    if frac >= 0.999: d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (int(255 * a),))
+    elif frac > 0: d.pieslice([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * frac, fill=col + (int(255 * a),))
+    img.alpha_composite(lay)
+def _hook33(img, th, t):
+    _jar33(img, th, 100, glow=0.7 + 0.3 * math.sin(t * 4), t=t)
+    text(img, (W / 2, BJ_Y0 - 150), "1 bead = 1/10,000 of all the mass", 34, (225, 228, 240), w="Bold", stroke=3)
+    x = BJ_X0 + 50 * BJ_S; y = BJ_Y1 - 100 * BJ_S
+    d = ImageDraw.Draw(img); d.line([(x + 140, y + 150), (x + 40, y + 20)], fill=(255, 255, 255), width=5)
+    text(img, (x + 160, y + 190), "ALL 8 PLANETS", 48, (140, 200, 255), stroke=4)
+def beadjar_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.5): _hook33(img, th, t); return
+    if mode == "pour":
+        q = easeio(bp * 1.15); rows = int(100 * q); _jar33(img, th, rows)
+        d = ImageDraw.Draw(img)
+        for k in range(60):  # stream of beads from above
+            u = (t * 1.4 + k / 60) % 1.0; x = W / 2 + 12 * math.sin(k * 2.1); y = lerp(330, BJ_Y1 - rows * BJ_S, u)
+            if q < 0.99: d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=BJ_GOLD)
+        text(img, (W / 2, 1450), f"{int(10000 * q):,} beads", 64, acc, stroke=4); return
+    if mode == "sun":
+        q = easeio(bp * 1.2); _jar33(img, th, 100)
+        y = lerp(BJ_Y1, BJ_Y0, q)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([BJ_X0, y, BJ_X0 + 100 * BJ_S, BJ_Y1], fill=(255, 240, 180, 90)); img.alpha_composite(lay)
+        R.paste_c(img, R.sun_sprite(60), W / 2, 330 + 40, 1.0)
+        text(img, (W / 2, 1450), f"{int(9987 * q):,} = the Sun", 64, acc, stroke=4); return
+    if mode == "rest":
+        _jar33(img, th, 100, a=0.35)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, 0, W, H], fill=(6, 8, 20, 170)); img.alpha_composite(lay)
+        slots = []
+        for nm, n, col in BJ_REST:
+            whole = int(n); fr = n - whole
+            slots += [(nm, 1.0, col)] * whole + ([(nm, fr, col)] if fr > 0.05 else [])
+        k = 0; r = 52
+        for idx, (nm, fr, col) in enumerate(slots):
+            a_ = ease((bp * 1.3 - idx * 0.05) * 5)
+            row, colm = divmod(idx, 5); cx = 160 + colm * 190; cy = 500 + row * 200
+            if row == 2 and colm >= 0: cx = 160 + colm * 190
+            _pie33(img, cx, cy, r, fr, col, a_)
+        # labels per planet group
+        for nm, y, col in (("JUPITER  9.5", 500 + 200 * 1 + 95, BJ_REST[0][2]), ("SATURN  2.9", 500 + 200 * 2 + 95, BJ_REST[1][2])):
+            pass
+        text(img, (W / 2, 1150), "Jupiter 9.5 · Saturn 2.9 · Uranus + Neptune ~1", 36, (240, 240, 250), w="ExtraBold", stroke=3, a=ease(bp * 3 - 1))
+        text(img, (W / 2, 1220), "everything else: a sliver", 34, acc2, w="Bold", stroke=3, a=ease(bp * 3 - 1.5)); return
+    if mode == "earth":
+        cx, cy, r = W / 2, 880, 380; q = easeio(bp * 1.2)
+        _pie33(img, cx, cy, r, 0.0, (0, 0, 0))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(40, 44, 70, 255))
+        a0 = -90
+        for nm, fr, col in (("EARTH", 0.030, (90, 170, 255)), ("Venus", 0.024, (235, 205, 140)), ("Mars", 0.0032, (230, 120, 80)), ("Mercury", 0.0017, (170, 165, 160))):
+            a1 = a0 + 360 * fr * q; d.pieslice([cx - r, cy - r, cx + r, cy + r], a0, a1, fill=col + (255,)); a0 = a1
+        img.alpha_composite(lay)
+        ImageDraw.Draw(img).ellipse([cx - r, cy - r, cx + r, cy + r], outline=(220, 225, 245), width=4)
+        ang = math.radians(-90 + 360 * 0.015 * q); ex, ey = cx + r * 0.8 * math.cos(ang), cy + r * 0.8 * math.sin(ang)
+        d = ImageDraw.Draw(img); d.line([(ex, ey), (ex + 160, ey - 170)], fill=(255, 255, 255), width=4)
+        text(img, (ex + 230, ey - 200), "EARTH", 46, (120, 190, 255), stroke=4)
+        text(img, (W / 2, cy + r + 60), "ONE bead, zoomed in", 36, (220, 222, 238), w="Bold", stroke=3)
+        text(img, (W / 2, 1450), f"{0.030 * q:.3f} bead", 64, acc, stroke=4); return
+    if mode == "big" or mode == "tail":
+        q = 1.0 if mode == "tail" else easeio(bp * 1.15); n = 10000 * (33.35 ** q)
+        s = 700 / math.sqrt(n / 10000) / 7 * 7  # jar width fixed: beads shrink
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.rectangle([BJ_X0, BJ_Y0, BJ_X0 + 700, BJ_Y1], fill=BJ_GOLD + (255,))
+        rng = random.Random(7); cell = max(2.0, 7 / math.sqrt(n / 10000))
+        if cell > 2.2:
+            for j in range(int(700 / cell)):
+                d.line([(BJ_X0, BJ_Y0 + j * cell), (BJ_X0 + 700, BJ_Y0 + j * cell)], fill=(200, 140, 40, 255), width=1)
+            for i in range(int(700 / cell)):
+                d.line([(BJ_X0 + i * cell, BJ_Y0), (BJ_X0 + i * cell, BJ_Y1)], fill=(200, 140, 40, 255), width=1)
+        else:
+            nz = (np.random.default_rng(3).random((700, 700)) * 60).astype(np.uint8)
+            tex = Image.fromarray(np.dstack([np.full((700, 700), 240, np.uint8) - nz, np.full((700, 700), 180, np.uint8) - nz, np.full((700, 700), 60, np.uint8), np.full((700, 700), 255, np.uint8)]), "RGBA")
+            lay.alpha_composite(tex, (int(BJ_X0), int(BJ_Y0)))
+        img.alpha_composite(lay); _jar33(img, th, 0)
+        if q > 0.95:
+            x, y = BJ_X0 + 350, BJ_Y0 + 120
+            R.paste_c(img, R.radial(110, [(0, (120, 190, 255, 255)), (1, (90, 150, 255, 0))]), x, y, 0.6 + 0.4 * math.sin(t * 5))
+            ImageDraw.Draw(img).ellipse([x - 5, y - 5, x + 5, y + 5], fill=(90, 170, 255))
+            text(img, (x, y - 70), "EARTH'S BEAD", 40, (140, 200, 255), stroke=4)
+        text(img, (W / 2, 1450), f"{n:,.0f} beads", 64, acc, stroke=4); return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -2894,10 +3139,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

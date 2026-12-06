@@ -56,6 +56,9 @@ vis.type == "tilt" / THEME.hook/outro == "tilt": inclinação do eixo. Planeta c
   gancho = planeta "?" com o eixo virando até ficar de cabeça para baixo; outro = os 5 em fila, cada um na sua inclinação (rank21).
 vis.type == "equator" / THEME.hook/outro == "equator": velocidade do chão no equador (2π R / dia sideral); planeta em escala de raiz
   quadrada, ponto correndo no equador com velocidade na tela ∝ km/h + barra 0–50.000 km/h com avião e estação espacial (rank28).
+vis.type == "lux" / THEME.hook/outro == "lux": coisas mais brilhantes do nosso céu; painel de céu que clareia com log(brilho) (noite -> crepúsculo
+  -> luar -> dia), objeto desenhado por código (vis.kind = jupiter | venus | iss | moon | sun; vis.f = × Sirius) com brilho/raios crescendo;
+  a estação espacial cruza o céu em arco com rastro + esboço (treliça + painéis); barra log "× mais brilhante que Sirius" 1 -> 10^11 (rank30).
 vis.type == "heatlog" / THEME.hook/outro == "heatlog": lugares mais quentes já medidos; barra log 100 °C -> 10 milhões °C colorida como metal em brasa
   (lead 327 / ferro 1.538 de referência, núcleo do Sol tracejado), marcador desliza em log; lugar desenhado por código (vis.kind = mercury | venus |
   io (fonte de lava) | surface | corona (disco escuro de eclipse com raios)) + linhas de calor que tremem mais quanto mais quente; vis.c em °C (rank29).
@@ -1846,6 +1849,106 @@ def heatlog_vis(img, it, th, t, dur):
     hl_shimmer(img, cx, cy - r - 10, r * 1.6, 10 ** (2 + (math.log10(v["c"]) - 2) * q), t, a)
     hl_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
 
+# ---- rank30: "lux" — brightest things in our sky. A sky panel (LX_P) whose colour brightens with log(brightness): night -> dusk -> twilight
+# -> moonlit -> daylight; the object is drawn by code (vis.kind = jupiter | venus | iss | moon | sun) with a glow that grows with log; the ISS
+# crosses the panel on an arc with a trail + an inset sketch (truss + solar panels). Below: a log bar "× brighter than Sirius" 1 -> 10^11
+# (LX_X0..LX_X1) from deep navy to white-gold, earlier items stay as dots. Hook = night panel, a moving dot with "?"; outro = the 5 icons.
+LX_P = (60, 410, 1020, 1120); LX_X0, LX_X1 = 110, 970
+LX_SKY = {"jupiter": ((4, 6, 22), (14, 18, 46)), "venus": ((10, 14, 44), (150, 80, 60)), "iss": ((10, 16, 52), (70, 60, 110)),
+          "moon": ((22, 32, 70), (50, 64, 110)), "sun": ((60, 120, 215), (170, 210, 245)), "night": ((4, 6, 22), (14, 18, 46))}
+def lx_x(f): return lerp(LX_X0, LX_X1, min(1.0, math.log10(max(1, f)) / 11))
+def lx_col(lg):
+    stops = [(0, (40, 50, 110)), (2, (110, 120, 200)), (5, (210, 215, 240)), (8, (255, 240, 190)), (11, (255, 220, 120))]
+    for (a0, c0), (a1, c1) in zip(stops, stops[1:]):
+        if lg <= a1: return mix(c0, c1, (lg - a0) / (a1 - a0))
+    return stops[-1][1]
+def lx_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0, labels=True):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for x in range(LX_X0, LX_X1, 3):
+        d.rectangle([x, y - 14, x + 3, y + 14], fill=lx_col(11 * (x - LX_X0) / (LX_X1 - LX_X0)) + (int(235 * a),))
+    d.rounded_rectangle([LX_X0 - 8, y - 18, LX_X1 + 8, y + 18], 14, outline=(255, 255, 255, int(150 * a)), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for e, lab in ((0, "1× Sirius"), (2, "100×"), (4, "10,000×"), (6, "1M×"), (8, "100M×"), (10, "10B×")):
+        x = lx_x(10 ** e); d.line([(x, y + 20), (x, y + 32)], fill=(170, 175, 200), width=2)
+        d.text((x, y + 52), lab, font=F(24, "Bold"), fill=(185, 190, 210), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; f = 10 ** (math.log10(v["f"]) * (prog if o["rank"] == cur else 1.0)); x = lx_x(f)
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=tuple(v["col"]), outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=4)
+        if labels and cur is not None and o["rank"] != cur:
+            d.text((x, y - 40 - {4: 24, 3: 48}.get(o["rank"], 0)), o["short"], font=F(20, "ExtraBold"), fill=tuple(v["col"]), anchor="mm")
+def lx_panel(img, kind, t, q=1.0, a=1.0, box=LX_P):
+    x0, y0, x1, y1 = box; w, h = x1 - x0, y1 - y0
+    top0, hor0 = LX_SKY["night"]; top1, hor1 = LX_SKY[kind]
+    top, hor = mix(top0, top1, q), mix(hor0, hor1, q)
+    yy = np.linspace(0, 1, h)[:, None, None]
+    g = (np.array(top, np.float32) * (1 - yy) + np.array(hor, np.float32) * yy) * np.ones((1, w, 1))
+    sky = np.concatenate([g, np.full((h, w, 1), 255 * a, np.float32)], 2).astype(np.uint8)
+    lay = Image.fromarray(sky, "RGBA")
+    dl = ImageDraw.Draw(lay); rng = random.Random(30); sb = max(0.0, 1 - (sum(top) / 3 - 4) / 40)
+    for _ in range(140):  # stars fade as the sky brightens
+        sx, sy = rng.uniform(0, w), rng.uniform(0, h * 0.75); s_ = rng.choice((1, 1, 2)); tw = 0.6 + 0.4 * math.sin(t * 3 + sx)
+        if sb * tw * a > 0.05: dl.ellipse([sx - s_, sy - s_, sx + s_, sy + s_], fill=mix(top, (255, 255, 255), sb * tw) + (int(255 * a),))
+    hills = [(0, h)] + [(u, h - 70 - 40 * math.sin(u * 0.009 + 1) - 22 * math.sin(u * 0.031)) for u in range(0, w + 1, 12)] + [(w, h)]
+    dl.polygon(hills, fill=mix((4, 5, 10), (40, 60, 40), q if kind == "sun" else 0) + (int(255 * a),))
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 34, fill=255)
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay)[..., 3], np.asarray(m))))
+    img.alpha_composite(lay, (x0, y0))
+    ImageDraw.Draw(img).rounded_rectangle([x0, y0, x1, y1], 34, outline=(255, 255, 255, 90), width=2)
+def lx_glow(img, x, y, f, col, a=1.0):
+    lg = math.log10(max(1, f)); rad = int(18 + 26 * lg)
+    R.paste_c(img, R.radial(rad * 2, [(0, (255, 255, 255, 255)), (0.12, col + (230,)), (0.4, col + (90,)), (1, col + (0,))]), x, y, a)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for k in range(4):  # diffraction spikes
+        ang = k * math.pi / 4; L = rad * 1.3
+        d.line([(x - L * math.cos(ang), y - L * math.sin(ang)), (x + L * math.cos(ang), y + L * math.sin(ang))], fill=col + (int(110 * a),), width=3)
+    img.alpha_composite(lay)
+def lx_iss(img, x, y, s=1.0, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rectangle([x - 120 * s, y - 5 * s, x + 120 * s, y + 5 * s], fill=(200, 200, 210, int(255 * a)))
+    for k in (-1, 1):
+        for j in (0.55, 0.95):
+            px = x + k * j * 120 * s
+            d.rectangle([px - 14 * s, y - 70 * s, px + 14 * s, y - 10 * s], fill=(70, 90, 170, int(255 * a)), outline=(230, 190, 90, int(255 * a)))
+            d.rectangle([px - 14 * s, y + 10 * s, px + 14 * s, y + 70 * s], fill=(70, 90, 170, int(255 * a)), outline=(230, 190, 90, int(255 * a)))
+    d.rounded_rectangle([x - 34 * s, y - 16 * s, x + 34 * s, y + 16 * s], 8 * s, fill=(225, 225, 230, int(255 * a)))
+    img.alpha_composite(lay)
+def lx_object(img, kind, f, t, q, a=1.0, box=LX_P):
+    x0, y0, x1, y1 = box; ff = 10 ** (math.log10(f) * q)
+    if kind == "jupiter":
+        x, y = x0 + 0.62 * (x1 - x0), y0 + 0.35 * (y1 - y0); lx_glow(img, x, y, ff, (255, 230, 190), a)
+        d = ImageDraw.Draw(img)
+        for k, dx in enumerate((-70, -46, 40, 78)): d.ellipse([x + dx - 3, y - 3, x + dx + 3, y + 3], fill=(230, 230, 240))
+        text(img, (x, y + 70), "4 moons in binoculars", 26, (210, 215, 235), w="Bold", a=ease((t - 1.0) / 0.5), stroke=3)
+    elif kind == "venus":
+        x, y = x0 + 0.3 * (x1 - x0), y0 + 0.6 * (y1 - y0); lx_glow(img, x, y, ff, (255, 250, 225), a)
+        text(img, (x, y + 90), "evening sky", 26, (240, 220, 210), w="Bold", a=ease((t - 1.0) / 0.5), stroke=3)
+    elif kind == "iss":
+        u = ((t * 0.12) % 1.0); x = lerp(x0 + 60, x1 - 60, u); y = y0 + 0.58 * (y1 - y0) - 260 * math.sin(math.pi * u)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(40):
+            uu = u - k * 0.004
+            if uu < 0: break
+            xx = lerp(x0 + 60, x1 - 60, uu); yy = y0 + 0.58 * (y1 - y0) - 260 * math.sin(math.pi * uu)
+            d.ellipse([xx - 4, yy - 4, xx + 4, yy + 4], fill=(255, 250, 230, int(160 * (1 - k / 40) * a)))
+        img.alpha_composite(lay); lx_glow(img, x, y, ff, (255, 245, 220), a)
+        lx_iss(img, x0 + 190, y1 - 170, 0.75, a * ease((t - 0.8) / 0.5))
+        text(img, (x0 + 190, y1 - 70), "solar panels = mirrors", 26, (230, 230, 245), w="Bold", a=ease((t - 1.0) / 0.5), stroke=3)
+    elif kind == "moon":
+        x, y = x0 + 0.66 * (x1 - x0), y0 + 0.33 * (y1 - y0)
+        R.paste_c(img, R.radial(int(200 + 120 * q), [(0, (240, 244, 255, 230)), (0.45, (220, 228, 255, 110)), (1, (200, 210, 255, 0))]), x, y, a)
+        R.paste_c(img, R.moon8(100, light=(0, 0)), x, y, a)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([x - 100, y - 100, x + 100, y + 100], fill=(255, 255, 255, int(70 * a))); img.alpha_composite(lay)
+    elif kind == "sun":
+        x, y = x0 + 0.5 * (x1 - x0), y0 + 0.36 * (y1 - y0)
+        R.paste_c(img, R.radial(int(260 + 160 * q), [(0, (255, 255, 240, 255)), (0.25, (255, 245, 200, 200)), (1, (255, 240, 200, 0))]), x, y, a)
+        R.paste_c(img, R.sun_sprite(70), x, y, a)
+def lux_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.45)); a = ease(t / 0.35)
+    lx_panel(img, v["kind"], t, q, a)
+    lx_object(img, v["kind"], v["f"], t, q, a)
+    lx_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1868,6 +1971,16 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "lux":
+        # frame 0: big number + a night panel with one moving dot and a "?"
+        lx_panel(img, "night", t, 0.0)
+        u = (t * 0.12 + 0.3) % 1.0; x = lerp(LX_P[0] + 60, LX_P[2] - 60, u); y = LX_P[1] + 0.58 * (LX_P[3] - LX_P[1]) - 260 * math.sin(math.pi * u)
+        lx_glow(img, x, y, 60, (255, 245, 220))
+        text(img, (x, y - 110), "?", 130, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1240), sc["sub"], 44, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
     if th.get("hook") == "heatlog":
         # frame 0: big number + an eclipse-like dark disc with corona streamers and a "?"
         hl_place(img, "corona", HL_C[0], HL_C[1], 170, t)
@@ -2261,6 +2374,8 @@ def seg_item(img, it, th, t, dur):
         equator_vis(img, it, th, t, dur)
     if v["type"] == "heatlog":
         heatlog_vis(img, it, th, t, dur)
+    if v["type"] == "lux":
+        lux_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2273,6 +2388,22 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "lux":
+        # the five icons in a row above the brightness bar
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):
+            vv = o["vis"]; x = 130 + i * 205; y = 760
+            if vv["kind"] == "moon": R.paste_c(img, R.moon8(48, light=(0, 0)), x, y, a)
+            elif vv["kind"] == "sun": R.paste_c(img, R.sun_sprite(52), x, y, a)
+            elif vv["kind"] == "iss": lx_iss(img, x, y, 0.42, a)
+            else: lx_glow(img, x, y, vv["f"], tuple(vv["col"]), a)
+            text(img, (x, 860), o["short"], 32, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 903), o.get("tiny", ""), 28, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        lx_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1060, labels=False)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1240), "WHAT SHOULD WE", 88, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1330), "MEASURE NEXT?", 64, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1450), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "heatlog":
         # the five places as icons on the heat bar, the core as a dashed ghost
         for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
