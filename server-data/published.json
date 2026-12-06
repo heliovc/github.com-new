@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T19:54:06.263525-03:00",
+  "thumb_retry_after": "2026-12-07T02:03:58.813349-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-07T00:04:46.527535-03:00"
