@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T13:13:27.278175-03:00",
+  "thumb_retry_after": "2026-12-06T19:22:30.598500-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3677,7 +3677,9 @@
   "related_key": "cosmic-ep09-long",
   "pinned_comment": "Have you ever spotted the space station with your own eyes? Full video: Why Is Space Black If There Are Billions of Stars? (Olbers' Paradox)",
   "related_attempts": 1,
-  "related_done": "2026-12-06T06:48:19.017330-03:00"
+  "related_done": "2026-12-06T06:48:19.017330-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-132623-erro-comment-cosmic-rank30-short.png)"
  },
  "cosmic-scale33-short": {
   "attempts": 1,
@@ -3751,6 +3753,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-06T13:15:02.817051-03:00"
+  "thumb_retry_after": "2026-12-06T19:30:10.396123-03:00"
  }
 }
