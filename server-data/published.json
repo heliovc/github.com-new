@@ -3519,7 +3519,7 @@
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-06T19:32:22.386786-03:00"
+  "comment_retry_after": "2026-12-07T01:41:57.273815-03:00"
  },
  "c5-d12b-gaivota": {
   "attempts": 1,
@@ -3721,8 +3721,8 @@
   "pinned_comment": "Which star should we shrink next? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
   "related_done": "2026-12-06T06:53:46.808567-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-193627-erro-comment-cosmic-scale32-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261206-194542-erro-comment-cosmic-scale32-short.png)"
  },
  "c5-d14a-tartaruga": {
   "attempts": 1,
