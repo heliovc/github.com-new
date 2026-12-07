@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-07T18:41:53.624890-03:00"
+  "thumb_retry_after": "2026-12-08T00:54:28.470129-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3822,8 +3822,8 @@
   "pinned_comment": "How many Moon trips do you think it takes to reach Mars at its closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
   "related_attempts": 1,
   "related_done": "2026-12-07T16:46:38.354962-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-184609-erro-comment-cosmic-scale34-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-185815-erro-comment-cosmic-scale34-short.png)"
  },
  "cosmic-ep23-short": {
   "attempts": 1,
