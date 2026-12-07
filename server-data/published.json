@@ -3313,8 +3313,8 @@
   "pinned_comment": "Que construção de bicho você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261206-230606-erro-thumb-c5-d10b-cupim.png)",
-  "thumb_retry_after": "2026-12-06T22:53:18.036222-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-07T05:12:34.128569-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-06T23:02:25.607324-03:00"
+  "comment_retry_after": "2026-12-07T05:14:33.790907-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
