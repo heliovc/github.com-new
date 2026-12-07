@@ -3842,8 +3842,8 @@
   "pinned_comment": "Which planet did you think was closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
   "related_attempts": 1,
   "related_done": "2026-12-07T16:49:26.877731-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-204615-erro-comment-cosmic-ep23-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-205214-erro-comment-cosmic-ep23-short.png)"
  },
  "c5-d15a-polvo": {
   "attempts": 1,
