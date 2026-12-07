@@ -1,0 +1,346 @@
+{
+ "key": "c5-d15a-polvo",
+ "title": "E se você fosse um polvo com 3 corações?",
+ "animal": "polvo-comum",
+ "grupo": "marinho",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "corpo",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "polvo",
+ "accent": [
+  40,
+  150,
+  255
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 3 kg · CORAÇÕES: 3",
+ "music": {
+  "bpm": 100,
+  "root": 57,
+  "prog": [
+   0,
+   5,
+   4,
+   2
+  ],
+  "seed": 173,
+  "inst": "marimba",
+  "density": 0.6
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Três corações batem dentro de mim. Você, gigante, tem só *um*."
+  },
+  {
+   "scene": "den",
+   "text": "Eu moro numa toca de pedra, no fundo do *mar*."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu não enxergo cores, mas vejo a luz *polarizada*."
+  },
+  {
+   "scene": "shine",
+   "text": "A casca brilhante do caranguejo, pra mim, se *destaca*."
+  },
+  {
+   "scene": "blood",
+   "text": "Meu sangue é azul porque leva *cobre*, e não ferro."
+  },
+  {
+   "scene": "copper",
+   "text": "Só que o cobre carrega menos *oxigênio* que o seu ferro."
+  },
+  {
+   "scene": "gills",
+   "text": "Então dois corações só empurram o sangue pelas *brânquias*."
+  },
+  {
+   "scene": "main",
+   "text": "O terceiro manda esse sangue azul pro corpo *todo*."
+  },
+  {
+   "scene": "stop",
+   "text": "E quando eu nado a jato, esse coração *para*."
+  },
+  {
+   "scene": "why",
+   "text": "Cientistas acham que o aperto do jato o *trava*."
+  },
+  {
+   "scene": "loop",
+   "text": "Por isso eu prefiro andar. Nadar cansa, mesmo com",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*3 CORAÇÕES*",
+     "at": "corações"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.5,
+     "f0": 55,
+     "gain": -22
+    },
+    {
+     "type": "thud",
+     "at": "corações",
+     "gain": -14
+    },
+    {
+     "type": "thud",
+     "at": "um",
+     "gain": -12
+    }
+   ]
+  },
+  "den": {
+   "labels": [
+    {
+     "text": "a minha *TOCA*",
+     "at": "toca"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "pedra",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *luz polarizada*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "polarizada",
+     "d": 1.8,
+     "f0": 90,
+     "gain": -18
+    }
+   ]
+  },
+  "shine": {
+   "labels": [
+    {
+     "text": "a casca *ACENDE*",
+     "at": "casca"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "brilhante",
+     "d": 1.0,
+     "f0": 400,
+     "f1": 1400,
+     "gain": -18
+    }
+   ]
+  },
+  "blood": {
+   "labels": [
+    {
+     "text": "sangue de *COBRE*",
+     "at": "cobre"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "azul",
+     "gain": -12
+    },
+    {
+     "type": "drip",
+     "at": "ferro",
+     "gain": -14
+    }
+   ]
+  },
+  "copper": {
+   "labels": [
+    {
+     "text": "*MENOS* oxigênio",
+     "at": "menos"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "oxigênio",
+     "gain": -14
+    }
+   ]
+  },
+  "gills": {
+   "labels": [
+    {
+     "text": "*2* nas brânquias",
+     "at": "dois"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "dois",
+     "gain": -14
+    },
+    {
+     "type": "hiss",
+     "at": "brânquias",
+     "d": 1.0,
+     "gain": -22
+    }
+   ]
+  },
+  "main": {
+   "labels": [
+    {
+     "text": "*1* pro corpo todo",
+     "at": "terceiro"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "corpo",
+     "d": 1.0,
+     "f0": 250,
+     "f1": 900,
+     "gain": -18
+    }
+   ]
+  },
+  "stop": {
+   "labels": [
+    {
+     "text": "o coração *PARA*",
+     "at": "para"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_lo",
+     "at": "jato",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "para",
+     "gain": -10
+    }
+   ]
+  },
+  "why": {
+   "labels": [
+    {
+     "text": "o *APERTO* do jato",
+     "at": "aperto"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "aperto",
+     "gain": -14
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "prefiro *ANDAR*",
+     "at": "andar"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "andar",
+     "d": 2.0,
+     "rate": 12,
+     "seed": 8,
+     "gain": -20
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1260
+  ],
+  "title": [
+   "*UM POLVO*",
+   "DE SANGUE AZUL?"
+  ],
+  "hook": "3 CORAÇÕES",
+  "sprite_s": 900,
+  "sprite_rot": -4,
+  "you": [
+   700,
+   1000
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um polvo com 3 corações? #shorts",
+  "description": "Por que o polvo tem 3 corações e sangue azul? O sangue dele leva oxigênio com hemocianina, uma molécula com cobre (o nosso usa hemoglobina, com ferro). A hemocianina carrega menos oxigênio, e o sangue fica azul quando está cheio dele. Dois corações menores empurram o sangue pelas brânquias; o terceiro, no meio, manda o sangue já com oxigênio para o corpo todo. E quando o polvo nada a jato, esse coração principal para de bater: a melhor hipótese é que a pressão do nado deixa o bombeamento difícil demais. Por isso polvos preferem andar. Qual bicho com corpo esquisito você quer ver no próximo?\n\nVisão do Bicho: polvos não distinguem cores (têm um tipo só de célula de luz no olho), mas enxergam a polarização da luz, que faz superfícies brilhantes se destacarem.\n\nFontes: Live Science, \"How many hearts does an octopus have?\" (com Kirt Onthank, Walla Walla University); Smithsonian Magazine, \"Ten Wild Facts About Octopuses\"; Shashar, Rutledge & Cronin (1996), J. Exp. Biol. 199: 999–1004 (polarização e presas brilhantes em cefalópodes). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #polvo #oceano #biologia #curiosidades",
+  "tags": [
+   "polvo",
+   "3 corações",
+   "sangue azul",
+   "hemocianina",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-08T12:00:00-03:00",
+  "pinned_comment": "Qual bicho com corpo esquisito você quer ver no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Live Science, \"How many hearts does an octopus have?\" — 2 corações branquiais + 1 sistêmico; o sistêmico para durante o nado a jato (hipótese de K. Onthank: pressão do nado); hemocianina (cobre) liga menos oxigênio que a hemoglobina. https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+  "Smithsonian Magazine, \"Ten Wild Facts About Octopuses\" — 3 corações, sangue azul por hemocianina, o coração sistêmico para quando nadam (por isso preferem rastejar). https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+  "Visão: cefalópodes têm um só tipo de fotorreceptor (não distinguem cores) e são sensíveis à polarização da luz; Shashar, Rutledge & Cronin (1996), J. Exp. Biol. 199: 999–1004. Polvo-comum adulto: ~3 kg (até ~10 kg)."
+ ]
+}

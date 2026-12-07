@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-07T06:44:12-03:00",
+ "items": [
+  {
+   "key": "c5-d15b-coruja",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma coruja na torre do relógio? #shorts",
+   "description": "Como um relógio de torre marca o tempo sem pilha? Um peso pendurado desce devagar e puxa as engrenagens. Sozinhas, elas girariam rápido e o peso despencaria; quem segura é o escape: a cada ida do pêndulo, a âncora solta um dente da roda de escape (é o tic-tac). E um pêndulo de quase 1 metro (0,994 m) leva 1 segundo em cada ida, balançando muito ou pouco (para balanços pequenos, o tempo é quase igual). São 86.400 idas por dia. Qual máquina antiga você quer ver por dentro no próximo?\n\nVisão do Bicho: a suindara, a coruja-das-torres, acha a presa no escuro total só pelo som; uma orelha fica mais alta que a outra, e a diferença entre as duas diz se o barulho vem de cima ou de baixo.\n\nFontes: Payne (1971), \"Acoustic location of prey by barn owls (Tyto alba)\", J. Exp. Biol. 54: 535–573; pêndulo de segundos (0,994 m) e escape de âncora (Huygens 1656; âncora c. 1670) — National Physical Laboratory, \"Give me a second\". Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #coruja #relogio #comofunciona #ciencia",
+   "tags": [
+    "coruja",
+    "suindara",
+    "coruja-das-torres",
+    "relógio",
+    "pêndulo",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-08T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual máquina antiga você quer ver por dentro no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

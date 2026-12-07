@@ -1,0 +1,387 @@
+{
+ "key": "c5-d15b-coruja",
+ "title": "E se você fosse uma coruja na torre do relógio?",
+ "animal": "suindara (coruja-das-torres)",
+ "grupo": "ave",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "cidade",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "coruja",
+ "accent": [
+  222,
+  172,
+  70
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 35 cm · PÊNDULO: 1 m",
+ "music": {
+  "bpm": 76,
+  "root": 48,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 179,
+  "inst": "pluck",
+  "density": 0.45
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu, com 400 gramas, durmo ao lado de um relógio *gigante*."
+  },
+  {
+   "scene": "dark",
+   "text": "No escuro total, eu caço só pelo *ouvido*."
+  },
+  {
+   "scene": "ears",
+   "text": "Uma orelha fica mais *alta* que a outra."
+  },
+  {
+   "scene": "strike",
+   "text": "Assim eu acerto o rato no *breu*."
+  },
+  {
+   "scene": "inside",
+   "text": "E daqui eu escuto o relógio por *dentro*."
+  },
+  {
+   "scene": "weight",
+   "text": "Um peso pendurado desce devagar e puxa as *engrenagens*."
+  },
+  {
+   "scene": "runaway",
+   "text": "Sozinhas, elas girariam rápido e o peso *despencaria*."
+  },
+  {
+   "scene": "escape",
+   "text": "Quem segura é o *pêndulo*: a cada ida, solta um dente."
+  },
+  {
+   "scene": "tictac",
+   "text": "Tic, um dente. Tac, outro *dente*."
+  },
+  {
+   "scene": "meter",
+   "text": "Um pêndulo de 1 metro leva 1 *segundo* em cada ida."
+  },
+  {
+   "scene": "amplitude",
+   "text": "Balançando muito ou pouco, quase o mesmo *tempo*."
+  },
+  {
+   "scene": "loop",
+   "text": "São 86.400 tics por dia. E quem escuta *todos*?",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "um relógio *GIGANTE*",
+     "at": "gigante"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 3.0,
+     "gain": -26
+    },
+    {
+     "type": "tic",
+     "at": 0.2,
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": 1.2,
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": 2.2,
+     "gain": -14
+    }
+   ]
+  },
+  "dark": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o som no escuro*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": 0.3,
+     "d": 1.5,
+     "gain": -22
+    }
+   ]
+  },
+  "ears": {
+   "labels": [
+    {
+     "text": "orelhas *TORTAS*",
+     "at": "orelha"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "alta",
+     "gain": -14
+    }
+   ]
+  },
+  "strike": {
+   "labels": [
+    {
+     "text": "*MIRA* pelo som",
+     "at": "acerto"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "assim",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1200,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "breu",
+     "gain": -12
+    }
+   ]
+  },
+  "inside": {
+   "labels": [
+    {
+     "text": "o relógio *POR DENTRO*",
+     "at": "dentro"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "metal",
+     "at": "dentro",
+     "gain": -16
+    }
+   ]
+  },
+  "weight": {
+   "labels": [
+    {
+     "text": "o *PESO* puxa",
+     "at": "peso"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "peso",
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": "engrenagens",
+     "gain": -14
+    }
+   ]
+  },
+  "runaway": {
+   "labels": [
+    {
+     "text": "*SEM FREIO*",
+     "at": "sozinhas"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "rápido",
+     "d": 0.8,
+     "f0": 400,
+     "f1": 1600,
+     "gain": -16
+    },
+    {
+     "type": "thud",
+     "at": "despencaria",
+     "gain": -10
+    }
+   ]
+  },
+  "escape": {
+   "labels": [
+    {
+     "text": "o *PÊNDULO* segura",
+     "at": "pêndulo"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "segura",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "dente",
+     "gain": -12
+    }
+   ]
+  },
+  "tictac": {
+   "labels": [
+    {
+     "text": "*TIC-TAC*",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "tic",
+     "gain": -8
+    },
+    {
+     "type": "metal",
+     "at": "tac",
+     "gain": -14
+    }
+   ]
+  },
+  "meter": {
+   "labels": [
+    {
+     "text": "*1 METRO* = 1 segundo",
+     "at": "metro"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "metro",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "segundo",
+     "gain": -12
+    }
+   ]
+  },
+  "amplitude": {
+   "labels": [
+    {
+     "text": "*QUASE IGUAL*",
+     "at": "pouco"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "muito",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "tempo",
+     "gain": -12
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "*86.400* por dia",
+     "at": "tics"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 2.5,
+     "gain": -26
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1250
+  ],
+  "title": [
+   "*UMA CORUJA*",
+   "NO RELÓGIO?"
+  ],
+  "hook": "86.400 TICS POR DIA",
+  "sprite_s": 900,
+  "sprite_rot": -5,
+  "you": [
+   640,
+   980
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma coruja na torre do relógio? #shorts",
+  "description": "Como um relógio de torre marca o tempo sem pilha? Um peso pendurado desce devagar e puxa as engrenagens. Sozinhas, elas girariam rápido e o peso despencaria; quem segura é o escape: a cada ida do pêndulo, a âncora solta um dente da roda de escape (é o tic-tac). E um pêndulo de quase 1 metro (0,994 m) leva 1 segundo em cada ida, balançando muito ou pouco (para balanços pequenos, o tempo é quase igual). São 86.400 idas por dia. Qual máquina antiga você quer ver por dentro no próximo?\n\nVisão do Bicho: a suindara, a coruja-das-torres, acha a presa no escuro total só pelo som; uma orelha fica mais alta que a outra, e a diferença entre as duas diz se o barulho vem de cima ou de baixo.\n\nFontes: Payne (1971), \"Acoustic location of prey by barn owls (Tyto alba)\", J. Exp. Biol. 54: 535–573; pêndulo de segundos (0,994 m) e escape de âncora (Huygens 1656; âncora c. 1670) — National Physical Laboratory, \"Give me a second\". Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #coruja #relogio #comofunciona #ciencia",
+  "tags": [
+   "coruja",
+   "suindara",
+   "coruja-das-torres",
+   "relógio",
+   "pêndulo",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-08T19:00:00-03:00",
+  "pinned_comment": "Qual máquina antiga você quer ver por dentro no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Payne (1971), \"Acoustic location of prey by barn owls (Tyto alba)\", J. Exp. Biol. 54: 535–573 — no escuro total, só pelo som, erro menor que 1°; orelhas externas assimétricas. https://journals.biologists.com/jeb/article/54/3/535/21635",
+  "Pêndulo de segundos: 0,994 m, cada ida leva 1 s; balanços pequenos são quase isócronos (o escape só conta as idas e repõe o empurrão); escape de âncora c. 1670. National Physical Laboratory, \"Give me a second\"; https://en.wikipedia.org/wiki/Seconds_pendulum",
+  "Suindara (Tyto furcata/alba): ~30–40 cm, ~300–500 g; nome popular coruja-das-torres por fazer ninho em torres e campanários. 86.400 s por dia."
+ ]
+}
