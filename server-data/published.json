@@ -3217,7 +3217,7 @@
   "thumb_retry_after": "2026-12-07T05:04:17.357492-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-07T02:41:49.667527-03:00"
+  "comment_retry_after": "2026-12-07T08:52:27.646480-03:00"
  },
  "cosmic-rank26-short": {
   "attempts": 1,
@@ -3540,7 +3540,7 @@
   "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-07T02:43:19.579244-03:00"
+  "comment_retry_after": "2026-12-07T08:53:52.238962-03:00"
  },
  "c5-d13a-mosca": {
   "attempts": 1,
