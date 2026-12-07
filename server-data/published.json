@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-07T12:32:32.365484-03:00"
+  "thumb_retry_after": "2026-12-07T18:41:53.624890-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3781,7 +3781,9 @@
   "related_key": "cosmic-ep18-long",
   "pinned_comment": "Did you know Uranus's magnet is tipped 59 degrees? Which planet should we rank next? Full video: What If You Fell Into Jupiter? You'd Fall 70,000 km and Never Hit Ground",
   "related_attempts": 1,
-  "related_done": "2026-12-07T07:13:16.763283-03:00"
+  "related_done": "2026-12-07T07:13:16.763283-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-124539-erro-comment-cosmic-rank31-short.png)"
  },
  "cosmic-ep23-long": {
   "attempts": 1,
