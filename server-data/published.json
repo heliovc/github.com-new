@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-07T07:42:39.500738-03:00",
+  "thumb_retry_after": "2026-12-07T13:51:51.103524-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3739,8 +3739,8 @@
   "publish_at": "2026-12-07T11:15:00-03:00",
   "pinned_comment": "Qual bicho com GPS natural você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261207-074214-erro-thumb-c5-d14a-tartaruga.png)",
+  "thumb_attempts": 2,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261207-075319-erro-thumb-c5-d14a-tartaruga.png)",
   "thumb_retry_after": "2026-12-07T07:32:28.125466-03:00"
  },
  "c5-d14b-hamster": {
@@ -3760,7 +3760,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-07T07:44:16.303754-03:00"
+  "thumb_retry_after": "2026-12-07T13:54:49.443212-03:00"
  },
  "cosmic-rank31-short": {
   "attempts": 1,
