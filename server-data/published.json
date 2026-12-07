@@ -3798,7 +3798,9 @@
   "title": "The Closest Planet to Earth Isn't Venus. It's Mercury",
   "kind": "long",
   "publish_at": "2026-12-07T16:30:00-03:00",
-  "pinned_comment": "Be honest: before this video, which planet would you have said was closest to Earth?"
+  "pinned_comment": "Be honest: before this video, which planet would you have said was closest to Earth?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-07T16:43:46.497221-03:00"
  },
  "cosmic-scale34-short": {
   "attempts": 1,
@@ -3814,7 +3816,9 @@
   "kind": "short",
   "publish_at": "2026-12-07T18:30:00-03:00",
   "related_key": "cosmic-ep23-long",
-  "pinned_comment": "How many Moon trips do you think it takes to reach Mars at its closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury"
+  "pinned_comment": "How many Moon trips do you think it takes to reach Mars at its closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
+  "related_attempts": 1,
+  "related_done": "2026-12-07T16:46:38.354962-03:00"
  },
  "cosmic-ep23-short": {
   "attempts": 1,
@@ -3830,7 +3834,9 @@
   "kind": "short",
   "publish_at": "2026-12-07T20:30:00-03:00",
   "related_key": "cosmic-ep23-long",
-  "pinned_comment": "Which planet did you think was closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury"
+  "pinned_comment": "Which planet did you think was closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
+  "related_attempts": 1,
+  "related_done": "2026-12-07T16:49:26.877731-03:00"
  },
  "c5-d15a-polvo": {
   "attempts": 1,
