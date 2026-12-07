@@ -3519,7 +3519,7 @@
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-07T07:52:15.782126-03:00"
+  "comment_retry_after": "2026-12-07T14:02:06.757654-03:00"
  },
  "c5-d12b-gaivota": {
   "attempts": 1,
@@ -3740,8 +3740,8 @@
   "pinned_comment": "Qual bicho com GPS natural você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261207-075319-erro-thumb-c5-d14a-tartaruga.png)",
-  "thumb_retry_after": "2026-12-07T07:32:28.125466-03:00"
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-07T14:03:45.731357-03:00"
  },
  "c5-d14b-hamster": {
   "attempts": 1,
