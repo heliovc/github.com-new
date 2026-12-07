@@ -3112,7 +3112,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d09b-aranha.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-07T05:02:35.954201-03:00",
+  "thumb_retry_after": "2026-12-07T11:12:11.876494-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261204-081053-erro-comment-c5-d09b-aranha.png)",
   "comment_retry_after": "2026-12-04T07:52:33.320577-03:00"
@@ -3214,7 +3214,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10a-abelha.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-07T05:04:17.357492-03:00",
+  "thumb_retry_after": "2026-12-07T11:13:42.823529-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-07T08:52:27.646480-03:00"
