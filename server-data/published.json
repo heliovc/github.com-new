@@ -3822,8 +3822,8 @@
   "pinned_comment": "How many Moon trips do you think it takes to reach Mars at its closest? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
   "related_attempts": 1,
   "related_done": "2026-12-07T16:46:38.354962-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-185815-erro-comment-cosmic-scale34-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-190235-erro-comment-cosmic-scale34-short.png)"
  },
  "cosmic-ep23-short": {
   "attempts": 1,
