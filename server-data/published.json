@@ -3782,8 +3782,8 @@
   "pinned_comment": "Did you know Uranus's magnet is tipped 59 degrees? Which planet should we rank next? Full video: What If You Fell Into Jupiter? You'd Fall 70,000 km and Never Hit Ground",
   "related_attempts": 1,
   "related_done": "2026-12-07T07:13:16.763283-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-124539-erro-comment-cosmic-rank31-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261207-125242-erro-comment-cosmic-rank31-short.png)"
  },
  "cosmic-ep23-long": {
   "attempts": 1,
