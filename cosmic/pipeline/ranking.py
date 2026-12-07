@@ -1949,6 +1949,77 @@ def lux_vis(img, it, th, t, dur):
     lx_object(img, v["kind"], v["f"], t, q, a)
     lx_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
 
+# ---- rank31: "magnet" — planetary magnets (dipole moment, Earth = 1). The planet drawn by code at MG_C with dipole field lines
+# r = L sin²θ, tilted by the dipole tilt (vis.tilt) and offset (vis.off, in planet radii), whose reach grows with log(moment); charged
+# particles stream along the lines and auroras glow at the poles; a compass needle swings in the corner. A log bar 0.1 -> 100,000 × Earth
+# (MG_X0..MG_X1) keeps earlier items as dots. Hook = dark "?" planet with field lines + big number; outro = the five planets on the bar.
+MG_C = (W / 2, 780); MG_X0, MG_X1 = 110, 970
+def mg_x(m): return lerp(MG_X0, MG_X1, (math.log10(max(0.1, m)) + 1) / 6)
+def mg_lines(img, cx, cy, r, moment, tilt, col, t, a=1.0, off=0.0, prog=1.0):
+    k = (0.9 + 0.32 * math.log10(max(1, moment))) * prog
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    ang = math.radians(tilt); ca, sa = math.cos(ang), math.sin(ang)
+    ox, oy = cx + off * r * ca, cy + off * r * sa
+    Ls = [1.5, 2.0, 2.7, 3.6]
+    for i, L0 in enumerate(Ls):
+        L = 1 + (L0 - 1) * k
+        for side in (1, -1):
+            pts = []
+            for j in range(0, 181, 3):
+                th_ = math.radians(j); rr = L * math.sin(th_) ** 2
+                if rr < 1.0 and 8 < j < 172: pass
+                x = side * rr * math.sin(th_); y = -rr * math.cos(th_)
+                X = ox + r * (x * ca - y * sa); Y = oy + r * (x * sa + y * ca)
+                if (X - cx) ** 2 + (Y - cy) ** 2 > (r * 0.98) ** 2: pts.append((X, Y))
+                elif pts: 
+                    if len(pts) > 1: d.line(pts, fill=col + (int(150 * a),), width=3)
+                    pts = []
+            if len(pts) > 1: d.line(pts, fill=col + (int(150 * a),), width=3)
+            # particles
+            for p_ in range(3):
+                u = (t * 0.25 + p_ / 3 + i * 0.17) % 1.0; th_ = math.radians(10 + 160 * u); rr = L * math.sin(th_) ** 2
+                if rr <= 1.02: continue
+                x = side * rr * math.sin(th_); y = -rr * math.cos(th_)
+                X = ox + r * (x * ca - y * sa); Y = oy + r * (x * sa + y * ca)
+                d.ellipse([X - 6, Y - 6, X + 6, Y + 6], fill=(255, 255, 255, int(220 * a)))
+    img.alpha_composite(lay)
+    for s_ in (1, -1):  # auroral glow at the magnetic poles
+        px, py = ox - s_ * r * 0.92 * sa * -1, oy - s_ * r * 0.92 * ca
+        R.paste_c(img, R.radial(int(r * 0.9), [(0, (140, 255, 170, 200)), (0.5, (120, 255, 160, 70)), (1, (120, 255, 160, 0))]), px, py, a * (0.6 + 0.4 * math.sin(t * 4 + s_)))
+def mg_compass(img, x, y, t, swing, col, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([x - 70, y - 70, x + 70, y + 70], fill=(20, 22, 30, int(230 * a)), outline=(220, 220, 230, int(220 * a)), width=5)
+    for k in range(8):
+        ang = k * math.pi / 4; d.line([(x + 54 * math.cos(ang), y + 54 * math.sin(ang)), (x + 64 * math.cos(ang), y + 64 * math.sin(ang))], fill=(200, 200, 210, int(255 * a)), width=3)
+    ang = -math.pi / 2 + swing * math.sin(t * 5) * math.exp(-t * 0.9)
+    tip = (x + 50 * math.cos(ang), y + 50 * math.sin(ang)); tail = (x - 50 * math.cos(ang), y - 50 * math.sin(ang)); sd = (-math.sin(ang) * 10, math.cos(ang) * 10)
+    d.polygon([tip, (x + sd[0], y + sd[1]), (x - sd[0], y - sd[1])], fill=(240, 70, 60, int(255 * a)))
+    d.polygon([tail, (x + sd[0], y + sd[1]), (x - sd[0], y - sd[1])], fill=(230, 230, 240, int(255 * a)))
+    img.alpha_composite(lay)
+def mg_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0, labels=True):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for x in range(MG_X0, MG_X1, 3):
+        u = (x - MG_X0) / (MG_X1 - MG_X0); d.rectangle([x, y - 14, x + 3, y + 14], fill=mix((40, 70, 160), (120, 255, 170), u) + (int(235 * a),))
+    d.rounded_rectangle([MG_X0 - 8, y - 18, MG_X1 + 8, y + 18], 14, outline=(255, 255, 255, int(150 * a)), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for e, lab in ((0, "1× Earth"), (1, "10×"), (2, "100×"), (3, "1,000×"), (4, "10,000×"), (5, "100,000×")):
+        x = mg_x(10 ** e); d.line([(x, y + 20), (x, y + 32)], fill=(170, 175, 200), width=2)
+        d.text((x, y + 52), lab, font=F(22, "Bold"), fill=(185, 190, 210), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; m = 10 ** (math.log10(max(1, v["m"])) * (prog if o["rank"] == cur else 1.0)); x = mg_x(m)
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=tuple(v["col"]), outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=4)
+        if labels and cur is not None and o["rank"] != cur:
+            d.text((x, y - 40 - (26 if o["rank"] in (3,) else 0)), o["short"], font=F(20, "ExtraBold"), fill=tuple(v["col"]), anchor="mm")
+def magnet_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.45)); a = ease(t / 0.35)
+    r = v.get("r", 110); cx, cy = MG_C
+    mg_lines(img, cx, cy, r, v["m"], v.get("tilt", 0), tuple(th["accent"]), t, a, off=v.get("off", 0.0), prog=0.3 + 0.7 * q)
+    eq_planet(img, v["kind"], tuple(v["col"]), cx, cy, r, a)
+    mg_compass(img, 930, 500, t, 1.2, tuple(th["accent"]), a)
+    if v.get("note"): text(img, (W / 2, 1110), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
+    mg_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -1971,6 +2042,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "magnet":
+        # frame 0: big number + a dark "?" planet wrapped in huge field lines
+        mg_lines(img, MG_C[0], MG_C[1], 120, 20000, 10, tuple(th["accent"]), t)
+        R.paste_c(img, R.planet_sprite(120, (30, 30, 40), light=(-1, -0.3)), MG_C[0], MG_C[1])
+        text(img, MG_C, "?", 170, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1240), sc["sub"], 44, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
     if th.get("hook") == "lux":
         # frame 0: big number + a night panel with one moving dot and a "?"
         lx_panel(img, "night", t, 0.0)
@@ -2376,6 +2456,8 @@ def seg_item(img, it, th, t, dur):
         heatlog_vis(img, it, th, t, dur)
     if v["type"] == "lux":
         lux_vis(img, it, th, t, dur)
+    if v["type"] == "magnet":
+        magnet_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2388,6 +2470,19 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "magnet":
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):
+            vv = o["vis"]; x = 130 + i * 205; y = 760; rr = 30 + 6 * math.log10(max(1, vv["m"]))
+            mg_lines(img, x, y, rr, 1, vv.get("tilt", 0), tuple(th["accent"]), t, a * 0.7)
+            eq_planet(img, vv["kind"], tuple(vv["col"]), x, y, rr, a)
+            text(img, (x, 880), o["short"], 32, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 923), o.get("tiny", ""), 28, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        mg_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1060, labels=False)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1240), "WHICH PLANET SHOULD", 80, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1330), "WE MEASURE NEXT?", 64, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1450), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "lux":
         # the five icons in a row above the brightness bar
         for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):

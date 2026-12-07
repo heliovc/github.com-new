@@ -1,0 +1,535 @@
+1
+00:00:00,200 --> 00:00:02,262
+Which planet is closest to Earth?
+
+2
+00:00:02,262 --> 00:00:03,074
+Venus, right?
+
+3
+00:00:03,074 --> 00:00:04,637
+On average, it's Mercury.
+
+4
+00:00:05,337 --> 00:00:08,813
+That's not a trick question, and it's not a rounding error.
+
+5
+00:00:08,813 --> 00:00:13,349
+Over thousands of years of orbits, Mercury sits closer to us than Venus does.
+
+6
+00:00:13,349 --> 00:00:16,707
+And there's something that beats both of them on average.
+
+7
+00:00:16,707 --> 00:00:18,180
+It's not a planet at all.
+
+8
+00:00:18,879 --> 00:00:20,727
+The trouble is the word closest.
+
+9
+00:00:20,727 --> 00:00:22,748
+It hides three different questions.
+
+10
+00:00:22,748 --> 00:00:26,559
+So today we bring three rulers, and we let each one pick a winner.
+
+11
+00:00:27,260 --> 00:00:28,303
+Ruler number one.
+
+12
+00:00:28,303 --> 00:00:30,205
+The closest a planet ever gets.
+
+13
+00:00:30,205 --> 00:00:34,193
+This is the ruler the textbooks use, and it gives a clear answer.
+
+14
+00:00:34,893 --> 00:00:36,001
+Venus wins easily.
+
+15
+00:00:36,001 --> 00:00:40,556
+At its nearest, it comes within thirty eight point two million kilometers.
+
+16
+00:00:40,556 --> 00:00:46,343
+That's about a hundred times farther than the Moon, but no other planet ever comes that close.
+
+17
+00:00:46,343 --> 00:00:49,421
+Its light takes just over two minutes to reach us.
+
+18
+00:00:50,121 --> 00:00:55,447
+Second place goes to Mars, which can come within about fifty five million kilometers.
+
+19
+00:00:55,447 --> 00:01:01,274
+In August two thousand three, it came closer than at any time in nearly sixty thousand years.
+
+20
+00:01:01,274 --> 00:01:02,965
+Mercury is a distant third.
+
+21
+00:01:02,965 --> 00:01:07,038
+It never gets nearer than about seventy seven million kilometers.
+
+22
+00:01:07,738 --> 00:01:08,363
+Why Venus?
+
+23
+00:01:08,363 --> 00:01:11,302
+Because its orbit is the nearest track to ours.
+
+24
+00:01:11,302 --> 00:01:23,118
+Venus circles the Sun at about seventy two percent of Earth's distance, so when both planets line up on the same side, the gap between the two tracks is only about forty million kilometers.
+
+25
+00:01:23,118 --> 00:01:26,682
+Mars's track is farther out, and Mercury's is far inside.
+
+26
+00:01:27,382 --> 00:01:29,857
+So by ruler one, Venus is the champion.
+
+27
+00:01:29,857 --> 00:01:32,523
+But watch what happens after a close pass.
+
+28
+00:01:32,523 --> 00:01:37,537
+Venus and Earth race around the Sun at different speeds, and Venus pulls ahead.
+
+29
+00:01:38,237 --> 00:01:42,346
+About nine and a half months later, it's on the far side of the Sun.
+
+30
+00:01:42,346 --> 00:01:45,670
+Now it's two hundred sixty one million kilometers away.
+
+31
+00:01:45,670 --> 00:01:48,510
+That's not only farther than Mercury ever gets.
+
+32
+00:01:48,510 --> 00:01:51,592
+It's farther than the Sun itself, by a wide margin.
+
+33
+00:01:52,292 --> 00:01:56,726
+To feel these distances, let's shrink the solar system onto a town map.
+
+34
+00:01:56,726 --> 00:02:01,785
+One astronomical unit, the distance from Earth to the Sun, becomes one kilometer.
+
+35
+00:02:02,485 --> 00:02:08,063
+On this map, the Sun is a glowing ball about nine meters wide, in the middle of town.
+
+36
+00:02:08,063 --> 00:02:11,410
+Earth is the size of an orange, one kilometer away.
+
+37
+00:02:11,410 --> 00:02:16,266
+Venus, almost the same size, circles at seven hundred twenty three meters.
+
+38
+00:02:16,966 --> 00:02:22,512
+When Venus passes us, the walk from our orange to Venus is less than three hundred meters.
+
+39
+00:02:22,512 --> 00:02:24,361
+Three or four minutes on foot.
+
+40
+00:02:24,361 --> 00:02:29,537
+But keep walking with the orbits, and Venus slips around to the far side of the Sun.
+
+41
+00:02:29,537 --> 00:02:32,556
+Now the walk is about one point seven kilometers.
+
+42
+00:02:32,556 --> 00:02:34,097
+More than twenty minutes.
+
+43
+00:02:34,797 --> 00:02:39,595
+Mercury's track is small, only three hundred eighty seven meters from the Sun.
+
+44
+00:02:39,595 --> 00:02:41,748
+So it never comes very close to us.
+
+45
+00:02:41,748 --> 00:02:43,901
+But it also never wanders very far.
+
+46
+00:02:43,901 --> 00:02:50,114
+On this map, it always stays between about half a kilometer and one and a half kilometers from Earth.
+
+47
+00:02:50,814 --> 00:02:59,221
+And just to finish the map: Jupiter would circle five kilometers out, Saturn almost ten, and Neptune thirty kilometers from the middle of town.
+
+48
+00:02:59,221 --> 00:03:03,337
+A good day's hike, for a world that would be the size of a beach ball.
+
+49
+00:03:04,037 --> 00:03:05,105
+Ruler number two.
+
+50
+00:03:05,105 --> 00:03:06,425
+The average distance.
+
+51
+00:03:06,425 --> 00:03:10,949
+Not the best day, not the worst day, but every day added up and divided.
+
+52
+00:03:11,649 --> 00:03:18,466
+In twenty nineteen, three researchers wrote a short article in the magazine Physics Today with a surprising claim.
+
+53
+00:03:18,466 --> 00:03:23,847
+They tracked the planets for ten thousand years, and on average, Mercury came out closest.
+
+54
+00:03:23,847 --> 00:03:31,681
+We checked it ourselves, with the orbits NASA's Jet Propulsion Laboratory publishes, one position every day for ten thousand years.
+
+55
+00:03:32,381 --> 00:03:33,619
+Here's the result.
+
+56
+00:03:33,619 --> 00:03:37,469
+Mars averages two hundred fifty four million kilometers.
+
+57
+00:03:37,469 --> 00:03:39,876
+Venus, one hundred seventy million.
+
+58
+00:03:39,876 --> 00:03:42,902
+And Mercury, one hundred fifty five million.
+
+59
+00:03:42,902 --> 00:03:46,546
+Mercury wins ruler two by fifteen million kilometers.
+
+60
+00:03:47,246 --> 00:03:49,415
+Look at the shapes of those curves.
+
+61
+00:03:49,415 --> 00:03:54,869
+Venus swings hard: very close, then very far, and it spends a long time on the far side.
+
+62
+00:03:54,869 --> 00:03:56,666
+Mercury barely swings at all.
+
+63
+00:03:56,666 --> 00:03:59,889
+It never comes close, but it never runs away either.
+
+64
+00:03:59,889 --> 00:04:02,244
+The steady one beats the swinging one.
+
+65
+00:04:02,944 --> 00:04:05,239
+You can see why with a simple drawing.
+
+66
+00:04:05,239 --> 00:04:10,194
+Take every position of Venus on its orbit, and draw a line from Earth to each one.
+
+67
+00:04:10,194 --> 00:04:12,429
+The lines on the near side are short.
+
+68
+00:04:12,429 --> 00:04:14,544
+The lines on the far side are long.
+
+69
+00:04:14,544 --> 00:04:18,410
+Average them all, and you get more than the distance to the Sun.
+
+70
+00:04:19,110 --> 00:04:20,917
+Now do the same with Mercury.
+
+71
+00:04:20,917 --> 00:04:23,534
+Its orbit is a small loop hugging the Sun.
+
+72
+00:04:23,534 --> 00:04:29,764
+Its near side and far side are both close to the Sun's distance, so its average lands just above it.
+
+73
+00:04:29,764 --> 00:04:34,001
+The smaller the loop, the closer the average gets to the Sun itself.
+
+74
+00:04:34,701 --> 00:04:35,850
+Ruler number three.
+
+75
+00:04:35,850 --> 00:04:37,120
+Pick a random moment.
+
+76
+00:04:37,120 --> 00:04:39,599
+Which planet is closest to us right then?
+
+77
+00:04:39,599 --> 00:04:42,018
+Count the days each one holds the title.
+
+78
+00:04:42,718 --> 00:04:44,809
+Here's a few years of that contest.
+
+79
+00:04:44,809 --> 00:04:48,634
+The colored strip under the chart shows who is closest each day.
+
+80
+00:04:48,634 --> 00:04:52,039
+Venus grabs long spells when it's on our side of the Sun.
+
+81
+00:04:52,039 --> 00:04:57,118
+But it gives the title away for months at a time, and Mercury keeps sneaking back in.
+
+82
+00:04:57,818 --> 00:04:59,822
+Why does Mercury keep coming back?
+
+83
+00:04:59,822 --> 00:05:00,883
+Because it's fast.
+
+84
+00:05:00,883 --> 00:05:06,541
+It laps the Sun every eighty eight days, and it catches up with Earth every hundred and sixteen.
+
+85
+00:05:06,541 --> 00:05:10,136
+Venus needs five hundred eighty four days for the same cycle.
+
+86
+00:05:10,136 --> 00:05:16,442
+So when Venus is stuck on the far side of the Sun for months, Mercury keeps swinging past, again and again.
+
+87
+00:05:17,142 --> 00:05:23,647
+Over ten thousand years, Mercury is Earth's closest planet on about forty seven percent of all days.
+
+88
+00:05:23,647 --> 00:05:25,859
+Venus, about thirty seven percent.
+
+89
+00:05:25,859 --> 00:05:31,713
+And Mars, the planet we send robots to, takes the title about sixteen percent of the time.
+
+90
+00:05:32,413 --> 00:05:34,604
+So the score is two rulers to one.
+
+91
+00:05:34,604 --> 00:05:37,312
+Venus has the record for the closest pass.
+
+92
+00:05:37,312 --> 00:05:40,148
+Mercury wins the average, and the most time.
+
+93
+00:05:40,148 --> 00:05:44,918
+The honest answer to which planet is closest is: it depends what you mean.
+
+94
+00:05:44,918 --> 00:05:47,368
+But if you mean usually, it's Mercury.
+
+95
+00:05:48,068 --> 00:05:48,631
+And Mars?
+
+96
+00:05:48,631 --> 00:05:54,641
+It loses on every ruler except one thing: it's the only one of the three we could ever stand on.
+
+97
+00:05:54,641 --> 00:06:01,527
+Its orbit is outside ours, so when it's on the far side of the Sun, it's four hundred million kilometers away.
+
+98
+00:06:01,527 --> 00:06:07,161
+That's why missions to Mars launch only every twenty six months, when the planets line up.
+
+99
+00:06:07,861 --> 00:06:09,111
+Now the first twist.
+
+100
+00:06:09,111 --> 00:06:12,488
+Remember the thing that beats every planet on average?
+
+101
+00:06:12,488 --> 00:06:14,363
+Put the Sun on the same chart.
+
+102
+00:06:14,363 --> 00:06:15,864
+It doesn't swing at all.
+
+103
+00:06:15,864 --> 00:06:19,616
+It's always about one hundred fifty million kilometers away.
+
+104
+00:06:20,316 --> 00:06:22,945
+And that's lower than every planet's average.
+
+105
+00:06:22,945 --> 00:06:28,380
+Venus, the famous neighbor, is farther away than the Sun about sixty two percent of the time.
+
+106
+00:06:28,380 --> 00:06:30,367
+This isn't a fluke of our numbers.
+
+107
+00:06:30,367 --> 00:06:37,087
+For any planet on a loop around the Sun, the average distance to us can never be less than the distance to the Sun.
+
+108
+00:06:37,087 --> 00:06:39,366
+Our drawing of the spokes is the proof.
+
+109
+00:06:40,066 --> 00:06:42,828
+So Venus keeps one title, and it's a fair one.
+
+110
+00:06:42,828 --> 00:06:49,793
+It's Earth's twin in size, about ninety five percent of our diameter, and it makes the closest passes of any planet.
+
+111
+00:06:49,793 --> 00:06:55,498
+But a neighbor who spends most of the year on the other side of the Sun isn't really next door.
+
+112
+00:06:55,498 --> 00:06:58,200
+On most days, it's farther away than the Sun.
+
+113
+00:06:58,900 --> 00:07:00,015
+The second twist.
+
+114
+00:07:00,015 --> 00:07:02,312
+The same logic works from anywhere.
+
+115
+00:07:02,312 --> 00:07:06,054
+Stand on Neptune, four and a half billion kilometers out.
+
+116
+00:07:06,054 --> 00:07:09,270
+Which planet is your closest neighbor on average?
+
+117
+00:07:09,270 --> 00:07:11,370
+Not Uranus, its next-door orbit.
+
+118
+00:07:11,370 --> 00:07:12,617
+It's Mercury again.
+
+119
+00:07:13,317 --> 00:07:19,573
+Mercury beats Venus there by only about half a million kilometers, a tiny margin at that distance.
+
+120
+00:07:19,573 --> 00:07:20,339
+But it wins.
+
+121
+00:07:20,339 --> 00:07:25,702
+On average, Mercury is the closest planet to every other planet in the solar system.
+
+122
+00:07:25,702 --> 00:07:30,490
+That's the claim from the Physics Today article, and our simulation agrees.
+
+123
+00:07:31,190 --> 00:07:38,311
+The smallest, fastest planet, the one that's hardest to spot in the sky, turns out to be everybody's nearest neighbor.
+
+124
+00:07:38,311 --> 00:07:42,113
+Not because it ever comes close, but because it never goes far.
+
+125
+00:07:42,813 --> 00:07:45,197
+So, which planet is closest to Earth?
+
+126
+00:07:45,197 --> 00:07:49,256
+By the closest pass, Venus, at thirty eight million kilometers.
+
+127
+00:07:49,256 --> 00:07:53,057
+By the average, Mercury, at one hundred fifty five million.
+
+128
+00:07:53,057 --> 00:07:56,149
+By time, Mercury again, almost half of all days.
+
+129
+00:07:56,149 --> 00:07:58,920
+And by the average, the Sun beats them all.
+
+130
+00:07:59,620 --> 00:08:01,494
+Next time, we make Earth bigger.
+
+131
+00:08:01,494 --> 00:08:02,197
+Much bigger.
+
+132
+00:08:02,197 --> 00:08:04,658
+What if our planet were as big as Jupiter?
+
+133
+00:08:04,658 --> 00:08:07,412
+Subscribe to Cosmic Scale so you don't miss it.
+
+134
+00:08:07,412 --> 00:08:11,630
+And tell me, before today, which planet would you have said was closest?

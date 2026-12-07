@@ -119,6 +119,8 @@ Visuais (vis.type):
              para a bola) | squeeze (zoom log 1.391.400 -> 26 km, cor amarela -> azul) | map (a barra da maratona é desenhada com corredor)
              | run (bonequinho atravessa o diâmetro, relógio até 1:14 h) | drop (vista lateral: caneta cai 1 m, contador até 1.480 km/s)
              | tail (drop, depois o hook = loop) (scale32).
+  "moonchain": distâncias Terra–Lua empilhadas da Terra até Vênus (99 no ponto mais próximo); vis.mode = hook | one (1 elo em escala) |
+             stack (zoom log 1 -> 99) | trip (sonda no ritmo da Apollo 11, ~314 dias) | far (Vênus atrás do Sol, 679 elos) | mercury (médias 442 x 403) | tail (scale34).
   "beadjar": a massa do Sistema Solar em 10.000 contas num pote de vidro (100 × 100, desenhado por código); vis.mode = hook (pote cheio,
              as 13 contas dos planetas brilhando no topo) | pour (enche de baixo para cima, contador) | sun (varredura dourada até 9.987)
              | rest (as 13 contas ampliadas como pizzas fracionárias: Júpiter 9,5, Saturno 2,9, Netuno 0,5, Urano 0,4) | earth (uma conta
@@ -3066,6 +3068,85 @@ def beadjar_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1450), f"{n:,.0f} beads", 64, acc, stroke=4); return
 
 
+# ---- scale34: "moonchain" — Earth-Moon distances (384,400 km) stacked end to end from Earth (bottom, MC_Y1) up to Venus (top, MC_Y0).
+# Venus at its closest = 38.2 million km = 99.4 Moon trips; at its farthest 261.0 million km = 679; average distances (own sim) Venus 170M km
+# = 442 trips, Mercury 155M km = 403. Modes: hook (99-link chain, Venus on top) | one (a single link at true scale: Earth 16.6 px, Moon 4.5 px
+# on a 1,000 px link) | stack (log zoom 1 -> 99 links, counter) | trip (a probe climbs the chain at Apollo 11's ~3.16 days per link, day
+# counter to ~314) | far (Venus behind the Sun: 679 links, the Sun at link 389) | mercury (two columns: average 442 vs 403 links) | tail.
+MC_X = W / 2; MC_Y0, MC_Y1 = 400, 1420
+MC_MOON, MC_VEN = (205, 210, 225), (240, 205, 120)
+def _chain34(img, n_links, n_vis, x=MC_X, y1=MC_Y1, y0=MC_Y0, a=1.0, col=(150, 170, 220)):
+    L = (y1 - y0) / max(1e-6, n_vis); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    top = max(y0, y1 - L * n_links)
+    d.line([(x, y1), (x, top)], fill=col + (int(200 * a),), width=10)
+    if 3 <= L <= 60:
+        for k in range(0, int(min(n_links, n_vis)) + 1, 2):
+            ya = y1 - k * L; yb = max(top, ya - L)
+            if ya < y0: break
+            d.line([(x, ya), (x, yb)], fill=(255, 215, 120, int(230 * a)), width=10)
+    if L >= 3:
+        for k in range(1, int(min(n_links, n_vis)) + 1):
+            yy = y1 - k * L; 
+            if yy < y0 - 1: break
+            c = MC_MOON if k % 2 else (170, 180, 215)
+            r = max(2.0, min(14, L * 0.0117 * 30)) if L > 60 else max(2.0, min(6, L * 0.25))
+            d.ellipse([x - r, yy - r, x + r, yy + r], fill=c + (int(255 * a),))
+            if L > 12: d.line([(x - 14, yy), (x + 14, yy)], fill=c + (int(160 * a),), width=2)
+    img.alpha_composite(lay)
+def _earth34(img, r=26, y=MC_Y1, a=1.0): R.paste_c(img, R.earth_sprite(int(r)), MC_X, y, a)
+def _venus34(img, y=MC_Y0, r=24, a=1.0):
+    R.paste_c(img, R.planet_sprite(int(r), MC_VEN, light=(-0.6, 0.6)), MC_X, y, a)
+def _hook34(img, th, t):
+    _chain34(img, 99, 99); _earth34(img); _venus34(img, MC_Y0 - 10)
+    text(img, (MC_X + 200, MC_Y0 - 10), "VENUS", 44, MC_VEN, stroke=4, anchor="mm")
+    text(img, (MC_X + 200, MC_Y0 + 40), "at its closest", 30, (225, 228, 240), w="Bold", stroke=3)
+    text(img, (MC_X + 190, MC_Y1), "EARTH", 44, (120, 180, 255), stroke=4)
+    d = ImageDraw.Draw(img); L = (MC_Y1 - MC_Y0) / 99
+    d.line([(MC_X - 40, MC_Y1), (MC_X - 60, MC_Y1), (MC_X - 60, MC_Y1 - L), (MC_X - 40, MC_Y1 - L)], fill=tuple(th["accent2"]), width=3)
+    text(img, (MC_X - 230, MC_Y1 - 6), "1 link = Earth to Moon", 28, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+def moonchain_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode == "hook" or (mode == "tail" and bp > 0.45): _hook34(img, th, t); return
+    if mode == "one":
+        q = ease(bp * 2); d = ImageDraw.Draw(img)
+        d.line([(MC_X, MC_Y1), (MC_X, lerp(MC_Y1, MC_Y0, q))], fill=(150, 170, 220), width=4)
+        _earth34(img, 16.6 * 1.0 + 0.4); R.paste_c(img, R.planet_sprite(5, MC_MOON, light=(-0.6, 0.6)), MC_X, lerp(MC_Y1, MC_Y0, q))
+        text(img, (MC_X + 240, (MC_Y0 + MC_Y1) / 2), f"{int(384400 * q):,} km", 58, acc, stroke=4)
+        text(img, (MC_X + 240, (MC_Y0 + MC_Y1) / 2 + 60), "to scale", 30, (225, 228, 240), w="Bold", stroke=3)
+        text(img, (MC_X + 130, MC_Y1), "Earth", 34, (120, 180, 255), stroke=3); text(img, (MC_X + 110, MC_Y0), "Moon", 34, MC_MOON, stroke=3)
+        return
+    if mode == "stack":
+        q = easeio(bp * 1.1); n = 99.4 ** q
+        _chain34(img, 99.4, n); _earth34(img, max(8, 16.6 / n))
+        if q > 0.9: _venus34(img, MC_Y0 - 10, a=ease((q - 0.9) * 10)); text(img, (MC_X + 190, MC_Y0 - 10), "VENUS", 44, MC_VEN, stroke=4, a=ease((q - 0.9) * 10))
+        text(img, (MC_X - 250, 900), f"×{n:,.0f}", 96, acc, stroke=5)
+        text(img, (MC_X - 250, 980), "Moon trips", 34, (225, 228, 240), w="Bold", stroke=3); return
+    if mode == "trip":
+        q = easeio(bp * 1.05); _chain34(img, 99, 99); _earth34(img); _venus34(img, MC_Y0 - 10)
+        y = lerp(MC_Y1, MC_Y0, q); R.paste_c(img, R.radial(60, [(0, (255, 255, 255, 255)), (0.3, acc + (200,)), (1, acc + (0,))]), MC_X, y)
+        text(img, (MC_X - 250, 900), f"{314 * q:,.0f} days", 84, acc, stroke=5)
+        text(img, (MC_X - 250, 975), "at Apollo 11's pace", 32, (225, 228, 240), w="Bold", stroke=3); return
+    if mode == "far":
+        q = easeio(bp * 1.1); n = lerp(99.4, 679, q)
+        _chain34(img, n, 679 * q + 99.4 * (1 - q)); _earth34(img, 14)
+        ys = MC_Y1 - (MC_Y1 - MC_Y0) * 389 / max(n, 389) if n >= 389 else None
+        if ys: R.paste_c(img, R.sun_sprite(34), MC_X, ys, ease((n - 389) / 60)); text(img, (MC_X + 170, ys), "THE SUN", 40, (255, 200, 90), stroke=4, a=ease((n - 389) / 60))
+        if q > 0.95: _venus34(img, MC_Y0 - 10, r=16); text(img, (MC_X + 170, MC_Y0 - 10), "VENUS", 40, MC_VEN, stroke=4)
+        text(img, (MC_X - 250, 1100), f"{n:,.0f}", 96, acc, stroke=5)
+        text(img, (MC_X - 250, 1180), "Moon trips", 34, (225, 228, 240), w="Bold", stroke=3); return
+    if mode == "mercury":
+        q = easeio(bp * 1.2); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for i, (nm, n, col) in enumerate((("VENUS", 442, MC_VEN), ("MERCURY", 403, (195, 185, 172)))):
+            x = 340 + i * 400; h = 900 * n / 460 * q
+            d.rounded_rectangle([x - 90, MC_Y1 - h, x + 90, MC_Y1], 18, fill=col + (235,))
+        img.alpha_composite(lay)
+        for i, (nm, n, col) in enumerate((("VENUS", 442, MC_VEN), ("MERCURY", 403, (195, 185, 172)))):
+            x = 340 + i * 400; h = 900 * n / 460 * q
+            text(img, (x, MC_Y1 - h - 50), f"{n * q:,.0f}", 64, (255, 255, 255), stroke=4)
+            text(img, (x, MC_Y1 + 50), nm, 44, col, stroke=4)
+        text(img, (W / 2, 420), "average distance, in Moon trips", 38, acc2, w="ExtraBold", stroke=3); return
+
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -3139,10 +3220,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

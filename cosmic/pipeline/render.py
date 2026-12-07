@@ -197,6 +197,21 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   Pale Blue Dot = 0.12 pixel; deterministic pixel grid in pixel units so the zoom stays consistent). Learned: at a 480 px zoom a wide
   "light ray" band fills the whole screen in one flat colour -> keep the band ~1 pixel wide and the base noise contrasty; Io lava is
   quoted by JPL in kelvin (1,700 K = ~1,430 °C), some NASA kids' pages mislabel it as °C.
+2026-12-07 (Monday) EP23 added scenes: rulecard (chapter card "RULER n OF 3": kicker + rule name, a yellow tape measure pulling out from a
+  red case along the bottom, podium of 3 horizontal bars Mercury / Venus / Mars scaled by v.rows values, WINNER: NAME stamp under the podium),
+  liveorbit (top-down Sun -> Mars, circular orbits at true relative radii from ORB23 with phases PH23 (day 0 = Venus inferior conjunction),
+  v.speed days/s; lines Earth -> each body in v.show with million-km tags (tags only when <= 2 bodies), closest drawn thick; side panel
+  sorted by distance; "Sun" allowed in v.show; mode hook = big headline), distplot (distance-from-Earth curves over v.years from the same
+  circular model, drawn in with a cursor; mode avg = dashed lines at the 10,000-year simulation averages + v.sun gold line; mode closest =
+  ribbon coloured by whichever planet is closest + share boxes), townmap (1 AU = 1 km on code-drawn 100 m street blocks: orbit rings with
+  radii, Earth and v.planet moving with a live metres + walking-minutes readout; mode far = log zoom out to Neptune's 30 km ring),
+  ringavg (Earth outside the ring of v.planet, 60 spokes appear one by one tinted by length, running average vs the Sun's distance bars).
+  Palette tape yellow / Venus cream / Mercury grey / Mars red. Structure NEW: "three rulers" (closest pass / average / share of days).
+  Own simulation in calc23.py (JPL mean elements, daily for 10,000 years). Learned: 1,343 words + 33 scenes = 7.9 min -> 1 more scene,
+  1,406 words + 34 scenes = 8.2 min; a podium value label needs bar max ~520 px at x=1080 or it runs off the frame; a stamp placed on the
+  bars hides the values -> put it below. EP23 promised EP24: what if Earth were as big as Jupiter?
+  ranking.py: vis "magnet" (rank31, dipole field lines tilted/offset, particles, auroras, compass, log bar × Earth's magnetic moment).
+  scale_short.py: vis "moonchain" (scale34, Earth-Moon links stacked to Venus: 99 at closest, 679 behind the Sun, averages 442 vs 403).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -6592,6 +6607,258 @@ def sc_dipole(img, v, t, dur):
         alpha_text(img, (oxp, oyp + 62), "BEHIND: −0.00336 K", F(34, "Black"), WHITE, b_)
         alpha_text(img, (cx, 980), "we move at about 370 km/s toward the warm spot", F(40, "Bold"), col, ease((t - 3.0) / 0.6))
     alpha_text(img, (W - 70, 1040), "illustration of the measured dipole · galactic coordinates", F(22, "SemiBold"), DIM, a, anchor="rm", shadow=False)
+
+
+# ---------------- scenes (EP23: which planet is really closest) ----------------
+ORB23 = {"Mercury": 0.387, "Venus": 0.723, "Earth": 1.0, "Mars": 1.524}
+PH23 = {"Mercury": 2.1, "Venus": 0.0, "Earth": 0.0, "Mars": 2.6}      # day 0 = Venus at inferior conjunction (illustrative phases)
+MKM23 = 149.6
+def _pos23(n, day):
+    a = ORB23[n]; th = PH23[n] + 2 * math.pi * day / (365.25 * a ** 1.5)
+    return a * math.cos(th), -a * math.sin(th)
+def _dist23(n, day):
+    if n == "Sun": x, y = 0.0, 0.0
+    else: x, y = _pos23(n, day)
+    ex, ey = _pos23("Earth", day); return math.hypot(x - ex, y - ey)
+def _ps23(n, r):
+    return earth_sprite(r) if n == "Earth" else planet_sprite(r, PCOL[n], light=(-1, -0.3))
+COL23 = {"Mercury": (190, 180, 168), "Venus": (240, 205, 120), "Mars": (235, 110, 80), "Sun": (255, 190, 70), "Earth": (90, 160, 255)}
+def _dash23(d, p0, p1, col, w=3, on=16, off=12):
+    L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); 
+    if L < 1: return
+    ux, uy = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L; s = 0.0
+    while s < L:
+        e = min(L, s + on); d.line([(p0[0] + ux * s, p0[1] + uy * s), (p0[0] + ux * e, p0[1] + uy * e)], fill=col, width=w); s += on + off
+
+def sc_rulecard(img, v, t, dur):
+    """chapter card 'RULER n OF 3': kicker + rule name at left, a yellow tape measure pulling out along the bottom, and a podium of three
+    horizontal bars (Mercury / Venus / Mars) whose lengths are the rule's values (shorter = closer); v.win gets a WINNER stamp."""
+    a = ease(t / 0.4); col = tuple(v.get("col", (255, 205, 60)))
+    l, d = _lay22(); d.rectangle([0, 0, W, H], fill=(10, 8, 6, int(175 * a))); img.alpha_composite(l)
+    n = v.get("n", 1)
+    alpha_text(img, (120, 190), f"RULER {n} OF 3", F(36, "Bold"), col, a, anchor="lm")
+    tl = v.get("title", "").split("\n")
+    for i, s in enumerate(tl):
+        alpha_text(img, (120, 290 + i * 92), s, F(84, "Black"), WHITE, ease((t - 0.15 - i * 0.15) / 0.5), anchor="lm")
+    if v.get("sub"): alpha_text(img, (122, 300 + len(tl) * 92), v["sub"], F(34, "SemiBold"), DIM, ease((t - 0.6) / 0.5), anchor="lm", shadow=False)
+    # tape measure
+    p = easeio((t - 0.2) / 1.4); x0, y0 = 120, 840; xe = lerp(x0 + 150, 1800, p)
+    d = ImageDraw.Draw(img)
+    d.rectangle([x0 + 140, y0 - 34, xe, y0 + 34], fill=(240, 200, 40))
+    for k in range(0, int(xe - x0 - 140), 20):
+        x = x0 + 140 + k; big = (k // 20) % 5 == 0
+        d.line([(x, y0 - 34), (x, y0 - (6 if big else 18))], fill=(40, 30, 10), width=3 if big else 2)
+        if big and (k // 100) % 2 == 0 and k > 0: d.text((x, y0 + 12), str(k // 100), font=F(24, "Bold"), fill=(40, 30, 10), anchor="mm")
+    d.rectangle([xe - 6, y0 - 44, xe + 8, y0 + 44], fill=(170, 170, 175))
+    d.rounded_rectangle([x0 - 20, y0 - 110, x0 + 170, y0 + 80], 40, fill=(200, 50, 40), outline=(90, 20, 15), width=6)
+    d.ellipse([x0 + 20, y0 - 70, x0 + 130, y0 + 40], fill=(150, 30, 25), outline=(240, 200, 40), width=5)
+    d.text((x0 + 75, y0 - 15), str(n), font=F(56, "Black"), fill=(240, 200, 40), anchor="mm")
+    # podium
+    rows = v.get("rows", []); bx = 1080; mx = max([r[2] for r in rows] + [1e-9])
+    for i, (name, val, frac) in enumerate(rows):
+        y = 230 + i * 150; q = ease((t - 0.7 - i * 0.35) / 0.7)
+        if q <= 0: continue
+        paste_c(img, _ps23(name, 30), bx, y, q)
+        alpha_text(img, (bx + 52, y - 38), name.upper(), F(30, "Bold"), COL23.get(name, WHITE), q, anchor="lm", shadow=False)
+        bw = 520 * frac / mx * q
+        l, dd = _lay22(); dd.rounded_rectangle([bx + 52, y - 10, bx + 52 + max(8, bw), y + 40], 10, fill=COL23.get(name, WHITE) + (int(220 * q),)); img.alpha_composite(l)
+        alpha_text(img, (bx + 52 + max(8, bw) + 16, y + 15), val, F(34, "ExtraBold"), WHITE, q, anchor="lm", shadow=False)
+    if v.get("note"): alpha_text(img, (bx + 52, 230 + len(rows) * 150 - 70), v["note"], F(26, "Medium"), DIM, ease((t - 1.8) / 0.5), anchor="lm", shadow=False)
+    if v.get("win") is not None and rows:
+        _stamp19(img, v.get("stamp", "WINNER") + ": " + rows[v["win"]][0].upper(), col, 1440, 720, (t - 2.6) / 0.8, ang=-6)
+
+def sc_liveorbit(img, v, t, dur):
+    """top-down inner solar system (circular orbits, true relative radii, Sun to Mars), time running at v.speed days per second from v.d0;
+    lines from Earth to each body in v.show with live distances in million km; the closest of them is drawn thick and tagged; side panel
+    lists the readouts; mode hook = big headline on top. Orbits drawn as circles (labelled)."""
+    a = ease(t / 0.5); day = v.get("d0", 0) + t * v.get("speed", 30)
+    cx, cy, S = v.get("cx", 640), 560, v.get("scale", 300)
+    show = v.get("show", ["Venus"])
+    l, d = _lay22()
+    for n in ["Mercury", "Venus", "Earth", "Mars"]:
+        R = ORB23[n] * S; d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=COL23[n] + (int(70 * a),), width=2)
+    img.alpha_composite(l)
+    paste_c(img, sun_sprite(26), cx, cy, a)
+    ex, ey = _pos23("Earth", day); EX, EY = cx + ex * S, cy + ey * S
+    ds = {n: _dist23(n, day) for n in show}; best = min(ds, key=ds.get) if ds else None
+    l, d = _lay22()
+    for n in show:
+        if n == "Sun": px, py = cx, cy
+        else: x, y = _pos23(n, day); px, py = cx + x * S, cy + y * S
+        th = n == best and len(show) > 1
+        if th: d.line([(EX, EY), (px, py)], fill=COL23[n] + (int(90 * a),), width=16)
+        d.line([(EX, EY), (px, py)], fill=COL23[n] + (int(235 * a),), width=6 if th else 3)
+        if v.get("tags", len(show) <= 2):
+            mx_, my_ = (EX + px) / 2, (EY + py) / 2
+            d.text((mx_ + 14, my_ - 14), f"{ds[n] * MKM23:,.0f}M km", font=F(26, "Bold"), fill=COL23[n] + (int(255 * a),), anchor="lm")
+    img.alpha_composite(l)
+    for n in ["Mercury", "Venus", "Mars"]:
+        x, y = _pos23(n, day); paste_c(img, _ps23(n, {"Mercury": 9, "Venus": 14, "Mars": 11}[n]), cx + x * S, cy + y * S, a)
+    paste_c(img, _ps23("Earth", 15), EX, EY, a)
+    if v.get("mode") == "hook":
+        alpha_text(img, (W / 2 + 330, 210), v.get("big", ""), F(96, "Black"), tuple(v.get("col", (240, 205, 120))), ease((t - 0.1) / 0.4))
+        if v.get("sub"): alpha_text(img, (W / 2 + 330, 310), v["sub"], F(40, "SemiBold"), DIM, ease((t - 0.6) / 0.5), shadow=False)
+    # side panel
+    px0 = 1240; py0 = 440 if v.get("mode") == "hook" else 260
+    l, d = _lay22(); d.rounded_rectangle([px0, py0, px0 + 600, py0 + 110 + 92 * len(show)], 22, fill=(10, 12, 20, int(220 * a)), outline=(90, 100, 130, int(150 * a)), width=2); img.alpha_composite(l)
+    alpha_text(img, (px0 + 30, py0 + 48), "DISTANCE FROM EARTH", F(26, "Bold"), DIM, a, anchor="lm", shadow=False)
+    alpha_text(img, (px0 + 570, py0 + 48), f"DAY {int(day - v.get('d0', 0)):,}", F(26, "Bold"), DIM, a, anchor="rm", shadow=False)
+    for i, n in enumerate(sorted(show, key=lambda k: ds[k]) if v.get("sort", True) else show):
+        y = py0 + 112 + i * 92; hl = n == best and len(show) > 1
+        alpha_text(img, (px0 + 30, y), ("THE SUN" if n == "Sun" else n.upper()), F(38 if hl else 34, "ExtraBold" if hl else "SemiBold"), COL23[n], a, anchor="lm", shadow=False)
+        alpha_text(img, (px0 + 570, y), f"{ds[n] * MKM23:,.0f}M km", F(38 if hl else 34, "ExtraBold" if hl else "SemiBold"), WHITE, a, anchor="rm", shadow=False)
+    if v.get("caption"): caption(img, v["caption"], ease((t - 0.8) / 0.5), y=H - 90)
+    alpha_text(img, (60, 1040), "orbits drawn as circles · true relative sizes of the orbits", F(22, "SemiBold"), DIM, a, anchor="lm", shadow=False)
+
+DP_CACHE23 = {}
+def _curve23(n, years, npts=900):
+    k = (n, years)
+    if k not in DP_CACHE23: DP_CACHE23[k] = [_dist23(n, years * 365.25 * i / (npts - 1)) for i in range(npts)]
+    return DP_CACHE23[k]
+def sc_distplot(img, v, t, dur):
+    """distance-from-Earth vs time over v.years (circular-orbit model, 0–2.8 AU); curves draw in with a cursor; mode avg = dashed lines at the
+    10,000-year simulation averages (v.avgs text); v.sun = gold line at 1.00 AU 'THE SUN'; mode closest = ribbon under the chart coloured by
+    whichever planet is closest + share-of-time boxes (v.shares)."""
+    a = ease(t / 0.4); yrs = v.get("years", 6); names = v.get("names", ["Mercury", "Venus", "Mars"]); npts = 900
+    X0, X1, Y0, Y1 = 220, 1590, 230, 860; ymax = 2.8
+    def gx(i): return X0 + (X1 - X0) * i / (npts - 1)
+    def gy(au): return Y1 - (Y1 - Y0) * au / ymax
+    alpha_text(img, (X0, 150), v.get("title", "Distance from Earth, year by year"), F(52, "ExtraBold"), WHITE, a, anchor="lm")
+    l, d = _lay22()
+    for k in range(0, 6):
+        au = k * 0.5; y = gy(au); d.line([(X0, y), (X1, y)], fill=(70, 78, 100, int(120 * a)), width=1)
+        d.text((X0 - 20, y), f"{au * MKM23:.0f}" if au else "0", font=F(24, "SemiBold"), fill=(140, 150, 175, int(255 * a)), anchor="rm")
+    d.text((X0 - 20, Y0 - 50), "million km", font=F(22, "SemiBold"), fill=(140, 150, 175, int(255 * a)), anchor="rm")
+    for yv in range(yrs + 1):
+        x = X0 + (X1 - X0) * yv / yrs; d.line([(x, Y1), (x, Y1 + 10)], fill=(140, 150, 175, int(255 * a)), width=2)
+        d.text((x, Y1 + 32), f"year {yv}", font=F(22, "SemiBold"), fill=(140, 150, 175, int(255 * a)), anchor="mm")
+    img.alpha_composite(l)
+    p = easeio((t - 0.3) / max(1.0, v.get("draw", 0.55) * dur)); m = max(2, int(npts * p))
+    l, d = _lay22()
+    for n in names:
+        c = _curve23(n, yrs); pts = [(gx(i), gy(c[i])) for i in range(m)]
+        d.line(pts, fill=COL23[n] + (int(240 * a),), width=4, joint="curve")
+    img.alpha_composite(l)
+    for i, n in enumerate(names):
+        alpha_text(img, (X0 + 40 + i * 260, 205), "● " + n, F(30, "Bold"), COL23[n], a, anchor="lm", shadow=False)
+    q = ease((t - 0.4 - v.get("draw", 0.55) * dur) / 0.8)
+    mode = v.get("mode", "plain")
+    if mode == "avg" and q > 0:
+        l, d = _lay22()
+        for n, (txt, val) in zip(names, v.get("avgs", [])):
+            _dash23(d, (X0, gy(val)), (X1, gy(val)), COL23[n] + (int(255 * q),), w=4)
+            d.text((X1 + 16, gy(val) + (-22 if n == "Venus" else 6 if n == "Mercury" else 0)), txt, font=F(28, "ExtraBold"), fill=COL23[n] + (int(255 * q),), anchor="lm")
+        img.alpha_composite(l)
+    if v.get("sun") and q > 0:
+        q2 = ease((t - 1.2 - v.get("draw", 0.55) * dur) / 0.8)
+        l, d = _lay22(); d.line([(X0, gy(1.0)), (X1, gy(1.0))], fill=(255, 190, 70, int(255 * q2)), width=6); img.alpha_composite(l)
+        alpha_text(img, (X1 + 16, gy(1.0) + 40), "THE SUN 150", F(28, "Black"), (255, 190, 70), q2, anchor="lm", shadow=False)
+    if mode == "closest" and q > 0:
+        l, d = _lay22(); cs = [_curve23(n, yrs) for n in names]
+        mq = int(npts * q)
+        for i in range(mq - 1):
+            k = min(range(len(names)), key=lambda j: cs[j][i])
+            d.rectangle([gx(i), Y1 + 60, gx(i + 1) + 1, Y1 + 110], fill=COL23[names[k]] + (255,))
+        img.alpha_composite(l)
+        alpha_text(img, (X0, Y1 + 140), "closest planet to Earth at each moment", F(24, "SemiBold"), DIM, q, anchor="lm", shadow=False)
+        q3 = ease((t - 1.6 - v.get("draw", 0.55) * dur) / 0.7)
+        for i, (n, s) in enumerate(zip(names, v.get("shares", []))):
+            x = X0 + 760 + i * 330
+            alpha_text(img, (x, Y1 + 145), f"{n} {s}", F(34, "Black"), COL23[n], q3, anchor="lm", shadow=False)
+
+def _town23():
+    rng = random.Random(23); out = []
+    for gx_ in range(-40, 41):
+        for gy_ in range(-40, 41):
+            if rng.random() < 0.12: continue
+            w = rng.uniform(55, 80); h = rng.uniform(55, 80)
+            out.append((gx_ * 100 + 10, gy_ * 100 + 10, w, h, rng.random()))
+    return out
+TOWN23 = []
+def sc_townmap(img, v, t, dur):
+    """the inner solar system on a town map at 1 AU = 1 km (Sun a 9.3 m ball, Earth 8.5 cm): code-drawn street blocks (100 m grid), orbit
+    rings with their radii, Earth and v.planet moving (v.speed days/s from v.d0) with a live 'metres on foot' readout + walking minutes at
+    5 km/h; mode far = log zoom out from v.z0 to v.z1 metres half-height so the outer orbits (5.2 / 9.5 / 19.2 / 30.1 km) appear."""
+    global TOWN23
+    if not TOWN23: TOWN23 = _town23()
+    a = ease(t / 0.5); mode = v.get("mode", "inner")
+    cx, cy = 700, 560
+    if mode == "far": half = math.exp(lerp(math.log(v.get("z0", 1700)), math.log(v.get("z1", 32000)), easeio((t - 0.5) / max(1, dur - 2.5))))
+    else: half = v.get("half", 1650)
+    ppm = 500 / half
+    l, d = _lay22(); d.rectangle([0, 0, W, H], fill=(22, 26, 30, int(235 * a)))
+    if ppm > 0.08:
+        for (x, y, w_, h_, r_) in TOWN23:
+            X, Y = cx + x * ppm, cy + y * ppm
+            if X + w_ * ppm < 0 or X > 1400 or Y + h_ * ppm < 0 or Y > H: continue
+            c = (46, 52, 58) if r_ > 0.25 else (40, 62, 46)
+            d.rectangle([X, Y, X + w_ * ppm, Y + h_ * ppm], fill=c + (int(255 * a * min(1, (ppm - 0.08) / 0.1)),))
+    step = 1000 if half < 6000 else 5000
+    for k in range(-40, 41):
+        x = cx + k * step * ppm
+        if 0 <= x <= 1400: d.line([(x, 0), (x, H)], fill=(80, 90, 100, int(60 * a)), width=1)
+        y = cy + k * step * ppm
+        if 0 <= y <= H: d.line([(0, y), (1400, y)], fill=(80, 90, 100, int(60 * a)), width=1)
+    rings = [("Mercury", 387), ("Venus", 723), ("Earth", 1000), ("Mars", 1524), ("Jupiter", 5203), ("Saturn", 9537), ("Uranus", 19189), ("Neptune", 30070)]
+    for n, m in rings:
+        R = m * ppm
+        if R < 4 or R > 2600: continue
+        c = COL23.get(n, PCOL.get(n, WHITE))
+        d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=c + (int(200 * a),), width=3)
+        lab = f"{m:,} m" if m < 1000 else f"{m / 1000:.1f} km" if m != 1000 else "1 km"
+        if cy - R - 22 > 20: d.text((cx, cy - R - 20), f"{n} · {lab}", font=F(24, "Bold"), fill=c + (int(255 * a),), anchor="mm")
+    img.alpha_composite(l)
+    sr = max(6, 4.65 * ppm * 6); paste_c(img, sun_sprite(int(min(40, sr))), cx, cy, a)
+    px0 = 1440
+    l, d = _lay22(); d.rectangle([1400, 0, W, H], fill=(10, 12, 18, int(240 * a))); img.alpha_composite(l)
+    alpha_text(img, (px0, 120), "1 AU = 1 KM", F(54, "Black"), (255, 205, 60), a, anchor="lm")
+    for i, s in enumerate(v.get("facts", [])):
+        alpha_text(img, (px0, 210 + i * 54), s, F(26, "SemiBold"), WHITE, ease((t - 0.4 - i * 0.3) / 0.5), anchor="lm", shadow=False)
+    if mode != "far":
+        day = v.get("d0", 0) + t * v.get("speed", 20); pl = v.get("planet", "Venus")
+        ex, ey = _pos23("Earth", day); x, y = _pos23(pl, day)
+        E = (cx + ex * 1000 * ppm, cy + ey * 1000 * ppm); P = (cx + x * 1000 * ppm, cy + y * 1000 * ppm)
+        l, d = _lay22(); _dash23(d, E, P, COL23[pl] + (int(255 * a),), w=5); img.alpha_composite(l)
+        paste_c(img, _ps23("Earth", 14), E[0], E[1], a); paste_c(img, _ps23(pl, 13 if pl == "Venus" else 9), P[0], P[1], a)
+        m = _dist23(pl, day) * 1000
+        alpha_text(img, (px0, 700), f"EARTH → {pl.upper()}", F(30, "Bold"), COL23[pl], a, anchor="lm", shadow=False)
+        alpha_text(img, (px0, 790), f"{m:,.0f} m", F(88, "Black"), WHITE, a, anchor="lm")
+        alpha_text(img, (px0, 870), f"a {m / 5000 * 60:.0f}-minute walk", F(34, "SemiBold"), DIM, a, anchor="lm", shadow=False)
+    else:
+        alpha_text(img, (px0, 790), f"{half * 2 / 1000:,.1f} km", F(80, "Black"), WHITE, a, anchor="lm")
+        alpha_text(img, (px0, 860), "top to bottom of the map", F(30, "SemiBold"), DIM, a, anchor="lm", shadow=False)
+
+def sc_ringavg(img, v, t, dur):
+    """the averaging argument drawn: Earth 1 AU from the Sun, the ring of v.planet (radius v.r AU); spokes from Earth to evenly spaced points
+    on the ring appear one by one (up to 60), each tinted by length; running average vs the Sun's distance in two bars at right."""
+    a = ease(t / 0.4); r = v.get("r", 0.723); n_ = v.get("planet", "Venus"); col = COL23[n_]
+    cx, cy, S = 560, 560, 330
+    EX, EY = cx + S, cy
+    l, d = _lay22()
+    d.ellipse([cx - r * S, cy - r * S, cx + r * S, cy + r * S], outline=col + (int(180 * a),), width=4)
+    d.ellipse([cx - S, cy - S, cx + S, cy + S], outline=COL23["Earth"] + (int(60 * a),), width=2)
+    N = 60; k = int(N * easeio((t - 0.5) / max(1.0, dur * 0.55)))
+    ds = []
+    for i in range(N):
+        th = 2 * math.pi * i / N; px, py = cx + r * S * math.cos(th), cy - r * S * math.sin(th)
+        dist = math.hypot(px - EX, py - EY) / S; ds.append(dist)
+        if i < k:
+            c = mix((120, 220, 160), (255, 90, 80), (dist - (1 - r)) / (2 * r))
+            d.line([(EX, EY), (px, py)], fill=c + (int(150 * a),), width=2)
+            d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col + (int(255 * a),))
+    _dash23(d, (EX, EY), (cx, cy), (255, 190, 70, int(255 * a)), w=5)
+    img.alpha_composite(l)
+    paste_c(img, sun_sprite(22), cx, cy, a); paste_c(img, _ps23("Earth", 16), EX, EY, a)
+    avg = sum(ds[:k]) / k if k else 0
+    bx, by = 1180, 300
+    alpha_text(img, (bx, 200), v.get("title", f"Every position of {n_}, averaged"), F(42, "ExtraBold"), WHITE, a, anchor="lm")
+    for j, (lab, val, c) in enumerate([("THE SUN", 1.0, (255, 190, 70)), (f"{n_.upper()}, AVERAGE", avg, col)]):
+        y = by + 120 + j * 190
+        alpha_text(img, (bx, y - 40), lab, F(30, "Bold"), c, a, anchor="lm", shadow=False)
+        l, d = _lay22(); d.rounded_rectangle([bx, y, bx + max(6, 520 * val / 1.8), y + 56], 12, fill=c + (int(230 * a),)); img.alpha_composite(l)
+        if val > 0: alpha_text(img, (bx + 520 * val / 1.8 + 20, y + 28), f"{val * MKM23:,.0f}M km", F(36, "Black"), WHITE, a, anchor="lm", shadow=False)
+    alpha_text(img, (bx, by + 560), f"{k} of {N} positions", F(28, "SemiBold"), DIM, a, anchor="lm", shadow=False)
+    if v.get("caption"): caption(img, v["caption"], ease((t - dur * 0.65) / 0.6), y=H - 90)
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 
