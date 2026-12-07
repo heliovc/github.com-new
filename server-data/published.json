@@ -3581,7 +3581,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13b-minhoca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-07T02:32:10.282727-03:00",
+  "thumb_retry_after": "2026-12-07T08:42:58.720481-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-07T07:02:30.737645-03:00"
