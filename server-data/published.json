@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T01:42:21.412513-03:00"
+  "thumb_retry_after": "2026-12-08T07:52:36.562907-03:00"
  },
  "c5-d15b-coruja": {
   "attempts": 1,
@@ -3881,6 +3881,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T01:43:53.322891-03:00"
+  "thumb_retry_after": "2026-12-08T07:54:11.615803-03:00"
  }
 }
