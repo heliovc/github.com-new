@@ -3584,7 +3584,7 @@
   "thumb_retry_after": "2026-12-08T16:07:07.171501-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T15:43:44.999487-03:00"
+  "comment_retry_after": "2026-12-08T21:51:50.366212-03:00"
  },
  "cosmic-rank29-short": {
   "attempts": 1,
@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T15:42:08.613511-03:00"
+  "thumb_retry_after": "2026-12-08T21:53:18.639261-03:00"
  },
  "cosmic-rank32-short": {
   "attempts": 1,
