@@ -3766,7 +3766,7 @@
   "thumb_retry_after": "2026-12-08T15:38:39.503622-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T12:40:11.644100-03:00"
+  "comment_retry_after": "2026-12-08T18:42:13.964025-03:00"
  },
  "cosmic-rank31-short": {
   "attempts": 1,
@@ -3862,7 +3862,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T15:40:33.044337-03:00"
+  "thumb_retry_after": "2026-12-08T15:40:33.044337-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-08T18:43:45.150584-03:00"
  },
  "c5-d15b-coruja": {
   "attempts": 1,
@@ -3899,7 +3902,9 @@
   "related_key": "cosmic-ep16-long",
   "pinned_comment": "Which surprised you more, the star or the TV static? What should we date next? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
-  "related_done": "2026-12-08T06:44:45.468437-03:00"
+  "related_done": "2026-12-08T06:44:45.468437-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-124723-erro-comment-cosmic-rank32-short.png)"
  },
  "cosmic-scale35-short": {
   "attempts": 1,
