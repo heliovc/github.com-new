@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-08T07:11:42-03:00",
+ "items": [
+  {
+   "key": "c5-longo-20261209",
+   "kind": "long",
+   "video": [
+    "video.part00",
+    "video.part01"
+   ],
+   "title": "Como funciona um cupinzeiro por dentro? Um dia na pele de um cupim",
+   "description": "Passe um dia inteiro na pele de um cupim: um inseto cego de 5 milímetros que vive numa torre de 2 metros com mais de um milhão de irmãos. Como o cupinzeiro é construído sem planta, como os cupins cultivam um fungo pra comer madeira, como a torre respira sem ventilador, como a colônia se defende no escuro e por que a rainha bota um ovo a cada 4 segundos.\n\nQual dessas você achou mais absurda? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n00:00 Abertura\n00:31 1. Quem sou eu: uma barata que virou família\n01:36 2. A obra sem planta (e a Visão da umidade)\n02:46 3. A fazenda de fungos\n03:57 4. A torre que respira\n05:33 5. O ataque: soldados, tremor e operários que explodem\n06:40 6. A rainha\n\nFontes:\n- Inward, Beccaloni & Eggleton (2007), Biology Letters 3: 331–335 — cupins são baratas sociais (\"Death of an order\").\n- King, Ocko & Mahadevan (2015), PNAS 112(37): 11589–11593 — o cupinzeiro de Macrotermes ventila com a variação de temperatura do dia (sobe por fora de dia, inverte de noite).\n- Bardunias et al. (2020), Proc. R. Soc. B 287: 20200894 — a umidade de dentro vaza numa \"bolha\" e a borda dela serve de molde para a expansão da torre.\n- Aanen et al. (2002), PNAS 99: 14887–14892; Rouland-Lefèvre (2000) — cupins Macrotermitinae cultivam o fungo Termitomyces num favo feito das próprias fezes; o cogumelo é comido em vários países da África.\n- Bernklau et al. (2005), J. Econ. Entomol. 98: 476–484 — cupins percebem e seguem o gás carbônico.\n- Hager & Kirchner (2013), J. Exp. Biol. 216: 3249–3256 — soldados de Macrotermes batem a cabeça no chão e o tremor corre a colônia como alarme.\n- Šobotník et al. (2012), Science 337: 436 — operários velhos de Neocapritermes taracua (Guiana Francesa, Amazônia) carregam cristais azuis com cobre e estouram o corpo na defesa.\n- Kaib/Universidade de Freiburg; Séité et al. (2022), Communications Biology 5: 29 — rainha de Macrotermes bota cerca de 20 mil ovos por dia e pode viver até ~20 anos; operários vivem em média ~56 dias.\n- Eastgate Centre (Harare, 1996, arq. Mick Pearce) — ventilação inspirada em cupinzeiros, sem ar-condicionado convencional.\n- Contas: 2 m ÷ 5 mm = 400× → 1,70 m × 400 ≈ 680 m ≈ 200 andares; rainha ~10 cm ÷ 5 mm = 20× → 1,70 m × 20 ≈ 34 m (baleia-azul ~30 m); 86.400 s ÷ 20.000 ≈ 4 s.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #cupim #cupinzeiro #comofunciona #ciencia",
+   "tags": [
+    "cupim",
+    "cupinzeiro",
+    "como funciona",
+    "térmita",
+    "rainha cupim",
+    "fungo",
+    "e se você fosse",
+    "na pele de"
+   ],
+   "publish_at": "2026-12-09T11:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?"
+  }
+ ]
+}
