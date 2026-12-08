@@ -3923,8 +3923,8 @@
   "pinned_comment": "88,000 years at Voyager's speed. Which nebula should we put to scale next? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
   "related_attempts": 1,
   "related_done": "2026-12-08T06:47:35.546633-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-164426-erro-comment-cosmic-scale35-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-165239-erro-comment-cosmic-scale35-short.png)"
  },
  "cosmic-scale36-short": {
   "attempts": 1,
