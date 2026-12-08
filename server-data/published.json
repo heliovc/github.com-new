@@ -3903,8 +3903,8 @@
   "pinned_comment": "Which surprised you more, the star or the TV static? What should we date next? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
   "related_done": "2026-12-08T06:44:45.468437-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-124723-erro-comment-cosmic-rank32-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-125252-erro-comment-cosmic-rank32-short.png)"
  },
  "cosmic-scale35-short": {
   "attempts": 1,
