@@ -1,0 +1,1206 @@
+{
+ "key": "c5-longo-20261209",
+ "format": "long",
+ "title": "E se você fosse um cupim? (longo original)",
+ "animal": "cupim (Macrotermes)",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "cupim_longo",
+ "accent": [
+  255,
+  170,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE… UM CUPIM",
+ "hud": "VOCÊ: 5 mm · TORRE: 2 m",
+ "music": {
+  "bpm": 82,
+  "root": 52,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 187,
+  "inst": "marimba",
+  "density": 0.45
+ },
+ "music_db": -22.0,
+ "tail": 1.5,
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 5 milímetros, sou cego, e moro dentro de uma torre de 2 *metros*."
+  },
+  {
+   "scene": "hook",
+   "text": "Pra você, seria um prédio de 200 andares, construído sem nenhum *engenheiro*."
+  },
+  {
+   "scene": "hook",
+   "text": "E mesmo assim, lá dentro, tem ventilação natural, fazenda e até *berçário*."
+  },
+  {
+   "scene": "title",
+   "text": "Hoje você vai passar um dia inteiro na pele de um *cupim*."
+  },
+  {
+   "scene": "title",
+   "text": "Vou te mostrar como a gente constrói, como a gente planta comida e como a torre *respira*."
+  },
+  {
+   "scene": "title2",
+   "text": "E como uma cidade de mais de um milhão de cegos se defende no *escuro*."
+  },
+  {
+   "scene": "title2",
+   "text": "No final, a rainha. E o número dela parece *mentira*."
+  },
+  {
+   "scene": "ch1",
+   "text": "Parte um: quem sou *eu*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "body",
+   "text": "Eu sou um operário. Corpo mole, cor de creme, e uma cabeça *alaranjada*."
+  },
+  {
+   "scene": "body",
+   "text": "Muita gente me chama de formiga branca. Mas eu não sou parente das *formigas*."
+  },
+  {
+   "scene": "roach",
+   "text": "Meus parentes mais próximos são as *baratas*."
+  },
+  {
+   "scene": "roach",
+   "text": "Cientistas compararam o DNA dos dois grupos e chegaram a essa conclusão em *2007*."
+  },
+  {
+   "scene": "roach2",
+   "text": "Cupim é, na prática, uma barata que aprendeu a viver em *família*."
+  },
+  {
+   "scene": "castes",
+   "text": "E que família. Aqui dentro, cada um nasce pra um *trabalho*."
+  },
+  {
+   "scene": "castes",
+   "text": "Operários como eu cavam, constroem, cuidam dos filhotes e buscam *comida*."
+  },
+  {
+   "scene": "castes2",
+   "text": "Soldados têm a cabeça enorme e mandíbulas de *tesoura*."
+  },
+  {
+   "scene": "castes2",
+   "text": "E lá no fundo, numa câmara só deles, moram o rei e a *rainha*."
+  },
+  {
+   "scene": "blind",
+   "text": "Eu não tenho olhos. A torre é escura, então eu nunca *precisei*."
+  },
+  {
+   "scene": "smell",
+   "text": "Então como eu sei pra onde ir? Pelo *cheiro*."
+  },
+  {
+   "scene": "smell",
+   "text": "Quem acha comida volta deixando uma trilha química pelo *chão*."
+  },
+  {
+   "scene": "smell2",
+   "text": "Eu encosto as antenas e sigo essa trilha, como uma linha *pintada*."
+  },
+  {
+   "scene": "smell2",
+   "text": "Quanto mais irmãos passam, mais forte o cheiro, e mais gente *vem*."
+  },
+  {
+   "scene": "crowd",
+   "text": "E a gente é muita gente: uma colônia dessas pode passar de um *milhão*."
+  },
+  {
+   "scene": "ch2",
+   "text": "Parte dois: a *obra*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "build",
+   "text": "Essa torre inteira foi feita com uma coisa só: *barro*."
+  },
+  {
+   "scene": "build",
+   "text": "Eu pego um grãozinho de terra, misturo com saliva e faço uma *bolinha*."
+  },
+  {
+   "scene": "build2",
+   "text": "Levo a bolinha pra cima e colo na *parede*."
+  },
+  {
+   "scene": "build2",
+   "text": "Sozinho, eu não faço quase nada. Mas a gente é um milhão, colando bolinhas o dia *todo*."
+  },
+  {
+   "scene": "noplan",
+   "text": "E aqui vem a parte estranha: ninguém tem a *planta*."
+  },
+  {
+   "scene": "noplan",
+   "text": "Não existe chefe de obra. Nem a rainha sabe como a torre vai *ficar*."
+  },
+  {
+   "scene": "rules",
+   "text": "Cada um segue regras simples, tipo: onde já tem barro, ponha mais *barro*."
+  },
+  {
+   "scene": "rules",
+   "text": "Milhões de regras pequenas, somadas, viram uma torre com chaminé e *túneis*."
+  },
+  {
+   "scene": "rules",
+   "text": "Cientistas chamam isso de inteligência coletiva: ninguém sabe o todo, mas o todo *funciona*."
+  },
+  {
+   "scene": "humid",
+   "text": "E eu sinto uma coisa que você nem percebe: a *umidade*."
+  },
+  {
+   "scene": "humid",
+   "text": "Lá dentro o ar é úmido. Lá fora, seco. E essa bolha úmida vaza um pouco pra *fora*."
+  },
+  {
+   "scene": "humid2",
+   "text": "Cientistas acham que a gente constrói bem na borda dessa *bolha*."
+  },
+  {
+   "scene": "humid2",
+   "text": "É ali que a parede nova cresce, um grãozinho de cada *vez*."
+  },
+  {
+   "scene": "brick",
+   "text": "Quando o barro seca, fica duro como *tijolo*."
+  },
+  {
+   "scene": "brick",
+   "text": "Tem gente na África que usa terra de cupinzeiro pra fazer *casa*."
+  },
+  {
+   "scene": "tease1",
+   "text": "Mas a torre não é bem a minha casa. A casa fica embaixo dela. E lá embaixo tem uma *fazenda*."
+  },
+  {
+   "scene": "ch3",
+   "text": "Parte três: a *fazenda*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "forage",
+   "text": "De noite, eu saio por túneis e busco capim seco, folha e madeira *morta*."
+  },
+  {
+   "scene": "forage",
+   "text": "Só que eu não consigo digerir isso direito. É duro demais pra *mim*."
+  },
+  {
+   "scene": "comb",
+   "text": "Então eu como, e o que sai do meu corpo vira um *canteiro*."
+  },
+  {
+   "scene": "comb",
+   "text": "Um favo esponjoso, cheio de buracos, que a gente monta lá *embaixo*."
+  },
+  {
+   "scene": "fungus",
+   "text": "Nesse canteiro cresce um fungo. Um cogumelo que só vive com *cupins*."
+  },
+  {
+   "scene": "fungus",
+   "text": "O fungo desmonta a madeira, coisa que eu sozinho não *consigo*."
+  },
+  {
+   "scene": "fungus2",
+   "text": "E solta bolinhas brancas, cheias de comida fácil. A gente come *essas*."
+  },
+  {
+   "scene": "fungus2",
+   "text": "Ou seja: a gente planta comida há milhões de anos, muito antes de *vocês*."
+  },
+  {
+   "scene": "fungus2",
+   "text": "O capim e a madeira que você chamaria de lixo viram comida, e depois adubo pro *solo*."
+  },
+  {
+   "scene": "thermo",
+   "text": "Só que o fungo é exigente. Ele quer uns 30 graus, sempre *iguais*."
+  },
+  {
+   "scene": "thermo",
+   "text": "Minhas antenas sentem o calor e o frio, como um *termômetro*."
+  },
+  {
+   "scene": "thermo2",
+   "text": "Se um canto esquenta demais, eu sinto, e o trabalho muda de *lugar*."
+  },
+  {
+   "scene": "mushroom",
+   "text": "Na época de chuva, o cogumelo fura o chão e aparece lá *fora*."
+  },
+  {
+   "scene": "mushroom",
+   "text": "Em vários países da África, ele é vendido na feira como *iguaria*."
+  },
+  {
+   "scene": "mushroom",
+   "text": "O maior deles, na África, pode ter um chapéu de quase 1 *metro*."
+  },
+  {
+   "scene": "needair",
+   "text": "Mas uma fazenda dessas, com um milhão de bocas, gasta muito *ar*."
+  },
+  {
+   "scene": "ch4",
+   "text": "Parte quatro: a torre que *respira*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "stale",
+   "text": "Aqui dentro, todo mundo respira, e o fungo também. O ar fica *pesado*."
+  },
+  {
+   "scene": "stale",
+   "text": "Sem trocar o ar, o gás carbônico se acumula e a colônia *sufoca*."
+  },
+  {
+   "scene": "nofan",
+   "text": "E aqui não tem ventilador, nem motor, nem *janela*."
+  },
+  {
+   "scene": "nofan",
+   "text": "A torre inteira é o *pulmão*."
+  },
+  {
+   "scene": "xday",
+   "text": "De dia, o sol esquenta mais os canais finos, perto da *parede*."
+  },
+  {
+   "scene": "xday",
+   "text": "O ar ali fica quente, mais leve, e *sobe*."
+  },
+  {
+   "scene": "xday2",
+   "text": "Enquanto isso, o ar do meio, na chaminé, *desce*."
+  },
+  {
+   "scene": "xday2",
+   "text": "O ar dá a volta: sobe por fora e desce pelo meio, como uma *roda*."
+  },
+  {
+   "scene": "xnight",
+   "text": "De noite, a parede esfria primeiro. E o vento lá dentro *inverte*."
+  },
+  {
+   "scene": "xnight",
+   "text": "Agora o ar desce por fora e sobe pela *chaminé*."
+  },
+  {
+   "scene": "xnight",
+   "text": "Repara: ninguém liga nada. Quem faz o trabalho é a diferença entre o calor do dia e o frio da *noite*."
+  },
+  {
+   "scene": "pores",
+   "text": "E a parede é cheia de poros, buraquinhos menores que um grão de *areia*."
+  },
+  {
+   "scene": "pores",
+   "text": "Por eles, o gás velho sai e o ar fresco *entra*."
+  },
+  {
+   "scene": "breath",
+   "text": "Ou seja: a torre respira uma vez por dia, no ritmo do sol e da *noite*."
+  },
+  {
+   "scene": "co2",
+   "text": "E eu sinto o ar velho. Minhas antenas também percebem o gás *carbônico*."
+  },
+  {
+   "scene": "co2",
+   "text": "Pra mim, onde ele se acumula é um aviso: aqui o ar não está *passando*."
+  },
+  {
+   "scene": "eastgate",
+   "text": "Um arquiteto no Zimbábue se inspirou nisso e fez um prédio que se ventila quase *sozinho*."
+  },
+  {
+   "scene": "eastgate",
+   "text": "O Eastgate, em Harare, funciona sem o ar-condicionado comum desde *1996*."
+  },
+  {
+   "scene": "old",
+   "text": "Por muito tempo se achou que o vento empurrava o ar. Em 2015, cientistas mediram de *perto*."
+  },
+  {
+   "scene": "old",
+   "text": "O vento ajuda pouco. Quem manda é o sol de dia e o frio de *noite*."
+  },
+  {
+   "scene": "tease2",
+   "text": "Tudo isso parece muito tranquilo. Mas lá fora tem quem queira comer a cidade *inteira*."
+  },
+  {
+   "scene": "ch5",
+   "text": "Parte cinco: o *ataque*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "ants",
+   "text": "Formigas. Algumas espécies vivem de caçar cupins, em *fila*."
+  },
+  {
+   "scene": "ants",
+   "text": "Elas acham uma rachadura na parede e invadem os *túneis*."
+  },
+  {
+   "scene": "soldier",
+   "text": "Aí entra o soldado. Ele tapa o túnel com a própria *cabeça*."
+  },
+  {
+   "scene": "soldier",
+   "text": "E as mandíbulas fecham como uma *tesoura*."
+  },
+  {
+   "scene": "drum",
+   "text": "Mas como avisar um milhão de cegos ao mesmo tempo? Com *tremor*."
+  },
+  {
+   "scene": "drum",
+   "text": "O soldado bate a cabeça no chão, várias vezes, bem *rápido*."
+  },
+  {
+   "scene": "drum2",
+   "text": "Eu sinto esse tremor pelas pernas e passo adiante, batendo a minha *também*."
+  },
+  {
+   "scene": "drum2",
+   "text": "Em poucos segundos, o alarme corre a cidade como uma onda pelo *chão*."
+  },
+  {
+   "scene": "seal",
+   "text": "Os operários correm pra tapar o buraco com barro *fresco*."
+  },
+  {
+   "scene": "seal",
+   "text": "Às vezes os soldados ficam do lado de fora, e a parede fecha *atrás* deles."
+  },
+  {
+   "scene": "seal",
+   "text": "Pra colônia, perder alguns soldados é o preço de salvar o *milhão*."
+  },
+  {
+   "scene": "explode",
+   "text": "E na Amazônia tem um primo meu que faz algo mais *radical*."
+  },
+  {
+   "scene": "explode",
+   "text": "Os operários velhos carregam nas costas uma mochila de cristais *azuis*."
+  },
+  {
+   "scene": "explode2",
+   "text": "Na hora do ataque, eles estouram o próprio *corpo*."
+  },
+  {
+   "scene": "explode2",
+   "text": "Os cristais se misturam com a saliva e viram um líquido *tóxico*."
+  },
+  {
+   "scene": "explode2",
+   "text": "Os velhos se sacrificam, e os jovens *continuam*."
+  },
+  {
+   "scene": "tease3",
+   "text": "E toda essa cidade existe pra proteger uma só: a *rainha*."
+  },
+  {
+   "scene": "ch6",
+   "text": "Parte seis: a *rainha*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "royal",
+   "text": "Ela mora numa câmara de barro duro, bem no centro do *ninho*."
+  },
+  {
+   "scene": "royal",
+   "text": "Mas um dia ela foi do meu tamanho. E tinha *asas*."
+  },
+  {
+   "scene": "flight",
+   "text": "Numa noite de chuva, milhares de cupins com asas saem da torre ao mesmo *tempo*."
+  },
+  {
+   "scene": "flight",
+   "text": "São as aleluias, os siriris que voam em volta da *lâmpada*."
+  },
+  {
+   "scene": "flight",
+   "text": "Elas saem depois da chuva, quando o chão está mole pra *cavar*."
+  },
+  {
+   "scene": "flight2",
+   "text": "Quase todos viram comida de sapo, de pássaro e até de *gente*."
+  },
+  {
+   "scene": "flight2",
+   "text": "Os que sobram perdem as asas, formam um casal e cavam um buraco no *chão*."
+  },
+  {
+   "scene": "grow",
+   "text": "Esse casal vira o rei e a rainha. E ela começa a *crescer*."
+  },
+  {
+   "scene": "grow",
+   "text": "A barriga estica até ela ficar do tamanho de um *dedo*."
+  },
+  {
+   "scene": "grow2",
+   "text": "Comparada comigo, é como uma pessoa do tamanho de uma *baleia-azul*."
+  },
+  {
+   "scene": "grow2",
+   "text": "Ela quase não se mexe. Operários dão comida e limpam ela o dia *inteiro*."
+  },
+  {
+   "scene": "eggs",
+   "text": "Porque ela tem um trabalho só: botar *ovos*."
+  },
+  {
+   "scene": "eggs",
+   "text": "Uma rainha dessas pode botar uns 20 mil ovos por *dia*."
+  },
+  {
+   "scene": "eggs2",
+   "text": "Isso dá um ovo a cada 4 *segundos*."
+  },
+  {
+   "scene": "eggs2",
+   "text": "De dia e de noite, sem parar, por anos e *anos*."
+  },
+  {
+   "scene": "eggs2",
+   "text": "Faz a conta: em um ano, são mais de 7 milhões de *ovos*."
+  },
+  {
+   "scene": "life",
+   "text": "Um operário como eu vive uns 2 meses. Ela pode chegar a 20 *anos*."
+  },
+  {
+   "scene": "life",
+   "text": "Enquanto ela viver, a cidade *vive*."
+  },
+  {
+   "scene": "rank",
+   "text": "Então, recapitulando a vida na minha *pele*:"
+  },
+  {
+   "scene": "rank",
+   "text": "Uma barata que virou família. Uma obra sem planta. Uma fazenda de fungo. Uma torre que *respira*."
+  },
+  {
+   "scene": "rank2",
+   "text": "Velhos que explodem. E uma rainha que bota um ovo a cada 4 *segundos*."
+  },
+  {
+   "scene": "end",
+   "text": "Qual dessas você achou mais absurda? Escreve aqui nos *comentários*."
+  },
+  {
+   "scene": "end",
+   "text": "E me diz qual bicho você quer ser no próximo *episódio*.",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "fn": "hook",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*5 mm* × torre de *2 m*",
+     "at": "metros"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": "scene",
+     "gain": -26
+    }
+   ]
+  },
+  "title": {
+   "fn": "title",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "title2": {
+   "fn": "title",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "body": {
+   "fn": "body",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*5 mm* · cego",
+     "at": "operário"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "roach": {
+   "fn": "roach",
+   "v": 0,
+   "labels": [
+    {
+     "text": "primo da *BARATA*",
+     "at": "baratas"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "roach2": {
+   "fn": "roach",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "castes": {
+   "fn": "castes",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*OPERÁRIO*",
+     "at": "operários"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "castes2": {
+   "fn": "castes",
+   "v": 1,
+   "labels": [
+    {
+     "text": "*SOLDADO*",
+     "at": "soldados"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "blind": {
+   "fn": "blind",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "smell": {
+   "fn": "smell",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o cheiro*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "smell2": {
+   "fn": "smell",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "crowd": {
+   "fn": "crowd",
+   "v": 0,
+   "labels": [
+    {
+     "text": "+ de *1 MILHÃO*",
+     "at": "milhão"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "build": {
+   "fn": "build",
+   "v": 0,
+   "labels": [
+    {
+     "text": "terra + *SALIVA*",
+     "at": "saliva"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "build2": {
+   "fn": "build",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "noplan": {
+   "fn": "noplan",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*SEM PLANTA*",
+     "at": "planta"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "rules": {
+   "fn": "rules",
+   "v": 0,
+   "labels": [
+    {
+     "text": "barro chama *BARRO*",
+     "at": "ponha"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "humid": {
+   "fn": "humid",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *a umidade*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "humid2": {
+   "fn": "humid",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "brick": {
+   "fn": "brick",
+   "v": 0,
+   "labels": [
+    {
+     "text": "duro como *TIJOLO*",
+     "at": "tijolo"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "tease1": {
+   "fn": "tease",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "forage": {
+   "fn": "forage",
+   "v": 0,
+   "labels": [
+    {
+     "text": "madeira *MORTA*",
+     "at": "madeira"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "comb": {
+   "fn": "comb_sc",
+   "v": 0,
+   "labels": [
+    {
+     "text": "o *CANTEIRO*",
+     "at": "canteiro"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "fungus": {
+   "fn": "fungus",
+   "v": 0,
+   "labels": [
+    {
+     "text": "o *FUNGO* digere",
+     "at": "fungo"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "fungus2": {
+   "fn": "fungus",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "thermo": {
+   "fn": "thermo",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *calor e frio*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "thermo2": {
+   "fn": "thermo",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "mushroom": {
+   "fn": "mushroom_sc",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*COGUMELO* de cupim",
+     "at": "cogumelo"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "needair": {
+   "fn": "stale",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "stale": {
+   "fn": "stale",
+   "v": 1,
+   "labels": [
+    {
+     "text": "ar *PESADO*",
+     "at": "pesado"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "nofan": {
+   "fn": "nofan",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*SEM* ventilador",
+     "at": "ventilador"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "xday": {
+   "fn": "xray",
+   "v": 0,
+   "labels": [
+    {
+     "text": "de dia: fora *QUENTE*",
+     "at": "sol"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "xday2": {
+   "fn": "xray",
+   "v": 1,
+   "labels": [
+    {
+     "text": "o ar dá a *VOLTA*",
+     "at": "volta"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "xnight": {
+   "fn": "xray",
+   "v": 2,
+   "labels": [
+    {
+     "text": "de noite: *INVERTE*",
+     "at": "inverte"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "pores": {
+   "fn": "pores",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*POROS*",
+     "at": "poros"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "breath": {
+   "fn": "breath",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*1 respiração* por dia",
+     "at": "respira"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "co2": {
+   "fn": "co2",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o ar velho*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "eastgate": {
+   "fn": "eastgate",
+   "v": 0,
+   "labels": [
+    {
+     "text": "Harare, *1996*",
+     "at": "eastgate"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "old": {
+   "fn": "old",
+   "v": 0,
+   "labels": [
+    {
+     "text": "medido em *2015*",
+     "at": "2015"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "tease2": {
+   "fn": "tease",
+   "v": 1,
+   "sfx_cut": "whoosh_lo"
+  },
+  "ants": {
+   "fn": "ants",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*FORMIGAS*",
+     "at": "formigas"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "soldier": {
+   "fn": "soldier_sc",
+   "v": 0,
+   "labels": [
+    {
+     "text": "a cabeça vira *PORTA*",
+     "at": "cabeça"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "drum": {
+   "fn": "drum",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o tremor*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "bate",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "várias",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "rápido",
+     "gain": -12
+    }
+   ]
+  },
+  "drum2": {
+   "fn": "drum",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "seal": {
+   "fn": "seal",
+   "v": 0,
+   "labels": [
+    {
+     "text": "barro *FRESCO*",
+     "at": "barro"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "explode": {
+   "fn": "explode",
+   "v": 0,
+   "labels": [
+    {
+     "text": "mochila *AZUL*",
+     "at": "mochila"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "explode2": {
+   "fn": "explode",
+   "v": 1,
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "estouram",
+     "gain": -10
+    }
+   ]
+  },
+  "tease3": {
+   "fn": "tease",
+   "v": 2,
+   "sfx_cut": "whoosh_lo"
+  },
+  "royal": {
+   "fn": "royal",
+   "v": 0,
+   "labels": [
+    {
+     "text": "a *CÂMARA REAL*",
+     "at": "câmara"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "flight": {
+   "fn": "flight",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*ALELUIAS*",
+     "at": "aleluias"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "flight2": {
+   "fn": "flight",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "grow": {
+   "fn": "queen_sc",
+   "v": 0,
+   "labels": [
+    {
+     "text": "do tamanho de um *DEDO*",
+     "at": "dedo"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "grow2": {
+   "fn": "queen_sc",
+   "v": 1,
+   "labels": [
+    {
+     "text": "pessoa = *BALEIA-AZUL*",
+     "at": "baleia"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "eggs": {
+   "fn": "eggs",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*20 MIL* ovos por dia",
+     "at": "mil"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "eggs2": {
+   "fn": "eggs",
+   "v": 1,
+   "labels": [
+    {
+     "text": "1 ovo a cada *4 s*",
+     "at": "segundos"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "life": {
+   "fn": "life",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*2 meses* × *20 anos*",
+     "at": "anos"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "rank": {
+   "fn": "rank",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "rank2": {
+   "fn": "rank",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "end": {
+   "fn": "end",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "ch1": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "1",
+   "title": "QUEM SOU EU"
+  },
+  "ch2": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "2",
+   "title": "A OBRA"
+  },
+  "ch3": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "3",
+   "title": "A FAZENDA"
+  },
+  "ch4": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "4",
+   "title": "A TORRE RESPIRA"
+  },
+  "ch5": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "5",
+   "title": "O ATAQUE"
+  },
+  "ch6": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "6",
+   "title": "A RAINHA"
+  }
+ },
+ "chapters": [
+  {
+   "scene": null,
+   "title": "Abertura"
+  },
+  {
+   "scene": "ch1",
+   "title": "1. Quem sou eu: uma barata que virou família"
+  },
+  {
+   "scene": "ch2",
+   "title": "2. A obra sem planta (e a Visão da umidade)"
+  },
+  {
+   "scene": "ch3",
+   "title": "3. A fazenda de fungos"
+  },
+  {
+   "scene": "ch4",
+   "title": "4. A torre que respira"
+  },
+  {
+   "scene": "ch5",
+   "title": "5. O ataque: soldados, tremor e operários que explodem"
+  },
+  {
+   "scene": "ch6",
+   "title": "6. A rainha"
+  }
+ ],
+ "thumb": {
+  "words": [
+   "UMA TORRE",
+   "*QUE RESPIRA*"
+  ],
+  "at": [
+   520,
+   560
+  ],
+  "sprite_s": 230,
+  "sprite_rot": -6,
+  "text_side": "right",
+  "size": 150
+ },
+ "publish": {
+  "title": "Como funciona um cupinzeiro por dentro? Um dia na pele de um cupim",
+  "description": "Passe um dia inteiro na pele de um cupim: um inseto cego de 5 milímetros que vive numa torre de 2 metros com mais de um milhão de irmãos. Como o cupinzeiro é construído sem planta, como os cupins cultivam um fungo pra comer madeira, como a torre respira sem ventilador, como a colônia se defende no escuro e por que a rainha bota um ovo a cada 4 segundos.\n\nQual dessas você achou mais absurda? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n{CAPITULOS}\n\nFontes:\n- Inward, Beccaloni & Eggleton (2007), Biology Letters 3: 331–335 — cupins são baratas sociais (\"Death of an order\").\n- King, Ocko & Mahadevan (2015), PNAS 112(37): 11589–11593 — o cupinzeiro de Macrotermes ventila com a variação de temperatura do dia (sobe por fora de dia, inverte de noite).\n- Bardunias et al. (2020), Proc. R. Soc. B 287: 20200894 — a umidade de dentro vaza numa \"bolha\" e a borda dela serve de molde para a expansão da torre.\n- Aanen et al. (2002), PNAS 99: 14887–14892; Rouland-Lefèvre (2000) — cupins Macrotermitinae cultivam o fungo Termitomyces num favo feito das próprias fezes; o cogumelo é comido em vários países da África.\n- Bernklau et al. (2005), J. Econ. Entomol. 98: 476–484 — cupins percebem e seguem o gás carbônico.\n- Hager & Kirchner (2013), J. Exp. Biol. 216: 3249–3256 — soldados de Macrotermes batem a cabeça no chão e o tremor corre a colônia como alarme.\n- Šobotník et al. (2012), Science 337: 436 — operários velhos de Neocapritermes taracua (Guiana Francesa, Amazônia) carregam cristais azuis com cobre e estouram o corpo na defesa.\n- Kaib/Universidade de Freiburg; Séité et al. (2022), Communications Biology 5: 29 — rainha de Macrotermes bota cerca de 20 mil ovos por dia e pode viver até ~20 anos; operários vivem em média ~56 dias.\n- Eastgate Centre (Harare, 1996, arq. Mick Pearce) — ventilação inspirada em cupinzeiros, sem ar-condicionado convencional.\n- Contas: 2 m ÷ 5 mm = 400× → 1,70 m × 400 ≈ 680 m ≈ 200 andares; rainha ~10 cm ÷ 5 mm = 20× → 1,70 m × 20 ≈ 34 m (baleia-azul ~30 m); 86.400 s ÷ 20.000 ≈ 4 s.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #cupim #cupinzeiro #comofunciona #ciencia",
+  "tags": [
+   "cupim",
+   "cupinzeiro",
+   "como funciona",
+   "térmita",
+   "rainha cupim",
+   "fungo",
+   "e se você fosse",
+   "na pele de"
+  ],
+  "publish_at": "2026-12-09T11:00:00-03:00",
+  "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "- Inward, Beccaloni & Eggleton (2007), Biology Letters 3: 331–335 — cupins são baratas sociais (\"Death of an order\").",
+  "- King, Ocko & Mahadevan (2015), PNAS 112(37): 11589–11593 — o cupinzeiro de Macrotermes ventila com a variação de temperatura do dia (sobe por fora de dia, inverte de noite).",
+  "- Bardunias et al. (2020), Proc. R. Soc. B 287: 20200894 — a umidade de dentro vaza numa \"bolha\" e a borda dela serve de molde para a expansão da torre.",
+  "- Aanen et al. (2002), PNAS 99: 14887–14892; Rouland-Lefèvre (2000) — cupins Macrotermitinae cultivam o fungo Termitomyces num favo feito das próprias fezes; o cogumelo é comido em vários países da África.",
+  "- Bernklau et al. (2005), J. Econ. Entomol. 98: 476–484 — cupins percebem e seguem o gás carbônico.",
+  "- Hager & Kirchner (2013), J. Exp. Biol. 216: 3249–3256 — soldados de Macrotermes batem a cabeça no chão e o tremor corre a colônia como alarme.",
+  "- Šobotník et al. (2012), Science 337: 436 — operários velhos de Neocapritermes taracua (Guiana Francesa, Amazônia) carregam cristais azuis com cobre e estouram o corpo na defesa.",
+  "- Kaib/Universidade de Freiburg; Séité et al. (2022), Communications Biology 5: 29 — rainha de Macrotermes bota cerca de 20 mil ovos por dia e pode viver até ~20 anos; operários vivem em média ~56 dias.",
+  "- Eastgate Centre (Harare, 1996, arq. Mick Pearce) — ventilação inspirada em cupinzeiros, sem ar-condicionado convencional.",
+  "- Contas: 2 m ÷ 5 mm = 400× → 1,70 m × 400 ≈ 680 m ≈ 200 andares; rainha ~10 cm ÷ 5 mm = 20× → 1,70 m × 20 ≈ 34 m (baleia-azul ~30 m); 86.400 s ÷ 20.000 ≈ 4 s."
+ ]
+}
