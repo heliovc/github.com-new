@@ -3217,7 +3217,7 @@
   "thumb_retry_after": "2026-12-08T05:42:43.328276-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T16:02:48.241994-03:00"
+  "comment_retry_after": "2026-12-08T22:12:18.686789-03:00"
  },
  "cosmic-rank26-short": {
   "attempts": 1,
@@ -3421,7 +3421,7 @@
   "thumb_retry_after": "2026-12-04T08:04:07.446417-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T16:04:16.030276-03:00"
+  "comment_retry_after": "2026-12-08T22:13:47.936281-03:00"
  },
  "cosmic-rank28-short": {
   "attempts": 1,
@@ -3540,7 +3540,7 @@
   "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/Lz0MwOLvFaA/edit\", waiting until \"domcontentloaded\"\n (20261204-080658-erro-thumb-c5-d12b-gaivota.png)",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T16:05:43.849612-03:00"
+  "comment_retry_after": "2026-12-08T22:15:18.539803-03:00"
  },
  "c5-d13a-mosca": {
   "attempts": 1,
@@ -3581,7 +3581,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13b-minhoca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T16:07:07.171501-03:00",
+  "thumb_retry_after": "2026-12-08T22:16:49.536230-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-08T21:51:50.366212-03:00"
