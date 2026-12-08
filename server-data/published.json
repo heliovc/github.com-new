@@ -3766,7 +3766,7 @@
   "thumb_retry_after": "2026-12-08T21:44:26.582665-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T18:42:13.964025-03:00"
+  "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
  },
  "cosmic-rank31-short": {
   "attempts": 1,
@@ -3865,7 +3865,7 @@
   "thumb_retry_after": "2026-12-08T21:45:52.380337-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T18:43:45.150584-03:00"
+  "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
  },
  "c5-d15b-coruja": {
   "attempts": 1,
@@ -3943,8 +3943,8 @@
   "pinned_comment": "A pea with a 1,900 km tail. Which comet should we measure next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
   "related_done": "2026-12-08T06:50:45.556404-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-184334-erro-comment-cosmic-scale36-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-185850-erro-comment-cosmic-scale36-short.png)"
  },
  "c5-d16a-vagalume": {
   "attempts": 1,
