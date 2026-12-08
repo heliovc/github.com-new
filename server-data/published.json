@@ -3943,8 +3943,8 @@
   "pinned_comment": "A pea with a 1,900 km tail. Which comet should we measure next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
   "related_done": "2026-12-08T06:50:45.556404-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-185850-erro-comment-cosmic-scale36-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-190300-erro-comment-cosmic-scale36-short.png)"
  },
  "c5-d16a-vagalume": {
   "attempts": 1,
