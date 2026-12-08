@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-08T06:39:09-03:00",
+ "items": [
+  {
+   "key": "c5-d16a-vagalume",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um vaga-lume? #shorts",
+   "description": "Como um vaga-lume acende sem esquentar? A luz dele é química: uma molécula, a luciferina, reage com o oxigênio com a ajuda de uma enzima (a luciferase), e a energia sai como luz, sem fio quente. Para piscar, ele controla o oxigênio que chega na lanterna: um gás (óxido nítrico) libera a passagem e a luz acende. Cada espécie pisca num ritmo, e a fêmea responde com um atraso certo (uns 2 segundos no vaga-lume que os cientistas mais estudam). Mas fêmeas do gênero Photuris imitam a resposta de outras espécies e comem os machos que chegam. Qual bicho que brilha no escuro você quer ser no próximo?\n\nVisão do Bicho: o olho do vaga-lume é mais sensível justamente à cor da luz da própria espécie (verde-amarelo), o que ajuda a achar o sinal certo no escuro.\n\nFontes: Ando et al. (2008), Nature Photonics 2: 44–47 (rendimento da luz do vaga-lume); Trimmer et al. (2001), Science 292: 2486–2488 (óxido nítrico controla o pisca); Lloyd (1965/1975), Science e Science 187: 452 (fêmeas imitadoras Photuris; atraso da resposta); Cronin et al. (2000), J. Comp. Physiol. A 186: 1–12 (olho sintonizado na própria luz). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #vagalume #comofunciona #natureza #ciencia",
+   "tags": [
+    "vaga-lume",
+    "vagalume",
+    "bioluminescência",
+    "luciferina",
+    "luz fria",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-09T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual bicho que brilha no escuro você quer ser no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
