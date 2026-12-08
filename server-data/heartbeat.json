@@ -1,6 +1,9 @@
 {
- "last_run": "2026-12-08T07:10:21.107019-03:00",
- "pending": 0,
- "post_tasks": 0,
- "errors": []
+ "last_run": "2026-12-08T09:42:13.427135-03:00",
+ "pending": 1,
+ "post_tasks": 9,
+ "errors": [],
+ "published_now": [
+  "c5-longo-20261209: https://youtu.be/pYAw-wTpTc0"
+ ]
 }

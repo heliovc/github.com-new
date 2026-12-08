@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T08:22:02.780310-03:00",
+  "thumb_retry_after": "2026-12-08T15:27:23.376789-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3399,7 +3399,7 @@
   "thumb_retry_after": "2026-12-04T08:02:31.323707-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T09:12:08.832770-03:00"
+  "comment_retry_after": "2026-12-08T15:28:54.438744-03:00"
  },
  "c5-d11b-pardal": {
   "attempts": 1,
@@ -3519,7 +3519,7 @@
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T08:32:31.758946-03:00"
+  "comment_retry_after": "2026-12-08T15:30:43.030494-03:00"
  },
  "c5-d12b-gaivota": {
   "attempts": 1,
@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T08:52:35.790842-03:00",
+  "thumb_retry_after": "2026-12-08T15:32:33.922266-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-08T13:00:13.981252-03:00"
@@ -3582,8 +3582,8 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-08T09:58:55.593412-03:00",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=tW9xNhJcFzA\", waiting until \"domcontentloaded\"\n (20261208-093401-erro-comment-c5-d13b-minhoca.png)",
   "comment_retry_after": "2026-12-08T07:31:57.297350-03:00"
  },
  "cosmic-rank29-short": {
@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T08:33:58.321354-03:00",
+  "thumb_retry_after": "2026-12-08T15:36:50.472396-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-08T11:53:19.802090-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T08:23:30.898923-03:00",
+  "thumb_retry_after": "2026-12-08T15:38:39.503622-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-08T12:40:11.644100-03:00"
@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T07:52:36.562907-03:00"
+  "thumb_retry_after": "2026-12-08T15:40:33.044337-03:00"
  },
  "c5-d15b-coruja": {
   "attempts": 1,
@@ -3881,7 +3881,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-08T07:54:11.615803-03:00"
+  "thumb_retry_after": "2026-12-08T15:42:08.613511-03:00"
  },
  "cosmic-rank32-short": {
   "attempts": 1,
@@ -3955,5 +3955,20 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-08T13:02:15.305061-03:00"
+ },
+ "c5-longo-20261209": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/pYAw-wTpTc0",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-09T11:30:00-03:00",
+  "at": "2026-12-08T09:25:41.131524-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "Como funciona um cupinzeiro por dentro? Um dia na pele de um cupim",
+  "kind": "long",
+  "publish_at": "2026-12-09T11:30:00-03:00",
+  "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?"
  }
 }
