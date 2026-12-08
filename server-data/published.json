@@ -3583,8 +3583,8 @@
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-08T09:58:55.593412-03:00",
   "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=tW9xNhJcFzA\", waiting until \"domcontentloaded\"\n (20261208-093401-erro-comment-c5-d13b-minhoca.png)",
-  "comment_retry_after": "2026-12-08T07:31:57.297350-03:00"
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-08T15:43:44.999487-03:00"
  },
  "cosmic-rank29-short": {
   "attempts": 1,
