@@ -212,6 +212,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   bars hides the values -> put it below. EP23 promised EP24: what if Earth were as big as Jupiter?
   ranking.py: vis "magnet" (rank31, dipole field lines tilted/offset, particles, auroras, compass, log bar × Earth's magnetic moment).
   scale_short.py: vis "moonchain" (scale34, Earth-Moon links stacked to Venus: 99 at closest, 679 behind the Sun, averages 442 vs 403).
+2026-12-08 (Tuesday, no long video) ranking.py: vis "ages" (rank32, oldest things: timeline bar Big Bang -> today with Earth's birth,
+  objects drawn by code: zircon crystal, meteorite with white CAIs, old star, pixel galaxy, mottled oval sky map; theme ember / ice blue).
+  scale_short.py: vis "pillars" (scale35, Pillars of Creation drawn with fbm noise + glowing rims, 208 px per light-year, Proxima bracket,
+  stacked solar systems, Voyager climb) and "cometail" (scale36, Hyakutake: wavy ion streaks + curved dust tail, potato nucleus with jets,
+  AU ruler, pea scale, Ulysses + magnetometer trace). Learned: fbm noise on a column's half-width above ~0.2 pinches it into an hourglass;
+  a comet tail of 3 px streaks at 200 px/AU vanishes on a phone -> add a blurred glow wedge under the streaks and widen 1.6x.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

@@ -84,6 +84,9 @@ vis.type == "lap" / THEME.hook/outro == "lap": velocidade orbital. Órbitas vist
   rastro, velocidade LINEAR na tela proporcional aos km/s reais (vis.kms, vis.au, vis.col, vis.r, vis.ph; vis.you = "YOU ARE HERE"); fantasmas dos
   já revelados nas suas raias + barra 0–50 km/s (bala ~1, estação espacial 7,7) + "Nova York -> Londres em N min"; gancho = 5 "?" correndo em volta
   de um Sol minúsculo; outro = os 5 correndo juntos com km/h (rank27).
+vis.type == "ages" / THEME.hook/outro == "ages": coisas mais antigas já encontradas; linha do tempo Big Bang -> hoje (bilhões de anos, linear,
+  com "Earth forms" 4,54) e marcador que volta no tempo até vis.gyr; objeto desenhado por código (vis.kind = zircon | meteorite | oldstar |
+  galaxy | cmb); gancho = mapa oval escuro "?"; outro = os 5 ícones sobre a linha do tempo (rank32).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
@@ -2019,6 +2022,90 @@ def magnet_vis(img, it, th, t, dur):
     mg_compass(img, 930, 500, t, 1.2, tuple(th["accent"]), a)
     if v.get("note"): text(img, (W / 2, 1110), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
     mg_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+# ---- rank32: "ages" — oldest things ever found. Cosmic timeline bar (AG_X0 = Big Bang, AG_X1 = today, linear in billions of years) with
+# Earth's birth (4.54) marked; the marker slides back in time to vis.gyr (age / light-travel time). Object drawn by code at AG_C
+# (vis.kind = zircon (crystal) | meteorite (rock with white inclusions) | oldstar | galaxy (red smudge in a pixel frame) | cmb (mottled
+# oval sky map)). Hook = dark oval "?" with the big number; outro = the five icons pinned on the timeline.
+AG_C = (W / 2, 790); AG_X0, AG_X1 = 110, 970
+def ag_x(gyr): return lerp(AG_X1, AG_X0, gyr / 13.8)
+_cmb = {}
+def ag_cmb(rx, ry, dark=False):
+    key = (rx, ry, dark)
+    if key not in _cmb:
+        w, h = 2 * rx, 2 * ry; rg = np.random.default_rng(32); acc = np.zeros((h, w), np.float32)
+        for k in range(5):
+            n = 6 * 2 ** k
+            lo = Image.fromarray((rg.random((max(2, n * h // w), n)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+            acc += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.5 ** k)
+        u = np.clip(acc * 1.6 + 0.5, 0, 1)[..., None]
+        cold, hot = np.array((40, 90, 220), np.float32), np.array((255, 150, 60), np.float32)
+        rgb = cold * (1 - u) + hot * u
+        if dark: rgb = rgb * 0.18
+        yy, xx = np.mgrid[0:h, 0:w]; inside = ((xx - rx) / rx) ** 2 + ((yy - ry) / ry) ** 2 <= 1
+        _cmb[key] = Image.fromarray(np.dstack([rgb, inside * 255]).astype(np.uint8), "RGBA")
+    return _cmb[key]
+def ag_object(img, kind, cx, cy, s, t, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    if kind == "zircon":
+        L, Wd = 260 * s, 80 * s; ang = 0.35 + 0.05 * math.sin(t)
+        ca, sa = math.cos(ang), math.sin(ang)
+        def P(u, v_): return (cx + u * ca - v_ * sa, cy + u * sa + v_ * ca)
+        body = [P(-L * 0.6, -Wd), P(L * 0.6, -Wd), P(L, 0), P(L * 0.6, Wd), P(-L * 0.6, Wd), P(-L, 0)]
+        d.polygon(body, fill=(205, 120, 150, int(235 * a)), outline=(255, 210, 225, int(255 * a)))
+        d.polygon([P(-L * 0.6, -Wd), P(L * 0.6, -Wd), P(L * 0.6, -Wd * 0.2), P(-L * 0.6, -Wd * 0.2)], fill=(240, 175, 200, int(200 * a)))
+        d.line([P(-L, 0), P(L, 0)], fill=(150, 70, 100, int(200 * a)), width=2)
+        img.alpha_composite(lay)
+        sp = (t * 0.7) % 1.0; R.paste_c(img, R.radial(int(90 * s), [(0, (255, 255, 255, 255)), (0.2, (255, 230, 240, 160)), (1, (255, 230, 240, 0))]), *P(lerp(-L, L, sp), -Wd * 0.6), a=a * math.sin(sp * math.pi))
+        return
+    if kind == "meteorite":
+        pts = []
+        for k in range(80):
+            th_ = k / 80 * 2 * math.pi; rr = 230 * s * (1 + 0.12 * math.sin(3 * th_ + 1) + 0.07 * math.sin(5 * th_) + 0.04 * math.sin(9 * th_))
+            pts.append((cx + rr * math.cos(th_) * 1.15, cy + rr * math.sin(th_)))
+        d.polygon(pts, fill=(52, 50, 54, int(255 * a)))
+        rg = random.Random(4)
+        for _ in range(22):
+            u, v_ = rg.uniform(-0.75, 0.75), rg.uniform(-0.65, 0.65); r = rg.uniform(4, 13) * s
+            d.ellipse([cx + u * 230 * s - r, cy + v_ * 210 * s - r, cx + u * 230 * s + r, cy + v_ * 210 * s + r], fill=(120, 115, 110, int(255 * a)))
+        for u, v_, r in ((-0.35, -0.2, 34), (0.3, 0.25, 26), (0.1, -0.45, 18)):
+            x, y = cx + u * 230 * s, cy + v_ * 210 * s; r *= s
+            d.polygon([(x + r * (1 + 0.3 * math.sin(4 * k)) * math.cos(k * 0.7), y + r * (1 + 0.3 * math.sin(4 * k)) * math.sin(k * 0.7)) for k in range(9)], fill=(245, 240, 225, int(255 * a)))
+        img.alpha_composite(lay)
+        if s > 0.6:
+            text(img, (cx + 0.3 * 230 * s + 150 * s, cy + 0.25 * 210 * s + 80 * s), "the white bits", 30, (245, 240, 225), w="ExtraBold", a=a, stroke=3)
+        return
+    if kind == "oldstar":
+        R.paste_c(img, star_sprite(int(140 * s), (255, 170, 90)), cx, cy, a); return
+    if kind == "galaxy":
+        box = 250 * s; d.rectangle([cx - box, cy - box, cx + box, cy + box], outline=(200, 205, 225, int(160 * a)), width=3)
+        n = 12; c = box * 2 / n
+        for i in range(n):
+            for j in range(n):
+                x, y = cx - box + (i + 0.5) * c, cy - box + (j + 0.5) * c; r = math.hypot(i - n / 2 + 0.5, j - n / 2 + 0.5)
+                v_ = max(0, 1 - r / 3.2) * (0.85 + 0.15 * math.sin(i * 3 + j * 5))
+                if v_ > 0.03: d.rectangle([x - c / 2, y - c / 2, x + c / 2, y + c / 2], fill=(int(255 * v_), int(90 * v_), int(40 * v_), int(255 * a)))
+        img.alpha_composite(lay); return
+    if kind == "cmb":
+        R.paste_c(img, ag_cmb(int(380 * s), int(190 * s)), cx, cy, a); return
+def ag_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for x in range(AG_X0, AG_X1, 3):
+        u = (x - AG_X0) / (AG_X1 - AG_X0); d.rectangle([x, y - 12, x + 3, y + 12], fill=mix((255, 140, 60), (90, 120, 255), u) + (int(230 * a),))
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for g, lab in ((13.8, "Big Bang"), (10, "10"), (4.54, "Earth forms"), (0, "today")):
+        x = ag_x(g); d.line([(x, y + 16), (x, y + 30)], fill=(190, 195, 215), width=2)
+        d.text((x, y + 50), lab, font=F(24, "Bold"), fill=(195, 200, 220), anchor="mm")
+    d.text((W / 2, y - 44), "billions of years ago", font=F(24, "Bold"), fill=(170, 175, 200), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] < cur: continue
+        v = o["vis"]; g = v["gyr"] * (prog if o["rank"] == cur else 1.0); x = ag_x(g)
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=tuple(v["col"]), outline=(255, 255, 255) if o["rank"] == cur else (0, 0, 0), width=4)
+def ages_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.5)); a = ease(t / 0.35)
+    ag_object(img, v["kind"], AG_C[0], AG_C[1], 1.0, t, a)
+    if v.get("note"): text(img, (W / 2, 1090), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
+    ag_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2042,6 +2129,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "ages":
+        # frame 0: big number + a dark mottled oval sky with "?"
+        R.paste_c(img, ag_cmb(380, 190, dark=True), AG_C[0], AG_C[1])
+        text(img, AG_C, "?", 170, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1100), sc["sub"], 44, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        ag_bar(img, th, [], cur=None)
+        return
     if th.get("hook") == "magnet":
         # frame 0: big number + a dark "?" planet wrapped in huge field lines
         mg_lines(img, MG_C[0], MG_C[1], 120, 20000, 10, tuple(th["accent"]), t)
@@ -2458,6 +2554,8 @@ def seg_item(img, it, th, t, dur):
         lux_vis(img, it, th, t, dur)
     if v["type"] == "magnet":
         magnet_vis(img, it, th, t, dur)
+    if v["type"] == "ages":
+        ages_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2470,6 +2568,18 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "ages":
+        for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):
+            vv = o["vis"]; x = 130 + i * 205; y = 760
+            ag_object(img, vv["kind"], x, y, 0.22 if vv["kind"] != "cmb" else 0.24, t, a)
+            text(img, (x, 880), o["short"], 30, tuple(vv["col"]), w="ExtraBold", a=a, stroke=3)
+            text(img, (x, 920), o.get("tiny", ""), 28, (255, 255, 255), w="ExtraBold", a=a, stroke=3)
+        ag_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1060)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 42, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1250), "WHAT SHOULD WE", 80, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1340), "DATE NEXT?", 72, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1450), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "magnet":
         for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):
             vv = o["vis"]; x = 130 + i * 205; y = 760; rr = 30 + 6 * math.log10(max(1, vv["m"]))
