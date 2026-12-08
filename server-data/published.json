@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-08T07:02:19.858025-03:00"
+  "thumb_retry_after": "2026-12-08T13:04:51.099268-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3562,7 +3562,7 @@
   "thumb_retry_after": "2026-12-08T08:52:35.790842-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T06:52:15.894123-03:00"
+  "comment_retry_after": "2026-12-08T13:00:13.981252-03:00"
  },
  "c5-d13b-minhoca": {
   "attempts": 1,
@@ -3766,7 +3766,7 @@
   "thumb_retry_after": "2026-12-08T08:23:30.898923-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-08T06:32:07.392771-03:00"
+  "comment_retry_after": "2026-12-08T12:40:11.644100-03:00"
  },
  "cosmic-rank31-short": {
   "attempts": 1,
@@ -3882,5 +3882,78 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-08T07:54:11.615803-03:00"
+ },
+ "cosmic-rank32-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/IAMP2ow0l4c",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-08T12:30:00-03:00",
+  "at": "2026-12-08T06:25:57.838656-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Oldest Things We've Ever Found (#1 Is 13.8 Billion Years Old) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-08T12:30:00-03:00",
+  "related_key": "cosmic-ep16-long",
+  "pinned_comment": "Which surprised you more, the star or the TV static? What should we date next? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
+  "related_attempts": 1,
+  "related_done": "2026-12-08T06:44:45.468437-03:00"
+ },
+ "cosmic-scale35-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/JcFyyZdlS0Q",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-08T16:30:00-03:00",
+  "at": "2026-12-08T06:30:21.132328-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "The Pillars of Creation Are Taller Than the Trip to the Nearest Star #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-08T16:30:00-03:00",
+  "related_key": "cosmic-ep15-long",
+  "pinned_comment": "88,000 years at Voyager's speed. Which nebula should we put to scale next? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
+  "related_attempts": 1,
+  "related_done": "2026-12-08T06:47:35.546633-03:00"
+ },
+ "cosmic-scale36-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/5wokV_bUmdw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-08T18:30:00-03:00",
+  "at": "2026-12-08T06:36:09.128527-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "A 3 km Comet Grew a Tail 570 Million km Long #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-08T18:30:00-03:00",
+  "related_key": "cosmic-ep13-long",
+  "pinned_comment": "A pea with a 1,900 km tail. Which comet should we measure next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
+  "related_attempts": 1,
+  "related_done": "2026-12-08T06:50:45.556404-03:00"
+ },
+ "c5-d16a-vagalume": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/im7uBPO01ZQ",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-09T12:30:00-03:00",
+  "at": "2026-12-08T06:58:32.861865-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um vaga-lume? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-09T12:30:00-03:00",
+  "pinned_comment": "Qual bicho que brilha no escuro você quer ser no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-08T13:02:15.305061-03:00"
  }
 }
