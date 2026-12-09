@@ -3582,8 +3582,8 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-08T22:16:49.536230-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-220447-erro-comment-c5-d13b-minhoca.png)",
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-221319-erro-comment-c5-d13b-minhoca.png)",
   "comment_retry_after": "2026-12-08T21:51:50.366212-03:00"
  },
  "cosmic-rank29-short": {
