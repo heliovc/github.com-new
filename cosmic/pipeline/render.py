@@ -218,6 +218,25 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   stacked solar systems, Voyager climb) and "cometail" (scale36, Hyakutake: wavy ion streaks + curved dust tail, potato nucleus with jets,
   AU ruler, pea scale, Ulysses + magnetometer trace). Learned: fbm noise on a column's half-width above ~0.2 pinches it into an hourglass;
   a comet tail of 3 px streaks at 200 px/AU vanishes on a phone -> add a blurred glow wedge under the streaks and widen 1.6x.
+2026-12-09 (Wednesday) EP24 added scenes: growchart (chapter card "CHAPTER n OF 6": wooden door-frame growth chart 0-11× with pencil
+  marks Earth / Jupiter, Earth disc grows v.f0 -> v.f1 beside Jupiter's dashed outline, readout boxes chosen by v.rows from _rows24(f)
+  (width / surface / mass / gravity / air / orbit / escape / moon / view / gas, all constant-density), v.stamp; mode hook = big text),
+  horizonwalk (side view, observer on a curved sea, dashed sight line to the horizon, radius grows f0 -> f1, horizon km for eyes at 1.7 m;
+  curvature exaggerated), droptest (two lanes 1 g vs 11 g: mode fall = phone from 1 m, slow motion ×4, time + impact speed, 3-floor
+  building | mode jump = stick figure 50 cm vs 4.6 cm), airlayer (0-12 km profile, air shading exp(-z/H) with H animating h0 -> h1,
+  "half the air below" line, airliner, Everest; everest = summit-pressure tag; cap = Everest slumps to 8,849/k m), rocketstack (log
+  ladder 1 -> 10^9 of ideal-rocket mass ratio exp(7.9 k / 4.4) for k = 1, 2, 4, 10.97; show 2 = Earth + big Earth; pyramids = 60
+  Great Pyramid icons), moonsky (lunar ground, Earth at TRUE angular size 32 px/degree, full-Moon circles row), gasgrab (illustrative core
+  in a gas disk, envelope runs away past ~10 Earth masses, log mass bar to 1,321), mrcurve (log mass vs radius chart, NASA planet points,
+  step 1 illustrative rock trend flattening, 2 brown-dwarf band, 3 big Earth alone). Helper earth24(r) (one r=400 Earth resized).
+  Palette wood / graphite / Jupiter ochre / Earth blue / warning red. Structure NEW: "the growth chart" (same rock stretched to Jupiter's
+  width; one chapter per part of daily life, then "the catch"). Learned: 1,387 words + 34 scenes = 8.1 min; the Earth sprite's polar
+  cap reads as a flat shelf at large radii (cosmetic); ar5iv / archive.org are not reachable -> quote papers only for what search
+  snippets confirm. EP24 promised EP25: what if Earth were the size of the Moon?
+  ranking.py: vis "web" (rank33, biggest structures: code-drawn cosmic web + traced structure, 0-12 billion ly ruler with the ~1.2 "too
+  big" line; two disputed items labelled as such). scale_short.py: vis "ringgap" (scale37, the Moon inside the 4,800 km Cassini Division,
+  ring profile drawn per pixel from real radii, Ceres beside it, Mimas 2:1). Learned: in vertical rankings keep the panel bottom at or
+  above y~1055 or the ruler labels collide with the big number; per-pixel ring profiles cost ~0.4 s per frame.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -6865,6 +6884,392 @@ def sc_ringavg(img, v, t, dur):
         if val > 0: alpha_text(img, (bx + 520 * val / 1.8 + 20, y + 28), f"{val * MKM23:,.0f}M km", F(36, "Black"), WHITE, a, anchor="lm", shadow=False)
     alpha_text(img, (bx, by + 560), f"{k} of {N} positions", F(28, "SemiBold"), DIM, a, anchor="lm", shadow=False)
     if v.get("caption"): caption(img, v["caption"], ease((t - dur * 0.65) / 0.6), y=H - 90)
+
+# ---------------- scenes (EP24: Earth as big as Jupiter) ----------------
+K24 = 69911 / 6371.0
+WOOD24, GRAPH24, OCH24, EB24, WARN24 = (214, 170, 112), (190, 196, 205), (226, 178, 118), (96, 160, 255), (240, 92, 74)
+_e24 = {}
+def earth24(r):
+    """one cached r=400 Earth resized (never one sprite per radius)"""
+    r = max(2, int(r))
+    if "base" not in _e24: _e24["base"] = earth_sprite(400, light=(-0.8, -0.35))
+    b = _e24["base"]; s = r / 400.0
+    key = r
+    if key not in _e24:
+        if len(_e24) > 60: [_e24.pop(k) for k in list(_e24) if k != "base"][:1]
+        _e24[key] = b.resize((max(2, int(b.width * s)), max(2, int(b.height * s))), Image.LANCZOS)
+    return _e24[key]
+
+def _rows24(f):
+    """readouts for a growth factor f (constant density)"""
+    return {"width": ("WIDTH", f"{f:.1f}× Earth", f"{6371 * f:,.0f} km radius"),
+            "surface": ("SURFACE", f"{f * f:,.0f}× Earth", f"{510.1 * f * f:,.0f} million km²"),
+            "mass": ("MASS", f"{f ** 3:,.0f} Earths", f"{f ** 3 / 317.83:.2f} Jupiters"),
+            "gravity": ("GRAVITY", f"{f:.1f} g", f"{9.8 * f:.1f} m/s²"),
+            "air": ("HALF THE AIR BELOW", f"{5.5 / f * 1000:,.0f} m", "Earth today: 5,500 m"),
+            "orbit": ("SPEED TO ORBIT", f"{7.9 * f:.1f} km/s", "Earth today: 7.9 km/s"),
+            "escape": ("ESCAPE SPEED", f"{11.19 * f:.1f} km/s", "Earth today: 11.2 km/s"),
+            "moon": ("ONE LAP OF THE MOON", f"{27.32 * 24 / f ** 1.5:,.0f} hours", "Earth today: 656 hours"),
+            "view": ("EARTH SEEN FROM THE MOON", f"{2 * math.degrees(math.atan(6371 * f / 384400)):.1f}°", "Earth today: 1.9°"),
+            "gas": ("PAST THE GAS-GRAB POINT", f"{f ** 3 / 10:,.0f}×", "runaway starts near 10 Earths")}
+
+def _woodframe24(img, x0, y0, y1, a=1.0):
+    l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(l)
+    d.rectangle([x0, y0 - 30, x0 + 70, y1 + 10], fill=(120, 84, 52, int(255 * a)))
+    rng = random.Random(24)
+    for k in range(18):
+        xx = x0 + 4 + rng.uniform(0, 62); d.line([(xx, y0 - 30), (xx + rng.uniform(-3, 3), y1 + 10)], fill=(150, 108, 70, int(120 * a)), width=2)
+    d.rectangle([x0 + 70, y0 - 30, x0 + 82, y1 + 10], fill=(80, 54, 34, int(255 * a)))
+    img.alpha_composite(l)
+
+def sc_growchart(img, v, t, dur):
+    """chapter card: door-frame growth chart 1×–11× (linear), Earth disc grows f0 -> f1 next to it with Jupiter's dashed outline"""
+    d0 = ImageDraw.Draw(img); d0.rectangle([0, 0, W, H], fill=(18, 15, 13))
+    l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+    for i in range(0, W, 6): dl.line([(i, 0), (i, H)], fill=(40, 33, 28, 60 if (i // 6) % 3 else 25))
+    img.alpha_composite(l)
+    hook = v.get("mode") == "hook"
+    p = easeio((t - 0.4) / max(0.8, dur * (0.55 if hook else 0.5)))
+    f = lerp(v["f0"], v["f1"], p)
+    floor = 960; top = 150; ppu = (floor - top) / 11.0  # px per Earth diameter unit
+    fx = 200
+    _woodframe24(img, fx - 82, top, floor)
+    d = ImageDraw.Draw(img)
+    for k in range(0, 12):
+        y = floor - k * ppu; d.line([(fx - 2, y), (fx + 40 if k % 5 else fx + 60, y)], fill=GRAPH24, width=3)
+        d.text((fx - 14, y), f"{k}×", font=F(26, "Bold"), fill=(236, 220, 196), anchor="rm")
+        for m in range(1, 5):
+            ym = y - m * ppu / 5
+            if ym > top: d.line([(fx, ym), (fx + 18, ym)], fill=(150, 150, 160), width=2)
+    # pencil marks for chapters
+    for k, (fv, lab) in enumerate([(1, "Earth"), (10.97, "Jupiter")]):
+        y = floor - fv * ppu; d.line([(fx - 70, y), (fx + 110, y)], fill=OCH24 if k else EB24, width=4)
+        d.text((fx + 118, y), lab, font=F(28, "SemiBold"), fill=OCH24 if k else EB24, anchor="lm")
+    # Jupiter dashed outline and the growing Earth
+    rj = 10.97 * ppu / 2; cy = floor - rj; cx = fx + 150 + rj
+    for k in range(0, 360, 6):
+        a0 = math.radians(k); a1 = math.radians(k + 3)
+        d.line([(cx + rj * math.cos(a0), cy + rj * math.sin(a0)), (cx + rj * math.cos(a1), cy + rj * math.sin(a1))], fill=OCH24, width=3)
+    re = f * ppu / 2
+    paste_c(img, earth24(re), cx, floor - re)
+    d = ImageDraw.Draw(img)
+    d.line([(fx + 82, floor + 2), (W - 60, floor + 2)], fill=(90, 74, 60), width=4)
+    d.text((cx, floor + 40), "Jupiter's width (dashed)" if not hook else "", font=F(26, "Medium"), fill=OCH24, anchor="mm")
+    alpha_text(img, (cx, floor - 2 * re - 40 if re < rj - 40 else top - 40), f"{f:.1f}× wider", F(40, "Black"), WHITE, ease(t / 0.4))
+    tx = 1300
+    if hook: tx = 1400
+    if hook:
+        a = ease((t - 0.2) / 0.5)
+        alpha_text(img, (tx + 160, 420), v.get("big", ""), F(170 if len(v.get("big", "")) < 6 else 110, "Black"), WARN24 if f > 5 else EB24, a)
+        alpha_text(img, (tx + 160, 560), v.get("sub", ""), F(38, "SemiBold"), (236, 220, 196), ease((t - 0.6) / 0.5))
+        alpha_text(img, (tx + 160, 640), "same rock · same density · simple model", F(28, "Medium"), DIM, ease((t - 1.0) / 0.5))
+        return
+    a = ease((t - 0.1) / 0.5)
+    alpha_text(img, (tx - 40, 200), f"CHAPTER {v['n']} OF 6", F(32, "Bold"), OCH24, a, anchor="lm")
+    alpha_text(img, (tx - 40, 280), v["title"], F(84, "Black"), WHITE, a, anchor="lm")
+    rows = _rows24(max(f, 1.0))
+    for i, key in enumerate(v.get("rows", [])):
+        lab, val, sub = rows[key]; y = 440 + i * 210; ai = ease((t - 0.6 - i * 0.4) / 0.5)
+        l2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d2 = ImageDraw.Draw(l2)
+        d2.rounded_rectangle([tx - 40, y - 30, W - 60, y + 150], 18, fill=(36, 30, 26, int(230 * ai)), outline=WOOD24 + (int(200 * ai),), width=2)
+        img.alpha_composite(l2)
+        alpha_text(img, (tx - 10, y + 8), lab, F(26, "Bold"), (200, 180, 150), ai, anchor="lm", shadow=False)
+        alpha_text(img, (tx - 10, y + 66), val, F(60, "Black"), WARN24 if key in ("gravity", "gas") and f > 5 else WHITE, ai, anchor="lm", shadow=False)
+        alpha_text(img, (tx - 10, y + 120), sub, F(26, "Medium"), DIM, ai, anchor="lm", shadow=False)
+    if v.get("stamp"):
+        sa = ease((t - 1.6) / 0.3)
+        if sa > 0:
+            s = Image.new("RGBA", (560, 140), (0, 0, 0, 0)); ds = ImageDraw.Draw(s)
+            ds.rounded_rectangle([6, 6, 554, 134], 14, outline=WARN24 + (int(255 * sa),), width=8)
+            ds.text((280, 70), v["stamp"], font=F(78, "Black"), fill=WARN24 + (int(255 * sa),), anchor="mm")
+            s = s.rotate(-8, expand=True, resample=Image.BICUBIC); paste_c(img, s, tx + 250, 930)
+    alpha_text(img, (tx - 40, 1010), "same density as Earth · simple model", F(24, "Medium"), DIM, a, anchor="lm", shadow=False)
+
+def sc_horizonwalk(img, v, t, dur):
+    """side view: observer on a curved surface; line of sight touches the horizon; radius grows f0 -> f1 (curvature exaggerated)"""
+    p = easeio((t - 0.6) / max(1.0, dur * 0.55)); f = lerp(v["f0"], v["f1"], p)
+    d0 = ImageDraw.Draw(img)
+    for y in range(0, H, 4):
+        c = mix((14, 26, 52), (70, 110, 160), y / H); d0.rectangle([0, y, W, y + 4], fill=c)
+    R = 900 * f; ox = 560; oy = 700; cx, cy = ox, oy + R
+    hpx = 90  # exaggerated eye height
+    th = math.acos(R / (R + hpx))
+    l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(l)
+    pts = []
+    for k in range(0, 241):
+        ang = -math.pi / 2 + (k - 120) / 120 * min(1.4, 1500 / R)
+        pts.append((cx + R * math.cos(ang), cy + R * math.sin(ang)))
+    d.polygon(pts + [(W + 50, H + 50), (-50, H + 50)], fill=(40, 90, 150, 255))
+    d.line(pts, fill=(150, 210, 255, 255), width=4)
+    img.alpha_composite(l); d = ImageDraw.Draw(img)
+    # observer
+    ex, ey = ox, oy - hpx
+    d.line([(ox, oy), (ox, oy - 50)], fill=WHITE, width=6); d.ellipse([ox - 13, ey - 13, ox + 13, ey + 13], fill=WHITE)
+    d.line([(ox, oy - 40), (ox - 18, oy - 70)], fill=WHITE, width=5); d.line([(ox, oy), (ox - 14, oy - 25)], fill=WHITE, width=5)
+    hx, hy = cx + R * math.sin(th), cy - R * math.cos(th)
+    for k in range(0, 40):
+        if k % 2: continue
+        d.line([(lerp(ex, hx, k / 40), lerp(ey, hy, k / 40)), (lerp(ex, hx, (k + 1) / 40), lerp(ey, hy, (k + 1) / 40))], fill=OCH24, width=4)
+    d.ellipse([hx - 10, hy - 10, hx + 10, hy + 10], fill=OCH24)
+    km = math.sqrt(2 * 6371 * f * 1.7 / 1000)
+    alpha_text(img, (min(hx, W - 260), hy - 60), "horizon", F(34, "Bold"), OCH24, 1)
+    a = ease((t - 0.3) / 0.5)
+    if v.get("intro"):
+        alpha_text(img, (W / 2, 160), f"Earth, {f:.1f}× wider", F(80, "Black"), WHITE, a)
+        alpha_text(img, (W / 2, 240), "same rock · same oceans · same you", F(38, "SemiBold"), (236, 220, 196), a)
+    else:
+        alpha_text(img, (W / 2, 150), "How far is the horizon?", F(64, "Black"), WHITE, a)
+        alpha_text(img, (W / 2, 230), f"{km:.1f} km", F(110, "Black"), OCH24 if f > 1.5 else EB24, a)
+        alpha_text(img, (W / 2, 315), "eyes 1.7 m above the sea" + ("" if f < 1.5 else " · Earth today: 4.7 km"), F(32, "Medium"), WHITE, a)
+    alpha_text(img, (W - 40, H - 50), "curvature and height exaggerated", F(24, "Medium"), (200, 220, 240), a, anchor="rm", shadow=False)
+
+def _person24(d, x, yfoot, s, col=WHITE, crouch=0.0):
+    hh = 1.75 * s; k = crouch * 0.25 * hh
+    head = (x, yfoot - hh + 0.1 * hh + k)
+    d.ellipse([head[0] - 0.1 * hh, head[1] - 0.1 * hh, head[0] + 0.1 * hh, head[1] + 0.1 * hh], fill=col)
+    hip = (x, yfoot - 0.5 * hh + k * 0.8); neck = (x, head[1] + 0.12 * hh)
+    w = max(3, int(0.05 * hh))
+    d.line([neck, hip], fill=col, width=w)
+    d.line([hip, (x - 0.12 * hh, yfoot - 0.25 * hh + k * 0.3), (x - 0.06 * hh, yfoot)], fill=col, width=w)
+    d.line([hip, (x + 0.12 * hh, yfoot - 0.25 * hh + k * 0.3), (x + 0.08 * hh, yfoot)], fill=col, width=w)
+    d.line([(x, neck[1] + 0.05 * hh), (x - 0.18 * hh, neck[1] + 0.3 * hh)], fill=col, width=w)
+    d.line([(x, neck[1] + 0.05 * hh), (x + 0.18 * hh, neck[1] + 0.3 * hh)], fill=col, width=w)
+
+def sc_droptest(img, v, t, dur):
+    """two lanes EARTH 1 g vs BIG EARTH 11 g. mode fall: phone dropped from 1 m in slow motion ×4 with speed readouts + 11 m building;
+    mode jump: 50 cm vs 4.6 cm jump"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(22, 20, 26))
+    lanes = [(480, "EARTH", 1.0, EB24), (1440, "BIG EARTH", K24, WARN24)]
+    ground = 900; m_px = 600  # 1 m = 600 px
+    for x, name, g, col in lanes:
+        d.rectangle([x - 420, 120, x + 420, ground], fill=(30, 28, 36)); d.rectangle([x - 420, ground, x + 420, ground + 20], fill=(90, 80, 70))
+        d.text((x, 160), name, font=F(52, "Black"), fill=col, anchor="mm")
+        d.text((x, 215), f"{g:.0f} g" if g > 1.5 else "1 g", font=F(34, "Bold"), fill=WHITE, anchor="mm")
+    if v.get("mode") == "jump":
+        for x, name, g, col in lanes:
+            hmax = 0.5 / g; per = 2 * math.sqrt(2 * hmax / 9.8 / g) * 4 + 0.6  # slow ×4 + pause
+            tt = (t % per) - 0.3; tj = per - 0.6
+            y = 0.0
+            if 0 <= tt <= tj: u = tt / tj; y = 4 * hmax * u * (1 - u)
+            for k in range(0, 6):
+                yy = ground - 0.1 * k * m_px; d.line([(x + 230, yy), (x + 260, yy)], fill=DIM, width=2)
+                d.text((x + 270, yy), f"{10 * k} cm", font=F(22, "Medium"), fill=DIM, anchor="lm")
+            d.line([(x - 300, ground - hmax * m_px), (x + 220, ground - hmax * m_px)], fill=col, width=3)
+            _person24(d, x - 40, ground - y * m_px, 210, col=WHITE, crouch=0.0)
+            d.text((x, 290), f"jump height {hmax * 100:.1f} cm" if g > 1.5 else "jump height 50 cm", font=F(42, "Black"), fill=col, anchor="mm")
+        d.text((W / 2, H - 70), "same legs, same push · slow motion ×4", font=F(30, "Medium"), fill=DIM, anchor="mm")
+        return
+    for x, name, g, col in lanes:
+        tf = math.sqrt(2 / (9.8 * g)); per = tf * 4 + 1.2
+        tt = t % per; tr = min(tt / 4, tf)
+        y = 0.5 * 9.8 * g * tr * tr; sp = 9.8 * g * tr
+        ph = (x - 60, ground - m_px + y * m_px)
+        d.line([(x - 200, ground - m_px), (x + 80, ground - m_px)], fill=DIM, width=2); d.text((x - 210, ground - m_px), "1 m", font=F(26, "Bold"), fill=DIM, anchor="rm")
+        d.rounded_rectangle([ph[0] - 22, ph[1] - 44, ph[0] + 22, ph[1]], 8, fill=(40, 44, 60), outline=WHITE, width=3)
+        if tr >= tf:
+            for k in range(6):
+                a0 = math.radians(200 + k * 28); d.line([(ph[0], ground), (ph[0] + 50 * math.cos(a0), ground + 50 * math.sin(a0) * 0.5)], fill=col, width=3)
+        d.text((x + 200, 380), f"{tr:.2f} s", font=F(54, "Black"), fill=WHITE, anchor="mm")
+        d.text((x + 200, 440), "time falling", font=F(24, "Medium"), fill=DIM, anchor="mm")
+        d.text((x + 200, 540), f"{sp:.1f} m/s", font=F(54, "Black"), fill=col, anchor="mm")
+        d.text((x + 200, 600), "impact speed", font=F(24, "Medium"), fill=DIM, anchor="mm")
+    # building: an 11 m fall on Earth
+    bx = 480 - 330
+    d.rectangle([bx - 40, ground - 330, bx + 40, ground], fill=(60, 58, 70), outline=(110, 105, 120), width=2)
+    for fl in range(3):
+        for c in range(2): d.rectangle([bx - 26 + c * 32, ground - 310 + fl * 105, bx - 6 + c * 32, ground - 280 + fl * 105], fill=(230, 200, 120))
+    d.text((bx, ground + 50), "3 floors ≈ 11 m", font=F(24, "SemiBold"), fill=WHITE, anchor="mm")
+    d.text((W / 2, H - 70), "a 1 m fall on big Earth hits like an 11 m fall on Earth · slow motion ×4", font=F(30, "Medium"), fill=DIM, anchor="mm")
+
+def sc_airlayer(img, v, t, dur):
+    """side profile 0-12 km: air density shading exp(-z/H) with H animating h0 -> h1 km; Everest 8,849 m, airliner 11 km, 'half the air'
+    line; everest=True pressure tag on the summit; cap=True Everest slumps to ~810 m"""
+    p = easeio((t - 0.4) / max(1.0, dur * 0.5)); Hs = math.exp(lerp(math.log(v["h0"]), math.log(v["h1"]), p))
+    half = math.exp(lerp(math.log(v["half0"]), math.log(v["half1"]), p))
+    x0, x1, y0, y1 = 200, W - 80, 960, 140; kmpx = (y0 - y1) / 12.0
+    z = np.linspace(12, 0, y0 - y1)[:, None]
+    dens = np.exp(-z / Hs)
+    sky = np.array([10, 12, 24], np.float32) * (1 - dens) + np.array([110, 170, 235], np.float32) * dens
+    strip = np.repeat(sky[:, None, :], x1 - x0, axis=1).reshape(y0 - y1, x1 - x0, 3)
+    img.paste(Image.fromarray(np.clip(strip, 0, 255).astype(np.uint8)), (x0, y1))
+    d = ImageDraw.Draw(img)
+    for k in range(0, 13, 2):
+        y = y0 - k * kmpx; d.line([(x0 - 20, y), (x0, y)], fill=WHITE, width=2); d.text((x0 - 30, y), f"{k} km", font=F(26, "SemiBold"), fill=WHITE, anchor="rm")
+    # mountain
+    mh = 8.849
+    if v.get("cap"): mh = lerp(8.849, 8.849 / K24, easeio((t - 0.8) / 2.0))
+    mx = 1150; base = 900
+    poly = [(mx - base, y0), (mx - 260, y0 - mh * kmpx * 0.55), (mx - 90, y0 - mh * kmpx * 0.85), (mx, y0 - mh * kmpx), (mx + 140, y0 - mh * kmpx * 0.8),
+            (mx + 330, y0 - mh * kmpx * 0.5), (mx + base * 0.8, y0)]
+    d.polygon(poly, fill=(70, 62, 66)); d.line(poly[1:-1], fill=(220, 220, 230), width=3)
+    d.text((mx, y0 - mh * kmpx - 30), f"Everest {mh * 1000:,.0f} m", font=F(30, "Bold"), fill=WHITE, anchor="mm")
+    d.rectangle([x0, y0, x1, H], fill=(40, 36, 34))
+    # airliner
+    ay = y0 - 11 * kmpx; ax = 520
+    d.polygon([(ax - 50, ay), (ax + 50, ay - 6), (ax + 60, ay), (ax + 50, ay + 6)], fill=WHITE); d.polygon([(ax, ay), (ax - 20, ay - 28), (ax + 6, ay)], fill=WHITE)
+    d.text((ax + 80, ay), "airliners, 11 km", font=F(24, "SemiBold"), fill=WHITE, anchor="lm")
+    hy = y0 - half * kmpx
+    for xx in range(x0, x1, 30): d.line([(xx, hy), (xx + 16, hy)], fill=OCH24, width=4)
+    d.text((x0 + 20, hy - 26), f"half of all the air is below {half * 1000:,.0f} m", font=F(32, "Black"), fill=OCH24, anchor="lm")
+    big = Hs < 3
+    alpha_text(img, (W / 2, 70), "BIG EARTH · 11 g" if big else "EARTH TODAY · 1 g", F(50, "Black"), WARN24 if big else EB24, 1)
+    if v.get("everest") and not v.get("cap"):
+        a = ease((t - 0.8) / 0.5); sy = y0 - 8.849 * kmpx
+        l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+        dl.rounded_rectangle([mx + 160, sy - 10, mx + 720, sy + 150], 16, fill=(20, 16, 20, int(230 * a)), outline=WARN24 + (int(255 * a),), width=3)
+        img.alpha_composite(l)
+        alpha_text(img, (mx + 440, sy + 40), "summit pressure", F(28, "Bold"), DIM, a, shadow=False)
+        alpha_text(img, (mx + 440, sy + 100), "1/91,000 of sea level", F(44, "Black"), WARN24, a, shadow=False)
+    if v.get("cap"):
+        a = ease((t - 2.4) / 0.5)
+        alpha_text(img, (mx, y0 - 8.849 * kmpx - 30), "mountains shrink as gravity grows", F(40, "Black"), OCH24, a)
+    alpha_text(img, (x1, H - 40), "simple model: air at one temperature", F(24, "Medium"), DIM, 1, anchor="rm", shadow=False)
+
+def sc_rocketstack(img, v, t, dur):
+    """log ladder 1 -> 10^9: kg of ideal rocket per kg in orbit at 1×, 2×, 4×, 11× Earth's width; rocket icon height ∝ log; pyramids"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(12, 14, 22))
+    x0, x1, y = 260, 1820, 820
+    alpha_text(img, (W / 2, 110), "kilograms of rocket for each kilogram in orbit", F(54, "Black"), WHITE, ease(t / 0.4))
+    alpha_text(img, (W / 2, 175), "ideal rocket · best chemical fuel · no air drag", F(30, "Medium"), DIM, ease(t / 0.4))
+    def X(val): return lerp(x0, x1, math.log10(val) / 9)
+    for k in range(0, 10):
+        xx = X(10 ** k); d.line([(xx, y), (xx, y + 18)], fill=DIM, width=2)
+        d.text((xx, y + 44), "1" if k == 0 else ("10" if k == 1 else f"10^{k}"), font=F(26, "SemiBold"), fill=DIM, anchor="mm")
+    d.line([(x0, y), (x1, y)], fill=DIM, width=3)
+    rows = [(1.0, "Earth", EB24), (2.0, "2× wider", GRAPH24), (4.0, "4× wider", OCH24), (K24, "big Earth", WARN24)]
+    for i, (f, lab, col) in enumerate(rows):
+        if v.get("show", 2) == 2 and i in (1, 2): continue
+        mr = math.exp(7.905 * f / 4.4); a = ease((t - 0.4 - i * 0.6) / 0.6)
+        if a <= 0: continue
+        xx = lerp(x0, X(mr), a); hgt = 70 + 380 * math.log10(mr) / 9 * a
+        l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+        w = 34
+        dl.rectangle([xx - w / 2, y - hgt, xx + w / 2, y - 12], fill=col + (255,))
+        dl.polygon([(xx - w / 2, y - hgt), (xx + w / 2, y - hgt), (xx, y - hgt - 40)], fill=col + (255,))
+        dl.polygon([(xx - w / 2, y - 12), (xx - w / 2 - 16, y), (xx - w / 2, y - 50)], fill=col + (255,)); dl.polygon([(xx + w / 2, y - 12), (xx + w / 2 + 16, y), (xx + w / 2, y - 50)], fill=col + (255,))
+        img.alpha_composite(l)
+        val = f"{mr:,.0f}" if mr < 1e6 else f"{mr / 1e6:,.0f} million"
+        alpha_text(img, (xx, y - hgt - 110), lab, F(32, "Bold"), col, a)
+        alpha_text(img, (xx, y - hgt - 66), val, F(40, "Black"), WHITE, a)
+    if v.get("pyramids"):
+        a = ease((t - 2.6) / 0.6)
+        if a > 0:
+            l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+            for k in range(60):
+                px = 300 + (k % 20) * 44; py = 940 + (k // 20) * 40
+                if k / 60 > a: break
+                dl.polygon([(px - 18, py + 16), (px + 18, py + 16), (px, py - 14)], fill=(226, 190, 120, 255))
+            img.alpha_composite(l)
+            alpha_text(img, (1520, 980), "1 tonne to orbit = a rocket", F(32, "SemiBold"), WHITE, a)
+            alpha_text(img, (1520, 1030), "as heavy as 60 Great Pyramids", F(36, "Black"), OCH24, a)
+
+def sc_moonsky(img, v, t, dur):
+    """lunar ground + black sky; Earth at its TRUE angular size (32 px per degree), f0 -> f1; full-Moon-size ruler of discs"""
+    p = easeio((t - 0.6) / max(1.0, dur * 0.5)); f = lerp(v["f0"], v["f1"], p)
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(2, 2, 6))
+    rng = random.Random(7)
+    for _ in range(260):
+        x, y = rng.uniform(0, W), rng.uniform(0, 760); r = rng.choice([0.7, 1, 1.4]); d.ellipse([x - r, y - r, x + r, y + r], fill=(200, 200, 210))
+    ppd = 32.0; ang = 2 * math.degrees(math.atan(6371 * f / 384400)); rr = ang * ppd / 2
+    ex, ey = 1100, 520 + (rr - 30) * 0.3
+    paste_c(img, earth24(rr), ex, ey)
+    # ground
+    l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+    pts = [(x, 790 + 22 * math.sin(x / 210) + 12 * math.sin(x / 63 + 1)) for x in range(0, W + 20, 20)]
+    dl.polygon(pts + [(W, H), (0, H)], fill=(118, 116, 112, 255))
+    rg = random.Random(3)
+    for _ in range(40):
+        x, y = rg.uniform(0, W), rg.uniform(830, H); r = rg.uniform(10, 60) * (y - 760) / 300
+        dl.ellipse([x - r, y - r * 0.3, x + r, y + r * 0.3], fill=(92, 90, 88, 255)); dl.arc([x - r, y - r * 0.3, x + r, y + r * 0.3], 180, 360, fill=(150, 148, 144, 255), width=2)
+    img.alpha_composite(l); d = ImageDraw.Draw(img)
+    a = ease((t - 0.3) / 0.5)
+    alpha_text(img, (W / 2, 80), "Earth seen from the Moon", F(56, "Black"), WHITE, a)
+    alpha_text(img, (W / 2, 160), f"{ang:.1f}° wide · {ang / 0.518:.0f} full Moons across", F(54, "Black"), OCH24 if f > 1.5 else EB24, a)
+    # full-moon ruler
+    for k in range(int(round(ang / 0.518))):
+        x = ex - rr + (k + 0.5) * 0.518 * ppd
+        if k < 60: d.ellipse([x - 8, 230 - 8, x + 8, 230 + 8], outline=(230, 230, 220), width=2)
+    alpha_text(img, (W - 40, H - 40), "true angular size · circles = full Moon width", F(24, "Medium"), WHITE, a, anchor="rm", shadow=False)
+
+def sc_gasgrab(img, v, t, dur):
+    """illustrative: rocky core in the gas disk; envelope stays thin until ~10 Earth masses, then runs away. Log mass bar 1 -> 2,000"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(16, 10, 8))
+    rng = random.Random(11)
+    l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+    for k in range(500):
+        rr = rng.uniform(100, 1100); a0 = rng.uniform(0, 2 * math.pi) + t * 0.15 * 300 / rr
+        x, y = 760 + rr * math.cos(a0), 520 + rr * math.sin(a0) * 0.32
+        dl.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(240, 160, 90, 110))
+    img.alpha_composite(l.filter(ImageFilter.GaussianBlur(1.2)))
+    p = easeio((t - 0.4) / max(1.0, dur * 0.7)); m = math.exp(lerp(math.log(v["m0"]), math.log(v["m1"]), p))
+    core_r = 40 * min(m, 10) ** (1 / 3.7) if m <= 10 else 40 * 10 ** (1 / 3.7)
+    env = core_r * (1.05 + 0.04 * m) if m < 10 else core_r + 60 + 330 * min(1.0, math.log10(m / 10) / 2.2)
+    lg = radial(int(env * 2.6), [(0, (170, 210, 255, 170)), (0.7, (140, 190, 240, 120)), (0.77, (120, 170, 230, 60)), (1.0, (100, 150, 220, 0))])
+    paste_c(img, lg, 760, 520)
+    paste_c(img, planet_sprite(int(core_r), (130, 100, 80), light=(-0.8, -0.4)), 760, 520)
+    if m >= 10:
+        for k in range(14):
+            a0 = k / 14 * 2 * math.pi + t; r0 = env * 1.8 - ((t * 200 + k * 40) % (env * 0.8))
+            d = ImageDraw.Draw(img); d.line([(760 + r0 * math.cos(a0), 520 + r0 * math.sin(a0)), (760 + (r0 - 40) * math.cos(a0), 520 + (r0 - 40) * math.sin(a0))], fill=(170, 210, 255), width=3)
+    # mass bar (log 1 -> 2,000)
+    d = ImageDraw.Draw(img); bx0, bx1, by = 1350, 1840, 260
+    def X(mm): return lerp(bx0, bx1, math.log10(mm) / math.log10(2000))
+    d.line([(bx0, by), (bx1, by)], fill=DIM, width=4)
+    for mm, lab in [(1, "1"), (10, "10"), (100, "100"), (1321, "1,321")]:
+        d.line([(X(mm), by - 12), (X(mm), by + 12)], fill=DIM, width=2); d.text((X(mm), by + 36), lab, font=F(24, "SemiBold"), fill=DIM, anchor="mm")
+    d.rectangle([X(10) - 3, by - 40, X(10) + 3, by + 14], fill=WARN24); d.text((X(10), by - 60), "gas grab starts ~10", font=F(24, "Bold"), fill=WARN24, anchor="mm")
+    d.ellipse([X(m) - 12, by - 12, X(m) + 12, by + 12], fill=OCH24)
+    alpha_text(img, (1595, 140), "core mass (Earths)", F(30, "Bold"), WHITE, 1, shadow=False)
+    alpha_text(img, (1595, 450), f"{m:,.0f}", F(120, "Black"), OCH24 if m < 10 else WARN24, 1)
+    alpha_text(img, (1595, 540), "Earth masses", F(30, "SemiBold"), WHITE, 1)
+    msg = "rock and ice, thin air" if m < 9.9 else ("RUNAWAY: gas pours in" if m < 300 else "a gas giant, not a big Earth")
+    alpha_text(img, (1595, 650), msg, F(38, "Black"), WHITE if m < 9 else WARN24, 1)
+    alpha_text(img, (W - 40, H - 40), "illustration · core accretion model", F(24, "Medium"), DIM, 1, anchor="rm", shadow=False)
+
+def sc_mrcurve(img, v, t, dur):
+    """mass-radius chart: log mass 1 -> 30,000 Earths, radius 0 -> 14 Earth radii; planets from NASA fact sheets; step 1 rock trend
+    (illustrative) flattening; step 2 brown-dwarf band (13-70 Jupiters, about Jupiter's size); step 3 big Earth alone (pulsing)"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(10, 12, 20))
+    x0, x1, y0, y1 = 240, 1800, 940, 170
+    def X(m): return lerp(x0, x1, math.log10(m) / math.log10(30000))
+    def Y(r): return lerp(y0, y1, r / 14)
+    for m in (1, 10, 100, 1000, 10000):
+        d.line([(X(m), y0), (X(m), y1)], fill=(30, 34, 48), width=2); d.text((X(m), y0 + 34), f"{m:,}", font=F(26, "SemiBold"), fill=DIM, anchor="mm")
+    for r in range(0, 15, 2):
+        d.line([(x0, Y(r)), (x1, Y(r))], fill=(30, 34, 48), width=2); d.text((x0 - 20, Y(r)), f"{r}", font=F(26, "SemiBold"), fill=DIM, anchor="rm")
+    d.text(((x0 + x1) / 2, y0 + 80), "mass (Earths, log scale)", font=F(30, "Bold"), fill=WHITE, anchor="mm")
+    d.text((x0, 120), "width (Earth radii)", font=F(30, "Bold"), fill=WHITE, anchor="lm")
+    step = v.get("step", 1)
+    if step >= 1:
+        a = ease((t - 0.3) / 1.5) if step == 1 else 1
+        pts = []
+        for k in range(0, 101):
+            mm = 10 ** (k / 100 * math.log10(4000))
+            if k / 100 > a: break
+            rr = mm ** 0.27 if mm < 15 else 15 ** 0.27 * (1 + 0.55 * (1 - math.exp(-math.log(mm / 15) / 1.6)))
+            pts.append((X(mm), Y(rr)))
+        if len(pts) > 1:
+            for i in range(0, len(pts) - 1, 2): d.line([pts[i], pts[i + 1]], fill=(170, 140, 110), width=5)
+            d.text((pts[-1][0] + 14, pts[-1][1] - 30), "solid rock (illustrative trend)", font=F(26, "Bold"), fill=(200, 170, 130), anchor="lm")
+    if step >= 2:
+        a = ease((t - 0.3) / 0.8) if step == 2 else 1
+        l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(l)
+        dl.rectangle([X(13 * 317.8), Y(11.6), X(70 * 317.8), Y(8.7)], fill=(190, 90, 140, int(110 * a)), outline=(230, 140, 190, int(255 * a)), width=2)
+        img.alpha_composite(l)
+        alpha_text(img, ((X(13 * 317.8) + X(70 * 317.8)) / 2, Y(11.6) - 30), "brown dwarfs", F(28, "Bold"), (230, 150, 200), a, shadow=False)
+        alpha_text(img, ((X(13 * 317.8) + X(70 * 317.8)) / 2, Y(8.7) + 30), "up to ~70 Jupiters, Jupiter-sized", F(24, "SemiBold"), (230, 150, 200), a, shadow=False)
+    d = ImageDraw.Draw(img)
+    for name, m, r, col in [("Earth", 1, 1, EB24), ("Uranus", 14.5, 3.98, (150, 215, 225)), ("Neptune", 17.1, 3.86, (80, 120, 240)),
+                            ("Saturn", 95.2, 9.14, (225, 205, 150)), ("Jupiter", 317.8, 10.97, OCH24)]:
+        x, y = X(m), Y(r); d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=col)
+        dy = 36 if name != "Uranus" else -36
+        d.text((x, y + dy), name, font=F(26, "Bold"), fill=col, anchor="mm")
+    if step >= 3:
+        x, y = X(1321), Y(10.97); pr = 18 + 6 * math.sin(t * 5)
+        d.ellipse([x - pr, y - pr, x + pr, y + pr], outline=WARN24, width=6)
+        alpha_text(img, (x - 10, y - 120), "big Earth: 1,321 Earths, 11× wider", F(32, "Black"), WARN24, ease((t - 0.3) / 0.5), anchor="rm")
+        alpha_text(img, (x - 10, y - 78), "no real world anywhere near it", F(26, "SemiBold"), WHITE, ease((t - 0.8) / 0.5), anchor="rm")
+    alpha_text(img, (W - 40, H - 30), "planets: NASA fact sheets · trend and band: illustrations", F(24, "Medium"), DIM, 1, anchor="rm", shadow=False)
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 
