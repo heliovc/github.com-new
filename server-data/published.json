@@ -3966,7 +3966,9 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-09T13:43:07.468349-03:00"
+  "thumb_retry_after": "2026-12-09T13:43:07.468349-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-124237-erro-comment-c5-d16a-vagalume.png)"
  },
  "c5-longo-20261209": {
   "attempts": 1,
