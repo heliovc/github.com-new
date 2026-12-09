@@ -4004,7 +4004,9 @@
   "related_key": "cosmic-ep21-long",
   "pinned_comment": "4 of these 5 break the 'too big' limit. Which one do you think is real? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
   "related_attempts": 1,
-  "related_done": "2026-12-09T06:49:54.037948-03:00"
+  "related_done": "2026-12-09T06:49:54.037948-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-134412-erro-comment-cosmic-rank33-short.png)"
  },
  "cosmic-scale37-short": {
   "attempts": 1,
