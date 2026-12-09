@@ -3215,8 +3215,8 @@
   "thumb_attempts": 3,
   "thumb_error": "o seletor de arquivo da miniatura não abriu (20261208-055204-erro-thumb-c5-d10a-abelha.png)",
   "thumb_retry_after": "2026-12-08T05:42:43.328276-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-223259-erro-comment-c5-d10a-abelha.png)",
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-224242-erro-comment-c5-d10a-abelha.png)",
   "comment_retry_after": "2026-12-08T22:12:18.686789-03:00"
  },
  "cosmic-rank26-short": {
@@ -3419,8 +3419,8 @@
   "thumb_attempts": 3,
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-083109-erro-thumb-c5-d11b-pardal.png)",
   "thumb_retry_after": "2026-12-04T08:04:07.446417-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-223508-erro-comment-c5-d11b-pardal.png)",
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261208-224437-erro-comment-c5-d11b-pardal.png)",
   "comment_retry_after": "2026-12-08T22:13:47.936281-03:00"
  },
  "cosmic-rank28-short": {
