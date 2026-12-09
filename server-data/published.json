@@ -3981,7 +3981,10 @@
   "title": "Como funciona um cupinzeiro por dentro? Um dia na pele de um cupim",
   "kind": "long",
   "publish_at": "2026-12-09T11:30:00-03:00",
-  "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?"
+  "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-09T17:42:21.684509-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
