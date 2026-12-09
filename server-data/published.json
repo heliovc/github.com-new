@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-09T03:41:53.391194-03:00",
+  "thumb_retry_after": "2026-12-09T09:52:12.289738-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3517,8 +3517,8 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d12a-cachalote.jpg",
   "thumb_attempts": 3,
   "thumb_error": "Page.wait_for_selector: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-thumbnail-editor\") to be visible\n (20261204-080409-erro-thumb-c5-d12a-cachalote.png)",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-035358-erro-comment-c5-d12a-cachalote.png)",
   "comment_retry_after": "2026-12-09T03:45:45.911025-03:00"
  },
  "c5-d12b-gaivota": {
