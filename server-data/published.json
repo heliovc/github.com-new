@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-09T01:21:40.189856-03:00"
+  "thumb_retry_after": "2026-12-09T07:31:52.867776-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3560,8 +3560,8 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-09T03:53:46.890414-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012254-erro-comment-c5-d13a-mosca.png)",
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-013335-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
  },
  "c5-d13b-minhoca": {
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-09T01:22:43.487522-03:00"
+  "thumb_retry_after": "2026-12-09T07:35:29.549129-03:00"
  },
  "c5-longo-20261209": {
   "attempts": 1,
