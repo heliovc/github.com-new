@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-09T07:31:52.867776-03:00"
+  "thumb_retry_after": "2026-12-09T13:41:57.802111-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-09T07:35:29.549129-03:00"
+  "thumb_retry_after": "2026-12-09T13:43:07.468349-03:00"
  },
  "c5-longo-20261209": {
   "attempts": 1,
