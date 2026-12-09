@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-09T00:22:07.651520-03:00",
+  "thumb_retry_after": "2026-12-09T06:32:31.729002-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-09T00:23:34.763184-03:00"
+  "comment_retry_after": "2026-12-09T06:33:58.853271-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -3742,8 +3742,8 @@
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-09T03:55:16.914970-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-002256-erro-comment-c5-d14a-tartaruga.png)",
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-003556-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
  },
  "c5-d14b-hamster": {
