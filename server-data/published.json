@@ -4025,8 +4025,8 @@
   "pinned_comment": "A whole Moon, with room for Ceres. Which gap should we measure next? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
   "related_attempts": 1,
   "related_done": "2026-12-09T06:52:34.692260-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-194331-erro-comment-cosmic-scale37-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-195242-erro-comment-cosmic-scale37-short.png)"
  },
  "c5-d17a-tubarao": {
   "attempts": 1,
