@@ -4058,7 +4058,9 @@
   "title": "What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "kind": "long",
   "publish_at": "2026-12-09T17:30:00-03:00",
-  "pinned_comment": "Eleven times your weight, forever. What's the first thing you would try on big Earth?"
+  "pinned_comment": "Eleven times your weight, forever. What's the first thing you would try on big Earth?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-09T17:43:54.486738-03:00"
  },
  "cosmic-ep24-short": {
   "attempts": 1,
@@ -4074,6 +4076,8 @@
   "kind": "short",
   "publish_at": "2026-12-09T21:30:00-03:00",
   "related_key": "cosmic-ep24-long",
-  "pinned_comment": "Could you even stand up at 11 g? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More"
+  "pinned_comment": "Could you even stand up at 11 g? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
+  "related_attempts": 1,
+  "related_done": "2026-12-09T17:46:33.619502-03:00"
  }
 }
