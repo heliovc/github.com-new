@@ -133,6 +133,11 @@ Visuais (vis.type):
              interno em escala, 240 px/UA, cauda radial a partir do Sol) | rock (núcleo-batata com jatos + bonequinho, barra de 3 km) | grow
              (cauda crescendo sobre régua em UA, contador de km) | pea (ervilha + 1.900 km de cauda) | ulysses (sonda cruza as estrias,
              traço do magnetômetro com pico) | tail (= hook, loop) (scale36).
+  "ringgap": a Lua (3.474,8 km) DENTRO da Divisão de Cassini (NASA: 4.800 km) nos anéis de Saturno; perfil radial dos anéis por pixel
+             (numpy: anel C/B/divisão com anéis tênues/A com Encke e Keeler; grão animado na vista próxima, 0,1875 px/km); vis.mode = hook
+             (close: anel A em cima, B embaixo, Lua no vão + barra 4.800 km) | scope (Saturno inclinado numa ocular) | zoom (log da vista
+             inteira de cima até o vão) | drop (Lua cai, barras, 1.325 km de folga) | ceres (Lua sobe, Ceres 940 km cabe embaixo, sobram 386 km)
+             | mimas (vista de cima, ressonância 2:1: Mimas 1 volta x borda do vão 2 voltas) | tail (= hook, loop) (scale37).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
@@ -3408,6 +3413,147 @@ def cometail_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1310), "noticed 4 years later", 54, acc2, stroke=4, a=ease((q - 0.6) * 4))
         return
 
+# ---------------- scale37: "ringgap" (the Moon inside the Cassini Division) ----------------
+RG_GAP0, RG_GAP1 = 117580.0, 122380.0  # Cassini Division edges used here: NASA width 4,800 km (inner edge = B ring outer edge, 117,580 km)
+RG_MID = (RG_GAP0 + RG_GAP1) / 2
+RG_SAT = 58232.0; RG_MIMAS = 185539.0; RG_CERES = 939.0
+RG_Z = 900 / 4800.0  # px per km in the close-up (gap = 900 px)
+RG_GY = 950
+def _rgprofile():
+    pts = [(60000, 0), (74600, 0), (74700, .16), (91900, .3), (92000, .82), (99000, .95), (108000, .88), (117500, .9), (117580, .03),
+           (122360, .03), (122380, .62), (133400, .6), (133423, 0), (133748, 0), (133770, .55), (136480, .5), (136505, 0), (136547, 0),
+           (136560, .45), (136775, .45), (136800, 0), (400000, 0)]
+    return np.array([p[0] for p in pts], np.float64), np.array([p[1] for p in pts], np.float64)
+RG_PX, RG_PY = _rgprofile()
+_rg = {}
+def _rggrid():
+    if "g" not in _rg:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); _rg["g"] = (xx, yy)
+        rng = np.random.default_rng(37); n = Image.fromarray((rng.random((H // 6, (W + 600) // 6)) * 255).astype(np.uint8)).resize((W + 600, H), Image.BICUBIC)
+        _rg["n"] = (np.asarray(n.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255 - 0.5)
+    return _rg["g"]
+def _ringlayer37(img, s, cx, cy, tilt=1.0, t=0.0, grain=False, a=1.0):
+    xx, yy = _rggrid(); dx = xx - cx; dyr = yy - cy; dy = dyr / tilt
+    rkm = np.sqrt(dx * dx + dy * dy) / s
+    b = np.interp(rkm, RG_PX, RG_PY)
+    # Cassini Division ringlets (faint)
+    for c0, w0, h0 in ((118200, 90, .16), (119400, 160, .08), (120900, 110, .18), (121750, 220, .1)):
+        b = b + h0 * np.exp(-((rkm - c0) / w0) ** 2)
+    b = b * (0.86 + 0.08 * np.sin(rkm / 95.0) + 0.06 * np.sin(rkm / 410.0 + 1.3))
+    if grain:
+        off = int(t * 40) % 600; b = b * (1 + 0.5 * _rg["n"][:, off:off + W])
+    col = np.where((rkm < 92000)[..., None], np.array([150, 140, 130], np.float32),
+                   np.where((rkm < 117580)[..., None], np.array([232, 205, 165], np.float32), np.array([205, 195, 180], np.float32)))
+    pd = np.sqrt(dx * dx + dyr * dyr) / s; inp = pd < RG_SAT
+    out = np.zeros((H, W, 4), np.float32)
+    if inp.any():
+        lat = dyr / max(1e-6, RG_SAT * s)
+        band = 0.82 + 0.12 * np.sin(lat * 17) + 0.06 * np.sin(lat * 41)
+        limb = np.sqrt(np.clip(1 - (pd / RG_SAT) ** 2, 0, 1)) ** 0.5
+        pc = np.array([226, 192, 140], np.float32) * (band * (0.35 + 0.65 * limb))[..., None]
+        out[inp, :3] = pc[inp]; out[inp, 3] = 255
+        b = np.where(inp & (dyr < 0), 0, b)  # planet hides the far half of the rings
+    al = np.clip(b, 0, 1)[..., None]
+    out[..., :3] = out[..., :3] * (1 - al) + col * al
+    out[..., 3] = np.maximum(out[..., 3], al[..., 0] * 255) * a
+    img.alpha_composite(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"))
+def _rgclose(img, th, t, top_shade=True):
+    _ringlayer37(img, RG_Z, W / 2, RG_GY + RG_MID * RG_Z, t=t, grain=True)
+    if top_shade:
+        sh = Image.new("RGBA", (W, 360), (0, 0, 0, 0)); a_ = np.zeros((360, W), np.uint8) + np.linspace(215, 0, 360).astype(np.uint8)[:, None]
+        sh.putalpha(Image.fromarray(a_)); img.alpha_composite(sh)
+    sb = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); a_ = np.zeros((300, W), np.uint8) + (np.sin(np.linspace(0, math.pi, 300)) * 150).astype(np.uint8)[:, None]
+    sb.putalpha(Image.fromarray(a_)); img.alpha_composite(sb, (0, 1500))
+    y0 = RG_GY - 450; y1 = RG_GY + 450
+    text(img, (60, y0 - 40), "A RING", 34, (250, 240, 225), w="ExtraBold", stroke=4, anchor="lm")
+    text(img, (60, y1 + 44), "B RING", 34, (250, 240, 225), w="ExtraBold", stroke=4, anchor="lm")
+    return y0, y1
+def _vbar37(img, x, y0, y1, col, lab, side=1, lw=6):
+    d = ImageDraw.Draw(img); d.line([(x, y0), (x, y1)], fill=col, width=lw)
+    for y in (y0, y1): d.line([(x - 16, y), (x + 16, y)], fill=col, width=lw)
+    text(img, (x + side * 26, (y0 + y1) / 2), lab, 36, col, w="ExtraBold", stroke=4, anchor="lm" if side > 0 else "rm")
+def _moon37(img, cx, cy, a=1.0):
+    r = 3474.8 / 2 * RG_Z
+    R.paste_c(img, R.radial(int(r * 2.6), [(0, (230, 235, 255, 70)), (0.75, (200, 210, 240, 25)), (1, (200, 210, 240, 0))]), cx, cy, a)
+    R.paste_c(img, R.moon8(int(r)), cx, cy, a)
+def _hook37(img, th, t):
+    y0, y1 = _rgclose(img, th, t)
+    _moon37(img, W / 2 - 70, RG_GY)
+    _vbar37(img, 930, y0, y1, tuple(th["accent2"]), "", lw=6)
+    text(img, (930, y0 - 40), "4,800 km", 40, tuple(th["accent2"]), w="Black", stroke=4, anchor="rm")
+    text(img, (W / 2 - 70, RG_GY + 360), "OUR MOON", 40, (245, 245, 250), w="Black", stroke=4)
+def ringgap_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook37(img, th, t); return
+    if mode == "scope":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        s = 400 / 136775.0 * (1 + 0.05 * bp); cx, cy = W / 2 + 4 * math.sin(t * 3.1), 900 + 3 * math.sin(t * 2.3)
+        _ringlayer37(lay, s, cx, cy, tilt=0.36)
+        m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([W / 2 - 470, 900 - 470, W / 2 + 470, 900 + 470], fill=255)
+        dark = Image.new("RGBA", img.size, (2, 2, 6, 255)); dark.putalpha(Image.fromarray(255 - np.asarray(m)))
+        img.alpha_composite(lay); img.alpha_composite(dark)
+        d = ImageDraw.Draw(img); d.ellipse([W / 2 - 470, 430, W / 2 + 470, 1370], outline=(90, 95, 110), width=8)
+        # arrow to the dark line (front edge of the division, lower right)
+        rr = RG_MID * s; ang = math.radians(35); px, py = cx + rr * math.cos(ang), cy + rr * math.sin(ang) * 0.36
+        q = ease((t - 0.6) / 0.6)
+        if q > 0:
+            d.line([(px - 10, py + 20), (px - 120, py + 210)], fill=acc2, width=5); d.polygon([(px - 2, py + 6), (px - 32, py + 14), (px - 14, py + 40)], fill=acc2)
+            text(img, (px - 120, py + 250), "this dark line", 40, acc2, w="ExtraBold", stroke=4, a=q)
+        text(img, (W / 2, 1440), "Saturn in a small telescope (drawn by code)", 30, (210, 215, 230), w="Bold", stroke=3)
+        return
+    if mode == "zoom":
+        q = easeio(bp * 1.05); s0, s1 = 440 / 136775.0, RG_Z; s = s0 * (s1 / s0) ** q
+        gy = lerp(900 - RG_MID * s0, RG_GY, q)
+        _ringlayer37(img, s, W / 2, gy + RG_MID * s, t=t, grain=q > 0.7)
+        gp = 4800 * s
+        if gp > 24:
+            _vbar37(img, 930, gy - gp / 2, gy + gp / 2, acc2, "", lw=5)
+        text(img, (W / 2, 1450), f"zoom ×{s / s0:,.0f}", 46, acc, w="Black", stroke=4)
+        return
+    if mode == "drop":
+        y0, y1 = _rgclose(img, th, t)
+        q = ease(bp * 1.4); my = lerp(-420, RG_GY, q)
+        _moon37(img, W / 2 - 70, my)
+        _vbar37(img, 930, y0, y1, acc2, "", lw=6); text(img, (930, y0 - 40), "4,800 km", 40, acc2, w="Black", stroke=4, anchor="rm")
+        if q > 0.98:
+            a2 = ease((bp - 0.75) * 5); r = 3474.8 / 2 * RG_Z
+            if a2 > 0:
+                _vbar37(img, 120, RG_GY - r, RG_GY + r, (240, 240, 250), "", lw=5)
+                text(img, (150, RG_GY - r - 34), "Moon 3,475 km", 34, (240, 240, 250), w="ExtraBold", stroke=4, anchor="lm", a=a2)
+                text(img, (W / 2 - 70, y1 - 40), "1,325 km to spare", 42, acc, w="Black", stroke=4, a=a2)
+        return
+    if mode == "ceres":
+        y0, y1 = _rgclose(img, th, t); r = 3474.8 / 2 * RG_Z; rc = RG_CERES / 2 * RG_Z
+        q = easeio(bp * 1.6); my = lerp(RG_GY, y0 + r, q)
+        _moon37(img, W / 2 - 70, my)
+        q2 = ease((bp - 0.35) * 2.2); cyc = lerp(-200, y0 + 2 * r + rc, q2)
+        R.paste_c(img, R.radial(int(rc * 3), [(0, (255, 220, 170, 60)), (1, (255, 220, 170, 0))]), W / 2 - 70, cyc)
+        R.paste_c(img, R.planet_sprite(int(rc), (150, 138, 122), light=(-0.7, -0.5)), W / 2 - 70, cyc)
+        if q2 > 0.95:
+            a2 = ease((bp - 0.8) * 6)
+            text(img, (W / 2 + 60, cyc), "CERES 940 km", 36, acc, w="ExtraBold", stroke=4, anchor="lm", a=a2)
+            _vbar37(img, 930, y0 + 2 * r + 2 * rc, y1, acc2, "", lw=5)
+            text(img, (900, y1 + 44), "386 km left", 38, acc2, w="Black", stroke=4, anchor="rm", a=a2)
+        return
+    if mode == "mimas":
+        s = 470 / RG_MIMAS; cx, cy = W / 2, 930
+        _ringlayer37(img, s, cx, cy)
+        d = ImageDraw.Draw(img); rm = RG_MIMAS * s
+        for k in range(0, 360, 6): d.arc([cx - rm, cy - rm, cx + rm, cy + rm], k, k + 3, fill=(170, 180, 210), width=3)
+        w0 = 2 * math.pi / 5.0; am = -math.pi / 2 + w0 * t; ap = -math.pi / 2 + 2 * w0 * t
+        mx, my = cx + rm * math.cos(am), cy + rm * math.sin(am)
+        rp = RG_GAP0 * s; px, py = cx + rp * math.cos(ap), cy + rp * math.sin(ap)
+        al = (1 + math.cos(ap - am)) / 2
+        if al > 0.9:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).line([(px, py), (mx, my)], fill=acc2 + (int(255 * (al - 0.9) * 10),), width=6); img.alpha_composite(lay)
+        R.paste_c(img, R.planet_sprite(14, (200, 200, 205)), mx, my)
+        R.paste_c(img, R.radial(40, [(0, (255, 255, 255, 255)), (0.3, acc2 + (200,)), (1, acc2 + (0,))]), px, py)
+        text(img, (mx + 26 * (1 if mx < W / 2 + 200 else -1), my - 30), "Mimas", 34, (235, 235, 245), w="ExtraBold", stroke=4, anchor="lm" if mx < W / 2 + 200 else "rm")
+        lm = w0 * t / (2 * math.pi)
+        text(img, (W / 2, 1450), f"Mimas: {lm:.1f} laps   ·   gap edge: {2 * lm:.1f} laps", 40, acc, w="Black", stroke=4)
+        text(img, (W / 2, 1505), "Mimas enlarged; orbits to scale", 28, (210, 215, 230), w="Bold", stroke=3)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -3482,10 +3628,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

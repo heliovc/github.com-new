@@ -87,6 +87,10 @@ vis.type == "lap" / THEME.hook/outro == "lap": velocidade orbital. Órbitas vist
 vis.type == "ages" / THEME.hook/outro == "ages": coisas mais antigas já encontradas; linha do tempo Big Bang -> hoje (bilhões de anos, linear,
   com "Earth forms" 4,54) e marcador que volta no tempo até vis.gyr; objeto desenhado por código (vis.kind = zircon | meteorite | oldstar |
   galaxy | cmb); gancho = mapa oval escuro "?"; outro = os 5 ícones sobre a linha do tempo (rank32).
+vis.type == "web" / THEME.hook/outro == "web": maiores estruturas do universo; painel de teia cósmica desenhado por código (fbm em cristas +
+  galáxias) com a estrutura traçada por cima (vis.kind = basin (Laniakea, linhas de fluxo + "YOU ARE HERE") | wall | arc | quasars (73) | grb
+  (clarões)) + régua linear 0–12 bilhões de anos-luz com a linha "grande demais" ~1,2 (Yadav 2010) e seta "93" do universo visível; vis.gly;
+  gancho = teia escura "?"; outro = as 5 barras empilhadas na régua + "WHICH ONE IS REAL?" (rank33).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
@@ -2106,6 +2110,111 @@ def ages_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1090), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
     ag_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
 
+# ---- rank33: "web" — biggest structures in the universe. A code-drawn cosmic web panel (ridged fbm filaments + galaxy dots, cached
+# once, slow drift) with the item's structure traced on top in its own shape (vis.kind = basin (Laniakea: flow lines into one point +
+# "you are here") | wall (band of bright galaxies) | arc (thin arc of dots) | quasars (73 blue quasar points) | grb (gamma-ray-burst flashes
+# in a huge band)); linear ruler 0–12 billion light-years with the ~1.2 Gly "too big?" line (Yadav et al. 2010) and an arrow to the
+# observable universe (93 Gly); hook = dark web with "?"; outro = the five bars stacked on the same ruler + "WHICH ONE IS REAL?".
+WB_BOX = (60, 470, W - 60, 1055); WB_X0, WB_X1, WB_MAX = 110, 900, 12.0
+def wb_x(gly): return lerp(WB_X0, WB_X1, min(gly, WB_MAX) / WB_MAX)
+_web = {}
+def wb_layer(dark=False):
+    if dark in _web: return _web[dark]
+    w, h = WB_BOX[2] - WB_BOX[0] + 160, WB_BOX[3] - WB_BOX[1]
+    rg = np.random.default_rng(3300); acc = np.zeros((h, w), np.float32)
+    for k in range(5):
+        n = 5 * 2 ** k
+        lo = Image.fromarray((rg.random((max(2, n * h // w), n)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        acc += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.8 ** k)
+    ridge = np.clip(1 - np.abs(acc) * 5.0, 0, 1) ** 3
+    base = np.array((14, 8, 30), np.float32); fil = np.array((120, 60, 170), np.float32)
+    rgb = base + ridge[..., None] * fil * (0.35 if dark else 0.8)
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(im); prob = ridge ** 2
+    ys, xs = np.nonzero(prob > 0.05); r2 = random.Random(33)
+    for _ in range(2600):
+        i = r2.randrange(len(xs))
+        if r2.random() < prob[ys[i], xs[i]]:
+            b = r2.uniform(0.4, 1.0) * (0.35 if dark else 1.0); c = mix((200, 170, 255), (255, 235, 210), r2.random())
+            rr = 1.6 if r2.random() < 0.85 else 2.6
+            d.ellipse([xs[i] - rr, ys[i] - rr, xs[i] + rr, ys[i] + rr], fill=tuple(int(v * b) for v in c) + (255,))
+    mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], 40, fill=255)
+    im.putalpha(mask); _web[dark] = im; return im
+def wb_panel(img, t, dark=False, a=1.0):
+    lay = wb_layer(dark); ox = int(80 + 60 * math.sin(t * 0.25))
+    crop = lay.crop((ox, 0, ox + WB_BOX[2] - WB_BOX[0], lay.height))
+    mask = Image.new("L", crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, crop.width - 1, crop.height - 1], 40, fill=int(255 * a))
+    crop.putalpha(mask); img.alpha_composite(crop, (WB_BOX[0], WB_BOX[1]))
+    d = ImageDraw.Draw(img); d.rounded_rectangle(WB_BOX, 40, outline=(150, 110, 220), width=3)
+def wb_shape(img, kind, col, q, t, a=1.0):
+    cx, cy = (WB_BOX[0] + WB_BOX[2]) / 2, (WB_BOX[1] + WB_BOX[3]) / 2
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); r2 = random.Random(hash(kind) % 999)
+    A = lambda k: int(k * a)
+    if kind == "basin":
+        for k in range(26):
+            ang = k / 26 * 2 * math.pi; R0 = r2.uniform(220, 300); pts = []
+            for s in range(30):
+                u = s / 29
+                if u > q: break
+                rr = R0 * (1 - u); th_ = ang + 1.2 * u * (1 if k % 2 else -1) * 0.6
+                pts.append((cx + rr * math.cos(th_) * 1.35, cy + rr * math.sin(th_)))
+            if len(pts) > 1: d.line(pts, fill=col + (A(200),), width=3)
+        d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=col + (A(255),))
+        yx, yy = cx - 190, cy + 60; pulse = 8 + 4 * math.sin(t * 4)
+        d.ellipse([yx - pulse, yy - pulse, yx + pulse, yy + pulse], outline=(255, 255, 255, A(255)), width=4)
+        img.alpha_composite(lay); text(img, (yx, yy + 50), "YOU ARE HERE", 30, (255, 255, 255), w="ExtraBold", a=a, stroke=3); return
+    if kind == "wall":
+        n = int(220 * q)
+        for i in range(n):
+            u = i / 220; x = lerp(WB_BOX[0] + 90, WB_BOX[2] - 90, u); y = cy + 70 * math.sin(u * 5.5) + r2.gauss(0, 22)
+            rr = r2.choice([3, 3, 4, 6]); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (A(255),))
+        lay = lay.filter(ImageFilter.GaussianBlur(1.2)) if False else lay
+    if kind == "arc":
+        n = int(160 * q)
+        for i in range(n):
+            u = i / 160; ang = math.radians(lerp(200, 340, u)); rr0 = 380
+            x = cx + rr0 * math.cos(ang) * 1.05 + r2.gauss(0, 8); y = cy + 260 + rr0 * math.sin(ang) * 1.0 + r2.gauss(0, 8)
+            rr = r2.choice([3, 4, 5]); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (A(255),))
+    if kind == "quasars":
+        for i in range(73):
+            if i / 73 > q: break
+            x = max(WB_BOX[0] + 30, min(WB_BOX[2] - 30, cx + r2.gauss(0, 190) * 1.4)); y = max(WB_BOX[1] + 30, min(WB_BOX[3] - 30, cy + r2.gauss(0, 110))); g = 0.6 + 0.4 * math.sin(t * 3 + i)
+            d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=col + (A(60 * g),)); d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(235, 245, 255, A(255)))
+    if kind == "grb":
+        for i in range(31):
+            if i / 31 > q: break
+            x = lerp(WB_BOX[0] + 60, WB_BOX[2] - 60, r2.random()); y = max(WB_BOX[1] + 50, min(WB_BOX[3] - 50, cy + r2.gauss(0, 120)))
+            fl = max(0.0, math.sin(t * 2.2 + i * 1.7)); s = 10 + 26 * fl
+            d.line([(x - s, y), (x + s, y)], fill=col + (A(255 * (0.4 + 0.6 * fl)),), width=4)
+            d.line([(x, y - s), (x, y + s)], fill=col + (A(255 * (0.4 + 0.6 * fl)),), width=4)
+            d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(255, 255, 255, A(255)))
+        d.rounded_rectangle([WB_BOX[0] + 16, WB_BOX[1] + 16, WB_BOX[2] - 16, WB_BOX[3] - 16], 34, outline=col + (A(160 * q),), width=4)
+    img.alpha_composite(lay)
+def wb_bar(img, th, items, cur=None, prog=1.0, y=1165, a=1.0, stacked=False):
+    d = ImageDraw.Draw(img); acc2 = tuple(th["accent2"])
+    d.line([(WB_X0, y + 30), (WB_X1, y + 30)], fill=(200, 200, 225), width=3)
+    for g in range(0, 13, 2):
+        x = wb_x(g); d.line([(x, y + 24), (x, y + 38)], fill=(200, 200, 225), width=3)
+        d.text((x, y + 62), str(g), font=F(26, "Bold"), fill=(205, 205, 225), anchor="mm")
+    d.text((WB_X0 - 6, y + 98), "billion light-years", font=F(24, "Bold"), fill=(170, 170, 200), anchor="lm")
+    xl = wb_x(1.2)
+    for yy in range(int(y - (200 if stacked else 30)), int(y + 112), 14): d.line([(xl, yy), (xl, yy + 7)], fill=(255, 210, 90), width=3)
+    d.text((xl + 10, y + 128), "\"too big\" line ~1.2", font=F(26, "Bold"), fill=(255, 210, 90), anchor="lm")
+    ax = WB_X1 + 20; d.polygon([(ax, y + 18), (ax + 34, y + 30), (ax, y + 42)], fill=acc2)
+    d.text((ax + 40, y + 4), "93", font=F(30, "Black"), fill=acc2, anchor="lm"); d.text((ax + 40, y + 52), "whole\nview", font=F(20, "Bold"), fill=acc2, anchor="lm")
+    shown = [o for o in items if cur is None or o["rank"] >= cur]
+    for k, o in enumerate(sorted(shown, key=lambda o: -o["rank"])):
+        v = o["vis"]; g = v["gly"] * (prog if o["rank"] == cur else 1.0)
+        yy = (y - 175 + k * 38) if stacked else y
+        if not stacked and o["rank"] != cur: continue
+        d.rounded_rectangle([WB_X0, yy - 13, max(WB_X0 + 8, wb_x(g)), yy + 13], 8, fill=tuple(v["col"]))
+        if stacked: d.text((max(WB_X0 + 8, wb_x(g)) + 12, yy), o["short"], font=F(24, "ExtraBold"), fill=tuple(v["col"]), anchor="lm")
+def web_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.5)); a = ease(t / 0.35)
+    wb_panel(img, t, a=a); wb_shape(img, v["kind"], tuple(v["col"]), q, t, a)
+    if v.get("note"): text(img, (W / 2, 1098), v["note"], 36, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
+    wb_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2129,6 +2238,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "web":
+        # frame 0: big number + a dark cosmic web with "?"
+        wb_panel(img, t, dark=True)
+        text(img, (W / 2, 790), "?", 200, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1098), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        wb_bar(img, th, [], cur=None)
+        return
     if th.get("hook") == "ages":
         # frame 0: big number + a dark mottled oval sky with "?"
         R.paste_c(img, ag_cmb(380, 190, dark=True), AG_C[0], AG_C[1])
@@ -2556,6 +2674,8 @@ def seg_item(img, it, th, t, dur):
         magnet_vis(img, it, th, t, dur)
     if v["type"] == "ages":
         ages_vis(img, it, th, t, dur)
+    if v["type"] == "web":
+        web_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2568,6 +2688,14 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "web":
+        wb_panel(img, t, dark=True, a=a * 0.8)
+        wb_bar(img, th, ALL_ITEMS, cur=None, a=a, y=890, stacked=True)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1250), "WHICH ONE", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1345), "IS REAL?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "ages":
         for i, o in enumerate(sorted(ALL_ITEMS, key=lambda o: -o["rank"])):
             vv = o["vis"]; x = 130 + i * 205; y = 760

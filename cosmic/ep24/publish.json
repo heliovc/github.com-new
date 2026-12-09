@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-09T06:18:51-03:00",
+ "items": [
+  {
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "kind": "short",
+   "key": "cosmic-rank33-short",
+   "video": "ranking.mp4",
+   "title": "Top 5 Biggest Things in the Universe (#1 May Be Too Big to Exist) #shorts",
+   "description": "Our home supercluster, a wall of galaxies, a giant arc, a group of 73 quasars, and a 10-billion-light-year structure traced by gamma-ray bursts that theory says shouldn't exist.\n\nFull video on the channel: \"How Many Earths Fit Inside the Universe? A Number With 60 Digits\"\n\nSources: Tully, Courtois, Hoffman and Pomarède, Nature (2014): the Laniakea supercluster is about 160 megaparsecs (520 million light-years) across and holds about 100,000 galaxies; Gott, Jurić et al. (2003, 2005), Sloan Digital Sky Survey: the Sloan Great Wall is about 1.37 billion light-years long; Lopez, Clowes and Williger, MNRAS (2022): the Giant Arc spans about 1 gigaparsec (3.3 billion light-years), about 9.2 billion light-years away; Clowes et al., MNRAS (2013): the Huge Large Quasar Group (Huge-LQG) of 73 quasars is about 4 billion light-years across, later studies dispute it; Horváth, Hakkila and Bagoly (2014): the Hercules-Corona Borealis Great Wall, traced by gamma-ray bursts, is about 10 billion light-years long, disputed, e.g. Christian, MNRAS (2020); Yadav et al. (2010): the universe should look uniform above about 370 megaparsecs (about 1.2 billion light-years); NASA: the observable universe is about 93 billion light-years across. The cosmic web and structures are drawn by code and simplified.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+   "tags": [
+    "space",
+    "universe",
+    "science",
+    "astronomy",
+    "cosmic scale",
+    "biggest things in the universe",
+    "cosmic web",
+    "laniakea",
+    "sloan great wall",
+    "giant arc",
+    "hercules corona borealis great wall",
+    "top 5",
+    "shorts"
+   ],
+   "publish_at": "2026-12-09T13:00:00-03:00",
+   "related_key": "cosmic-ep21-long",
+   "pinned_comment": "4 of these 5 break the 'too big' limit. Which one do you think is real? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits"
+  },
+  {
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "kind": "short",
+   "key": "cosmic-scale37-short",
+   "video": "scale.mp4",
+   "title": "The Moon Fits in a Gap in Saturn's Rings (With 1,325 km to Spare) #shorts",
+   "description": "The Cassini Division, the dark line between Saturn's A and B rings, is 4,800 km wide. Our whole Moon, 3,475 km across, drops right in, and Ceres still fits next to it.\n\nFull video on the channel: \"What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago\"\n\nSources: NASA Photojournal, 'The Great Divide': the Cassini Division is 4,800 km (2,980 miles) wide; ring particles at its inner edge orbit Saturn twice for every orbit of the moon Mimas; Giovanni Cassini discovered the division in 1675; NASA: the Moon is 3,474.8 km across, Ceres about 940 km, Mimas about 396 km, orbiting 185,539 km from Saturn; Own calculations: 4,800 - 3,475 = 1,325 km to spare; 4,800 - 3,475 - 939 = 386 km left; Saturn and its rings are drawn by code from published ring radii, ringlets inside the division simplified.\n\nVisuals are original. Narration uses a synthetic voice.\n#shorts #space #universe #science",
+   "tags": [
+    "space",
+    "universe",
+    "science",
+    "astronomy",
+    "cosmic scale",
+    "saturn",
+    "saturn rings",
+    "cassini division",
+    "moon",
+    "mimas",
+    "ceres",
+    "scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-09T19:00:00-03:00",
+   "related_key": "cosmic-ep11-long",
+   "pinned_comment": "A whole Moon, with room for Ceres. Which gap should we measure next? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago"
+  }
+ ]
+}
