@@ -91,6 +91,10 @@ vis.type == "web" / THEME.hook/outro == "web": maiores estruturas do universo; p
   galáxias) com a estrutura traçada por cima (vis.kind = basin (Laniakea, linhas de fluxo + "YOU ARE HERE") | wall | arc | quasars (73) | grb
   (clarões)) + régua linear 0–12 bilhões de anos-luz com a linha "grande demais" ~1,2 (Yadav 2010) e seta "93" do universo visível; vis.gly;
   gancho = teia escura "?"; outro = as 5 barras empilhadas na régua + "WHICH ONE IS REAL?" (rank33).
+vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (alcance a partir do planeta); disco de anéis inclinado desenhado
+  por código em escala própria (vis.r0/r1/rp em km, vis.gaps, vis.kind = main | dust | many, vis.tilt2 = inclinação extra do anel de Febe,
+  vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
+  Sol->Mercúrio e Sol->Terra; gancho = anéis escuros com "?"; outro = os 5 alcances empilhados (rank34).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
@@ -2215,6 +2219,85 @@ def web_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1098), v["note"], 36, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.0) / 0.4), stroke=4)
     wb_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
 
+# ---- rank34: "rings" — biggest ring systems, ranked by how far the rings reach from their planet. Top-down-ish tilted ring disk drawn
+# by code at a per-item scale (outer edge = RN_R px): many thin translucent ellipses from vis.r0 to vis.r1 (km) with vis.gaps, planet in
+# the middle at the same scale (min 5 px + circle marker when it shrinks to a dot), vis.kind = main (sharp bands) | dust (diffuse glow:
+# gossamer, E, Phoebe; vis.tilt2 = extra tilt for the Phoebe ring, 27°) | many (J1407b: 37 dark rings with gaps, unseen body "?");
+# the Moon's orbit around Earth drawn dashed AT THE SAME SCALE when it fits (vis.moon_ref) + "N × Earth–Moon distance";
+# log ruler 50,000 km -> 200 million km with Moon (384,400 km), Sun->Mercury (57.9 M km) and Sun->Earth (149.6 M km) ticks.
+# Hook = dark tilted ring outline with "?"; outro = the five reaches stacked on the same ruler.
+RN_C = (W / 2, 790); RN_R = 440; RN_T = 0.34; RN_X0, RN_X1 = 110, 970
+def rn_x(km): return lerp(RN_X0, RN_X1, (math.log10(max(5e4, km)) - math.log10(5e4)) / (math.log10(2e8) - math.log10(5e4)))
+def rn_disk(img, v, q, t, a=1.0, dark=False):
+    cx, cy = RN_C; r1 = v["r1"]; s = RN_R / r1; col = tuple(v["col"]); kind = v.get("kind", "main")
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    tilt = RN_T * v.get("squash", 1.0); rg = random.Random(int(r1) % 9973)
+    rr0 = v["r0"] * s; rmax = lerp(rr0, RN_R, q)
+    gaps = [(g0 * s, g1 * s) for g0, g1 in v.get("gaps", [])]
+    n = 90 if kind != "many" else 140
+    for i in range(n):
+        u = i / (n - 1); rr = lerp(rr0, RN_R, u)
+        if rr > rmax: break
+        if any(g0 <= rr <= g1 for g0, g1 in gaps): continue
+        if kind == "main": al = 150 + 80 * math.sin(u * 23 + 1.3) * math.sin(u * 7)
+        elif kind == "dust": al = 70 * math.sin(math.pi * u) ** 0.7 + 10
+        else: al = 150 + 90 * math.sin(u * 61) * math.sin(u * 13 + 0.5)
+        al = max(0, min(255, al)) * (0.35 if dark else 1.0) * a
+        c = mix(col, (255, 255, 255), 0.25 * math.sin(u * 9) ** 2)
+        d.ellipse([cx - rr, cy - rr * tilt, cx + rr, cy + rr * tilt], outline=tuple(int(x) for x in c) + (int(al),), width=3 if kind != "dust" else 5)
+    if kind == "dust": lay = lay.filter(ImageFilter.GaussianBlur(4))
+    if v.get("tilt2"):
+        lay = lay.rotate(v["tilt2"], center=RN_C, resample=Image.BICUBIC)
+    img.alpha_composite(lay)
+    # planet at the same scale (front half of the rings is not re-drawn: thin disks, fine at this size)
+    pr = v["rp"] * s
+    if v.get("unseen"):
+        text(img, (cx, cy), "?", 90, col, a=a, stroke=4)
+    elif pr >= 5:
+        R.paste_c(img, R.planet_sprite(int(pr), tuple(v.get("pcol", col)), light=(-0.8, -0.4)), cx, cy, a)
+    else:
+        dd = ImageDraw.Draw(img); dd.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=tuple(v.get("pcol", col)))
+        dd.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], outline=(255, 255, 255), width=3)
+        text(img, (cx + 34, cy - 40), v.get("pname", ""), 30, (255, 255, 255), w="ExtraBold", a=a, stroke=3, anchor="lm")
+    return s
+def rn_moonref(img, s, th, q, a=1.0):
+    mr = 384400 * s
+    if mr > RN_R * 1.02 or mr < 120: return False
+    cx, cy = RN_C; d = ImageDraw.Draw(img); acc2 = tuple(th["accent2"]); k = int(72 * q)
+    for i in range(0, k):
+        if i % 2: continue
+        d.arc([cx - mr, cy - mr * RN_T, cx + mr, cy + mr * RN_T], i * 5, i * 5 + 4, fill=acc2, width=4)
+    return True
+def rn_bar(img, th, items, cur=None, prog=1.0, y=1205, a=1.0, stacked=False):
+    d = ImageDraw.Draw(img)
+    d.line([(RN_X0, y + 30), (RN_X1, y + 30)], fill=(200, 210, 225), width=3)
+    for km, lab in ((1e5, "100 thousand"), (1e6, "1 million"), (1e7, "10 million"), (1e8, "100 million")):
+        x = rn_x(km); d.line([(x, y + 24), (x, y + 38)], fill=(200, 210, 225), width=3)
+        d.text((x, y + 60), lab, font=F(22, "Bold"), fill=(200, 205, 225), anchor="mm")
+    d.text((RN_X0 - 6, y + 92), "km from the planet (log scale)", font=F(22, "Bold"), fill=(165, 175, 200), anchor="lm")
+    for km, lab, c in ((384400, "Moon", tuple(th["accent2"])), (57.9e6, "Mercury", (255, 200, 120)), (149.6e6, "Earth", (120, 190, 255))):
+        x = rn_x(km)
+        for yy in range(int(y - (210 if stacked else 34)), int(y + 26), 12): d.line([(x, yy), (x, yy + 6)], fill=c, width=3)
+        d.text((x, y - (226 if stacked else 52)), lab, font=F(22, "ExtraBold"), fill=c, anchor="mm")
+    shown = sorted([o for o in items if cur is None or o["rank"] == cur], key=lambda o: -o["rank"])
+    for k, o in enumerate(shown):
+        v = o["vis"]; r1 = v["r1"] * (prog if o["rank"] == cur else 1.0) if prog < 1 else v["r1"]
+        x1 = rn_x(max(5e4, 5e4 * (v["r1"] / 5e4) ** (prog if o["rank"] == cur else 1.0)))
+        yy = (y - 180 + k * 38) if stacked else y
+        d.rounded_rectangle([RN_X0, yy - 12, max(RN_X0 + 8, x1), yy + 12], 8, fill=tuple(v["col"]))
+        if stacked: d.text((max(RN_X0 + 8, x1) + 10, yy), o["short"], font=F(22, "ExtraBold"), fill=tuple(v["col"]), anchor="lm")
+def rings_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.45)); a = ease(t / 0.35)
+    s = rn_disk(img, v, q, t, a)
+    if rn_moonref(img, s, th, ease((t - 1.2) / 1.0)):
+        mr = 384400 * s; a2 = ease((t - 1.6) / 0.4)
+        if mr > 120: text(img, (RN_C[0], RN_C[1] + mr * RN_T + 34), "Moon's orbit around Earth, same scale", 28, tuple(th["accent2"]), w="ExtraBold", a=a2, stroke=3)
+        else:
+            text(img, (RN_C[0] - 40, RN_C[1] + 70), "tiny dashed loop = Moon's orbit", 28, tuple(th["accent2"]), w="ExtraBold", a=a2, stroke=3, anchor="mm")
+            text(img, (RN_C[0] - 40, RN_C[1] + 104), "around Earth, same scale", 28, tuple(th["accent2"]), w="ExtraBold", a=a2, stroke=3, anchor="mm")
+    if v.get("note"): text(img, (W / 2, 1110), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
+    rn_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2238,6 +2321,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "rings":
+        # frame 0: big number + a dark ring system with an unseen "?" body
+        rn_disk(img, {"r0": 0.2, "r1": 1.0, "rp": 0.0, "col": tuple(th["accent"]), "kind": "many", "unseen": True,
+                      "gaps": [(0.38, 0.44), (0.62, 0.66), (0.8, 0.83)]}, 1.0, t, dark=True)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1110), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        rn_bar(img, th, [], cur=None)
+        return
     if th.get("hook") == "web":
         # frame 0: big number + a dark cosmic web with "?"
         wb_panel(img, t, dark=True)
@@ -2676,6 +2768,8 @@ def seg_item(img, it, th, t, dur):
         ages_vis(img, it, th, t, dur)
     if v["type"] == "web":
         web_vis(img, it, th, t, dur)
+    if v["type"] == "rings":
+        rings_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2688,6 +2782,15 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "rings":
+        rn_disk(img, {"r0": 0.2, "r1": 1.0, "rp": 0.0, "col": tuple(th["accent"]), "kind": "many", "unseen": True,
+                      "gaps": [(0.38, 0.44), (0.62, 0.66), (0.8, 0.83)]}, 1.0, t, a=a * 0.6, dark=True)
+        rn_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1010, stacked=True)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1250), "WHICH RING", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "web":
         wb_panel(img, t, dark=True, a=a * 0.8)
         wb_bar(img, th, ALL_ITEMS, cur=None, a=a, y=890, stacked=True)

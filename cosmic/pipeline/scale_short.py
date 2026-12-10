@@ -133,6 +133,14 @@ Visuais (vis.type):
              interno em escala, 240 px/UA, cauda radial a partir do Sol) | rock (núcleo-batata com jatos + bonequinho, barra de 3 km) | grow
              (cauda crescendo sobre régua em UA, contador de km) | pea (ervilha + 1.900 km de cauda) | ulysses (sonda cruza as estrias,
              traço do magnetômetro com pico) | tail (= hook, loop) (scale36).
+  "moonplanet": Ganymede (5.268 km) mais larga que Mercúrio (4.879 km) e Mercúrio 2,2× mais pesado; vis.mode = hook (Ganymede + contorno
+             tracejado de Mercúrio dentro) | row (Ganymede, Titã, Mercúrio, Calisto em escala, linha no topo de Mercúrio; vis.reveal, vis.line,
+             vis.miss = "58 km short") | weigh (balança de braço pendendo para Mercúrio, contador até 2,2×) | cut (cortes: núcleo de ferro 85% x
+             gelo + oceano + rocha) | tail (scale38).
+  "trappist": os 7 planetas de TRAPPIST-1 dentro da órbita de Mercúrio (0,0619 x 0,387 UA); vis.mode = hook (órbita tracejada de Mercúrio +
+             o sistema inteiro minúsculo no centro) | zoom (zoom log 1× -> 6,25×, planetas com períodos reais acelerados) | years (rótulos
+             1,5–18,8 dias + contador de dias) | star (estrela x Júpiter na mesma escala + borda do Sol) | sky (céu visto do planeta b: c a
+             1,26° x Lua cheia 0,52°) | tail (scale39).
   "ringgap": a Lua (3.474,8 km) DENTRO da Divisão de Cassini (NASA: 4.800 km) nos anéis de Saturno; perfil radial dos anéis por pixel
              (numpy: anel C/B/divisão com anéis tênues/A com Encke e Keeler; grão animado na vista próxima, 0,1875 px/km); vis.mode = hook
              (close: anel A em cima, B embaixo, Lua no vão + barra 4.800 km) | scope (Saturno inclinado numa ocular) | zoom (log da vista
@@ -3554,6 +3562,179 @@ def ringgap_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1505), "Mimas enlarged; orbits to scale", 28, (210, 215, 230), w="Bold", stroke=3)
         return
 
+# ---------------- scale38: "moonplanet" (Ganymede is wider than Mercury; Mercury is 2.2× heavier) ----------------
+# NASA: Ganymede 5,268 km, Titan 5,150 km, Mercury 4,879 km, Callisto 4,821 km; NSSDC masses 1.4819e23 vs 3.3011e23 kg; densities 1.94 vs
+# 5.43 g/cm³; Mercury's core radius ~2,020 km (~85% of its radius). vis.mode = hook (Ganymede disk with Mercury's dashed outline inside) |
+# row (4 disks bottom-aligned at one scale + line at Mercury's top; vis.reveal = how many shown) | weigh (beam balance tipping to Mercury,
+# counter to 2.2×) | cut (half cutaways: Mercury iron core 85% / Ganymede ice + ocean + rock + iron, layer sizes illustrative) | tail.
+MP_C = (W / 2, 860); MP_K = 400 / 2634.0  # px per km in the hook (Ganymede radius = 400 px)
+MP_BODIES = [("GANYMEDE", 5268, (150, 140, 128)), ("TITAN", 5150, (215, 165, 80)), ("MERCURY", 4879, (165, 155, 150)), ("CALLISTO", 4821, (110, 100, 92))]
+_mp = {}
+def _ganytex(r):
+    key = ("g", int(r))
+    if key in _mp: return _mp[key]
+    spr = R.planet_sprite(int(r), (150, 140, 128), light=(-0.8, -0.35)).copy()
+    lay = Image.new("RGBA", spr.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rg = random.Random(38); c = spr.width / 2
+    for _ in range(26):  # dark ancient terrain + bright grooved bands (stylized)
+        ang = rg.uniform(0, 6.28); rr = rg.uniform(0, 0.8) * r; x, y = c + rr * math.cos(ang), c + rr * math.sin(ang); s = rg.uniform(0.12, 0.35) * r
+        d.ellipse([x - s, y - s * 0.7, x + s, y + s * 0.7], fill=(60, 50, 45, 70) if rg.random() < 0.6 else (235, 230, 220, 55))
+    for _ in range(40):
+        ang = rg.uniform(0, 6.28); rr = rg.uniform(0, 0.9) * r; x, y = c + rr * math.cos(ang), c + rr * math.sin(ang); s = rg.uniform(2, 0.05 * r)
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(245, 245, 240, 120))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1, r / 60)))
+    m = Image.new("L", spr.size, 0); ImageDraw.Draw(m).ellipse([c - r, c - r, c + r, c + r], fill=255)
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m))))
+    spr.alpha_composite(lay); _mp[key] = spr; return spr
+def _mpbody(img, name, cx, cy, r, a=1.0):
+    if name == "GANYMEDE": R.paste_c(img, _ganytex(r), cx, cy, a); return
+    col = dict((n, c) for n, _, c in MP_BODIES)[name]
+    R.paste_c(img, R.planet_sprite(int(r), col, light=(-0.8, -0.35)), cx, cy, a)
+def _dashcircle(img, cx, cy, r, col, w=5, seg=4, q=1.0):
+    d = ImageDraw.Draw(img)
+    for k in range(0, int(360 * q), seg * 2): d.arc([cx - r, cy - r, cx + r, cy + r], k, k + seg, fill=col, width=w)
+def _hook38(img, th, t):
+    cx, cy = MP_C; _mpbody(img, "GANYMEDE", cx, cy, 400)
+    rm = 4879 / 2 * MP_K; _dashcircle(img, cx, cy, rm, tuple(th["accent2"]), w=6)
+    text(img, (cx, cy + rm - 60), "MERCURY", 44, tuple(th["accent2"]), w="Black", stroke=5)
+    text(img, (cx, cy - 330), "a moon", 40, (255, 255, 255), w="ExtraBold", stroke=4)
+    text(img, (cx, cy + 470), "GANYMEDE · Jupiter's moon", 40, (255, 255, 255), w="Black", stroke=4)
+def moonplanet_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook38(img, th, t); return
+    if mode == "row":
+        k = 225 / 5268.0; base = 1150; xs = [160, 400, 660, 910]; rv = v.get("reveal", 4)
+        topm = base - 4879 * k
+        for i, (n, km, c) in enumerate(MP_BODIES):
+            q = ease((t - 0.25 - 0.35 * i) / 0.5) if i >= v.get("from", 0) else 1.0
+            if i >= rv: q = 0
+            r = km / 2 * k
+            if q <= 0: continue
+            _mpbody(img, n, xs[i], base - r - (1 - q) * 60, r, q)
+            text(img, (xs[i], base + 50), n, 34, (255, 255, 255) if n != "MERCURY" else acc2, w="Black", stroke=4, a=q)
+            text(img, (xs[i], base + 95), f"{km:,} km", 34, acc if n != "MERCURY" else acc2, w="ExtraBold", stroke=4, a=q)
+        if v.get("line"):
+            ql = ease((t - 0.3) / 0.8); d = ImageDraw.Draw(img)
+            for x in range(40, int(lerp(40, W - 40, ql)), 26): d.line([(x, topm), (x + 14, topm)], fill=acc2, width=4)
+            text(img, (W / 2, topm - 50), "taller than this line = wider than Mercury", 34, acc2, w="ExtraBold", stroke=4, a=ql)
+            if rv >= 4 and v.get("miss"):
+                a2 = ease((t - 1.6) / 0.5)
+                text(img, (xs[3], base + 145), "58 km short", 32, (255, 120, 120), w="Black", stroke=4, a=a2)
+        return
+    if mode == "weigh":
+        cx, py = W / 2, 760; q = easeio(bp * 1.3); ang = math.radians(-14 * q)  # left side (Mercury) goes down
+        L = 380; d = ImageDraw.Draw(img)
+        d.polygon([(cx, py), (cx - 70, 1230), (cx + 70, 1230)], fill=(70, 78, 98)); d.rectangle([cx - 200, 1230, cx + 200, 1255], fill=(90, 98, 120))
+        lx, ly = cx - L * math.cos(ang), py + L * math.sin(-ang); rx, ry = cx + L * math.cos(ang), py - L * math.sin(-ang)
+        d.line([(lx, ly), (rx, ry)], fill=(200, 205, 220), width=14); d.ellipse([cx - 16, py - 16, cx + 16, py + 16], fill=(230, 230, 240))
+        for (x, y, n) in ((lx, ly, "MERCURY"), (rx, ry, "GANYMEDE")):
+            d.line([(x, y), (x - 110, y + 170)], fill=(170, 175, 190), width=4); d.line([(x, y), (x + 110, y + 170)], fill=(170, 175, 190), width=4)
+            d.arc([x - 140, y + 110, x + 140, y + 230], 0, 180, fill=(200, 205, 220), width=10)
+            r = (4879 if n == "MERCURY" else 5268) / 2 * (130 / 2634.0)
+            _mpbody(img, n, x, y + 168 - r, r)
+            text(img, (x, y + 270), n, 36, acc2 if n == "MERCURY" else (255, 255, 255), w="Black", stroke=4)
+        cnt = lerp(1.0, 2.23, q)
+        text(img, (W / 2, 1360), f"Mercury = {cnt:.1f}× the mass", 56, acc, w="Black", stroke=4)
+        text(img, (W / 2, 1430), "330 vs 148 billion trillion kg", 32, (225, 228, 240), w="Bold", stroke=3, a=ease((bp - 0.6) * 4))
+        return
+    if mode == "cut":
+        r1, r2 = 4879 / 5268 * 215, 215; d = ImageDraw.Draw(img); q = easeio(bp * 1.4)
+        def half(cx, y0, r, layers, name, dens, c_name):
+            # left half = surface, right half = cutaway (layers as fractions of radius, outermost first)
+            _mpbody(img, name, cx, y0, r)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            for fr, col, lab in layers:
+                rr = r * fr * lerp(0.3, 1.0, q) if fr < 1 else r
+                dl.pieslice([cx - rr, y0 - rr, cx + rr, y0 + rr], -90, 90, fill=col + (255,))
+            img.alpha_composite(lay)
+            text(img, (600, y0 - r + 20), name, 50, c_name, w="Black", stroke=4, anchor="lm")
+            text(img, (600, y0 - r + 78), dens, 34, (235, 235, 245), w="ExtraBold", stroke=4, anchor="lm")
+            for k2, (fr, col, lab) in enumerate(layers):
+                text(img, (600, y0 - r + 140 + k2 * 44), "■ " + lab, 32, col, w="ExtraBold", stroke=4, anchor="lm", a=ease((bp - 0.3 - 0.08 * k2) * 4))
+        half(330, 640, r1, [(1.0, (150, 135, 120), "rock crust"), (0.85, (235, 150, 70), "iron core, 85% of width")], "MERCURY", "5.43 g/cm³", acc2)
+        half(330, 1150, r2, [(1.0, (215, 230, 245), "ice shell"), (0.88, (70, 140, 230), "salty ocean"), (0.72, (190, 200, 215), "deep ice"),
+                      (0.55, (140, 110, 90), "rock"), (0.25, (235, 150, 70), "iron core")], "GANYMEDE", "1.94 g/cm³", (255, 255, 255))
+        text(img, (W / 2, 1440), "cutaways simplified", 28, (200, 205, 220), w="Bold", stroke=3)
+        return
+
+# ---------------- scale39: "trappist" (all 7 TRAPPIST-1 planets inside Mercury's orbit) ----------------
+# Agol et al. 2021 (PSJ): a = 0.01154 … 0.06189 AU, P = 1.511 … 18.773 d, radii in Earths; star radius 0.1192 Suns (82,900 km = 1.19 Jupiters).
+# Mercury a = 0.3871 AU (NASA) = 6.25 × planet h. vis.mode = hook (Mercury's dashed orbit r = TP_R + the whole system as a tiny glowing
+# disk in the center) | zoom (log zoom 1× -> 6.25×, planets orbiting with real period ratios, Mercury's orbit growing off-screen) |
+# years (zoomed system + per-planet year labels + day counter) | star (TRAPPIST-1 vs Jupiter vs the Sun's edge, same scale) |
+# sky (view from planet b: rocky horizon, red-lit sky, planet c at its closest = 1.26°, next to a ghost full Moon 0.52°) | tail.
+TP_C = (W / 2, 860); TP_R = 440.0
+TP_A = [("b", .01154, 1.511), ("c", .01580, 2.422), ("d", .02227, 4.049), ("e", .02925, 6.101), ("f", .03849, 9.207), ("g", .04683, 12.352), ("h", .06189, 18.773)]
+TP_COL = [(235, 150, 110), (215, 170, 130), (160, 190, 220), (120, 180, 255), (140, 210, 200), (200, 200, 230), (190, 170, 210)]
+TP_DAY = 1.6  # seconds of screen time per day (sped up)
+def _tp_sys(img, s, t, a=1.0, labels=False, trails=True, dot=7):
+    cx, cy = TP_C; d = ImageDraw.Draw(img); rs = 0.1192 * 695700 / 1.496e8 * s
+    R.paste_c(img, R.radial(int(max(18, rs * 8)), [(0, (255, 140, 90, 200)), (0.4, (255, 90, 50, 60)), (1, (255, 60, 30, 0))]), cx, cy, a)
+    d.ellipse([cx - max(3, rs), cy - max(3, rs), cx + max(3, rs), cy + max(3, rs)], fill=(255, 160, 110))
+    for i, (n, au, P) in enumerate(TP_A):
+        r = au * s
+        if trails and r > 8: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=tuple(int(c * 0.55) for c in TP_COL[i]), width=2)
+        ang = -math.pi / 2 + 2 * math.pi * (t / TP_DAY) / P + i * 0.9
+        x, y = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        if r > 4: d.ellipse([x - dot, y - dot, x + dot, y + dot], fill=TP_COL[i])
+        if labels and r > 40: text(img, (x + 18, y - 18), n, 30, TP_COL[i], w="Black", stroke=4, anchor="lm", a=a)
+def _tp_merc(img, s, th, a=1.0, lab=True):
+    r = 0.3871 * s; cx, cy = TP_C
+    if r < W * 1.6: _dashcircle(img, cx, cy, r, tuple(th["accent2"]), w=6, seg=3)
+    if lab and r < 560: text(img, (cx, cy - r - 36), "MERCURY'S ORBIT (around our Sun)", 34, tuple(th["accent2"]), w="Black", stroke=4, a=a)
+def _hook39(img, th, t):
+    s = TP_R / 0.3871; _tp_merc(img, s, th); _tp_sys(img, s, t, dot=4)
+    d = ImageDraw.Draw(img); r = 0.06189 * s; cx, cy = TP_C
+    d.line([(cx + r * 0.7, cy + r * 0.7), (cx + 230, cy + 260)], fill=tuple(th["accent"]), width=4)
+    text(img, (cx + 240, cy + 300), "all 7 planets", 40, tuple(th["accent"]), w="Black", stroke=4)
+def trappist_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook39(img, th, t); return
+    if mode in ("zoom", "years"):
+        q = easeio(bp * 1.2) if mode == "zoom" else 1.0
+        s = (TP_R / 0.3871) * (0.3871 / 0.06189) ** q
+        _tp_merc(img, s, th, lab=q < 0.6); _tp_sys(img, s, t, labels=q > 0.8, dot=int(lerp(4, 12, q)))
+        if mode == "zoom": text(img, (W / 2, 1420), f"zoom ×{(0.3871 / 0.06189) ** q:.1f}", 46, acc, w="Black", stroke=4)
+        else:
+            dd = ImageDraw.Draw(img); y = 1330
+            for i, (n, au, P) in enumerate(TP_A):
+                x = 110 + i * 143; dd.text((x, y), n, font=F(36, "Black"), fill=TP_COL[i], anchor="mm")
+                dd.text((x, y + 48), f"{P:.1f} d", font=F(28, "ExtraBold"), fill=(235, 235, 245), anchor="mm")
+            text(img, (W / 2, 1450), f"day {t / TP_DAY:4.1f}   ·   1 year = 1.5 to 18.8 days", 38, acc, w="Black", stroke=4)
+        return
+    if mode == "star":
+        k = 300 / 82927.0; base = 1240; d = ImageDraw.Draw(img)
+        sun_r = 695700 * k / 2; scx = W / 2
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(12): dl.ellipse([scx - sun_r - 30 + i * 3, 1290 + i * 3, scx + sun_r + 30 - i * 3, 1290 + 2 * sun_r], fill=(255, 170, 60, 10))
+        dl.ellipse([scx - sun_r, 1320, scx + sun_r, 1320 + 2 * sun_r], fill=(255, 190, 80, 150))
+        img.alpha_composite(lay)
+        text(img, (W / 2, 1500), "the edge of our Sun, same scale", 30, (255, 210, 120), w="ExtraBold", stroke=3, a=ease((bp - 0.5) * 4))
+        q = ease((t - 0.2) / 0.6)
+        rs, rj = 82927 * k / 2, 69911 * k / 2  # radius in px (k maps the star's radius to 300 px; halved to fit both)
+        R.paste_c(img, R.radial(int(rs * 2.4), [(0, (255, 120, 80, 120)), (1, (255, 60, 30, 0))]), 330, 820, q)
+        R.paste_c(img, R.planet_sprite(int(rs), (230, 90, 60), light=(-0.3, -0.2)), 330, 820, q)
+        R.paste_c(img, R.planet_sprite(int(rj), (215, 175, 135), light=(-0.8, -0.35)), 790, 820, q)
+        text(img, (330, 820 + rs + 50), "TRAPPIST-1", 40, acc, w="Black", stroke=4, a=q); text(img, (330, 820 + rs + 98), "82,900 km radius", 30, (235, 235, 245), w="ExtraBold", stroke=3, a=q)
+        text(img, (790, 820 + rs + 50), "JUPITER", 40, (255, 255, 255), w="Black", stroke=4, a=q); text(img, (790, 820 + rs + 98), "69,900 km radius", 30, (235, 235, 245), w="ExtraBold", stroke=3, a=q)
+        return
+    if mode == "sky":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for y in range(380, 1300, 6):
+            u = (y - 380) / 920; d.rectangle([0, y, W, y + 6], fill=(int(lerp(20, 120, u ** 2)), int(lerp(8, 40, u ** 2)), int(lerp(30, 40, u)), 235))
+        img.alpha_composite(lay)
+        px_per_deg = 260.0; cx, cy = 600, 720
+        rc = 1.26 / 2 * px_per_deg; rm = 0.518 / 2 * px_per_deg; q = ease((t - 0.3) / 0.8)
+        R.paste_c(img, R.planet_sprite(int(rc), (215, 170, 130), light=(0.9, 0.2)), cx, cy - (1 - q) * 80, q)
+        _dashcircle(img, 260, 760, rm, (235, 235, 245), w=4, seg=5)
+        text(img, (260, 760 + rm + 40), "our full Moon", 30, (235, 235, 245), w="ExtraBold", stroke=3)
+        text(img, (cx, cy + rc + 44), "planet c from planet b", 34, acc, w="Black", stroke=4, a=q)
+        text(img, (cx, cy + rc + 92), "1.26° vs 0.52°", 32, (255, 255, 255), w="ExtraBold", stroke=3, a=q)
+        g = Image.new("RGBA", img.size, (0, 0, 0, 0)); dg = ImageDraw.Draw(g); rg = random.Random(39)
+        pts = [(0, 1300)] + [(x, 1180 + 40 * math.sin(x / 90) + rg.uniform(-14, 14)) for x in range(0, W + 40, 40)] + [(W, 1300)]
+        dg.polygon(pts + [(W, 1500), (0, 1500)], fill=(40, 22, 26, 255)); img.alpha_composite(g)
+        text(img, (W / 2, 1420), "at closest approach · illustration", 28, (215, 210, 220), w="Bold", stroke=3)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -3628,10 +3809,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

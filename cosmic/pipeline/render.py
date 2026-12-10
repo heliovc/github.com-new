@@ -237,6 +237,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   big" line; two disputed items labelled as such). scale_short.py: vis "ringgap" (scale37, the Moon inside the 4,800 km Cassini Division,
   ring profile drawn per pixel from real radii, Ceres beside it, Mimas 2:1). Learned: in vertical rankings keep the panel bottom at or
   above y~1055 or the ruler labels collide with the big number; per-pixel ring profiles cost ~0.4 s per frame.
+2026-12-10 (Thursday, Shorts only): ranking.py vis "rings" (rank34, biggest ring systems by reach: tilted code-drawn ring disks at a
+  per-item scale, same-scale Moon orbit only when it is >120 px, log reach ruler 50k-200M km with Moon/Mercury/Earth ticks; J1407b
+  flagged as a candidate). scale_short.py: vis "moonplanet" (scale38, Ganymede vs Mercury: overlay, same-scale row with a "wider than
+  Mercury" line, beam balance, stacked cutaways) and "trappist" (scale39, TRAPPIST-1 inside Mercury's orbit: log zoom with real period
+  ratios, star vs Jupiter with the Sun's edge, alien sky from planet b). Learned: a same-scale reference smaller than the marker it sits
+  on confuses more than it helps (drop it); side-by-side cutaways need their labels in a separate column, not around the disks.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
