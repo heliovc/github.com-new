@@ -4080,6 +4080,8 @@
   "related_key": "cosmic-ep24-long",
   "pinned_comment": "Could you even stand up at 11 g? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 1,
-  "related_done": "2026-12-09T17:46:33.619502-03:00"
+  "related_done": "2026-12-09T17:46:33.619502-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-214231-erro-comment-cosmic-ep24-short.png)"
  }
 }
