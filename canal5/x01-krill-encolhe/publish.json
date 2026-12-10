@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-10T06:45:20-03:00",
+ "items": [
+  {
+   "key": "c5-x01-krill-encolhe",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um krill sem comida? #shorts",
+   "description": "O que um krill faz quando a comida acaba? No inverno da Antártida, o gelo cobre o mar, as algas param de crescer e o krill passa meses sem quase nada para filtrar. Quase todo bicho, nessa situação, gasta a reserva até morrer. O krill faz diferente: ele troca de casca, e a casca nova sai menor. Num experimento clássico, krill-antártico adulto ficou 211 dias sem comida no laboratório, perdeu cerca de 45% do peso e encolheu — e continuou vivo. Menor, ele gasta menos energia para atravessar o inverno. (Ainda não se sabe quanto isso acontece no mar aberto.) Que outro bicho você acha que aguenta o inverno da Antártida?\n\nEste trecho é do episódio longo \"E se você fosse um krill? O bicho de 6 cm que sustenta a Antártida\": https://youtu.be/kdUOsN1MdJI\n\nVisão do Bicho: o olho composto do krill, de mosaico, que embaixo do gelo só pega um azul fraco.\n\nFontes: Ikeda & Dixon (1982), \"Body shrinkage as a possible over-wintering mechanism of the Antarctic krill, Euphausia superba Dana\", J. Exp. Mar. Biol. Ecol. 62: 143–151 (211 dias sem comida, encolhendo); Tarling et al. (2016), Marine Ecology Progress Series (resumo: 45% do peso perdido em 211 dias); Meyer (2001), sobre o inverno do krill (não se sabe ainda se o encolhimento é comum no mar). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #krill #antartida #ciencia #comofunciona",
+   "tags": [
+    "krill",
+    "krill-antártico",
+    "Antártida",
+    "inverno",
+    "encolher",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-11T15:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Que outro bicho você acha que aguenta o inverno da Antártida?",
+   "thumbnail": "capa.jpg",
+   "related_key": "c5-longo-20261202"
+  }
+ ]
+}
