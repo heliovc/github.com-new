@@ -4103,7 +4103,9 @@
   "related_key": "cosmic-ep11-long",
   "pinned_comment": "Did you know Jupiter and Uranus had rings before this? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
   "related_attempts": 1,
-  "related_done": "2026-12-10T06:37:08.264491-03:00"
+  "related_done": "2026-12-10T06:37:08.264491-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261210-132410-erro-comment-cosmic-rank34-short.png)"
  },
  "cosmic-scale38-short": {
   "attempts": 1,
