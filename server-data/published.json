@@ -4173,8 +4173,8 @@
   "related_key": "c5-longo-20261202",
   "pinned_comment": "Que outro bicho você acha que aguenta o inverno da Antártida?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-x01-krill-encolhe.jpg",
-  "related_attempts": 1,
-  "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-070631-erro-related-c5-x01-krill-encolhe.png)",
+  "related_attempts": 2,
+  "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-071204-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-10T13:07:44.366299-03:00"
