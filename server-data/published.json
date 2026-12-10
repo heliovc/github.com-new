@@ -4143,7 +4143,9 @@
   "related_key": "cosmic-ep17-long",
   "pinned_comment": "Would you rather live on planet b, with a 1.5-day year, or planet h? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
-  "related_done": "2026-12-10T06:41:34.646302-03:00"
+  "related_done": "2026-12-10T06:41:34.646302-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261210-192405-erro-comment-cosmic-scale39-short.png)"
  },
  "c5-d18a-pinguim": {
   "attempts": 1,
@@ -4184,6 +4186,6 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-10T19:12:16.419813-03:00"
+  "thumb_retry_after": "2026-12-11T01:27:05.822532-03:00"
  }
 }
