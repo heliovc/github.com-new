@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-10T06:51:44.157624-03:00",
+  "thumb_retry_after": "2026-12-10T12:57:49.673561-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -4137,5 +4137,24 @@
   "pinned_comment": "Would you rather live on planet b, with a 1.5-day year, or planet h? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
   "related_done": "2026-12-10T06:41:34.646302-03:00"
+ },
+ "c5-d18a-pinguim": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/uEtQEGUIKVE",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-11T11:15:00-03:00",
+  "at": "2026-12-10T06:56:16.377485-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um pinguim-imperador? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-11T11:15:00-03:00",
+  "pinned_comment": "Que bicho de lugar extremo você quer ver no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-10T12:58:55.496503-03:00"
  }
 }
