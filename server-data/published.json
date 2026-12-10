@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-10T06:01:59.306831-03:00"
+  "comment_retry_after": "2026-12-10T12:12:23.363686-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4083,5 +4083,59 @@
   "related_done": "2026-12-09T17:46:33.619502-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-220237-erro-comment-cosmic-ep24-short.png)"
+ },
+ "cosmic-rank34-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/MexYoQWZpMg",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-10T13:15:00-03:00",
+  "at": "2026-12-10T06:25:57.271553-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Biggest Ring Systems (#1 Is 200× Saturn's Rings) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-10T13:15:00-03:00",
+  "related_key": "cosmic-ep11-long",
+  "pinned_comment": "Did you know Jupiter and Uranus had rings before this? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
+  "related_attempts": 1,
+  "related_done": "2026-12-10T06:37:08.264491-03:00"
+ },
+ "cosmic-scale38-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/WwjdU_-w6cc",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-10T17:15:00-03:00",
+  "at": "2026-12-10T06:29:52.889792-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "This Moon Is Wider Than Mercury. Mercury Is Twice as Heavy #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-10T17:15:00-03:00",
+  "related_key": "cosmic-ep23-long",
+  "pinned_comment": "Wider or heavier: which one counts as \"bigger\" to you? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
+  "related_attempts": 1,
+  "related_done": "2026-12-10T06:39:16.526328-03:00"
+ },
+ "cosmic-scale39-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/M4mH0FQv9fY",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-10T19:15:00-03:00",
+  "at": "2026-12-10T06:34:33.836640-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "7 Planets Fit Inside Mercury's Orbit (6 Times Over) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-10T19:15:00-03:00",
+  "related_key": "cosmic-ep17-long",
+  "pinned_comment": "Would you rather live on planet b, with a 1.5-day year, or planet h? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
+  "related_attempts": 1,
+  "related_done": "2026-12-10T06:41:34.646302-03:00"
  }
 }
