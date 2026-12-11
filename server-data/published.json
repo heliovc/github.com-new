@@ -4206,8 +4206,8 @@
   "publish_at": "2026-12-11T13:30:00-03:00",
   "related_key": "cosmic-ep25-long",
   "pinned_comment": "Would you swim in a lake of liquid methane at minus 179 °C? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-135717-erro-comment-cosmic-rank35-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-140259-erro-comment-cosmic-rank35-short.png)"
  },
  "cosmic-ep25-long": {
   "attempts": 1,
