@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T13:32:22.458483-03:00",
+  "thumb_retry_after": "2026-12-11T19:41:50.356760-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T13:33:27.333505-03:00",
+  "thumb_retry_after": "2026-12-11T19:43:12.978653-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-11T17:22:59.350492-03:00"
@@ -4205,7 +4205,9 @@
   "kind": "short",
   "publish_at": "2026-12-11T13:30:00-03:00",
   "related_key": "cosmic-ep25-long",
-  "pinned_comment": "Would you swim in a lake of liquid methane at minus 179 °C? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year"
+  "pinned_comment": "Would you swim in a lake of liquid methane at minus 179 °C? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-134732-erro-comment-cosmic-rank35-short.png)"
  },
  "cosmic-ep25-long": {
   "attempts": 1,
