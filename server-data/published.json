@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-11T20:42:37.028119-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-11T19:22:21.416352-03:00"
+  "comment_retry_after": "2026-12-12T01:32:34.560886-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4284,6 +4284,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T19:23:53.853431-03:00"
+  "thumb_retry_after": "2026-12-12T01:34:02.355898-03:00"
  }
 }
