@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T19:41:50.356760-03:00",
+  "thumb_retry_after": "2026-12-12T01:53:32.191075-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T19:43:12.978653-03:00",
+  "thumb_retry_after": "2026-12-12T01:54:51.389489-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-11T23:34:18.170151-03:00"
@@ -4248,8 +4248,8 @@
   "pinned_comment": "Have you ever seen the Moon turn copper in a total eclipse? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
   "related_done": "2026-12-11T07:07:28.011668-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-194402-erro-comment-cosmic-scale40-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-195811-erro-comment-cosmic-scale40-short.png)"
  },
  "cosmic-ep25-short": {
   "attempts": 1,
