@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-11T06:42:25.477594-03:00"
+  "comment_retry_after": "2026-12-11T13:02:48.303513-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-11T08:22:32.098576-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-11T07:01:41.187553-03:00"
+  "comment_retry_after": "2026-12-11T13:15:56.877203-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4187,5 +4187,89 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-11T07:31:52.355325-03:00"
+ },
+ "cosmic-rank35-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/3cc6n1F6q6c",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-11T13:30:00-03:00",
+  "at": "2026-12-11T06:45:48.257667-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Biggest Lakes in the Solar System (#1 Isn't Water) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-11T13:30:00-03:00",
+  "related_key": "cosmic-ep25-long",
+  "pinned_comment": "Would you swim in a lake of liquid methane at minus 179 °C? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year"
+ },
+ "cosmic-ep25-long": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/7rV2IolWwqE",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-11T17:30:00-03:00",
+  "at": "2026-12-11T06:51:40.447260-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
+  "kind": "long",
+  "publish_at": "2026-12-11T17:30:00-03:00",
+  "pinned_comment": "What would you try first on a planet where you weigh 20 kg?"
+ },
+ "cosmic-scale40-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/uyeJM2ITcko",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-11T19:30:00-03:00",
+  "at": "2026-12-11T06:55:38.770138-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Earth's Shadow Is 1.4 Million km Long #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-11T19:30:00-03:00",
+  "related_key": "cosmic-ep08-long",
+  "pinned_comment": "Have you ever seen the Moon turn copper in a total eclipse? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
+  "related_attempts": 1,
+  "related_done": "2026-12-11T07:07:28.011668-03:00"
+ },
+ "cosmic-ep25-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/Mr5FWeCayc4",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-11T21:30:00-03:00",
+  "at": "2026-12-11T06:59:21.972504-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink Earth to the Moon's Size and the Moon Leaves Within a Year #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-11T21:30:00-03:00",
+  "related_key": "cosmic-ep25-long",
+  "pinned_comment": "Would you rather lose the Moon or the air? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year"
+ },
+ "c5-d19a-camaleao": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/HeHvs_9cFR8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-12T12:30:00-03:00",
+  "at": "2026-12-11T07:14:20.385685-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um camaleão? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-12T12:30:00-03:00",
+  "pinned_comment": "Qual bicho com superpoder você quer ver no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-11T13:17:11.318227-03:00"
  }
 }
