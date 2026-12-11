@@ -4247,7 +4247,9 @@
   "related_key": "cosmic-ep08-long",
   "pinned_comment": "Have you ever seen the Moon turn copper in a total eclipse? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
-  "related_done": "2026-12-11T07:07:28.011668-03:00"
+  "related_done": "2026-12-11T07:07:28.011668-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-194402-erro-comment-cosmic-scale40-short.png)"
  },
  "cosmic-ep25-short": {
   "attempts": 1,
