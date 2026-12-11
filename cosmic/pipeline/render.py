@@ -243,6 +243,20 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   Mercury" line, beam balance, stacked cutaways) and "trappist" (scale39, TRAPPIST-1 inside Mercury's orbit: log zoom with real period
   ratios, star vs Jupiter with the Sun's edge, alien sky from planet b). Learned: a same-scale reference smaller than the marker it sits
   on confuses more than it helps (drop it); side-by-side cutaways need their labels in a separate column, not around the disks.
+2026-12-11 (Friday) EP25 added scenes: lifepanel (chapter card "SYSTEM n OF 5": Earth disc shrinks f0 -> f1 inside the dashed outline of
+  today's Earth with the Moon's outline; life-support panel with 5 lamps GROUND / WEIGHT / AIR / HEAT / MOON, v.status = {NAME: ok | odd |
+  leak | lost}, active row blinks, v.stamp; mode hook = big text), gasspeed (bar chart of the escape speed each gas needs to stay for
+  billions of years = 6 × rms speed at 1,000 K; planet line slides v.v0 -> v.v1, gases beyond it get a red LEAKS pill; v.refs = reference
+  lines Earth / Mars; v.label = TITAN etc.), twinorbit (mode bary = Moon-sized Earth and the Moon circling a balance point 145,000 km out,
+  sizes ×14, 152-day month; mode steal = distance-vs-day chart + top-down inset from our Hill-problem run _traj25(v.phase), stops at escape
+  1.6 million km or contact 3,475 km, stamp GONE / HITS EARTH), coolcore (two cutaways at true relative size, cores dim along a 0-4.5
+  billion-year slider, dipole loops switch off on the small one; labelled illustration). Helpers earth25(r) (one r=380 sprite resized),
+  _dashcircle25. horizonwalk gained v.introtxt / v.introsub. Palette slate / moss / leak violet / ember / moon grey. Structure NEW: "the
+  life-support panel" (five systems checked one by one). Own scripts calc25.py / sim25.py / sim25b.py (8 start angles: 6 escapes in 81-173
+  days, 2 collisions at ~249 days). Learned: ALWAYS check a simulated "escape" for close passes first — the first run's 255-day "escape" was
+  a numerical slingshot through a 852 km pass (a collision); 1,412 words + 36 scenes = 8.2 min. EP25 promised EP26: what if the Sun turned
+  into a black hole (same mass)? ranking.py: vis "lake" (rank35, biggest lakes Earth vs Titan at one common area scale). scale_short.py:
+  vis "shadow" (scale40, Earth's 1.38 million km shadow cone, 2.6 Moons inside it, the Moon's 374,000 km cone).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -7021,12 +7035,12 @@ def sc_horizonwalk(img, v, t, dur):
     alpha_text(img, (min(hx, W - 260), hy - 60), "horizon", F(34, "Bold"), OCH24, 1)
     a = ease((t - 0.3) / 0.5)
     if v.get("intro"):
-        alpha_text(img, (W / 2, 160), f"Earth, {f:.1f}× wider", F(80, "Black"), WHITE, a)
-        alpha_text(img, (W / 2, 240), "same rock · same oceans · same you", F(38, "SemiBold"), (236, 220, 196), a)
+        alpha_text(img, (W / 2, 160), v.get("introtxt", f"Earth, {f:.1f}× wider"), F(80, "Black"), WHITE, a)
+        alpha_text(img, (W / 2, 240), v.get("introsub", "same rock · same oceans · same you"), F(38, "SemiBold"), (236, 220, 196), a)
     else:
         alpha_text(img, (W / 2, 150), "How far is the horizon?", F(64, "Black"), WHITE, a)
         alpha_text(img, (W / 2, 230), f"{km:.1f} km", F(110, "Black"), OCH24 if f > 1.5 else EB24, a)
-        alpha_text(img, (W / 2, 315), "eyes 1.7 m above the sea" + ("" if f < 1.5 else " · Earth today: 4.7 km"), F(32, "Medium"), WHITE, a)
+        alpha_text(img, (W / 2, 315), "eyes 1.7 m above the sea" + ("" if abs(f - 1) < 0.3 else " · Earth today: 4.7 km"), F(32, "Medium"), WHITE, a)
     alpha_text(img, (W - 40, H - 50), "curvature and height exaggerated", F(24, "Medium"), (200, 220, 240), a, anchor="rm", shadow=False)
 
 def _person24(d, x, yfoot, s, col=WHITE, crouch=0.0):
@@ -7276,6 +7290,245 @@ def sc_mrcurve(img, v, t, dur):
         alpha_text(img, (x - 10, y - 120), "big Earth: 1,321 Earths, 11× wider", F(32, "Black"), WARN24, ease((t - 0.3) / 0.5), anchor="rm")
         alpha_text(img, (x - 10, y - 78), "no real world anywhere near it", F(26, "SemiBold"), WHITE, ease((t - 0.8) / 0.5), anchor="rm")
     alpha_text(img, (W - 40, H - 30), "planets: NASA fact sheets · trend and band: illustrations", F(24, "Medium"), DIM, 1, anchor="rm", shadow=False)
+
+
+# ---------------- EP25: What If Earth Were the Size of the Moon? ----------------
+K25 = 1737.4 / 6371.0
+SLATE25, MOSS25, LEAK25, EMB25, MOONG25, TEAL25 = (16, 22, 24), (120, 220, 150), (186, 130, 255), (255, 140, 70), (200, 198, 192), (80, 200, 200)
+SYS25 = ["GROUND", "WEIGHT", "AIR", "HEAT", "MOON"]
+STC25 = {"ok": (120, 220, 150), "odd": (255, 200, 90), "leak": (255, 140, 70), "lost": (240, 80, 80), "": (70, 80, 86)}
+_e25 = {}
+def earth25(r):
+    r = max(2, int(r))
+    if "base" not in _e25: _e25["base"] = earth_sprite(380, light=(-0.8, -0.35))
+    if r not in _e25:
+        if len(_e25) > 80: _e25.pop([k for k in _e25 if k != "base"][0])
+        b = _e25["base"]; s = r / 380.0
+        _e25[r] = b.resize((max(2, int(b.width * s)), max(2, int(b.height * s))), Image.LANCZOS)
+    return _e25[r]
+
+def _dashcircle25(d, cx, cy, r, col, w=3, step=6):
+    for k in range(0, 360, step):
+        a0, a1 = math.radians(k), math.radians(k + step / 2)
+        d.line([(cx + r * math.cos(a0), cy + r * math.sin(a0)), (cx + r * math.cos(a1), cy + r * math.sin(a1))], fill=col, width=w)
+
+def sc_lifepanel(img, v, t, dur):
+    """chapter card "SYSTEM n OF 5": Earth disc shrinks f0 -> f1 inside the dashed outline of today's Earth with the Moon's outline;
+    right: life-support panel with 5 lamps (v.status = {NAME: ok|odd|leak|lost}), active row v.n; v.stamp; mode hook = big text"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=SLATE25)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for x in range(0, W, 48): dl.line([(x, 0), (x, H)], fill=(255, 255, 255, 10))
+    for y in range(0, H, 48): dl.line([(0, y), (W, y)], fill=(255, 255, 255, 10))
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    hook = v.get("mode") == "hook"
+    p = easeio((t - 0.3) / max(0.8, dur * (0.45 if hook else 0.35))); f = lerp(v.get("f0", K25), v.get("f1", K25), p)
+    cx, cy, R = 520, 560, 360
+    _dashcircle25(d, cx, cy, R, (90, 150, 220), 3)
+    d.text((cx, cy - R - 30), "Earth today", font=F(28, "SemiBold"), fill=(120, 170, 230), anchor="mm")
+    paste_c(img, earth25(R * f), cx, cy)
+    d = ImageDraw.Draw(img)
+    rm = R * K25; mx = cx + R + 40 + rm if not hook else cx
+    _dashcircle25(d, cx, cy, rm, MOONG25, 2, 8)
+    d.text((cx, cy + R + 40), "the Moon's size (dashed)", font=F(26, "Medium"), fill=MOONG25, anchor="mm")
+    alpha_text(img, (cx, cy + R + 90), f"{f * 6371 * 2:,.0f} km wide", F(40, "Black"), WHITE, ease(t / 0.4))
+    if hook:
+        a = ease((t - 0.2) / 0.5)
+        alpha_text(img, (1420, 400), v.get("big", ""), F(190 if len(v.get("big", "")) < 7 else 120, "Black"), v.get("col", LEAK25), a)
+        alpha_text(img, (1420, 560), v.get("sub", ""), F(40, "SemiBold"), WHITE, ease((t - 0.6) / 0.5))
+        alpha_text(img, (1420, 640), "same rock · same oceans · simple model", F(28, "Medium"), DIM, ease((t - 1.0) / 0.5))
+        return
+    a = ease((t - 0.1) / 0.5); tx = 1080
+    alpha_text(img, (tx, 150), f"SYSTEM {v['n']} OF 5", F(32, "Bold"), MOSS25, a, anchor="lm")
+    alpha_text(img, (tx, 225), v["title"], F(78, "Black"), WHITE, a, anchor="lm")
+    st = v.get("status", {})
+    for i, name in enumerate(SYS25):
+        y = 360 + i * 118; ai = ease((t - 0.4 - i * 0.15) / 0.4); act = (i + 1 == v["n"])
+        s = st.get(name, ""); col = STC25[s]
+        if act and s:
+            blink = 0.5 + 0.5 * math.sin(t * 6)
+            col = mix((60, 60, 60), col, 0.55 + 0.45 * blink)
+        l2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d2 = ImageDraw.Draw(l2)
+        d2.rounded_rectangle([tx, y - 46, W - 70, y + 46], 14, fill=(30, 40, 44, int(235 * ai)),
+                             outline=((230, 240, 240) if act else (60, 74, 80)) + (int(255 * ai),), width=3 if act else 2)
+        d2.ellipse([tx + 26, y - 20, tx + 66, y + 20], fill=col + (int(255 * ai),))
+        if s: d2.ellipse([tx + 14, y - 32, tx + 78, y + 32], outline=col + (int(90 * ai),), width=6)
+        img.alpha_composite(l2)
+        alpha_text(img, (tx + 100, y), name, F(42, "Black" if act else "Bold"), WHITE if act else (150, 165, 170), ai, anchor="lm", shadow=False)
+        lab = {"ok": "OK", "odd": "CHANGED", "leak": "LEAKING", "lost": "LOST", "": "not checked yet"}[s]
+        alpha_text(img, (W - 100, y), lab, F(32, "Bold"), STC25[s] if s else (90, 100, 105), ai, anchor="rm", shadow=False)
+    if v.get("stamp"):
+        sa = ease((t - 1.4) / 0.3)
+        if sa > 0:
+            s = Image.new("RGBA", (640, 130), (0, 0, 0, 0)); ds = ImageDraw.Draw(s)
+            col = tuple(v.get("stampcol", EMB25))
+            ds.rounded_rectangle([6, 6, 634, 124], 14, outline=col + (int(255 * sa),), width=8)
+            ds.text((320, 65), v["stamp"], font=F(60 if len(v["stamp"]) < 16 else 46, "Black"), fill=col + (int(255 * sa),), anchor="mm")
+            s = s.rotate(6, expand=True, resample=Image.BICUBIC); paste_c(img, s, 1480, 990)
+    alpha_text(img, (70, 110), "same density as Earth · simple model", F(24, "Medium"), DIM, a, anchor="lm", shadow=False)
+
+GAS25 = [("hydrogen", 1.008, (255, 255, 255)), ("helium", 4.0, (255, 220, 120)), ("water vapor", 18.0, (120, 200, 255)),
+         ("oxygen atoms", 16.0, (255, 140, 140)), ("nitrogen", 28.0, (150, 160, 255)), ("oxygen", 32.0, (255, 120, 160)), ("carbon dioxide", 44.0, (200, 200, 200))]
+def _need25(m, T=1000.0):
+    return 6 * math.sqrt(3 * 1.380649e-23 * T / (m * 1.6605e-27)) / 1000
+
+def sc_gasspeed(img, v, t, dur):
+    """escape-speed chart: each gas needs ~6× its typical speed (upper air ~1,000 K) as escape speed to be held for billions of years;
+    a planet line slides v.v0 -> v.v1 km/s; gases to its right are tagged LEAKS; ref lines Earth 11.2 / Mars 5.0 / Titan 2.6 (v.refs)"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(12, 10, 24))
+    a = ease(t / 0.5)
+    alpha_text(img, (90, 110), v.get("title", "How fast must you be to hold each gas?"), F(54, "Black"), WHITE, a, anchor="lm")
+    alpha_text(img, (90, 165), "escape speed needed to keep a gas for billions of years · rule of thumb, upper air about 1,000 K", F(26, "Medium"), DIM, a, anchor="lm")
+    x0, x1, vmax = 470, 1820, 14.0
+    def X(vv): return x0 + (x1 - x0) * min(vv, vmax) / vmax
+    y0 = 330; rh = 86
+    for k in range(0, 15, 2):
+        d.line([(X(k), y0 - 20), (X(k), y0 + rh * 7)], fill=(40, 40, 64), width=1)
+        d.text((X(k), y0 + rh * 7 + 24), f"{k}", font=F(26, "Medium"), fill=DIM, anchor="mm")
+    d.text(((x0 + x1) / 2, y0 + rh * 7 + 64), "escape speed, km/s", font=F(28, "SemiBold"), fill=DIM, anchor="mm")
+    p = easeio((t - 0.6) / max(1.0, dur * 0.5)); vp = lerp(v.get("v0", 11.19), v.get("v1", 3.05), p)
+    for i, (name, m, col) in enumerate(GAS25[: v.get("n", 7)]):
+        y = y0 + i * rh + rh / 2; need = _need25(m); ai = ease((t - 0.2 - i * 0.12) / 0.4)
+        lost = need > vp
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([x0, y - 22, X(need), y + 22], 10, fill=(mix(col, (90, 40, 40), 0.55) if lost else col) + (int(220 * ai),))
+        img.alpha_composite(lay)
+        alpha_text(img, (x0 - 24, y), name, F(34, "Bold"), col, ai, anchor="rm", shadow=False)
+        if need > vmax: alpha_text(img, (x1 - 10, y), f"{need:.0f} km/s →", F(28, "Bold"), (20, 20, 30), ai, anchor="rm", shadow=False)
+        else: alpha_text(img, (X(need) + 14, y), f"{need:.1f}", F(28, "Bold"), WHITE, ai, anchor="lm", shadow=False)
+        ta = ai * ease((t - 1.0) / 0.4)
+        if lost and v.get("tags", True) and ta > 0:
+            tx_ = X(need) + 80 if need <= vmax else x1 - 330
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rounded_rectangle([tx_, y - 20, tx_ + 110, y + 20], 10, fill=(220, 50, 50, int(255 * ta))); img.alpha_composite(lay)
+            alpha_text(img, (tx_ + 55, y), "LEAKS", F(24, "Black"), WHITE, ta, shadow=False)
+    d = ImageDraw.Draw(img)
+    for name, vv, col in v.get("refs", []):
+        d.line([(X(vv), y0 - 30), (X(vv), y0 + rh * 7)], fill=tuple(col), width=3)
+        d.text((X(vv) + 8, y0 - 22), name, font=F(24, "Bold"), fill=tuple(col), anchor="lm")
+    xp = X(vp)
+    d.line([(xp, y0 - 40), (xp, y0 + rh * 7 + 6)], fill=LEAK25, width=6)
+    lab = v.get("label", "MOON-SIZED EARTH")
+    tw = F(30, "Black").getlength(f"{lab} · {vp:.2f} km/s")
+    bx = min(max(xp - tw / 2 - 16, 20), W - tw - 52)
+    d.rounded_rectangle([bx, y0 - 96, bx + tw + 32, y0 - 50], 12, fill=LEAK25)
+    d.text((bx + 16 + tw / 2, y0 - 73), f"{lab} · {vp:.2f} km/s", font=F(30, "Black"), fill=(20, 10, 30), anchor="mm")
+
+_tw25 = {}
+def _traj25(ph=90):
+    """Hill problem, Moon around a Moon-sized Earth (mass 0.0203 + 0.0123 Earths), start circular at 384,400 km at angle ph from the
+    Sun-line; stops at escape (1.6 million km) or contact (3,475 km); same set-up as calc/sim25b.py"""
+    if ph in _tw25: return _tw25[ph]
+    GM = 6.674e-20 * 5.972e24 * (0.02028 + 0.0123); OM = 2 * math.pi / (365.25 * 86400); dt = 1200.0
+    def f(s):
+        x, y, vx, vy = s; r3 = (x * x + y * y) ** 1.5
+        return (vx, vy, 2 * OM * vy + 3 * OM * OM * x - GM * x / r3, -2 * OM * vx - GM * y / r3)
+    r0 = 384400.0; c, sn = math.cos(math.radians(ph)), math.sin(math.radians(ph)); vv = math.sqrt(GM / r0)
+    x, y = r0 * c, r0 * sn; s = (x, y, -vv * sn + OM * y, vv * c - OM * x); out = [(0.0, x, y)]; tt = 0.0; dt = 300.0
+    while tt < 400 * 86400:
+        k1 = f(s); k2 = f(tuple(s[i] + dt / 2 * k1[i] for i in range(4))); k3 = f(tuple(s[i] + dt / 2 * k2[i] for i in range(4))); k4 = f(tuple(s[i] + dt * k3[i] for i in range(4)))
+        s = tuple(s[i] + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) for i in range(4)); tt += dt
+        if tt % 3600 < dt: out.append((tt / 86400, s[0], s[1]))
+        rr = math.hypot(s[0], s[1])
+        if rr > 1.6e6 or rr < 3475: out.append((tt / 86400, s[0], s[1])); break
+    _tw25[ph] = out
+    return out
+
+def sc_twinorbit(img, v, t, dur):
+    """mode bary: Moon-sized Earth and the Moon both circle a barycentre 145,000 km from Earth's centre (sizes ×12), day counter, 152-day
+    month; ghost = today's barycentre inside Earth. mode steal: distance-vs-day chart from our simulation (Hill line 478,000 km, stable
+    edge ~240,000 km) + small top-down path"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(8, 10, 20))
+    a = ease(t / 0.5)
+    if v.get("mode", "bary") == "bary":
+        cx, cy, k = 760, 600, 760 / 384400.0
+        de, dm = 145100 * k, (384400 - 145100) * k
+        per = 152.3; day = (t * 22) % per if v.get("spin", True) else 0.0; ang = 2 * math.pi * day / per + 0.3
+        for r_, col in [(de, TEAL25), (dm, MOONG25)]: _dashcircle25(d, cx, cy, r_, col, 2, 4)
+        ex, ey = cx - de * math.cos(ang), cy - de * math.sin(ang); mx, my = cx + dm * math.cos(ang), cy + dm * math.sin(ang)
+        d.line([(ex, ey), (mx, my)], fill=(60, 70, 100), width=2)
+        paste_c(img, earth25(1737.4 * k * 14), ex, ey); paste_c(img, moon19(1737.4 * k * 14), mx, my)
+        d = ImageDraw.Draw(img)
+        d.line([(cx - 16, cy), (cx + 16, cy)], fill=EMB25, width=4); d.line([(cx, cy - 16), (cx, cy + 16)], fill=EMB25, width=4)
+        d.text((cx + 24, cy + 30), "balance point", font=F(26, "Bold"), fill=EMB25, anchor="lm")
+        alpha_text(img, (60, 122), v.get("title", "Two equal-looking worlds, circling an empty point"), F(40, "Black"), WHITE, a, anchor="lm")
+        x = 1560
+        for i, (lab, val, col) in enumerate([("MOON / EARTH MASS", "61%", MOONG25), ("BALANCE POINT", "145,000 km", EMB25), ("ONE MONTH", "152 days", TEAL25)]):
+            ai = ease((t - 0.5 - i * 0.4) / 0.5); y = 250 + i * 230
+            alpha_text(img, (x, y), lab, F(28, "Bold"), DIM, ai); alpha_text(img, (x, y + 70), val, F(66, "Black"), col, ai)
+        if v.get("ghost"):
+            alpha_text(img, (x, 960), "today: 4,670 km, inside Earth", F(28, "SemiBold"), DIM, ease((t - 1.5) / 0.5))
+        alpha_text(img, (60, H - 40), "distances to scale · both worlds drawn 14× larger", F(24, "Medium"), DIM, a, anchor="lm", shadow=False)
+        return
+    tr = _traj25(v.get("phase", 90)); dend = tr[-1][0]; crash = math.hypot(tr[-1][1], tr[-1][2]) < 1e5
+    day = lerp(0, dend, easeio((t - 0.4) / max(1.0, dur * 0.75)))
+    gx0, gx1, gy0, gy1 = 130, 1180, 900, 220; dmax, rmax = 300.0, 1.6e6
+    def GX(dd): return gx0 + (gx1 - gx0) * dd / dmax
+    def GY(r): return gy0 + (gy1 - gy0) * r / rmax
+    d.line([(gx0, gy0), (gx1, gy0)], fill=(90, 90, 120), width=3); d.line([(gx0, gy0), (gx0, gy1 - 20)], fill=(90, 90, 120), width=3)
+    for dd in range(0, 301, 50): d.text((GX(dd), gy0 + 30), f"{dd}", font=F(24, "Medium"), fill=DIM, anchor="mm")
+    d.text(((gx0 + gx1) / 2, gy0 + 72), "days", font=F(26, "SemiBold"), fill=DIM, anchor="mm")
+    for r in (0.5e6, 1.0e6, 1.5e6): d.text((gx0 - 14, GY(r)), f"{r / 1e6:.1f}M km", font=F(22, "Medium"), fill=DIM, anchor="rm")
+    for r, lab, col in [(478000, "edge of the new Earth's pull · 478,000 km", (255, 120, 120)), (240000, "safe zone ends · about 240,000 km", MOSS25)]:
+        for xx in range(gx0, gx1, 22): d.line([(xx, GY(r)), (xx + 11, GY(r))], fill=col, width=3)
+        d.text((gx1 - 4, GY(r) - 20), lab, font=F(24, "Bold"), fill=col, anchor="rm")
+    pts = [(GX(dd), GY(math.hypot(x, y))) for (dd, x, y) in tr if dd <= day]
+    if len(pts) > 1: d.line(pts, fill=MOONG25, width=5)
+    alpha_text(img, (gx0, 120), "Distance of the Moon · our simulation", F(46, "Black"), WHITE, a, anchor="lm")
+    # inset top-down path (frame turning with Earth, Sun to the left)
+    ix, iy, ik = 1560, 520, 300 / 1.6e6
+    d.rounded_rectangle([1260, 200, 1870, 860], 20, outline=(60, 70, 100), width=2)
+    _dashcircle25(d, ix, iy, 478000 * ik, (255, 120, 120), 2, 6)
+    paste_c(img, earth25(9), ix, iy); d = ImageDraw.Draw(img)
+    tp = [(ix + x * ik, iy - y * ik) for (dd, x, y) in tr if dd <= day]
+    tp = [(px, py) for px, py in tp if 1265 < px < 1865 and 205 < py < 855]
+    if len(tp) > 1: d.line(tp, fill=MOONG25, width=3)
+    if tp: d.ellipse([tp[-1][0] - 7, tp[-1][1] - 7, tp[-1][0] + 7, tp[-1][1] + 7], fill=WHITE)
+    d.text((1290, 240), "← to the Sun", font=F(24, "Bold"), fill=GOLD, anchor="lm"); d.text((1565, 830), "seen from above", font=F(22, "Medium"), fill=DIM, anchor="mm")
+    alpha_text(img, (1565, 950), f"DAY {day:,.0f}", F(64, "Black"), WHITE, a)
+    if day > dend * 0.92:
+        sa = ease((t - dur * 0.8) / 0.4)
+        alpha_text(img, (650, 330), "THE MOON HITS EARTH" if crash else "THE MOON IS GONE", F(70, "Black"), (255, 110, 110), sa)
+
+def sc_coolcore(img, v, t, dur):
+    """two cutaways at true relative size: Earth vs Moon-sized Earth; core glow cools along a time slider 0 -> v.gyr billion years
+    (illustrative: the small one loses heat ~3.7× faster per tonne); magnetic field loops fade when the small core stops; bars of
+    surface per tonne of rock"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(14, 10, 10))
+    p = easeio((t - 0.5) / max(1.0, dur * 0.6)); gy = lerp(0, v.get("gyr", 4.5), p)
+    a = ease(t / 0.5)
+    alpha_text(img, (W / 2, 90), v.get("title", "Small worlds lose their heat first"), F(54, "Black"), WHITE, a)
+    for (cx, R, rate, name) in [(560, 340, 1.0, "EARTH"), (1340, 340 * K25, 1 / K25, "MOON-SIZED EARTH")]:
+        cy = 560
+        heat = max(0.0, 1 - gy / 4.5 * 0.35 * rate)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        layers = [(1.0, (120, 96, 80)), (0.85, mix((90, 50, 40), (255, 110, 40), heat * 0.6)), (0.55, mix((70, 60, 60), (255, 150, 50), heat)), (0.19, mix((90, 80, 80), (255, 240, 170), heat))]
+        for fr, col in layers:
+            r = R * fr; dl.pieslice([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=col + (255,))
+        img.alpha_composite(lay)
+        if heat > 0.05:
+            paste_c(img, radial(int(R * 1.1), [(0, (255, 200, 120, int(150 * heat))), (1, (255, 120, 40, 0))]), cx, cy - R * 0.1)
+        dfield = max(0.0, (heat - 0.35) / 0.65) if rate > 1 else 1.0
+        d = ImageDraw.Draw(img)
+        if dfield > 0.02:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            for k2 in (1.25, 1.45, 1.65):
+                hw, hh = R * k2 * 0.5, R * k2 * 0.75
+                for sx_ in (-1, 1):
+                    ecx = cx + sx_ * hw
+                    dl.arc([ecx - hw, cy - hh, ecx + hw, cy + hh], 180, 360, fill=(110, 200, 255, int(170 * dfield)), width=3)
+            img.alpha_composite(lay)
+        d = ImageDraw.Draw(img); d.line([(cx - 380, cy), (cx + 380, cy)], fill=(70, 60, 60), width=2)
+        d.text((cx, cy + 50), name, font=F(36, "Black"), fill=WHITE, anchor="mm")
+        d.text((cx, cy + 100), "core: " + ("hot, stirring" if heat > 0.55 else "cooling" if heat > 0.3 else "frozen solid"), font=F(30, "Bold"),
+               fill=(255, 170, 90) if heat > 0.3 else (150, 170, 200), anchor="mm")
+        d.text((cx, cy + 150), "magnetic shield: " + ("ON" if dfield > 0.3 else "OFF"), font=F(30, "Bold"), fill=(110, 200, 255) if dfield > 0.3 else (255, 110, 110), anchor="mm")
+    # slider
+    sx0, sx1, sy = 360, 1560, 900
+    d.line([(sx0, sy), (sx1, sy)], fill=(90, 80, 80), width=6)
+    sx = lerp(sx0, sx1, gy / 4.5); d.ellipse([sx - 16, sy - 16, sx + 16, sy + 16], fill=EMB25)
+    d.text((sx0, sy + 40), "planet is born", font=F(24, "Medium"), fill=DIM, anchor="lm"); d.text((sx1, sy + 40), "4.5 billion years", font=F(24, "Medium"), fill=DIM, anchor="rm")
+    alpha_text(img, (W / 2, 990), f"{gy:.1f} billion years", F(44, "Black"), EMB25, a)
+    alpha_text(img, (W - 50, H - 36), "illustration: cooling speeds not to scale", F(22, "Medium"), DIM, a, anchor="rm", shadow=False)
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 

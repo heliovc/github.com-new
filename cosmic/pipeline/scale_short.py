@@ -137,6 +137,9 @@ Visuais (vis.type):
              tracejado de Mercúrio dentro) | row (Ganymede, Titã, Mercúrio, Calisto em escala, linha no topo de Mercúrio; vis.reveal, vis.line,
              vis.miss = "58 km short") | weigh (balança de braço pendendo para Mercúrio, contador até 2,2×) | cut (cortes: núcleo de ferro 85% x
              gelo + oceano + rocha) | tail (scale38).
+  "shadow": a sombra da Terra (umbra) = cone de 1,38 milhão de km (3,6× a distância da Lua); vis.mode = hook (cone vertical com a Terra
+             no topo, largura esticada 10×) | cone (o cone cresce até o fim) | cross (corte da sombra onde a Lua passa EM ESCALA: 9.200 km,
+             2 Luas cor de cobre + 0,65 tracejada) | moonshadow (cone da Lua, 374.000 km, contra a faixa da superfície da Terra no mês) (scale40).
   "trappist": os 7 planetas de TRAPPIST-1 dentro da órbita de Mercúrio (0,0619 x 0,387 UA); vis.mode = hook (órbita tracejada de Mercúrio +
              o sistema inteiro minúsculo no centro) | zoom (zoom log 1× -> 6,25×, planetas com períodos reais acelerados) | years (rótulos
              1,5–18,8 dias + contador de dias) | star (estrela x Júpiter na mesma escala + borda do Sol) | sky (céu visto do planeta b: c a
@@ -3735,6 +3738,89 @@ def trappist_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1420), "at closest approach · illustration", 28, (215, 210, 220), w="Bold", stroke=3)
         return
 
+# ---------------- scale40: "shadow" (Earth's umbra is a 1.38 million km cone; the Moon fits inside it 2.6 times) ----------------
+# Own geometry: umbra length L = R_earth × d / (R_sun − R_earth) = 6,371 × 149.6 M / (696,000 − 6,371) = 1.38 million km (1.36–1.41 over the
+# year); width at the Moon's mean distance 2 × 6,371 × (1 − 384,400 / L) = 9,200 km = 2.65 Moon diameters; L / 384,400 = 3.6.
+# The Moon's own umbra: 1,737.4 × d / (696,000 − 1,737.4) = 374,000 km (368,000–381,000) vs 350,000–400,000 km from the Moon to Earth's
+# surface (closest / farthest Moon).
+SH_L = 1382050.0; SH_RE, SH_RM = 6371.0, 1737.4
+SH_TOP, SH_BOT = 420, 1440
+def _sh_sun(img, a=1.0):
+    R.paste_c(img, R.radial(1500, [(0, (255, 235, 170, 200)), (0.25, (255, 200, 110, 90)), (1, (255, 160, 60, 0))]), W / 2, SH_TOP - 560, a)
+def _sh_cone(img, th, q=1.0, a=1.0, lab=True):
+    """vertical cone: Earth at SH_TOP (r = 46 px), apex at SH_BOT; width scale 46/6371 px per km, length scale (SH_BOT-SH_TOP)/L"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); cx = W / 2; er = 46; ky = (SH_BOT - SH_TOP) / SH_L; kx = er / SH_RE
+    yap = SH_TOP + (SH_BOT - SH_TOP) * q
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    # penumbra (widening), umbra (narrowing)
+    pw = lambda y: er + (y - SH_TOP) * 0.05
+    d.polygon([(cx - er, SH_TOP), (cx + er, SH_TOP), (cx + pw(yap), yap), (cx - pw(yap), yap)], fill=(120, 60, 40, int(70 * a)))
+    yy = min(yap, SH_BOT); wn = er * (1 - (yy - SH_TOP) / (SH_BOT - SH_TOP))
+    d.polygon([(cx - er, SH_TOP), (cx + er, SH_TOP), (cx + wn, yy), (cx - wn, yy)], fill=(4, 2, 6, int(245 * a)))
+    d.line([(cx - er, SH_TOP), (cx - wn, yy)], fill=acc + (int(200 * a),), width=3); d.line([(cx + er, SH_TOP), (cx + wn, yy)], fill=acc + (int(200 * a),), width=3)
+    img.alpha_composite(lay)
+    R.paste_c(img, R.earth_sprite(er, light=(0, -1)), cx, SH_TOP, a)
+    ym = SH_TOP + 384400 * ky; d = ImageDraw.Draw(img)
+    for x in range(60, W - 60, 26): d.line([(x, ym), (x + 13, ym)], fill=acc2, width=3)
+    R.paste_c(img, R.moon8(int(SH_RM * kx)), cx + 160, ym, a)
+    if lab:
+        text(img, (70, ym - 32), "Moon's distance · 384,400 km", 30, acc2, w="ExtraBold", stroke=3, anchor="lm", a=a)
+        if q > 0.95:
+            text(img, (cx, SH_BOT + 40), "the shadow ends · 1.38 million km", 36, acc, w="Black", stroke=4, anchor="mm", a=a)
+            for k2 in (2, 3):
+                y2 = SH_TOP + 384400 * k2 * ky; ImageDraw.Draw(img).line([(cx - 120, y2), (cx - 80, y2)], fill=(200, 200, 220), width=3)
+                text(img, (cx - 130, y2), f"{k2}× ", 28, (200, 200, 220), w="Bold", stroke=3, anchor="rm", a=a)
+        text(img, (W - 40, 1530), "width stretched 10× to be visible", 26, (190, 190, 210), w="Bold", stroke=3, anchor="rm", a=a)
+def _sh_hook(img, th, t):
+    _sh_sun(img); _sh_cone(img, th, 1.0)
+def shadow_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _sh_hook(img, th, t); return
+    if mode == "cone":
+        _sh_sun(img); _sh_cone(img, th, max(0.05, bp)); return
+    if mode == "cross":
+        # cross-section of the umbra at the Moon's distance, TO SCALE: 9,200 km wide; Moons slide in one by one
+        cx, cy = W / 2, 900; s = 380 / 4600.0
+        R.paste_c(img, R.radial(1100, [(0, (150, 60, 40, 120)), (0.62, (120, 50, 35, 60)), (1, (80, 30, 20, 0))]), cx, cy)
+        d = ImageDraw.Draw(img); r = 4600 * s
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(14, 6, 8), outline=acc, width=5)
+        mr = SH_RM * s; n = 2.65
+        for k2 in range(3):
+            q = ease((bp - k2 * 0.25) / 0.3)
+            if q <= 0: continue
+            x = cx - r + mr + k2 * 2 * mr
+            if k2 == 2:  # the leftover 0.65 of a Moon: dashed ghost
+                for g in range(0, 360, 12): d.arc([x - mr, cy - mr, x + mr, cy + mr], g, g + 6, fill=(220, 200, 190), width=3)
+                continue
+            m = R.moon8(int(mr)).copy(); arr = np.asarray(m, np.float32).copy(); arr[..., 0] *= 1.0; arr[..., 1] *= 0.55; arr[..., 2] *= 0.38
+            R.paste_c(img, Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA"), lerp(W + 200, x, q), cy, 1.0)
+            d = ImageDraw.Draw(img)
+        y = cy + r + 70; d.line([(cx - r, y), (cx + r, y)], fill=acc, width=5)
+        for xx in (cx - r, cx + r): d.line([(xx, y - 16), (xx, y + 16)], fill=acc, width=5)
+        text(img, (cx, y + 56), "9,200 km wide", 50, acc, w="Black", stroke=4)
+        text(img, (cx, cy - r - 50), "Earth's shadow, where the Moon crosses it", 32, (240, 235, 235), w="ExtraBold", stroke=3)
+        text(img, (cx, y + 120), "to scale · copper = a total lunar eclipse", 28, (200, 195, 210), w="Bold", stroke=3)
+        return
+    if mode == "moonshadow":
+        # the Moon's own cone against the band where Earth's surface sits during a month
+        cx = W / 2; top = 380; ky = 1000 / 420000.0; mr = 40; kx = mr / SH_RM
+        L = 374400.0; yap = top + L * ky * max(0.05, bp)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        y0b, y1b = top + 350100 * ky, top + 400300 * ky
+        d.rectangle([60, y0b, W - 60, y1b], fill=acc2 + (50,))
+        wn = mr * (1 - min(yap - top, L * ky) / (L * ky))
+        d.polygon([(cx - mr, top), (cx + mr, top), (cx + wn, yap), (cx - wn, yap)], fill=(4, 2, 6, 245))
+        d.line([(cx - mr, top), (cx - wn, yap)], fill=acc + (220,), width=3); d.line([(cx + mr, top), (cx + wn, yap)], fill=acc + (220,), width=3)
+        img.alpha_composite(lay); _sh_sun(img, 0.8)
+        R.paste_c(img, R.moon8(mr), cx, top)
+        d = ImageDraw.Draw(img)
+        for yy, lab in ((y0b, "Earth's surface · Moon closest"), (y1b, "Earth's surface · Moon farthest")):
+            for x in range(60, W - 60, 26): d.line([(x, yy), (x + 13, yy)], fill=acc2, width=3)
+            text(img, (70, yy + (-30 if yy == y0b else 32)), lab, 28, acc2, w="ExtraBold", stroke=3, anchor="lm")
+        if bp > 0.95: text(img, (cx, y1b + 80), "the Moon's shadow ends · 374,000 km", 32, acc, w="Black", stroke=4, anchor="mm")
+        text(img, (W - 40, 1500), "width stretched to be visible", 26, (190, 190, 210), w="Bold", stroke=3, anchor="rm")
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -3809,10 +3895,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

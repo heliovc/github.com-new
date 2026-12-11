@@ -91,6 +91,8 @@ vis.type == "web" / THEME.hook/outro == "web": maiores estruturas do universo; p
   galáxias) com a estrutura traçada por cima (vis.kind = basin (Laniakea, linhas de fluxo + "YOU ARE HERE") | wall | arc | quasars (73) | grb
   (clarões)) + régua linear 0–12 bilhões de anos-luz com a linha "grande demais" ~1,2 (Yadav 2010) e seta "93" do universo visível; vis.gly;
   gancho = teia escura "?"; outro = as 5 barras empilhadas na régua + "WHICH ONE IS REAL?" (rank33).
+vis.type == "lake" / THEME.hook/outro == "lake": maiores lagos do Sistema Solar (Terra x Titã); lago desenhado por código numa ESCALA COMUM de
+  área sobre terreno (vis.world = earth | titan, vis.stretch, vis.rot, vis.seed), lagos anteriores tracejados + barra 0–420 mil km² (rank35).
 vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (alcance a partir do planeta); disco de anéis inclinado desenhado
   por código em escala própria (vis.r0/r1/rp em km, vis.gaps, vis.kind = main | dust | many, vis.tilt2 = inclinação extra do anel de Febe,
   vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
@@ -2298,6 +2300,97 @@ def rings_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1110), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
     rn_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q)
 
+# ---- rank35: "lake" — biggest lakes in the Solar System (Earth vs Titan). Each lake drawn by code as a noisy outline at ONE COMMON
+# scale (equal-area radius LK_K px per sqrt(km²)) inside a terrain panel: vis.world = earth (blue water, green-brown shore) | titan
+# (dark methane, orange haze, tan dunes); vis.stretch = elongation (Caspian N-S, Superior E-W), vis.seed; the previous lakes are
+# dashed outlines at the same scale; glints drift on the surface. Bar 0 -> 420,000 km² with Earth/Titan colours.
+# Hook = dark Titan lake with "?"; outro = the five side by side at a smaller common scale.
+LK_C = (W / 2, 768); LK_BOX = (70, 400, W - 70, 1135); LK_K = 280 / math.sqrt(400000); LK_X0, LK_X1 = 110, 970
+_lkcache = {}
+def lk_poly(area, stretch, seed, k=LK_K, cx=None, cy=None, rot=0.0):
+    cx = LK_C[0] if cx is None else cx; cy = LK_C[1] if cy is None else cy
+    rg = random.Random(seed); comps = [(n, rg.uniform(0.03, 0.12) / (1 + n * 0.25), rg.uniform(0, 6.283)) for n in range(2, 14)]
+    pts = []
+    for i in range(240):
+        th = 2 * math.pi * i / 240
+        r = 1 + sum(a * math.sin(n * th + p) for n, a, p in comps)
+        pts.append((r * math.cos(th), r * math.sin(th)))
+    ar = 0.5 * abs(sum(pts[i][0] * pts[i - 1][1] - pts[i - 1][0] * pts[i][1] for i in range(len(pts))))
+    req = k * math.sqrt(area); s = req / math.sqrt(ar / math.pi)
+    sx, sy = s / math.sqrt(stretch), s * math.sqrt(stretch); cr, sr = math.cos(rot), math.sin(rot)
+    return [(cx + (x * sx) * cr - (y * sy) * sr, cy + (x * sx) * sr + (y * sy) * cr) for x, y in pts]
+def lk_ground(world, dark=False):
+    key = (world, dark)
+    if key in _lkcache: return _lkcache[key]
+    x0, y0, x1, y1 = LK_BOX; w, h = int(x1 - x0), int(y1 - y0)
+    rng = np.random.default_rng(35 if world == "earth" else 36); acc = np.zeros((h, w), np.float32)
+    for o in range(5):
+        n = 4 * 2 ** o; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        acc += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.8 ** o)
+    if world == "earth": c0, c1 = np.array((52, 92, 50), np.float32), np.array((128, 118, 82), np.float32)
+    else:
+        c0, c1 = np.array((120, 80, 40), np.float32), np.array((196, 140, 78), np.float32)
+        yy = np.arange(h)[:, None]; acc += 0.12 * np.sin(yy / 9.0 + acc * 6)  # dune streaks
+    u = np.clip(acc + 0.5, 0, 1)[..., None]; rgb = c0 * (1 - u) + c1 * u
+    if dark: rgb *= 0.35
+    a = np.full((h, w, 1), 255, np.float32)
+    im = Image.fromarray(np.concatenate([rgb, a], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 36, fill=255); im.putalpha(m)
+    _lkcache[key] = im
+    return im
+def lk_water(img, pts, world, t, q=1.0, a=1.0, dark=False):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    col = (40, 110, 200) if world == "earth" else (28, 22, 20)
+    shore = (200, 225, 255) if world == "earth" else (255, 170, 90)
+    if dark: col, shore = (14, 12, 12), (120, 80, 50)
+    d.polygon(pts, fill=col + (int(255 * a * q),))
+    d.line(pts + [pts[0]], fill=shore + (int(220 * a * q),), width=4)
+    img.alpha_composite(lay)
+    if dark or q < 0.5: return
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).polygon(pts, fill=255)
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0)); dg = ImageDraw.Draw(gl); rg = random.Random(7)
+    for k in range(40):
+        gx = rg.uniform(min(xs), max(xs)) + (t * 18 + k * 7) % 60 - 30; gy = rg.uniform(min(ys), max(ys))
+        gc = (220, 240, 255) if world == "earth" else (255, 190, 120)
+        dg.line([(gx - 14, gy), (gx + 14, gy)], fill=gc + (int(90 * a),), width=2)
+    z = Image.new("RGBA", img.size, (0, 0, 0, 0)); z.paste(gl, (0, 0), m); img.alpha_composite(z)
+def lk_dash(img, pts, col, a=1.0):
+    d = ImageDraw.Draw(img); n = len(pts)
+    for i in range(0, n, 4): d.line([pts[i], pts[(i + 2) % n]], fill=tuple(int(c * a) for c in col), width=3)
+def lk_x(km2): return lerp(LK_X0, LK_X1, min(km2, 420000) / 420000)
+def lk_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    d = ImageDraw.Draw(img)
+    d.line([(LK_X0, y + 30), (LK_X1, y + 30)], fill=(200, 210, 225), width=3)
+    for v_, lab in ((0, "0"), (100000, "100k"), (200000, "200k"), (300000, "300k"), (400000, "400k km²")):
+        x = lk_x(v_); d.line([(x, y + 24), (x, y + 38)], fill=(200, 210, 225), width=3)
+        d.text((x, y + 60), lab, font=F(22, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for o in [o for o in items if cur is None or o["rank"] >= cur]:
+        v = o["vis"]; area = o["num"] * (prog if o["rank"] == cur else 1.0)
+        col = (90, 160, 255) if v["world"] == "earth" else (255, 150, 70)
+        yy = y - 6 - (0 if o["rank"] == cur else 0)
+        if o["rank"] == cur: d.rounded_rectangle([LK_X0, y - 4, max(LK_X0 + 8, lk_x(area)), y + 18], 8, fill=col)
+        else:
+            x = lk_x(area); d.line([(x, y - 14), (x, y + 24)], fill=col, width=4)
+            if cur is not None and o["rank"] == cur + 1: d.text((x, y - 30), o["short"], font=F(20, "ExtraBold"), fill=col, anchor="mm")
+    d.text((LK_X1, y + 92), "blue = Earth · orange = Titan", font=F(22, "Bold"), fill=(170, 180, 205), anchor="rm")
+def lake_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.4)); a = ease(t / 0.35)
+    img.alpha_composite(lk_ground(v["world"]), (int(LK_BOX[0]), int(LK_BOX[1])))
+    if v["world"] == "titan":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle(LK_BOX, 36, fill=(255, 150, 60, 40)); img.alpha_composite(lay)
+    for o in ALL_ITEMS:
+        if o["rank"] > it["rank"]:
+            vv = o["vis"]; lk_dash(img, lk_poly(o["num"], vv.get("stretch", 1.0), vv["seed"], rot=vv.get("rot", 0.0)), (255, 255, 255), 0.75)
+    pts = lk_poly(it["num"] * max(0.02, q), v.get("stretch", 1.0), v["seed"], rot=v.get("rot", 0.0))
+    lk_water(img, pts, v["world"], t, 1.0, a)
+    prev = [o for o in ALL_ITEMS if o["rank"] == it["rank"] + 1]
+    if prev and q > 0.95:
+        text(img, (LK_X0 + 30, LK_BOX[1] + 40), "dashed = the smaller lakes, same scale", 28, (255, 255, 255), w="ExtraBold", a=ease((t - dur * 0.45) / 0.4), stroke=3, anchor="lm")
+    text(img, (LK_BOX[2] - 30, LK_BOX[3] - 36), "ON EARTH" if v["world"] == "earth" else "ON TITAN", 34, (200, 230, 255) if v["world"] == "earth" else (255, 190, 120), w="Black", a=a, stroke=3, anchor="rm")
+    if v.get("note"): text(img, (W / 2, 1165), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
+    lk_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q, y=1235)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2321,6 +2414,16 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "lake":
+        # frame 0: big number + a dark Titan lake with "?"
+        img.alpha_composite(lk_ground("titan", dark=True), (int(LK_BOX[0]), int(LK_BOX[1])))
+        lk_water(img, lk_poly(400000, 1.15, 41, rot=0.5), "titan", t, dark=True)
+        text(img, (W / 2, LK_C[1]), "?", 200, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 130, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1165), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        lk_bar(img, th, [], cur=None, y=1235)
+        return
     if th.get("hook") == "rings":
         # frame 0: big number + a dark ring system with an unseen "?" body
         rn_disk(img, {"r0": 0.2, "r1": 1.0, "rp": 0.0, "col": tuple(th["accent"]), "kind": "many", "unseen": True,
@@ -2770,6 +2873,8 @@ def seg_item(img, it, th, t, dur):
         web_vis(img, it, th, t, dur)
     if v["type"] == "rings":
         rings_vis(img, it, th, t, dur)
+    if v["type"] == "lake":
+        lake_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2782,6 +2887,19 @@ def seg_item(img, it, th, t, dur):
 
 def seg_outro(img, sc, th, t, dur):
     a = ease(t / 0.5)
+    if th.get("outro") == "lake":
+        k2 = LK_K * 0.52
+        pos = {5: (230, 560), 4: (560, 560), 3: (870, 560), 2: (330, 860), 1: (760, 860)}
+        for o in ALL_ITEMS:
+            vv = o["vis"]; cx, cy = pos[o["rank"]]
+            lk_water(img, lk_poly(o["num"], vv.get("stretch", 1.0), vv["seed"], k=k2, cx=cx, cy=cy, rot=vv.get("rot", 0.0)), vv["world"], t, 1.0, a)
+            text(img, (cx, cy), f"#{o['rank']}", 40, (255, 255, 255), a=a, stroke=4)
+        text(img, (W / 2, 420), th.get("outro_note", ""), 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1100), "same scale · blue = Earth · orange = Titan", 32, (210, 215, 235), w="Bold", a=a, stroke=3)
+        text(img, (W / 2, 1250), "WHICH WORLD", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
     if th.get("outro") == "rings":
         rn_disk(img, {"r0": 0.2, "r1": 1.0, "rp": 0.0, "col": tuple(th["accent"]), "kind": "many", "unseen": True,
                       "gaps": [(0.38, 0.44), (0.62, 0.66), (0.8, 0.83)]}, 1.0, t, a=a * 0.6, dark=True)

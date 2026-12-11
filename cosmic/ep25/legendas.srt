@@ -1,0 +1,539 @@
+1
+00:00:00,200 --> 00:00:02,125
+Shrink Earth to the size of the Moon.
+
+2
+00:00:02,125 --> 00:00:04,258
+You could jump higher than your own head.
+
+3
+00:00:04,258 --> 00:00:05,767
+And the Moon would leave you.
+
+4
+00:00:06,468 --> 00:00:10,212
+Today we keep everything about our planet exactly the same.
+
+5
+00:00:10,212 --> 00:00:14,655
+The same rock, the same oceans, the same air above every square meter.
+
+6
+00:00:14,655 --> 00:00:16,242
+We only change one thing.
+
+7
+00:00:16,242 --> 00:00:16,876
+The width.
+
+8
+00:00:16,876 --> 00:00:21,764
+Then we check, one by one, whether this little world can still keep us alive.
+
+9
+00:00:22,463 --> 00:00:25,544
+Think of it as a control panel with five lights.
+
+10
+00:00:25,544 --> 00:00:28,111
+Ground, weight, air, heat, and the Moon.
+
+11
+00:00:28,111 --> 00:00:30,229
+Every chapter turns on one light.
+
+12
+00:00:30,929 --> 00:00:31,596
+System one.
+
+13
+00:00:31,596 --> 00:00:32,264
+The ground.
+
+14
+00:00:32,264 --> 00:00:37,966
+The Moon is one thousand seven hundred thirty seven kilometers from its center to its surface.
+
+15
+00:00:37,966 --> 00:00:41,243
+Earth today is six thousand three hundred seventy one.
+
+16
+00:00:41,243 --> 00:00:45,307
+So we shrink everything to about twenty seven percent of its width.
+
+17
+00:00:46,008 --> 00:00:48,655
+Width shrinks once, but area shrinks twice.
+
+18
+00:00:48,655 --> 00:00:54,936
+The whole surface of our new planet, oceans included, is about thirty eight million square kilometers.
+
+19
+00:00:54,936 --> 00:00:56,845
+That's smaller than Asia alone.
+
+20
+00:00:57,545 --> 00:01:03,603
+Keep the same share of land, and every continent together covers about eleven million square kilometers.
+
+21
+00:01:03,603 --> 00:01:05,117
+A little more than Europe.
+
+22
+00:01:05,117 --> 00:01:07,913
+Eight billion people would need to fit in there.
+
+23
+00:01:08,613 --> 00:01:10,504
+The world also feels smaller.
+
+24
+00:01:10,504 --> 00:01:19,374
+With your eyes about one point seven meters above the sea, the horizon moves in from four point seven kilometers to just two point four.
+
+25
+00:01:19,374 --> 00:01:22,309
+The same distance astronauts saw on the Moon.
+
+26
+00:01:23,009 --> 00:01:24,757
+And you could walk around it.
+
+27
+00:01:24,757 --> 00:01:29,579
+At forty kilometers a day, a trip around today's Earth takes almost three years.
+
+28
+00:01:29,579 --> 00:01:31,990
+Around the small one, about nine months.
+
+29
+00:01:32,690 --> 00:01:33,335
+System two.
+
+30
+00:01:33,335 --> 00:01:34,038
+Your weight.
+
+31
+00:01:34,038 --> 00:01:38,373
+Because we kept Earth's rock, the new planet is denser than the real Moon.
+
+32
+00:01:38,373 --> 00:01:44,701
+It has two percent of Earth's mass, and its surface pull is about twenty seven percent of what you feel now.
+
+33
+00:01:45,401 --> 00:01:49,661
+A seventy five kilogram adult would feel like they weighed twenty kilograms.
+
+34
+00:01:49,661 --> 00:01:52,016
+About the weight of a five year old child.
+
+35
+00:01:52,016 --> 00:01:55,939
+That's a lot more than on the real Moon, where you'd feel like twelve.
+
+36
+00:01:56,640 --> 00:02:01,662
+A good jump that lifts you fifty centimeters today would lift you almost two meters.
+
+37
+00:02:01,662 --> 00:02:03,097
+Taller than most people.
+
+38
+00:02:03,097 --> 00:02:09,195
+A dropped glass would take nearly twice as long to hit the floor, almost a full second from one meter.
+
+39
+00:02:09,195 --> 00:02:10,869
+You'd have time to catch it.
+
+40
+00:02:11,569 --> 00:02:13,584
+Mountains could grow taller, too.
+
+41
+00:02:13,584 --> 00:02:18,166
+The highest a mountain can stand depends on how hard gravity pulls it down.
+
+42
+00:02:18,166 --> 00:02:23,296
+With a quarter of the pull, peaks could in principle reach around thirty kilometers.
+
+43
+00:02:23,296 --> 00:02:28,977
+Mars, with less gravity than Earth, already has a volcano more than twice as tall as Everest.
+
+44
+00:02:29,677 --> 00:02:31,750
+So far, life is light and bouncy.
+
+45
+00:02:31,750 --> 00:02:35,770
+The first light on the panel is changed, the second one is fine.
+
+46
+00:02:35,770 --> 00:02:37,591
+Now for the one that matters.
+
+47
+00:02:38,292 --> 00:02:39,089
+System three.
+
+48
+00:02:39,089 --> 00:02:39,580
+The air.
+
+49
+00:02:39,580 --> 00:02:42,830
+We gave every square meter the same air it has today.
+
+50
+00:02:42,830 --> 00:02:49,086
+But the air weighs less on a weaker planet, so it presses down with only about a quarter of the force.
+
+51
+00:02:49,786 --> 00:02:54,627
+That means air pressure at sea level drops to about twenty seven percent of today's.
+
+52
+00:02:54,627 --> 00:02:59,352
+Thinner than the air on top of Mount Everest, where climbers carry bottled oxygen.
+
+53
+00:02:59,352 --> 00:03:03,098
+Every beach on this planet would feel like the roof of the world.
+
+54
+00:03:03,798 --> 00:03:05,701
+Even your kitchen would notice.
+
+55
+00:03:05,701 --> 00:03:11,104
+At that pressure, water boils at about sixty seven degrees Celsius instead of a hundred.
+
+56
+00:03:11,104 --> 00:03:14,849
+Pasta would take forever, and tea would never get really hot.
+
+57
+00:03:15,549 --> 00:03:17,816
+But the real problem isn't thin air.
+
+58
+00:03:17,816 --> 00:03:18,886
+It's leaking air.
+
+59
+00:03:18,886 --> 00:03:23,168
+To leave a planet for good, something has to reach its escape speed.
+
+60
+00:03:23,168 --> 00:03:26,631
+On Earth that's eleven point two kilometers per second.
+
+61
+00:03:26,631 --> 00:03:28,584
+On our small Earth, just three.
+
+62
+00:03:29,283 --> 00:03:34,178
+High up, where the air thins into space, it's hot, around a thousand kelvin.
+
+63
+00:03:34,178 --> 00:03:40,102
+There, gas molecules zip around at about one kilometer per second, and a few go much faster.
+
+64
+00:03:40,102 --> 00:03:50,147
+A rule of thumb used by planetary scientists says: to hold a gas for billions of years, your escape speed should be about six times the gas's typical speed.
+
+65
+00:03:50,847 --> 00:03:57,763
+Earth passes that test for nitrogen, oxygen and water, and lets only the lightest gases slip away.
+
+66
+00:03:57,763 --> 00:04:01,645
+Now slide the line down to three kilometers per second.
+
+67
+00:04:01,645 --> 00:04:02,703
+Nitrogen fails.
+
+68
+00:04:02,703 --> 00:04:03,621
+Oxygen fails.
+
+69
+00:04:03,621 --> 00:04:04,891
+Water vapor fails.
+
+70
+00:04:04,891 --> 00:04:08,490
+Every gas we breathe would slowly bleed into space.
+
+71
+00:04:09,190 --> 00:04:10,081
+Not overnight.
+
+72
+00:04:10,081 --> 00:04:13,645
+This is a slow leak, over millions to billions of years.
+
+73
+00:04:13,645 --> 00:04:16,891
+But the light on our panel turns from green to red.
+
+74
+00:04:17,591 --> 00:04:18,361
+System four.
+
+75
+00:04:18,361 --> 00:04:19,386
+The heat inside.
+
+76
+00:04:19,386 --> 00:04:24,451
+Earth's core is still hot from its birth, and still warmed by radioactive rock.
+
+77
+00:04:24,451 --> 00:04:30,413
+That heat stirs the liquid iron in the outer core, and the stirring makes our magnetic field.
+
+78
+00:04:31,113 --> 00:04:33,635
+A planet loses heat through its surface.
+
+79
+00:04:33,635 --> 00:04:38,491
+Shrink it, and every tonne of rock sits under almost four times more surface.
+
+80
+00:04:38,491 --> 00:04:40,698
+So a small world cools much faster.
+
+81
+00:04:40,698 --> 00:04:45,428
+Its core freezes, the stirring stops, and the magnetic shield switches off.
+
+82
+00:04:46,127 --> 00:04:52,241
+Without that shield, the solar wind hits the upper air directly and strips it away, piece by piece.
+
+83
+00:04:52,241 --> 00:04:53,415
+This isn't a guess.
+
+84
+00:04:53,415 --> 00:04:57,243
+It's what happened to Mars, a planet about half Earth's width.
+
+85
+00:04:57,243 --> 00:05:01,319
+Mars lost its global magnetic field around four billion years ago.
+
+86
+00:05:01,319 --> 00:05:06,074
+NASA's MAVEN spacecraft has measured its air still being stripped away today.
+
+87
+00:05:06,774 --> 00:05:10,407
+Mars today has less than one percent of Earth's air pressure.
+
+88
+00:05:10,407 --> 00:05:15,708
+Our Moon-sized Earth would have a lower escape speed than Mars, and it would cool faster.
+
+89
+00:05:15,708 --> 00:05:17,078
+Two lights are now red.
+
+90
+00:05:17,778 --> 00:05:18,519
+System five.
+
+91
+00:05:18,519 --> 00:05:19,075
+The Moon.
+
+92
+00:05:19,075 --> 00:05:20,681
+We didn't shrink the Moon.
+
+93
+00:05:20,681 --> 00:05:24,262
+So now our planet and its Moon are exactly the same width.
+
+94
+00:05:24,262 --> 00:05:29,512
+And because our planet is denser, the Moon weighs sixty one percent as much as we do.
+
+95
+00:05:30,211 --> 00:05:31,587
+That changes the dance.
+
+96
+00:05:31,587 --> 00:05:35,954
+Today, Earth and Moon circle a balance point that sits deep inside Earth.
+
+97
+00:05:35,954 --> 00:05:41,217
+Now that point would be a hundred and forty five thousand kilometers out in empty space.
+
+98
+00:05:41,217 --> 00:05:46,062
+Both worlds would circle it, and a month would last a hundred and fifty two days.
+
+99
+00:05:46,762 --> 00:05:51,934
+From the Moon, our Earth would look exactly as big as the full Moon looks to us today.
+
+100
+00:05:51,934 --> 00:05:53,918
+Two twins, staring at each other.
+
+101
+00:05:53,918 --> 00:05:55,241
+But there's a problem.
+
+102
+00:05:55,241 --> 00:05:57,706
+The Sun is still pulling on both of them.
+
+103
+00:05:58,406 --> 00:06:02,156
+A planet can only hold a moon inside its own zone of gravity.
+
+104
+00:06:02,156 --> 00:06:07,874
+For our small Earth, that zone ends about four hundred seventy eight thousand kilometers out.
+
+105
+00:06:07,874 --> 00:06:11,009
+And orbits are only safe in roughly the inner half.
+
+106
+00:06:11,009 --> 00:06:14,206
+The Moon sits at three hundred eighty four thousand.
+
+107
+00:06:14,206 --> 00:06:15,558
+Way out near the edge.
+
+108
+00:06:16,258 --> 00:06:21,358
+So we ran a simulation, starting the Moon from eight different points along its orbit.
+
+109
+00:06:21,358 --> 00:06:29,186
+In six of them, the Moon wobbles, swings wider and wider, and within three to six months the Sun pulls it away to circle on its own.
+
+110
+00:06:29,886 --> 00:06:31,595
+In the other two, it's worse.
+
+111
+00:06:31,595 --> 00:06:37,486
+The Moon's path gets so twisted that it swings back in and hits the Earth, after about eight months.
+
+112
+00:06:37,486 --> 00:06:40,019
+Either way, the Moon is gone within a year.
+
+113
+00:06:40,719 --> 00:06:43,512
+Losing the Moon costs more than a night light.
+
+114
+00:06:43,512 --> 00:06:47,640
+Studies of Earth's spin suggest the Moon helps keep our tilt steady.
+
+115
+00:06:47,640 --> 00:06:52,617
+Without it, the tilt could drift over millions of years, and so could the seasons.
+
+116
+00:06:52,617 --> 00:06:54,074
+The last light goes red.
+
+117
+00:06:54,774 --> 00:06:56,061
+But here's the twist.
+
+118
+00:06:56,061 --> 00:07:02,922
+Saturn's moon Titan is even smaller than this, with an escape speed of only two point six kilometers per second.
+
+119
+00:07:02,922 --> 00:07:08,619
+And it has a thick atmosphere, with surface pressure about fifty percent higher than Earth's.
+
+120
+00:07:09,319 --> 00:07:10,778
+Titan's secret is cold.
+
+121
+00:07:10,778 --> 00:07:16,676
+It sits ten times farther from the Sun than we do, at minus one hundred seventy nine degrees.
+
+122
+00:07:16,676 --> 00:07:19,910
+Cold gas moves slowly, so it doesn't escape easily.
+
+123
+00:07:19,910 --> 00:07:24,032
+A small world can keep its air, but only far from the Sun's heat.
+
+124
+00:07:24,032 --> 00:07:27,901
+Our small Earth would be warm, close to the Sun, and leaking.
+
+125
+00:07:28,601 --> 00:07:32,469
+So, if Earth were the size of the Moon: a planet smaller than Asia.
+
+126
+00:07:32,469 --> 00:07:35,529
+You'd weigh like a child and jump over your own head.
+
+127
+00:07:35,529 --> 00:07:39,051
+The air would be thinner than on Everest, and slowly leaking.
+
+128
+00:07:39,051 --> 00:07:44,131
+The core would freeze, the shield would fail, and within a year, the Moon would be gone.
+
+129
+00:07:44,831 --> 00:07:47,928
+Last time we learned a bigger Earth would crush us.
+
+130
+00:07:47,928 --> 00:07:52,177
+Today, a smaller one would let us float, and slowly let everything go.
+
+131
+00:07:52,177 --> 00:07:55,213
+Our planet's size isn't an accident we can ignore.
+
+132
+00:07:55,213 --> 00:07:57,034
+It's a setting we live inside.
+
+133
+00:07:57,734 --> 00:08:02,562
+Next time: what if the Sun turned into a black hole, right now, with the same mass?
+
+134
+00:08:02,562 --> 00:08:05,295
+Subscribe to Cosmic Scale so you don't miss it.
+
+135
+00:08:05,295 --> 00:08:10,065
+And tell me, what would you do first on a planet where you weigh twenty kilograms?
