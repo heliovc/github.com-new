@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T17:32:10.171486-03:00",
+  "thumb_retry_after": "2026-12-11T23:41:48.793971-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-014219-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T17:33:36.791557-03:00",
+  "thumb_retry_after": "2026-12-11T23:43:05.661769-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-11T17:34:48.073211-03:00",
+  "thumb_retry_after": "2026-12-11T23:44:36.479925-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -3860,8 +3860,8 @@
   "publish_at": "2026-12-08T12:30:00-03:00",
   "pinned_comment": "Qual bicho com corpo esquisito você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261211-174626-erro-thumb-c5-d15a-polvo.png)",
   "thumb_retry_after": "2026-12-11T17:36:19.214540-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
@@ -4210,7 +4210,9 @@
   "related_key": "cosmic-ep25-long",
   "pinned_comment": "Would you swim in a lake of liquid methane at minus 179 °C? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "comment_attempts": 3,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-140259-erro-comment-cosmic-rank35-short.png)"
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-140259-erro-comment-cosmic-rank35-short.png)",
+  "related_attempts": 1,
+  "related_done": "2026-12-11T17:51:34.615478-03:00"
  },
  "cosmic-ep25-long": {
   "attempts": 1,
@@ -4225,7 +4227,9 @@
   "title": "What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "kind": "long",
   "publish_at": "2026-12-11T17:30:00-03:00",
-  "pinned_comment": "What would you try first on a planet where you weigh 20 kg?"
+  "pinned_comment": "What would you try first on a planet where you weigh 20 kg?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-11T17:53:20.961584-03:00"
  },
  "cosmic-scale40-short": {
   "attempts": 1,
@@ -4259,7 +4263,9 @@
   "kind": "short",
   "publish_at": "2026-12-11T21:30:00-03:00",
   "related_key": "cosmic-ep25-long",
-  "pinned_comment": "Would you rather lose the Moon or the air? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year"
+  "pinned_comment": "Would you rather lose the Moon or the air? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
+  "related_attempts": 1,
+  "related_done": "2026-12-11T17:55:40.325603-03:00"
  },
  "c5-d19a-camaleao": {
   "attempts": 1,
