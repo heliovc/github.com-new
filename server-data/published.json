@@ -4308,5 +4308,20 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-12T12:56:29.212155-03:00"
+ },
+ "c5-longo-20261213": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/jJ_m8MZa4KQ",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-13T11:30:00-03:00",
+  "at": "2026-12-12T07:14:42.335713-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um bicho? 11 animais extremos e como eles funcionam por dentro",
+  "kind": "long",
+  "publish_at": "2026-12-13T11:30:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?"
  }
 }
