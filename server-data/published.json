@@ -4289,5 +4289,24 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-12T07:43:05.197848-03:00"
+ },
+ "c5-d20a-urubu": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/K0wi3XdpkTE",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-13T12:30:00-03:00",
+  "at": "2026-12-12T06:54:58.921795-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um urubu no aterro? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-13T12:30:00-03:00",
+  "pinned_comment": "Que bicho a gente leva para a cidade no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d20a-urubu.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-12T12:56:29.212155-03:00"
  }
 }
