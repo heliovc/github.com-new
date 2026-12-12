@@ -4268,8 +4268,8 @@
   "pinned_comment": "Would you rather lose the Moon or the air? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "related_attempts": 1,
   "related_done": "2026-12-11T17:55:40.325603-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-214627-erro-comment-cosmic-ep25-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261211-215241-erro-comment-cosmic-ep25-short.png)"
  },
  "c5-d19a-camaleao": {
   "attempts": 1,
