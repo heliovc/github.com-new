@@ -4188,8 +4188,8 @@
   "related_attempts": 3,
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261212-021212-erro-thumb-c5-x01-krill-encolhe.png)",
-  "thumb_retry_after": "2026-12-12T02:04:22.093504-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-12T08:21:50.727440-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-12T02:31:54.949900-03:00"
