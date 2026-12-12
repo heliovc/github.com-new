@@ -4384,7 +4384,7 @@
   "pinned_comment": "Which planet or moon should we drop into Earth's core next? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "related_attempts": 1,
   "related_done": "2026-12-12T07:58:04.353250-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261212-185520-erro-comment-cosmic-scale42-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261212-190231-erro-comment-cosmic-scale42-short.png)"
  }
 }
