@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-12T12:11:18.631928-03:00",
+  "thumb_retry_after": "2026-12-12T18:22:12.754348-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-12T12:12:22.000320-03:00",
+  "thumb_retry_after": "2026-12-12T18:23:14.109650-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
