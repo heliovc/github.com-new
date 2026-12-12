@@ -149,6 +149,13 @@ Visuais (vis.type):
              (close: anel A em cima, B embaixo, Lua no vão + barra 4.800 km) | scope (Saturno inclinado numa ocular) | zoom (log da vista
              inteira de cima até o vão) | drop (Lua cai, barras, 1.325 km de folga) | ceres (Lua sobe, Ceres 940 km cabe embaixo, sobram 386 km)
              | mimas (vista de cima, ressonância 2:1: Mimas 1 volta x borda do vão 2 voltas) | tail (= hook, loop) (scale37).
+  "jets"  : Porphyrion (Caltech / Nature 2024): jatos de buraco negro de 23 milhões de anos-luz = 140 Vias Lácteas; jatos verticais em
+             camada numpy (feixe + lóbulos com ruído, magenta -> ciano), fila de 140 galáxias ao lado; vis.mode = hook | zoom (log de 1 Via
+             Láctea de 560 px até as 140, contador) | andromeda (9,2 vãos Via Láctea–Andrômeda de 2,5 mi a.l.) | light (linha do tempo 0–13,8
+             bilhões de anos: a luz sai em 6,3, a Terra nasce em 9,3) | tail (scale41).
+  "core"  : Marte (3.389,5 km) dentro do núcleo da Terra (3.485 km) e Plutão (1.188 km) dentro do núcleo interno (1.220 km); corte da Terra em
+             numpy (crosta / manto / núcleo externo / interno); vis.mode = hook | peel (globo -> corte abrindo do centro, raio 3.485) | drop
+             (Marte cai + lupa na borda "95 km" + barras) | inner (zoom 3,4× no núcleo interno, Plutão cai, Lua tracejada "too big") | tail (scale42).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
@@ -3821,6 +3828,198 @@ def shadow_vis(img, v, th, t, dur, bp):
         text(img, (W - 40, 1500), "width stretched to be visible", 26, (190, 190, 210), w="Bold", stroke=3, anchor="rm")
         return
 
+# ---------------- scale41: "jets" (Porphyrion: black-hole jets 23 million light-years long = 140 Milky Ways back to back) ----------------
+# Caltech / Oei et al., Nature (2024): ~23 million ly (7 Mpc), "140 Milky Way galaxies back to back"; light left when the universe was
+# ~6.3 billion years old. Andromeda 2.5 million ly away (NASA) -> 23 / 2.5 = 9.2 gaps. Earth formed 4.54 billion years ago (USGS)
+# -> universe age 9.26 billion years. Vertical jets: y JT_Y0 -> JT_Y1 = 23 Mly; one Milky Way = (JT_Y1 - JT_Y0) / 140 px.
+JT_C = (430, 915); JT_Y0, JT_Y1 = 380, 1450; JT_MW = (JT_Y1 - JT_Y0) / 140.0; JT_SX = 640  # x of the Milky Way strip
+_jt = {}
+def _jetlayer():
+    if "L" in _jt: return _jt["L"]
+    h, w = H, W; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); cx, cy = JT_C
+    rng = np.random.default_rng(41); acc = np.zeros((h, w), np.float32)
+    for o in range(5):
+        n = 6 * 2 ** o; lo = Image.fromarray((rng.random((n, n * 2)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        acc += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.7 ** o)
+    half = (JT_Y1 - JT_Y0) / 2; u = np.abs(yy - cy) / half  # 0 at core, 1 at the tips
+    wob = 14 * np.sin((yy - cy) / 90.0) * u
+    beam = np.exp(-((xx - cx - wob) / (3 + 10 * u)) ** 2) * (0.55 + 0.45 * (1 - u)) * (u < 0.93)
+    lobe = np.zeros_like(beam)
+    for sgn in (-1, 1):
+        ly = cy + sgn * half * 0.9
+        lobe += np.exp(-(((xx - cx - 14 * sgn) / 85) ** 2 + ((yy - ly) / 70) ** 2)) * (1.0 + 1.6 * acc)
+    halo = np.exp(-((xx - cx) / 60) ** 2) * (u < 1.0) * 0.18 * (1 + acc)
+    I = np.clip(beam + np.clip(lobe, 0, None) * 0.9 + halo, 0, 1.2)
+    c_lo = np.array((210, 60, 200), np.float32); c_hi = np.array((170, 245, 255), np.float32)
+    rgb = c_lo * (1 - np.clip(I, 0, 1)[..., None]) + c_hi * np.clip(I, 0, 1)[..., None]
+    al = np.clip(I * 255 * 1.2, 0, 255)
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(2))
+    _jt["L"] = im; return im
+def _jets(img, z=1.0, zc=(JT_SX, JT_C[1]), a=1.0):
+    L = _jetlayer()
+    if z <= 1.001: lay = L
+    else:
+        x0 = zc[0] - zc[0] / z; y0 = zc[1] - zc[1] / z; x1 = x0 + W / z; y1 = y0 + H / z
+        lay = L.crop((int(x0), int(y0), int(math.ceil(x1)), int(math.ceil(y1)))).resize((W, H), Image.BILINEAR)
+    if a < 1: lay = lay.copy(); lay.putalpha(lay.getchannel("A").point(lambda q: int(q * a)))
+    img.alpha_composite(lay)
+    hx = zc[0] + (JT_C[0] - zc[0]) * z; hy = zc[1] + (JT_C[1] - zc[1]) * z
+    if -200 < hx < W + 200: R.paste_c(img, R.radial(max(8, int(40 * min(z, 4))), [(0, (255, 250, 230, 255)), (0.3, (255, 220, 160, 160)), (1, (255, 200, 120, 0))]), hx, hy, a)
+def _mwstrip(img, z=1.0, zc=(JT_SX, JT_C[1]), n=140, a=1.0, label=True):
+    """n Milky Ways back to back along the jets (spacing = their size)"""
+    s = JT_MW * z; d = ImageDraw.Draw(img); spr = None
+    if s > 18: spr = R.galaxy_sprite().resize((int(s * 1.05), int(s * 1.05)), Image.LANCZOS)
+    for k in range(n):
+        y = JT_Y0 + (k + 0.5) * JT_MW; yy = zc[1] + (y - zc[1]) * z; xx = zc[0] + (JT_SX - zc[0]) * z
+        if yy < -s or yy > H + s: continue
+        if spr is not None: R.paste_c(img, spr, xx, yy, a)
+        else:
+            r = max(2.6, s * 0.5); d.ellipse([xx - r, yy - r * 0.55, xx + r, yy + r * 0.55], fill=(255, 225, 180) if k % 2 == 0 else (180, 200, 255))
+    if label and z <= 1.001:
+        d.line([(JT_SX + 28, JT_Y0), (JT_SX + 40, JT_Y0), (JT_SX + 40, JT_Y1), (JT_SX + 28, JT_Y1)], fill=(255, 225, 180), width=4)
+        text(img, (JT_SX + 60, (JT_Y0 + JT_Y1) / 2 - 30), "140", 70, (255, 225, 180), w="Black", stroke=4, anchor="lm", a=a)
+        text(img, (JT_SX + 60, (JT_Y0 + JT_Y1) / 2 + 30), "Milky Ways", 38, (255, 225, 180), w="ExtraBold", stroke=3, anchor="lm", a=a)
+def _hook41(img, th, t):
+    _jets(img); _mwstrip(img)
+    text(img, (JT_C[0] - 60, JT_Y0 + 20), "jet", 32, (230, 150, 230), w="ExtraBold", stroke=3, anchor="rm")
+    text(img, (JT_C[0] - 60, JT_Y1 - 20), "jet", 32, (230, 150, 230), w="ExtraBold", stroke=3, anchor="rm")
+def jets_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook41(img, th, t); return
+    if mode == "zoom":
+        zmax = 560 / JT_MW; z = zmax ** (1 - bp)
+        _jets(img, z, a=min(1.0, 0.3 + bp)); _mwstrip(img, z, label=bp > 0.99)
+        nvis = min(140, max(1, int(H / (JT_MW * z)))) if bp < 0.99 else 140
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 1440, 520, 1550], 24, fill=(0, 0, 0, 200)); img.alpha_composite(lay)
+        text(img, (290, 1495), f"{nvis:,} Milky Way{'s' if nvis > 1 else ''}", 50, acc2, w="Black", stroke=3)
+        if bp < 0.25: text(img, (JT_SX, 1300), "our galaxy", 40, (255, 235, 200), w="ExtraBold", stroke=3, a=1 - bp * 4)
+        return
+    if mode == "andromeda":
+        _jets(img, a=0.85); _mwstrip(img, label=False, a=0.6)
+        gap = 2.5 / 23.0 * (JT_Y1 - JT_Y0); n = 9.2; x = 250; d = ImageDraw.Draw(img)
+        shown = n * min(1.0, bp * 1.15)
+        for k in range(int(math.ceil(shown))):
+            f = min(1.0, shown - k); y0 = JT_Y0 + k * gap; y1 = y0 + gap * f
+            col = acc if k % 2 == 0 else acc2
+            d.line([(x, y0 + 3), (x, y1 - 3)], fill=col, width=10)
+            d.ellipse([x - 9, y0 - 6, x + 9, y0 + 6], fill=(255, 230, 190))
+            if f >= 1: d.ellipse([x - 9, y1 - 6, x + 9, y1 + 6], fill=(190, 210, 255))
+        text(img, (x - 30, JT_Y0 + gap / 2 - 18), "Milky Way", 26, (255, 230, 190), w="ExtraBold", stroke=3, anchor="rm")
+        text(img, (x - 30, JT_Y0 + gap / 2 + 16), "to Andromeda", 26, (190, 210, 255), w="ExtraBold", stroke=3, anchor="rm")
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 1440, 600, 1550], 24, fill=(0, 0, 0, 200)); img.alpha_composite(lay)
+        text(img, (330, 1495), f"{shown:.1f} × 2.5 million ly", 46, acc, w="Black", stroke=3)
+        return
+    if mode == "light":
+        _jets(img, a=0.35); _mwstrip(img, label=False, a=0.3)
+        x0, x1, y = 110, W - 110, 900
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([50, 640, W - 50, 1200], 30, fill=(4, 6, 18, 225), outline=acc2 + (150,), width=3); img.alpha_composite(lay)
+        d = ImageDraw.Draw(img); X = lambda g: x0 + (x1 - x0) * g / 13.8
+        d.line([(x0, y), (x1, y)], fill=(200, 205, 225), width=6)
+        text(img, (W / 2, 700), "age of the universe (billion years)", 32, (210, 215, 235), w="Bold", stroke=3)
+        for g, lab in ((0, "Big Bang"), (13.8, "today")):
+            d.line([(X(g), y - 18), (X(g), y + 18)], fill=(200, 205, 225), width=5); text(img, (X(g), y + 50), lab, 30, (220, 225, 240), w="ExtraBold", stroke=3)
+        g0 = 6.3; d.line([(X(g0), y - 26), (X(g0), y + 26)], fill=acc, width=6)
+        text(img, (X(g0), y - 70), "6.3", 52, acc, w="Black", stroke=3); text(img, (X(g0), y + 56), "the light leaves", 30, acc, w="ExtraBold", stroke=3)
+        ge = 13.8 - 4.54; q = ease((bp - 0.45) / 0.2)
+        if q > 0:
+            d.line([(X(ge), y - 22), (X(ge), y + 22)], fill=(110, 200, 255), width=5)
+            text(img, (X(ge), y - 66), "9.3", 44, (110, 200, 255), w="Black", stroke=3, a=q); text(img, (X(ge), y + 100), "Earth forms", 30, (110, 200, 255), w="ExtraBold", stroke=3, a=q)
+        g = g0 + (13.8 - g0) * min(1.0, bp * 1.05)
+        d.line([(X(g0), y), (X(g), y)], fill=acc, width=8)
+        R.paste_c(img, R.radial(60, [(0, (255, 255, 230, 255)), (1, (255, 220, 120, 0))]), X(g), y)
+        text(img, (W / 2, 1120), f"light travelling: {g - g0:.1f} billion years", 40, (255, 255, 255), w="Black", stroke=3)
+        return
+
+# ---------------- scale42: "core" (Mars fits inside Earth's core; Pluto fits inside the inner core; the Moon doesn't) ----------------
+# NASA fact sheet: Earth mean radius 6,371 km, core radius 3,485 km; Mars mean radius 3,389.5 km (95 km to spare). USGS / NASA: inner
+# core radius ~1,220 km; Pluto radius 1,188.3 km (NASA, New Horizons) -> ~32 km to spare; Moon radius 1,737.4 km (does not fit).
+CO_C = (W / 2, 900); CO_R = 440.0; CO_K = CO_R / 6371.0
+_co = {}
+def _slice42(z=1.0):
+    key = round(z, 2)
+    if key in _co: return _co[key]
+    if len(_co) > 40: _co.clear()
+    s = int(min(2 * CO_R * z + 20, 2400)); half = s / 2
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); r = np.hypot(xx - half, yy - half) / (CO_K * z)  # km
+    rng = np.random.default_rng(42); n = Image.fromarray((rng.random((64, 64)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+    nz = np.asarray(n, np.float32) / 255 - 0.5
+    rgb = np.zeros((s, s, 3), np.float32)
+    def band(mask, c0, c1, r0, r1):
+        u = np.clip((r - r0) / (r1 - r0), 0, 1)[..., None]
+        col = np.array(c0, np.float32) * (1 - u) + np.array(c1, np.float32) * u
+        rgb[mask] = (col * (1 + 0.12 * nz[..., None]))[mask]
+    band(r <= 1220, (255, 255, 235), (255, 230, 150), 0, 1220)
+    band((r > 1220) & (r <= 3485), (255, 190, 70), (230, 110, 30), 1220, 3485)
+    band((r > 3485) & (r <= 6340), (200, 70, 35), (120, 45, 30), 3485, 6340)
+    band((r > 6340) & (r <= 6371), (70, 110, 90), (60, 90, 140), 6340, 6371)
+    al = (np.clip(6371 * CO_K * z - np.hypot(xx - half, yy - half) + 1, 0, 1) * 255)
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    _co[key] = im; return im
+def _ring42(img, rkm, col, z=1.0, w=4, dash=False):
+    d = ImageDraw.Draw(img); r = rkm * CO_K * z; cx, cy = CO_C
+    if dash:
+        for g in range(0, 360, 10): d.arc([cx - r, cy - r, cx + r, cy + r], g, g + 5, fill=col, width=w)
+    else: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=w)
+def _bars42(img, th, rows, y0=1395, a=1.0):
+    """rows = [(label, km, col)]; bars of radius on a common scale"""
+    d = ImageDraw.Draw(img); kmax = max(r[1] for r in rows); x0 = 290; wmax = 520
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y0 - 40, W - 40, y0 + 52 * len(rows) - 12], 22, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for i, (lab, km, col) in enumerate(rows):
+        y = y0 + i * 52; wpx = wmax * km / kmax
+        d.rounded_rectangle([x0, y - 16, x0 + wpx, y + 16], 8, fill=col)
+        text(img, (x0 - 16, y), lab, 30, (235, 235, 245), w="ExtraBold", stroke=3, anchor="rm", a=a)
+        text(img, (x0 + wpx + 12, y), f"{km:,} km", 28, col, w="Black", stroke=3, anchor="lm", a=a)
+def _mars42(r): return R.planet_sprite(int(r), (196, 92, 58), light=(-0.25, -0.2))
+def _hook42(img, th, t):
+    R.paste_c(img, _slice42(), *CO_C)
+    R.paste_c(img, _mars42(3389.5 * CO_K), *CO_C)
+    _ring42(img, 3485, (255, 210, 120), w=3)
+    text(img, (CO_C[0], CO_C[1] - 3485 * CO_K - 32), "Earth's core", 32, (255, 220, 150), w="ExtraBold", stroke=3)
+    text(img, CO_C, "MARS", 54, (255, 255, 255), w="Black", stroke=4)
+def core_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook42(img, th, t); return
+    if mode == "peel":
+        R.paste_c(img, R.earth_sprite(int(CO_R)), *CO_C)
+        rr = CO_R * ease(bp * 1.3); sl = _slice42()
+        if rr > 2:
+            m = Image.new("L", sl.size, 0); c = sl.width / 2; ImageDraw.Draw(m).ellipse([c - rr, c - rr, c + rr, c + rr], fill=255)
+            s2 = sl.copy(); s2.putalpha(Image.fromarray(np.minimum(np.asarray(sl.getchannel("A")), np.asarray(m)))); R.paste_c(img, s2, *CO_C)
+        q = ease((bp - 0.75) / 0.2)
+        if q > 0:
+            d = ImageDraw.Draw(img); r = 3485 * CO_K
+            d.line([CO_C, (CO_C[0] + r, CO_C[1])], fill=(255, 255, 255), width=5)
+            text(img, (CO_C[0] + r / 2, CO_C[1] - 36), "3,485 km", 44, (255, 255, 255), w="Black", stroke=4, a=q)
+            text(img, (CO_C[0], CO_C[1] + 6371 * CO_K - 70), "rock mantle", 30, (255, 200, 180), w="ExtraBold", stroke=3, a=q)
+            text(img, (CO_C[0], CO_C[1] + 60), "iron core", 34, (60, 30, 10), w="Black", a=q)
+        return
+    if mode == "drop":
+        R.paste_c(img, _slice42(), *CO_C); _ring42(img, 3485, (255, 210, 120), w=3)
+        y = lerp(-300, CO_C[1], ease(bp * 1.6)); R.paste_c(img, _mars42(3389.5 * CO_K), CO_C[0], y)
+        q = ease((bp - 0.6) / 0.25)
+        if q > 0:
+            # magnifier on the right edge: 95 km gap
+            ex = CO_C[0] + 3437 * CO_K; ey = CO_C[1]; src = img.crop((int(ex - 22), int(ey - 22), int(ex + 22), int(ey + 22))).resize((300, 300), Image.LANCZOS)
+            m = Image.new("L", (300, 300), 0); ImageDraw.Draw(m).ellipse([0, 0, 299, 299], fill=int(255 * q)); mx, my = 800, 500
+            img.paste(src, (mx - 150, my - 150), m); d = ImageDraw.Draw(img)
+            d.ellipse([mx - 152, my - 152, mx + 152, my + 152], outline=acc, width=6); d.line([(mx - 60, my + 140), (ex, ey)], fill=acc, width=3)
+            text(img, (mx, my + 190), "95 km to spare", 40, acc, w="Black", stroke=4, a=q)
+            _bars42(img, th, [("Earth's core", 3485, (255, 170, 60)), ("Mars", 3390, (220, 100, 70))], a=q)
+        return
+    if mode == "inner":
+        z = 1 + 2.4 * ease(bp * 2.2); R.paste_c(img, _slice42(z), *CO_C); _ring42(img, 1220, (255, 255, 255), z=z, w=3)
+        q = ease((bp - 0.3) / 0.25)
+        if q > 0:
+            R.paste_c(img, R.planet_sprite(int(1188.3 * CO_K * z), (205, 180, 150), light=(-0.25, -0.2)), CO_C[0], lerp(-300, CO_C[1], q))
+            text(img, (CO_C[0], CO_C[1]), "PLUTO", 46, (255, 255, 255), w="Black", stroke=4, a=ease((bp - 0.5) / 0.1))
+        q2 = ease((bp - 0.62) / 0.2)
+        if q2 > 0:
+            _ring42(img, 1737.4, (255, 90, 90), z=z, w=5, dash=True)
+            text(img, (CO_C[0], CO_C[1] - 1737.4 * CO_K * z - 34), "our Moon: too big", 38, (255, 110, 110), w="Black", stroke=4, a=q2)
+        text(img, (CO_C[0], CO_C[1] + 1220 * CO_K * z + 40), "solid inner core", 34, (255, 250, 220), w="ExtraBold", stroke=3, a=ease((bp - 0.2) / 0.2))
+        if q > 0.5: _bars42(img, th, [("Moon", 1737, (255, 110, 110)), ("inner core", 1220, (255, 240, 190)), ("Pluto", 1188, (205, 180, 150))], y0=1380, a=1.0)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -3895,10 +4094,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

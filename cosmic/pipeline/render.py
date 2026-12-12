@@ -257,6 +257,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   a numerical slingshot through a 852 km pass (a collision); 1,412 words + 36 scenes = 8.2 min. EP25 promised EP26: what if the Sun turned
   into a black hole (same mass)? ranking.py: vis "lake" (rank35, biggest lakes Earth vs Titan at one common area scale). scale_short.py:
   vis "shadow" (scale40, Earth's 1.38 million km shadow cone, 2.6 Moons inside it, the Moon's 374,000 km cone).
+2026-12-12 (Saturday, Shorts only): ranking.py vis "plume" (rank36, tallest plumes: side-view ground + LOG height axis 1–20,000 km with
+  Everest / space station / Earth's width, particle fountains by kind column | mushroom | spray | umbrella | fan, world-to-scale inset).
+  scale_short.py: vis "jets" (scale41, Porphyrion 23 Mly = 140 Milky Ways: numpy beam + noisy lobes cached once, zoom by crop+resize of
+  the cached layer, Andromeda gaps, cosmic timeline) and "core" (scale42, numpy Earth cutaway, Mars into the core with edge magnifier,
+  zoom to the inner core: Pluto fits, Moon dashed). Learned: a reference-label column and an inset can't share the same corner; bars
+  need a dark backing box when the zoomed slice fills the screen; Io plume heights vary by source (Pele 260–390 km) -> cite one.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

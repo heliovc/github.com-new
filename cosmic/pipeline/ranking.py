@@ -98,6 +98,9 @@ vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (a
   vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
   Sol->Mercúrio e Sol->Terra; gancho = anéis escuros com "?"; outro = os 5 alcances empilhados (rank34).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
+vis.type == "plume" / THEME.hook/outro == "plume": vista lateral do chão + eixo de altura LOG 1–20.000 km (Everest, estação espacial, largura da
+  Terra); pluma de partículas por vis.kind = column | mushroom | spray | umbrella | fan, vis.col, vis.ground, vis.r_km (inset do mundo EM ESCALA
+  com a pluma); plumas anteriores tracejadas; outro = 5 barras no mesmo eixo (rank36).
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -2391,6 +2394,98 @@ def lake_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1165), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
     lk_bar(img, th, ALL_ITEMS, cur=it["rank"], prog=q, y=1235)
 
+# ---- rank36: "plume" — tallest plumes and geysers in the Solar System. Side view of the ground with a LOG height axis 1 -> 20,000 km
+# (Everest 8.8 km, airliners 11 km, ISS 400 km, Earth's width 12,742 km as references); the plume is a particle fountain whose shape
+# follows vis.kind = column (Triton: thin stem + cloud drifting sideways) | mushroom (Tonga: ash umbrella) | spray (Europa: faint
+# vapour, flagged tentative) | umbrella (Io: ballistic arcs falling back in a ring) | fan (Enceladus: icy curtain spreading out of the
+# panel top); vis.col, vis.ground. Earlier plumes = dashed lines with short names. Top-right inset = the world TO SCALE with its plume.
+# Hook = dark panel with "?" + big number; outro = 5 bars on the same log axis.
+PL_BOX = (70, 400, W - 70, 1130); PL_G = 1070; PL_TOP = 450; PL_MAX = 20000.0
+def pl_y(km): return PL_G - (PL_G - PL_TOP) * max(0.0, math.log10(max(1.0, km))) / math.log10(PL_MAX)
+_plc = {}
+def pl_panel(img, ground, dark=False, a=1.0):
+    key = (ground, dark)
+    if key not in _plc:
+        x0, y0, x1, y1 = PL_BOX; w, h = x1 - x0, y1 - y0
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        top = (6, 8, 22) if not dark else (3, 3, 8)
+        for yy in range(h):
+            u = yy / h; d.line([(0, yy), (w, yy)], fill=tuple(int(c * (0.6 + 0.4 * u)) for c in top) + (235,))
+        gc = {"triton": (190, 160, 160), "earth": (70, 75, 80), "europa": (205, 190, 170), "io": (215, 190, 80), "enceladus": (225, 235, 245)}.get(ground, (120, 120, 130))
+        if dark: gc = tuple(int(c * 0.3) for c in gc)
+        gy = PL_G - y0; pts = [(xx, gy + 12 * ((xx - w / 2) / (w / 2)) ** 2) for xx in range(0, w + 10, 10)]
+        d.polygon(pts + [(w, h), (0, h)], fill=gc + (255,))
+        rg = random.Random(36)
+        for _ in range(60):
+            xx = rg.uniform(0, w); yy = gy + 14 + rg.uniform(0, h - gy - 14); s = rg.uniform(2, 6)
+            d.ellipse([xx - s, yy - s * 0.5, xx + s, yy + s * 0.5], fill=tuple(max(0, c - 40) for c in gc) + (160,))
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 36, fill=255)
+        al = np.minimum(np.asarray(im.getchannel("A")), np.asarray(m)); im.putalpha(Image.fromarray(al)); _plc[key] = im
+    R.paste_c(img, _plc[key], (PL_BOX[0] + PL_BOX[2]) / 2, (PL_BOX[1] + PL_BOX[3]) / 2, a)
+def pl_axis(img, a=1.0, refs=True):
+    d = ImageDraw.Draw(img); x = PL_BOX[0] + 18
+    for km, lab in ((1, "1 km"), (10, "10"), (100, "100"), (1000, "1,000"), (10000, "10,000 km")):
+        y = pl_y(km); d.line([(x, y), (x + 16, y)], fill=(200, 205, 225), width=3)
+        d.text((x + 24, y), lab, font=F(24, "Bold"), fill=(200, 205, 225), anchor="lm")
+    if refs:
+        for km, lab in ((8.8, "Everest 8.8"), (400, "space station 400"), (12742, "Earth's width 12,742")):
+            y = pl_y(km)
+            for xx in range(PL_BOX[2] - 330, PL_BOX[2] - 20, 18): d.line([(xx, y), (xx + 8, y)], fill=(120, 200, 150), width=2)
+            d.text((PL_BOX[2] - 24, y - 16), lab, font=F(22, "Bold"), fill=(140, 220, 170), anchor="rm")
+    d.text((PL_BOX[0] + 30, PL_BOX[1] + 26), "height · log scale", font=F(22, "Bold"), fill=(170, 175, 200), anchor="lm")
+def pl_particles(img, kind, km, col, t, q=1.0, cx=W / 2, a=1.0):
+    """particle fountain; heights in km (linear physics) mapped to the log axis; q = growth 0..1 (top grows on the log axis)"""
+    top = 10 ** (math.log10(max(1.0, km)) * q)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rg = random.Random(hash(kind) % 1000)
+    n = {"column": 260, "mushroom": 420, "spray": 260, "umbrella": 520, "fan": 700}[kind]
+    for i in range(n):
+        ph = (t * rg.uniform(0.18, 0.32) + rg.random()) % 1.0; sd = rg.uniform(-1, 1); sz = rg.uniform(2, 5)
+        if kind == "column":
+            hk = top * ph ** 0.8
+            drift = max(0, (hk - top * 0.8) / (top * 0.2)) * 180 * rg.random() if hk > top * 0.8 else 0
+            x = cx + sd * 10 + drift; al = 200
+        elif kind == "mushroom":
+            u = ph; hk = top * min(1.0, u * 1.25) ** 0.6
+            spread = 14 + (max(0, u - 0.6) / 0.4) * 300 * abs(sd) ** 0.7
+            x = cx + math.copysign(spread, sd); sz *= 1.6; al = 170
+        elif kind == "spray":
+            hk = top * ph ** 0.6; x = cx + sd * (20 + 60 * ph); al = int(90 * (1 - ph) + 30)
+        elif kind == "umbrella":
+            vx = sd * 230; hk = top * (1 - (2 * ph - 1) ** 2); x = cx + vx * ph * 1.4; al = int(200 * (1 - 0.6 * ph))
+        else:  # fan
+            hk = top * ph ** 0.5 * rg.uniform(0.6, 1.0); x = cx + sd * (40 + 420 * ph ** 1.3); al = int(160 * (1 - ph) + 20); sz *= 1.3
+        y = pl_y(max(1.0, hk))
+        if hk < 1.0: y = PL_G - hk * 6
+        if y < PL_BOX[1] + 6 or x < PL_BOX[0] + 6 or x > PL_BOX[2] - 6: continue
+        d.ellipse([x - sz, y - sz, x + sz, y + sz], fill=tuple(col) + (int(al * a),))
+    lay = lay.filter(ImageFilter.GaussianBlur(1.6)); img.alpha_composite(lay)
+    # vent glow
+    R.paste_c(img, R.radial(90, [(0, tuple(col) + (220,)), (1, tuple(col) + (0,))]), cx, PL_G, a)
+def pl_inset(img, v, km, th, a=1.0):
+    """the world TO SCALE with its plume (top-right box)"""
+    bx0, by0, bx1, by1 = PL_BOX[0] + 200, PL_BOX[1] + 70, PL_BOX[0] + 420, PL_BOX[1] + 290
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([bx0, by0, bx1, by1], 20, fill=(0, 0, 0, int(190 * a)), outline=(200, 205, 225, int(150 * a)), width=2); img.alpha_composite(lay)
+    Rk = v["r_km"]; s = min(60.0 / Rk, 150.0 / (2 * Rk + km)); cx = (bx0 + bx1) / 2; cy = by1 - 18 - Rk * s
+    r = max(3, int(Rk * s)); R.paste_c(img, R.planet_sprite(r, tuple(v.get("body", (180, 180, 190)))), cx, cy, a)
+    d = ImageDraw.Draw(img); h = max(2.5, km * s)
+    d.line([(cx, cy - r), (cx, cy - r - h)], fill=tuple(v["col"]), width=4)
+    if km * s > 20: d.polygon([(cx, cy - r), (cx - h * 0.25, cy - r - h), (cx + h * 0.25, cy - r - h)], fill=tuple(v["col"]))
+    d.text((cx, by0 + 22), "to scale", font=F(22, "ExtraBold"), fill=(220, 225, 240), anchor="mm")
+def plume_vis(img, it, th, t, dur):
+    v = it["vis"]; q = easeio((t - 0.3) / max(1.0, dur * 0.45)); a = ease(t / 0.35)
+    pl_panel(img, v["ground"], a=a); pl_axis(img, a=a)
+    d = ImageDraw.Draw(img)
+    for o in ALL_ITEMS:
+        if o["rank"] > it["rank"]:
+            y = pl_y(o["vis"]["km"])
+            for xx in range(PL_BOX[0] + 140, PL_BOX[2] - 340, 22): d.line([(xx, y), (xx + 11, y)], fill=(255, 255, 255), width=2)
+            d.text((PL_BOX[0] + 140, y - 16), o["short"], font=F(22, "ExtraBold"), fill=(235, 235, 245), anchor="lm")
+    pl_particles(img, v["kind"], v["km"], v["col"], t, q, a=a)
+    y = pl_y(10 ** (math.log10(v["km"]) * q)); d = ImageDraw.Draw(img)
+    d.line([(W / 2 - 150, y), (W / 2 + 150, y)], fill=tuple(th["accent"]), width=4)
+    pl_inset(img, v, v["km"], th, a=ease((t - 1.0) / 0.4))
+    if v.get("note"): text(img, (W / 2, 1180), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2414,6 +2509,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "plume":
+        # frame 0: big number + a dark panel with a faint icy fan and "?"
+        pl_panel(img, "enceladus", dark=True); pl_axis(img, refs=False)
+        pl_particles(img, "fan", 9600, (120, 140, 170), t, 1.0, a=0.5)
+        text(img, (W / 2, 760), "?", 200, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 345), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1185), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        return
     if th.get("hook") == "lake":
         # frame 0: big number + a dark Titan lake with "?"
         img.alpha_composite(lk_ground("titan", dark=True), (int(LK_BOX[0]), int(LK_BOX[1])))
@@ -2875,6 +2979,8 @@ def seg_item(img, it, th, t, dur):
         rings_vis(img, it, th, t, dur)
     if v["type"] == "lake":
         lake_vis(img, it, th, t, dur)
+    if v["type"] == "plume":
+        plume_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -2899,6 +3005,19 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1250), "WHICH WORLD", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
         text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
+    if th.get("outro") == "plume":
+        # the five plumes as bars on the same log axis
+        pl_panel(img, "earth", dark=True, a=a); pl_axis(img, a=a, refs=False)
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"]); d = ImageDraw.Draw(img)
+        for k2, o in enumerate(its):
+            x = 300 + k2 * 150; q = ease((t - 0.2 - k2 * 0.15) / 0.6); y = pl_y(10 ** (math.log10(o["vis"]["km"]) * q))
+            d.rounded_rectangle([x - 40, y, x + 40, PL_G], 10, fill=tuple(o["vis"]["col"]))
+            d.text((x, PL_G + 30), o["short"], font=F(24, "ExtraBold"), fill=(235, 235, 245), anchor="mm")
+            if q > 0.9: d.text((x, y - 24), o["label"], font=F(24, "Black"), fill=tuple(th["accent"]), anchor="mm")
+        if th.get("outro_note"): text(img, (W / 2, 1185), th["outro_note"], 40, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1290), "WHICH PLUME IS NEXT?", 76, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1400), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "rings":
         rn_disk(img, {"r0": 0.2, "r1": 1.0, "rp": 0.0, "col": tuple(th["accent"]), "kind": "many", "unseen": True,
