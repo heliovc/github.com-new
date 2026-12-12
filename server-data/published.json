@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-12T07:32:15.362161-03:00"
+  "comment_retry_after": "2026-12-12T13:47:03.942805-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-12T09:01:38.014495-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-12T07:41:51.036882-03:00"
+  "comment_retry_after": "2026-12-12T13:48:11.681151-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4288,7 +4288,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-12T07:43:05.197848-03:00"
+  "thumb_retry_after": "2026-12-12T13:49:25.276185-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4323,5 +4323,59 @@
   "kind": "long",
   "publish_at": "2026-12-13T11:30:00-03:00",
   "pinned_comment": "Qual bicho vem na próxima semana?"
+ },
+ "cosmic-rank36-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/-43iVjckqvc",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-12T12:45:00-03:00",
+  "at": "2026-12-12T07:35:54.165891-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Tallest Plumes in the Solar System (#1 Is 9,600 km) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-12T12:45:00-03:00",
+  "related_key": "cosmic-ep11-long",
+  "pinned_comment": "Did you expect the tallest plume to come from such a small moon? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
+  "related_attempts": 1,
+  "related_done": "2026-12-12T07:53:08.876506-03:00"
+ },
+ "cosmic-scale41-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/-B5QAKWWGxw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-12T16:45:00-03:00",
+  "at": "2026-12-12T07:40:07.598355-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "This Black Hole's Jets Are 140 Milky Ways Long #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-12T16:45:00-03:00",
+  "related_key": "cosmic-ep21-long",
+  "pinned_comment": "Can you even picture 23 million light-years? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
+  "related_attempts": 1,
+  "related_done": "2026-12-12T07:55:34.702350-03:00"
+ },
+ "cosmic-scale42-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/dKZ6Ylj0iBE",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-12T18:45:00-03:00",
+  "at": "2026-12-12T07:44:12.458132-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Mars Would Fit Inside Earth's Core (95 km to Spare) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-12T18:45:00-03:00",
+  "related_key": "cosmic-ep25-long",
+  "pinned_comment": "Which planet or moon should we drop into Earth's core next? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
+  "related_attempts": 1,
+  "related_done": "2026-12-12T07:58:04.353250-03:00"
  }
 }
