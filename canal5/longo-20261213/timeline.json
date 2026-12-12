@@ -1,0 +1,164 @@
+{
+ "total": 514.1316041666668,
+ "segments": [
+  {
+   "kind": "intro",
+   "t0": 0.0,
+   "dur": 17.78152083333333,
+   "dir": null
+  },
+  {
+   "kind": "bridge",
+   "t0": 17.78152083333333,
+   "dur": 5.6955625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 23.477083333333333,
+   "dur": 34.76,
+   "dir": "d13b-minhoca"
+  },
+  {
+   "kind": "bridge",
+   "t0": 58.23708333333333,
+   "dur": 7.7630625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 66.00014583333333,
+   "dur": 34.02,
+   "dir": "d14a-tartaruga"
+  },
+  {
+   "kind": "bridge",
+   "t0": 100.02014583333334,
+   "dur": 9.3778125,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 109.39795833333335,
+   "dur": 35.93,
+   "dir": "d17a-tubarao"
+  },
+  {
+   "kind": "bridge",
+   "t0": 145.32795833333336,
+   "dur": 5.8871875,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 151.21514583333337,
+   "dur": 37.97,
+   "dir": "d15a-polvo"
+  },
+  {
+   "kind": "bridge",
+   "t0": 189.18514583333337,
+   "dur": 5.9450625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 195.13020833333337,
+   "dur": 35.46,
+   "dir": "x01-krill-encolhe"
+  },
+  {
+   "kind": "bridge",
+   "t0": 230.59020833333338,
+   "dur": 6.2360625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 236.82627083333338,
+   "dur": 37.1,
+   "dir": "d18a-pinguim"
+  },
+  {
+   "kind": "bridge",
+   "t0": 273.9262708333334,
+   "dur": 6.636770833333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 280.5630416666667,
+   "dur": 37.74,
+   "dir": "d16a-vagalume"
+  },
+  {
+   "kind": "bridge",
+   "t0": 318.30304166666673,
+   "dur": 7.049791666666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 325.3528333333334,
+   "dur": 39.9,
+   "dir": "d15b-coruja"
+  },
+  {
+   "kind": "bridge",
+   "t0": 365.2528333333334,
+   "dur": 6.639916666666666,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 371.8927500000001,
+   "dur": 35.36,
+   "dir": "d14b-hamster"
+  },
+  {
+   "kind": "bridge",
+   "t0": 407.2527500000001,
+   "dur": 6.507708333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 413.7604583333334,
+   "dur": 33.86,
+   "dir": "d13a-mosca"
+  },
+  {
+   "kind": "bridge",
+   "t0": 447.62045833333343,
+   "dur": 7.977270833333334,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 455.59772916666674,
+   "dur": 35.55,
+   "dir": "d19a-camaleao"
+  },
+  {
+   "kind": "outro",
+   "t0": 491.14772916666675,
+   "dur": 22.983875,
+   "dir": null
+  }
+ ],
+ "chapters": [
+  "00:00 Abertura",
+  "00:17 1. Minhoca embaixo da rua",
+  "00:58 2. Tartaruga marinha sem mapa",
+  "01:40 3. Tubarão-martelo que sente eletricidade",
+  "02:25 4. Polvo com 3 corações",
+  "03:09 5. Krill sem comida",
+  "03:50 6. Pinguim-imperador no gelo",
+  "04:33 7. Vaga-lume e a luz fria",
+  "05:18 8. Coruja na torre do relógio",
+  "06:05 9. Hamster na rodinha que gera luz",
+  "06:47 10. Mosca vendo em câmera lenta",
+  "07:27 11. Camaleão de língua-canhão",
+  "08:11 Ranking da semana"
+ ]
+}

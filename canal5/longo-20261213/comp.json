@@ -1,0 +1,63 @@
+{
+ "key": "c5-longo-20261213",
+ "format": "compilation",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "music": {"bpm": 92, "root": 53, "prog": [0, 5, 4, 3], "seed": 227, "inst": "marimba", "density": 0.5},
+ "intro": {
+  "headline": "11 BICHOS",
+  "text": [
+   "Uma língua que sai da boca com *264* vezes a gravidade.",
+   "Um tubarão que sente a *eletricidade* de um peixe escondido.",
+   "Um polvo com *três* corações e sangue azul.",
+   "Hoje você vai ser *11* bichos diferentes.",
+   "E cada um mostra como uma coisa funciona *por dentro*."
+  ]
+ },
+ "items": [
+  {"dir": "d13b-minhoca", "name": "MINHOCA", "chapter": "Minhoca embaixo da rua",
+   "bridge": ["Começando embaixo da sua rua, num dia de chuva.", "Você é uma *minhoca*."]},
+  {"dir": "d14a-tartaruga", "name": "TARTARUGA", "chapter": "Tartaruga marinha sem mapa",
+   "bridge": ["A água da chuva vai parar no rio, e o rio, no mar.", "Lá, você é uma *tartaruga* de 5 centímetros."]},
+  {"dir": "d17a-tubarao", "name": "TUBARÃO-MARTELO", "chapter": "Tubarão-martelo que sente eletricidade",
+   "bridge": ["A tartaruga sente o campo magnético.", "No mesmo mar, outro bicho sente a *eletricidade*.", "Você é um tubarão-martelo."]},
+  {"dir": "d15a-polvo", "name": "POLVO", "chapter": "Polvo com 3 corações",
+   "bridge": ["Um bicho que vive escondido do tubarão tem *três* corações.", "Você é um polvo."]},
+  {"dir": "x01-krill-encolhe", "name": "KRILL", "chapter": "Krill sem comida",
+   "bridge": ["Do recife quente para o mar embaixo do gelo.", "Você é um *krill*, e a comida acabou."]},
+  {"dir": "d18a-pinguim", "name": "PINGUIM", "chapter": "Pinguim-imperador no gelo",
+   "bridge": ["Em cima desse mesmo gelo, alguém pisa descalço.", "Você é um *pinguim-imperador*."]},
+  {"dir": "d16a-vagalume", "name": "VAGA-LUME", "chapter": "Vaga-lume e a luz fria",
+   "bridge": ["Do frio da Antártida para uma noite quente no mato.", "Você é um *vaga-lume* acendendo a barriga."]},
+  {"dir": "d15b-coruja", "name": "CORUJA", "chapter": "Coruja na torre do relógio",
+   "bridge": ["Outra caçadora da noite enxerga com o *ouvido*.", "Você é uma coruja dentro da torre do relógio."]},
+  {"dir": "d14b-hamster", "name": "HAMSTER", "chapter": "Hamster na rodinha que gera luz",
+   "bridge": ["Das engrenagens do relógio para uma máquina pequena:", "você é um *hamster* correndo na rodinha."]},
+  {"dir": "d13a-mosca", "name": "MOSCA", "chapter": "Mosca vendo em câmera lenta",
+   "bridge": ["Saindo da gaiola para a cozinha.", "Você é uma *mosca*, e a mão de quem tenta te pegar é lenta."]},
+  {"dir": "d19a-camaleao", "name": "CAMALEÃO", "chapter": "Camaleão de língua-canhão",
+   "bridge": ["A mão nunca pega a mosca.", "Mas existe um bicho mais rápido que ela.", "Você é um *camaleão* do tamanho de um dedo."]}
+ ],
+ "outro": {
+  "ranking": [
+   {"dir": "d15a-polvo", "at": "terceiro"},
+   {"dir": "d17a-tubarao", "at": "segundo"},
+   {"dir": "d19a-camaleao", "at": "primeiro"}
+  ],
+  "text": [
+   "E o bicho mais extremo da semana?",
+   "Em terceiro, o polvo, com *três* corações e sangue azul.",
+   "Em segundo, o tubarão-martelo, que sente menos de *5 bilionésimos* de volt.",
+   "E em primeiro, o camaleão, com a língua a *264* vezes a gravidade.",
+   "Qual desses você queria ser?",
+   "Escreve aqui embaixo qual bicho vem na *próxima* semana."
+  ]
+ },
+ "publish": {
+  "title": "E se você fosse um bicho? 11 animais extremos e como eles funcionam por dentro",
+  "description": "Onze bichos, onze segredos por dentro: a minhoca embaixo da rua e o bueiro, a tartaruga que navega pelo campo magnético, o tubarão-martelo que sente eletricidade, o polvo com três corações, o krill que encolhe sem comida, o pinguim descalço a 40 graus negativos, o vaga-lume e a luz fria, a coruja na torre do relógio, o hamster que gera luz na rodinha, a mosca que vê em câmera lenta e o camaleão com a língua mais rápida da natureza.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n{CAPITULOS}\n\nFontes (de cada episódio):\n- Minhoca: Ministério das Cidades, SNIS – Águas Pluviais (sarjeta, boca de lobo, galeria); Poli-USP, drenagem urbana; Hess (1924–1925) (pele sensível à luz).\n- Tartaruga: Lohmann et al. (2001), Science; Putman et al. (2011), Current Biology; Brothers & Lohmann (2015), Current Biology.\n- Tubarão-martelo: Kalmijn (1971), J. Exp. Biol.; Kalmijn (1982), Science; Kajiura & Holland (2002), J. Exp. Biol.\n- Polvo: Smithsonian Magazine e Live Science (3 corações, sangue azul por hemocianina); visão de luz polarizada dos cefalópodes.\n- Krill: Ikeda & Dixon (1982), J. Exp. Mar. Biol. Ecol. (211 dias sem comida, encolhendo); Meyer et al. (AWI), inverno do krill.\n- Pinguim-imperador: McCafferty et al. (2013), Biology Letters (penas mais frias que o ar); Sivak & Millodot (1977) (olho no ar e na água).\n- Vaga-lume: Ando et al. (2008); Trimmer et al. (2001), Science (óxido nítrico controla o pisca); Lloyd (1975), Science (Photuris imitadora).\n- Coruja: Payne (1971), J. Exp. Biol. (caça só pelo ouvido); pêndulo de segundos (~1 m).\n- Hamster: Beaulieu & Reebs (2009), Laboratory Animals (~9 km por noite); Faraday (1831) (indução).\n- Mosca: Card & Dickinson (2008), Current Biology; Healy et al. (2013), Animal Behaviour (percepção do tempo e tamanho do corpo).\n- Camaleão: Anderson (2016), Scientific Reports (264 G no camaleão-pigmeu); de Groot & van Leeuwen (2004), Proc. R. Soc. B.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+  "tags": ["e se você fosse", "animais", "como funciona", "curiosidades", "ciência", "bichos", "compilação"],
+  "publish_at": "2026-12-13T11:00:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ }
+}
