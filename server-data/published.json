@@ -4363,7 +4363,9 @@
   "related_key": "cosmic-ep21-long",
   "pinned_comment": "Can you even picture 23 million light-years? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
   "related_attempts": 1,
-  "related_done": "2026-12-12T07:55:34.702350-03:00"
+  "related_done": "2026-12-12T07:55:34.702350-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261212-165425-erro-comment-cosmic-scale41-short.png)"
  },
  "cosmic-scale42-short": {
   "attempts": 1,
