@@ -1,0 +1,327 @@
+{
+ "key": "c5-d20a-urubu",
+ "title": "E se você fosse um urubu no aterro?",
+ "animal": "urubu-de-cabeça-vermelha",
+ "grupo": "ave",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "cidade",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "urubu",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 70 cm · MONTANHA DE LIXO: 30 m",
+ "music": {
+  "bpm": 104,
+  "root": 50,
+  "prog": [
+   0,
+   3,
+   4,
+   2
+  ],
+  "seed": 223,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu sobrevoo uma montanha de lixo do tamanho de um *prédio*."
+  },
+  {
+   "scene": "nose",
+   "text": "E acho comida pelo *nariz*, coisa rara entre as aves."
+  },
+  {
+   "scene": "vision",
+   "text": "Lá de cima, eu sinto o gás da carne *podre*."
+  },
+  {
+   "scene": "liner",
+   "text": "Esse lixo fica em cima de uma manta de *plástico*."
+  },
+  {
+   "scene": "leach",
+   "text": "O caldo que escorre, o *chorume*, vai por canos pra limpeza."
+  },
+  {
+   "scene": "gas",
+   "text": "Lá dentro, sem ar, bactérias comem o lixo e soltam *gás*."
+  },
+  {
+   "scene": "energy",
+   "text": "Metade é *metano*, e os canos viram isso em energia."
+  },
+  {
+   "scene": "leak",
+   "text": "Nos anos 30, uma empresa achava vazamentos vendo onde eu *circulava*."
+  },
+  {
+   "scene": "loop",
+   "text": "O gás da sua cozinha ganha esse cheiro de propósito. Pra mim, é *jantar*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "montanha de *LIXO*",
+     "at": "montanha"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 4.0,
+     "gain": -24
+    },
+    {
+     "type": "thud",
+     "at": "prédio",
+     "gain": -16
+    }
+   ]
+  },
+  "nose": {
+   "labels": [
+    {
+     "text": "narina *FURADA*",
+     "at": "nariz"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "nariz",
+     "d": 0.8,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "rara",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o cheiro*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "sinto",
+     "d": 1.0,
+     "f0": 220,
+     "f1": 700,
+     "gain": -18
+    },
+    {
+     "type": "blip_up",
+     "at": "podre",
+     "gain": -12
+    }
+   ]
+  },
+  "liner": {
+   "labels": [
+    {
+     "text": "manta de *PLÁSTICO*",
+     "at": "manta"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "lixo",
+     "gain": -16
+    },
+    {
+     "type": "tic",
+     "at": "plástico",
+     "gain": -12
+    }
+   ]
+  },
+  "leach": {
+   "labels": [
+    {
+     "text": "*CHORUME* → limpeza",
+     "at": "chorume"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "escorre",
+     "gain": -12
+    },
+    {
+     "type": "drip",
+     "at": "canos",
+     "gain": -14
+    }
+   ]
+  },
+  "gas": {
+   "labels": [
+    {
+     "text": "sem ar → *GÁS*",
+     "at": "bactérias"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "comem",
+     "d": 1.4,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "gás",
+     "gain": -12
+    }
+   ]
+  },
+  "energy": {
+   "labels": [
+    {
+     "text": "*50%* METANO",
+     "at": "Metade"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "canos",
+     "d": 1.8,
+     "f0": 90,
+     "gain": -20
+    },
+    {
+     "type": "blip_up",
+     "at": "energia",
+     "gain": -12
+    }
+   ]
+  },
+  "leak": {
+   "labels": [
+    {
+     "text": "anos *30*: urubu = detector",
+     "at": "anos"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "vazamentos",
+     "d": 1.0,
+     "gain": -18
+    },
+    {
+     "type": "wind",
+     "at": "circulava",
+     "d": 2.0,
+     "gain": -24
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "cheiro *DE PROPÓSITO*",
+     "at": "propósito"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "gás",
+     "d": 0.8,
+     "gain": -20
+    },
+    {
+     "type": "wind",
+     "at": "jantar",
+     "d": 3.0,
+     "gain": -26
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1250
+  ],
+  "title": [
+   "*UM URUBU*",
+   "NO ATERRO?"
+  ],
+  "hook": "NARIZ QUE ACHA GÁS",
+  "hook_y": 1740,
+  "sprite_s": 900,
+  "sprite_rot": 0,
+  "you": [
+   560,
+   1110
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um urubu no aterro? #shorts",
+  "description": "O urubu-de-cabeça-vermelha é uma das poucas aves que acham comida pelo cheiro: as narinas dele são furadas de lado a lado e a parte do cérebro que cuida do olfato é grande. E é por isso que ele ronda os aterros. Como funciona um aterro sanitário? Primeiro, o fundo recebe uma manta de plástico grosso (polietileno) e argila, para o caldo do lixo, o chorume, não chegar na água de baixo da terra; o chorume escorre por canos até a estação de tratamento. Depois, enterrado e sem ar, o lixo é comido por bactérias que soltam gás: mais ou menos metade metano e metade gás carbônico. Poços e canos puxam esse gás, que é queimado ou vira energia. E o detalhe que liga tudo: carne em decomposição solta um gás com cheiro de enxofre (etil mercaptana). Nos anos 1930, a Union Oil, na Califórnia, colocava esse cheiro no gás do cano e achava vazamentos vendo onde os urubus voavam em círculo. O gás de cozinha também não tem cheiro nenhum: a mercaptana é adicionada de propósito, para você perceber um vazamento. Que bicho a gente leva para a cidade no próximo?\n\nVisão do Bicho: o urubu-de-cabeça-vermelha sente no ar o gás que a carne começa a soltar, voando baixo sobre a mata ou o campo. O urubu-de-cabeça-preta, o mais comum nas cidades, cheira bem menos e costuma seguir o de cabeça vermelha.\n\nFontes: EPA, \"Basic Information about Landfill Gas\" e AP-42 seção 2.4 (gás de aterro ~50% metano e ~50% CO₂; manta de argila e polietileno de alta densidade contra o chorume); Smith & Paselk (1986), The Auk 103: 586–592 (urubus e a etil mercaptana; o caso da Union Oil); Stager (1964), Los Angeles County Museum Contributions in Science 81; Petrobras, \"Gás Liquefeito de Petróleo\" (mercaptana adicionada ao GLP para sentir vazamentos). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #urubu #aterrosanitario #comofunciona #curiosidades",
+  "tags": [
+   "urubu",
+   "aterro sanitário",
+   "como funciona",
+   "lixo",
+   "gás de cozinha",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-13T12:00:00-03:00",
+  "pinned_comment": "Que bicho a gente leva para a cidade no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "EPA, Landfill Methane Outreach Program, \"Basic Information about Landfill Gas\" — gás de aterro ≈ 50% metano, 50% CO₂ e um pouco de outros compostos; feito por bactérias sem oxigênio. https://www.epa.gov/lmop/basic-information-about-landfill-gas",
+  "EPA, AP-42, seção 2.4 (Municipal Solid Waste Landfills) — mantas de argila compactada e/ou polietileno de alta densidade como barreira ao chorume; coleta do chorume. https://www.epa.gov/sites/default/files/2020-10/documents/d02s04.pdf",
+  "Smith & Paselk (1986), \"Olfactory sensitivity of the Turkey Vulture (Cathartes aura) to three carrion-associated odorants\", The Auk 103: 586–592 — etanotiol (etil mercaptana); o caso da Union Oil (1938) relatado por Stager (1964). https://sora.unm.edu/sites/default/files/journals/auk/v103n03/p0586-p0592.pdf",
+  "Petrobras, \"Gás Liquefeito de Petróleo\" — o GLP é inodoro; mercaptana adicionada nas refinarias para sentir vazamentos. https://petrobras.com.br/pt/quem-somos/gas-liquefeito-de-petroleo"
+ ]
+}
