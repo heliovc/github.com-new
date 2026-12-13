@@ -4325,7 +4325,10 @@
   "title": "E se você fosse um bicho? 11 animais extremos e como eles funcionam por dentro",
   "kind": "long",
   "publish_at": "2026-12-13T11:30:00-03:00",
-  "pinned_comment": "Qual bicho vem na próxima semana?"
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-13T17:42:02.661874-03:00"
  },
  "cosmic-rank36-short": {
   "attempts": 1,
