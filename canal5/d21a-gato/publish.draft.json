@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-13T06:40:09-03:00",
+ "items": [
+  {
+   "key": "c5-d21a-gato",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um gato na caixa-d'água? #shorts",
+   "description": "Uma caixa-d'água de 1.000 litros cheia pesa uma tonelada, mais ou menos o peso de um carro popular, porque 1 litro de água pesa 1 quilo. Como ela funciona? A água da rua chega por um cano e entra por uma torneira presa a uma boia. Conforme a caixa enche, a boia sobe junto e, por uma haste, vai fechando a torneira até cortar a água. Se a boia falhar, a água que passa do nível máximo sai pelo ladrão (o extravasor), um cano do lado, e não transborda por cima. Para descer até as torneiras e o chuveiro, ninguém precisa de bomba: quem empurra é a gravidade. Quanto mais alta a água, mais pressão nos canos; cada 10 metros de coluna de água dão cerca de 1 atmosfera (1 kgf/cm²). Por isso a caixa fica no alto. Qual coisa da sua casa a gente desmonta no próximo?\n\nVisão do Bicho: o gato precisa de cerca de 6 vezes menos luz que a gente para enxergar. A retina dele tem muito mais bastonetes (as células que funcionam no escuro) e, atrás dela, uma camada que reflete a luz de volta, o tapetum lucidum. É ela que faz o olho do gato brilhar na lanterna. No breu total, ele também não vê nada.\n\nGato em telhado e caixa-d'água corre risco de queda e de ficar preso: mantenha a tampa fechada e o acesso protegido.\n\nFontes: Olhar Digital e SAMAE (torneira de boia e extravasor da caixa-d'água); ABNT NBR 5626 (instalação predial de água fria); conversão 10 m de coluna d'água ≈ 1 kgf/cm² ≈ 98 kPa; Ofri, em Slatter's Fundamentals of Veterinary Ophthalmology / VIN (limiar de luz do gato cerca de 6 vezes menor que o humano); Cat senses, Wikipedia (bastonetes e tapetum lucidum). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #gato #caixadagua #comofunciona #curiosidades",
+   "tags": [
+    "gato",
+    "caixa d'água",
+    "como funciona",
+    "boia",
+    "pressão da água",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-14T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual coisa da sua casa a gente desmonta no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

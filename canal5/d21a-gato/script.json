@@ -1,0 +1,352 @@
+{
+ "key": "c5-d21a-gato",
+ "title": "E se você fosse um gato na caixa-d'água?",
+ "animal": "gato",
+ "grupo": "mamífero",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "casa",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "gato",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 4 kg · CAIXA CHEIA: 1.000 kg",
+ "music": {
+  "bpm": 112,
+  "root": 55,
+  "prog": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "seed": 229,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu peso 4 quilos. E durmo em cima de uma *tonelada* de água."
+  },
+  {
+   "scene": "tank",
+   "text": "Mil litros na caixa-d'água: o peso de um *carro*."
+  },
+  {
+   "scene": "rise",
+   "text": "A água da rua entra, e uma *boia* sobe junto."
+  },
+  {
+   "scene": "valve",
+   "text": "Caixa cheia? A boia fecha a torneira *sozinha*."
+  },
+  {
+   "scene": "overflow",
+   "text": "Se ela falha, a água sai pelo *ladrão*, o cano do lado."
+  },
+  {
+   "scene": "gravity",
+   "text": "Pra descer até o chuveiro, quem empurra é só a *gravidade*."
+  },
+  {
+   "scene": "pressure",
+   "text": "Cada 10 metros de altura somam uma *atmosfera* de pressão."
+  },
+  {
+   "scene": "vision",
+   "text": "E à noite, eu enxergo com seis vezes menos *luz* que você."
+  },
+  {
+   "scene": "mirror",
+   "text": "Tenho um espelho atrás do olho. Por isso ele *brilha*."
+  },
+  {
+   "scene": "loop",
+   "text": "Seu banho forte depende de quem dorme lá em *cima*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*1 TONELADA* de água",
+     "at": "tonelada"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 3.5,
+     "gain": -26
+    },
+    {
+     "type": "thud",
+     "at": "tonelada",
+     "gain": -15
+    }
+   ]
+  },
+  "tank": {
+   "labels": [
+    {
+     "text": "1.000 L = *1.000 kg*",
+     "at": "Mil"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "litros",
+     "gain": -14
+    },
+    {
+     "type": "thud",
+     "at": "carro",
+     "gain": -14
+    }
+   ]
+  },
+  "rise": {
+   "labels": [
+    {
+     "text": "a *BOIA* sobe",
+     "at": "boia"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "entra",
+     "d": 1.4,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "sobe",
+     "gain": -14
+    }
+   ]
+  },
+  "valve": {
+   "labels": [
+    {
+     "text": "cheia → *FECHA*",
+     "at": "fecha"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": 0,
+     "d": 0.9,
+     "gain": -22
+    },
+    {
+     "type": "tic",
+     "at": "sozinha",
+     "gain": -10
+    }
+   ]
+  },
+  "overflow": {
+   "labels": [
+    {
+     "text": "*LADRÃO*",
+     "at": "ladrão"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "falha",
+     "gain": -13
+    },
+    {
+     "type": "drip",
+     "at": "cano",
+     "gain": -13
+    }
+   ]
+  },
+  "gravity": {
+   "labels": [
+    {
+     "text": "só *GRAVIDADE*",
+     "at": "gravidade"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "descer",
+     "d": 1.6,
+     "gain": -20
+    },
+    {
+     "type": "blip_up",
+     "at": "gravidade",
+     "gain": -13
+    }
+   ]
+  },
+  "pressure": {
+   "labels": [
+    {
+     "text": "*10 m* = 1 atmosfera",
+     "at": "metros"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "Cada",
+     "d": 1.6,
+     "f0": 200,
+     "f1": 800,
+     "gain": -18
+    },
+    {
+     "type": "thud",
+     "at": "pressão",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olho de gato*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "enxergo",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 900,
+     "gain": -18
+    },
+    {
+     "type": "blip_up",
+     "at": "luz",
+     "gain": -12
+    }
+   ]
+  },
+  "mirror": {
+   "labels": [
+    {
+     "text": "ESPELHO no olho",
+     "at": "espelho"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "espelho",
+     "gain": -14
+    },
+    {
+     "type": "pop",
+     "at": "brilha",
+     "gain": -12
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "*QUEM DORME* lá em cima",
+     "at": "dorme"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "banho",
+     "d": 1.0,
+     "gain": -20
+    },
+    {
+     "type": "wind",
+     "at": "cima",
+     "d": 2.5,
+     "gain": -26
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UM GATO* NA",
+   "CAIXA-D'ÁGUA?"
+  ],
+  "hook": "1 TONELADA EMBAIXO",
+  "hook_y": 1740,
+  "sprite_s": 620,
+  "sprite_rot": 0,
+  "you": [
+   330,
+   1000
+  ],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse um gato na caixa-d'água? #shorts",
+  "description": "Uma caixa-d'água de 1.000 litros cheia pesa uma tonelada, mais ou menos o peso de um carro popular, porque 1 litro de água pesa 1 quilo. Como ela funciona? A água da rua chega por um cano e entra por uma torneira presa a uma boia. Conforme a caixa enche, a boia sobe junto e, por uma haste, vai fechando a torneira até cortar a água. Se a boia falhar, a água que passa do nível máximo sai pelo ladrão (o extravasor), um cano do lado, e não transborda por cima. Para descer até as torneiras e o chuveiro, ninguém precisa de bomba: quem empurra é a gravidade. Quanto mais alta a água, mais pressão nos canos; cada 10 metros de coluna de água dão cerca de 1 atmosfera (1 kgf/cm²). Por isso a caixa fica no alto. Qual coisa da sua casa a gente desmonta no próximo?\n\nVisão do Bicho: o gato precisa de cerca de 6 vezes menos luz que a gente para enxergar. A retina dele tem muito mais bastonetes (as células que funcionam no escuro) e, atrás dela, uma camada que reflete a luz de volta, o tapetum lucidum. É ela que faz o olho do gato brilhar na lanterna. No breu total, ele também não vê nada.\n\nGato em telhado e caixa-d'água corre risco de queda e de ficar preso: mantenha a tampa fechada e o acesso protegido.\n\nFontes: Olhar Digital e SAMAE (torneira de boia e extravasor da caixa-d'água); ABNT NBR 5626 (instalação predial de água fria); conversão 10 m de coluna d'água ≈ 1 kgf/cm² ≈ 98 kPa; Ofri, em Slatter's Fundamentals of Veterinary Ophthalmology / VIN (limiar de luz do gato cerca de 6 vezes menor que o humano); Cat senses, Wikipedia (bastonetes e tapetum lucidum). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #gato #caixadagua #comofunciona #curiosidades",
+  "tags": [
+   "gato",
+   "caixa d'água",
+   "como funciona",
+   "boia",
+   "pressão da água",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-14T12:00:00-03:00",
+  "pinned_comment": "Qual coisa da sua casa a gente desmonta no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Olhar Digital, \"Como funciona a boia da caixa d'água\" (citando o SAMAE de Urussanga) — a boia sobe com o nível e, por uma haste, fecha a torneira; se não fecha, a água sai pelo extravasor (ladrão). https://olhardigital.com.br/curiosidades/?p=43664",
+  "ABNT NBR 5626 (Instalação predial de água fria) — reservatório com extravasor; pressão por coluna d'água (10 m.c.a. ≈ 1 kgf/cm² ≈ 98 kPa).",
+  "VIN (Veterinary Information Network) / Slatter's Fundamentals of Veterinary Ophthalmology — o limiar de luz para enxergar no humano é cerca de 6 vezes o do gato. https://vin.com/doc/?id=3866640",
+  "Cat senses, Wikipedia — o gato usa ~1/6 da luz que o humano precisa; mais bastonetes e tapetum lucidum (o brilho do olho). https://en.wikipedia.org/wiki/Cat_senses"
+ ]
+}
