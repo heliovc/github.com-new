@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-13T20:34:51.672876-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-13T19:32:17.020526-03:00"
+  "comment_retry_after": "2026-12-14T01:41:44.264742-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4310,7 +4310,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d20a-urubu.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T19:33:19.443361-03:00",
+  "thumb_retry_after": "2026-12-14T01:42:44.392501-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-14T00:54:33.521098-03:00"
