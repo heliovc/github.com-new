@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T15:51:52.417477-03:00",
+  "thumb_retry_after": "2026-12-13T22:01:54.114035-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-13T20:33:24.100865-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-13T21:23:58.760279-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-13T15:52:57.492577-03:00"
+  "comment_retry_after": "2026-12-13T22:03:10.233506-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
