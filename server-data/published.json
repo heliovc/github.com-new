@@ -4449,8 +4449,8 @@
   "pinned_comment": "What should we shrink down next: a black hole, a nebula, or the whole observable universe? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
   "related_done": "2026-12-13T07:34:40.279567-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261213-163243-erro-comment-cosmic-scale43-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261213-164210-erro-comment-cosmic-scale43-short.png)"
  },
  "cosmic-scale44-short": {
   "attempts": 1,
