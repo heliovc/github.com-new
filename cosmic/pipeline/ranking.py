@@ -101,6 +101,10 @@ Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda
 vis.type == "plume" / THEME.hook/outro == "plume": vista lateral do chão + eixo de altura LOG 1–20.000 km (Everest, estação espacial, largura da
   Terra); pluma de partículas por vis.kind = column | mushroom | spray | umbrella | fan, vis.col, vis.ground, vis.r_km (inset do mundo EM ESCALA
   com a pluma); plumas anteriores tracejadas; outro = 5 barras no mesmo eixo (rank36).
+vis.type == "nova" / THEME.hook/outro == "nova": supernovas mais brilhantes já vistas; painel de céu desenhado por código (vis.site = pagoda |
+  tower | dome no horizonte), a "estrela nova" acende com brilho de magnitude vis.mag ao lado de Sírius e Vênus na MESMA regra de brilho
+  (raio ~ fluxo^0,18); vis.day = o céu clareia para dia e ela continua visível; barra de magnitude +6 -> −8 (Polaris, Sírius, Vênus);
+  vis.date / vis.where no canto; outro = as 5 lado a lado + na barra (rank37).
 """
 import sys, os, re, math, json, subprocess, importlib.util, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -2487,6 +2491,107 @@ def plume_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1180), v["note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=4)
 
 
+# ---- rank37: "nova" — brightest supernovae ever seen from Earth. Sky panel drawn by code (gradient + seeded stars + hill silhouette
+# with a small landmark by vis.site = pagoda | tower | dome); the "guest star" flares up at its peak magnitude (glow radius grows
+# ~ flux^0.18) next to Sirius and Venus drawn with the SAME rule; vis.day = the sky turns to daylight and the star stays visible.
+# Below: magnitude bar +6 (faintest naked-eye) -> -8, references Polaris +2.0 / Sirius -1.5 / Venus -4.6, marker slides to vis.mag;
+# earlier items as small ticks. Panel stamp: vis.date + vis.where. Hook = dark sky with a huge flare and "?"; outro = the 5 on the bar.
+NV_BOX = (70, 400, W - 70, 1130); NV_X0, NV_X1 = 150, W - 150; NV_STAR = (690, 640)
+def nv_r(mag): return 8 * 1.18 ** (6 - mag)
+def nv_x(mag): return lerp(NV_X0, NV_X1, (6 - mag) / 14.0)
+_nvc = {}
+def nv_sky(day):
+    """sky panel; day 0 = night, 1 = daylight (cached in 11 steps)"""
+    key = round(day, 1)
+    if key in _nvc: return _nvc[key]
+    x0, y0, x1, y1 = NV_BOX; w, h = x1 - x0, y1 - y0
+    yy = np.linspace(0, 1, h)[:, None, None]
+    n_top, n_bot = np.array((4, 6, 20), np.float32), np.array((20, 26, 60), np.float32)
+    d_top, d_bot = np.array((60, 120, 210), np.float32), np.array((170, 205, 240), np.float32)
+    top = n_top * (1 - key) + d_top * key; bot = n_bot * (1 - key) + d_bot * key
+    rgb = np.repeat(top * (1 - yy) + bot * yy, w, axis=1)
+    im = Image.fromarray(np.concatenate([rgb, np.full((h, w, 1), 245, np.float32)], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im); rg = random.Random(37)
+    if key < 0.9:
+        for _ in range(260):
+            x, y = rg.uniform(0, w), rg.uniform(0, h * 0.8); s = rg.choice((1, 1, 1, 2)); b = int(rg.uniform(120, 255) * (1 - key))
+            if b > 10: d.ellipse([x - s / 2, y - s / 2, x + s / 2, y + s / 2], fill=(b, b, min(255, b + 20), 255))
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 36, fill=255)
+    al = np.minimum(np.asarray(im.getchannel("A")), np.asarray(m)); im.putalpha(Image.fromarray(al))
+    _nvc[key] = im; return im
+def nv_ground(img, site, day=0.0, a=1.0):
+    x0, y0, x1, y1 = NV_BOX; gy = y1 - 120
+    col = mix((10, 12, 20), (40, 70, 50), day)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    pts = [(x0, y1)] + [(x, gy + 28 * math.sin((x - x0) / 140) + 16 * math.sin((x - x0) / 47 + 1)) for x in range(x0, x1 + 1, 10)] + [(x1, y1)]
+    d.polygon(pts, fill=col + (int(255 * a),))
+    bx, by = x0 + 220, gy + 8; c = col + (int(255 * a),)
+    if site == "pagoda":
+        for k in range(4):
+            wd = 90 - k * 18; yb = by - k * 46
+            d.polygon([(bx - wd, yb), (bx + wd, yb), (bx + wd * 0.6, yb - 20), (bx - wd * 0.6, yb - 20)], fill=c)
+            d.rectangle([bx - wd * 0.45, yb - 46, bx + wd * 0.45, yb - 20], fill=c)
+        d.line([(bx, by - 184), (bx, by - 220)], fill=c, width=5)
+    elif site == "tower":
+        d.rectangle([bx - 34, by - 190, bx + 34, by + 10], fill=c)
+        d.polygon([(bx - 46, by - 190), (bx + 46, by - 190), (bx, by - 250)], fill=c)
+        d.rectangle([bx + 34, by - 70, bx + 140, by + 10], fill=c); d.polygon([(bx + 30, by - 70), (bx + 144, by - 70), (bx + 87, by - 110)], fill=c)
+    else:  # dome
+        d.rectangle([bx - 70, by - 60, bx + 70, by + 10], fill=c); d.pieslice([bx - 70, by - 130, bx + 70, by + 10], 180, 360, fill=c)
+        d.rectangle([bx - 8, by - 130, bx + 8, by - 64], fill=mix((40, 50, 80), (120, 150, 190), day) + (int(255 * a),))
+    img.alpha_composite(lay)
+def nv_star(img, x, y, mag, col=(255, 250, 235), q=1.0, a=1.0, spikes=True, t=0.0):
+    r = max(2.0, nv_r(mag) * q)
+    tw = 1.0 + 0.04 * math.sin(t * 9 + x)
+    R.paste_c(img, R.radial(int(r * 2.6 * tw) + 2, [(0, col + (255,)), (0.12, col + (255,)), (0.35, col + (120,)), (1, col + (0,))]), x, y, a)
+    if spikes and r > 14:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); L = r * 2.0 * tw
+        for ang in (0, 90):
+            dx, dy = math.cos(math.radians(ang)) * L, math.sin(math.radians(ang)) * L
+            d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=col + (int(150 * a),), width=3)
+        img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.5)))
+def nv_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    for k in range(60):  # gradient bar: dim -> blinding
+        u0, u1 = k / 60, (k + 1) / 60; c = mix((60, 70, 110), (255, 250, 220), u0)
+        d.rectangle([lerp(NV_X0, NV_X1, u0), y - 8, lerp(NV_X0, NV_X1, u1) + 1, y + 8], fill=c)
+    for mg in (6, 3, 0, -3, -6):
+        x = nv_x(mg); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3)
+        d.text((x, y + 40), f"{mg:+d}".replace("+0", "0").replace("-", "−"), font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for mg, lab in ((2.0, "Polaris"), (-1.46, "Sirius"), (-4.6, "Venus")):
+        x = nv_x(mg); d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(140, 220, 170))
+        d.text((x, y + 72), lab, font=F(22, "ExtraBold"), fill=(140, 220, 170), anchor="mm")
+    d.text((NV_X0 - 10, y - 70), "faint", font=F(24, "Bold"), fill=(170, 175, 200), anchor="lm")
+    d.text((NV_X1 + 10, y - 70), "blinding", font=F(24, "Bold"), fill=(255, 240, 200), anchor="rm")
+    d.text((W / 2, y - 70), "peak brightness (magnitude)", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = nv_x(o["vis"]["mag"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        d.text((x, y - 36), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = lerp(nv_x(6), nv_x(cur["vis"]["mag"]), prog)
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+def nova_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); q = easeio((t - 0.4) / max(1.0, dur * 0.35))
+    day = easeio((t - dur * 0.55) / 1.2) if v.get("day") else 0.0
+    R.paste_c(img, nv_sky(day), (NV_BOX[0] + NV_BOX[2]) / 2, (NV_BOX[1] + NV_BOX[3]) / 2, a)
+    # Sirius and Venus on the same brightness rule (fade in daylight)
+    nv_star(img, 300, 560, -1.46, (220, 235, 255), a=a * (1 - day), t=t)
+    text(img, (300, 560 + 52), "Sirius", 24, (200, 215, 240), w="ExtraBold", stroke=3, a=a * (1 - day))
+    nv_star(img, 860, 900, -4.6, (255, 245, 215), a=a * (1 - 0.6 * day), t=t)
+    text(img, (860, 900 + 66), "Venus", 24, (255, 240, 210), w="ExtraBold", stroke=3, a=a * (1 - 0.6 * day))
+    nv_ground(img, v.get("site", "dome"), day, a)
+    nv_star(img, NV_STAR[0], NV_STAR[1], v["mag"], tuple(v.get("col", (255, 250, 235))), q=q, a=a, t=t)
+    d = ImageDraw.Draw(img)
+    d.text((NV_BOX[0] + 30, NV_BOX[1] + 36), v["date"], font=F(34, "Black"), fill=(255, 255, 255), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((NV_BOX[0] + 30, NV_BOX[1] + 78), "seen from " + v["where"], font=F(24, "Bold"), fill=(215, 220, 240), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
+    if v.get("day") and day > 0.05:
+        text(img, (NV_STAR[0], NV_STAR[1] + 170), "visible in daylight", 34, (20, 30, 60), w="Black", a=day)
+    nv_bar(img, th, ALL_ITEMS, cur=it, prog=q, a=a)
+    if v.get("note"): text(img, (W / 2, 1085), v["note"], 36, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=3)
+
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -2509,6 +2614,19 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "nova":
+        # frame 0: big number + dark sky with a huge flare and "?"
+        R.paste_c(img, nv_sky(0.0), (NV_BOX[0] + NV_BOX[2]) / 2, (NV_BOX[1] + NV_BOX[3]) / 2)
+        nv_star(img, NV_STAR[0], NV_STAR[1], -7.5, (255, 250, 235), q=0.85 + 0.15 * ease(t / 1.5), t=t)
+        nv_star(img, 860, 900, -4.6, (255, 245, 215), t=t)
+        text(img, (860, 966), "Venus", 26, (255, 240, 210), w="ExtraBold", stroke=3)
+        nv_ground(img, "pagoda")
+        text(img, (330, 700), "?", 180, tuple(th["accent"]), stroke=5)
+        text(img, (W / 2, 220), sc.get("big", ""), 130, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1165), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        nv_bar(img, th, [], cur=None, y=1310)
+        return
     if th.get("hook") == "plume":
         # frame 0: big number + a dark panel with a faint icy fan and "?"
         pl_panel(img, "enceladus", dark=True); pl_axis(img, refs=False)
@@ -2981,6 +3099,8 @@ def seg_item(img, it, th, t, dur):
         lake_vis(img, it, th, t, dur)
     if v["type"] == "plume":
         plume_vis(img, it, th, t, dur)
+    if v["type"] == "nova":
+        nova_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3005,6 +3125,21 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1250), "WHICH WORLD", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
         text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
+    if th.get("outro") == "nova":
+        # the five on the same brightness bar + their stars side by side
+        R.paste_c(img, nv_sky(0.0), (NV_BOX[0] + NV_BOX[2]) / 2, (NV_BOX[1] + NV_BOX[3]) / 2, a)
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
+        for k2, o in enumerate(its):
+            x = 210 + k2 * 165; q = ease((t - 0.2 - k2 * 0.15) / 0.6)
+            nv_star(img, x, 700, o["vis"]["mag"], tuple(o["vis"].get("col", (255, 250, 235))), q=q, a=a, spikes=False, t=t)
+            text(img, (x, 880), o["short"], 28, (235, 235, 245), w="ExtraBold", stroke=3, a=a)
+        nv_ground(img, "dome", a=a)
+        nv_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1215)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        text(img, (W / 2, 1360), "WHICH ONE WOULD YOU", 62, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1430), "WANT TO SEE?", 62, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1495), "SUBSCRIBE to Cosmic Scale", 40, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "plume":
         # the five plumes as bars on the same log axis

@@ -156,6 +156,14 @@ Visuais (vis.type):
   "core"  : Marte (3.389,5 km) dentro do núcleo da Terra (3.485 km) e Plutão (1.188 km) dentro do núcleo interno (1.220 km); corte da Terra em
              numpy (crosta / manto / núcleo externo / interno); vis.mode = hook | peel (globo -> corte abrindo do centro, raio 3.485) | drop
              (Marte cai + lupa na borda "95 km" + barras) | inner (zoom 3,4× no núcleo interno, Plutão cai, Lua tracejada "too big") | tail (scale42).
+  "disc"  : a Via Láctea é fina como um CD (100.000 x ~1.000 anos-luz = 120 x 1,2 mm); galáxia de frente em numpy (braços em espiral log +
+             ruído) e CD com brilho arco-íris, ambos com 900 px -> de perfil = faixa de 9 px (100:1 real); vis.mode = hook (os dois de perfil
+             + "100 : 1") | face (galáxia gira até ficar de perfil + régua + lupa na espessura) | cd (CD gira + galáxia por cima, "SAME SHAPE")
+             | sun (CD de frente com a galáxia por cima, "YOU ARE HERE" a 31 mm) | tiny (escada log: CD, fio de cabelo, hemácia, DNA 2 nm,
+             Sistema Solar 1,1 nm) | tail (scale43).
+  "sunshare": a Terra pega 1 em 2,2 bilhões da luz do Sol; raios saindo do Sol em todas as direções + esfera tracejada de 1 UA + a Terra
+             circulada; vis.mode = hook | rays (lupa com a Terra e raios paralelos, "the rest flies off") | screens (grade de 266 telas 4K
+             enchendo, 1 pixel aceso) | power (relógio 0 -> 60 min x barra "toda a energia da humanidade em um ano" enchendo em ~57 min) | tail (scale44).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
@@ -4020,6 +4028,219 @@ def core_vis(img, v, th, t, dur, bp):
         if q > 0.5: _bars42(img, th, [("Moon", 1737, (255, 110, 110)), ("inner core", 1220, (255, 240, 190)), ("Pluto", 1188, (205, 180, 150))], y0=1380, a=1.0)
         return
 
+# ---------------- scale43: "disc" (the Milky Way is as thin as a CD: 100,000 ly x ~1,000 ly = 120 mm x 1.2 mm) ----------------
+# Disk ~100,000 ly across, ~1,000 ly thick (thin disc; ESA Gaia: ~700 ly thin disc inside a ~3,000 ly thick disc). CD (IEC 60908):
+# 120 mm x 1.2 mm, centre hole 15 mm. Sun ~26,000 ly from the centre (NASA) -> 31.2 mm on the CD. Neptune orbit diameter 60.1 AU =
+# 9.5e-4 ly -> 1.14 nm on the CD (DNA double helix ~2 nm, NHGRI). Both disks are drawn 900 px wide -> 1,000 ly = 9 px thick.
+DC_C = (W / 2, 860); DC_R = 450.0
+_dc = {}
+def _galface():
+    if "g" in _dc: return _dc["g"]
+    s = int(2 * DC_R) + 40; h = s / 2; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32)
+    dx, dy = xx - h, yy - h; r = np.hypot(dx, dy) / DC_R; th = np.arctan2(dy, dx)
+    rng = np.random.default_rng(43); nz = np.zeros((s, s), np.float32)
+    for o in range(4):
+        n = 8 * 2 ** o; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+        nz += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.6 ** o)
+    arm = np.zeros_like(r)
+    for k in range(4):
+        ph = th - 4.2 * np.log(np.maximum(r, 0.05)) + k * math.pi / 2
+        arm = np.maximum(arm, np.cos(ph) ** 8)
+    disk = np.exp(-r / 0.38) * (r < 1.02)
+    I = disk * (0.35 + 0.9 * arm) * (1 + 0.6 * nz) + 1.4 * np.exp(-(r / 0.11) ** 2)
+    I = np.clip(I, 0, 1.3)
+    warm, cool = np.array((255, 225, 175), np.float32), np.array((150, 185, 255), np.float32)
+    u = np.clip(r, 0, 1)[..., None]; rgb = warm * (1 - u) + cool * u
+    rgb = rgb * np.clip(I, 0, 1)[..., None] + 255 * np.clip(I - 1, 0, 0.3)[..., None]
+    al = np.clip(I * 330, 0, 255)
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    rg = random.Random(43); d = ImageDraw.Draw(im)
+    for _ in range(1400):
+        rr = rg.random() ** 0.6 * DC_R * 0.98; a = rg.uniform(0, 2 * math.pi); x, y = h + rr * math.cos(a), h + rr * math.sin(a)
+        c = mix((255, 230, 190), (190, 210, 255), rr / DC_R); d.point((x, y), fill=c + (200,))
+    _dc["g"] = im; return im
+def _cdface():
+    if "c" in _dc: return _dc["c"]
+    s = int(2 * DC_R) + 40; h = s / 2; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32)
+    dx, dy = xx - h, yy - h; rp = np.hypot(dx, dy); th = np.arctan2(dy, dx)
+    hue = (np.sin(2 * th + rp / 90.0) * 0.5 + 0.5)
+    base = np.array((205, 210, 220), np.float32)
+    rain = np.stack([np.sin(2 * math.pi * (hue + k / 3)) * 0.5 + 0.5 for k in range(3)], -1) * 255
+    sheen = (np.cos(2 * (th - 0.7)) ** 6)[..., None]
+    rgb = base * (1 - 0.55 * sheen) + rain * 0.55 * sheen
+    rin = 7.5 / 60 * DC_R; rclear = 23 / 60 * DC_R
+    rgb = np.where((rp < rclear)[..., None], np.array((225, 230, 238), np.float32) * 0.85, rgb)
+    al = np.where((rp <= DC_R) & (rp >= rin), 255, 0).astype(np.float32)
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im); d.ellipse([h - DC_R, h - DC_R, h + DC_R, h + DC_R], outline=(240, 240, 250, 255), width=3)
+    d.ellipse([h - rclear, h - rclear, h + rclear, h + rclear], outline=(180, 185, 195, 255), width=2)
+    d.ellipse([h - rin, h - rin, h + rin, h + rin], outline=(150, 155, 165, 255), width=3)
+    _dc["c"] = im; return im
+def _disk(img, kind, c, cx, cy, a=1.0):
+    spr = _galface() if kind == "gal" else _cdface()
+    thick = 9.0; hgt = (2 * DC_R + 40) * c
+    if hgt > thick + 1:
+        R.paste_c(img, spr.resize((spr.width, max(1, int(hgt))), Image.LANCZOS), cx, cy, a)
+    else:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        if kind == "gal":
+            for k in range(int(DC_R)):
+                u = k / DC_R; al = int(255 * a * (0.25 + 0.75 * math.exp(-u / 0.45))); col = mix((255, 225, 175), (160, 190, 255), u)
+                for sx in (-1, 1): d.line([(cx + sx * k, cy - thick / 2), (cx + sx * k, cy + thick / 2)], fill=col + (al,))
+            img.alpha_composite(lay)
+            R.paste_c(img, R.radial(140, [(0, (255, 240, 210, int(255 * a))), (0.35, (255, 220, 170, int(150 * a))), (1, (255, 210, 150, 0))]), cx, cy)
+            return
+        d.rounded_rectangle([cx - DC_R, cy - thick / 2, cx + DC_R, cy + thick / 2], 3, fill=(215, 220, 232, int(255 * a)))
+        d.rectangle([cx - 7.5 / 60 * DC_R, cy - thick / 2, cx + 7.5 / 60 * DC_R, cy + thick / 2], fill=(0, 0, 0, 0))
+        img.alpha_composite(lay)
+def _hbar43(img, y, x0, x1, lab, col, a=1.0):
+    d = ImageDraw.Draw(img); d.line([(x0, y), (x1, y)], fill=col, width=4)
+    for x in (x0, x1): d.line([(x, y - 14), (x, y + 14)], fill=col, width=4)
+    text(img, ((x0 + x1) / 2, y + 36), lab, 36, col, w="Black", stroke=3, a=a)
+def _hook43(img, th, t):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    _disk(img, "gal", 0.0, W / 2, 640); _disk(img, "cd", 0.0, W / 2, 1120)
+    text(img, (W / 2, 560), "THE MILKY WAY, EDGE-ON", 38, acc2, w="Black", stroke=3)
+    text(img, (W / 2, 1040), "A CD, EDGE-ON", 38, (230, 235, 245), w="Black", stroke=3)
+    text(img, (W / 2, 720), "100,000 light-years × ~1,000", 32, (235, 235, 245), w="ExtraBold", stroke=3)
+    text(img, (W / 2, 1200), "120 mm × 1.2 mm", 32, (235, 235, 245), w="ExtraBold", stroke=3)
+    text(img, (W / 2, 880), "SAME SHAPE", 96, acc, w="Black", stroke=5)
+def disc_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook43(img, th, t); return
+    if mode == "face":
+        c = 1.0 - easeio((bp - 0.25) / 0.5)
+        _disk(img, "gal", c, *DC_C)
+        _hbar43(img, DC_C[1] + max(30, DC_R * c + 30), DC_C[0] - DC_R, DC_C[0] + DC_R, "100,000 light-years", (235, 235, 245))
+        q = ease((bp - 0.8) / 0.15)
+        if q > 0:
+            # magnifier on the edge-on disk: thickness 1,000 ly
+            mx, my = W / 2 + 250, DC_C[1] - 260; ex = DC_C[0] + 230
+            src = img.crop((int(ex - 20), int(DC_C[1] - 20), int(ex + 20), int(DC_C[1] + 20))).resize((280, 280), Image.LANCZOS)
+            m = Image.new("L", (280, 280), 0); ImageDraw.Draw(m).ellipse([0, 0, 279, 279], fill=int(255 * q)); img.paste(src, (int(mx - 140), int(my - 140)), m)
+            d = ImageDraw.Draw(img); d.ellipse([mx - 142, my - 142, mx + 142, my + 142], outline=acc, width=6); d.line([(mx - 80, my + 118), (ex, DC_C[1] - 6)], fill=acc, width=3)
+            d.line([(mx + 80, my - 32), (mx + 80, my + 32)], fill=acc, width=4)
+            text(img, (mx - 330, my), "~1,000 ly thick", 42, acc, w="Black", stroke=4, a=q)
+        return
+    if mode == "cd":
+        c = 1.0 - easeio((bp - 0.15) / 0.45)
+        _disk(img, "cd", c, DC_C[0], DC_C[1] + 140 * easeio((bp - 0.6) / 0.2))
+        _hbar43(img, DC_C[1] + 140 * easeio((bp - 0.6) / 0.2) + max(30, DC_R * c + 30), DC_C[0] - DC_R, DC_C[0] + DC_R, "120 mm", (235, 235, 245))
+        q = ease((bp - 0.62) / 0.2)
+        if q > 0:
+            _disk(img, "gal", 0.0, DC_C[0], DC_C[1] - 160, a=q)
+            text(img, (W / 2, DC_C[1] - 250), "Milky Way", 40, acc2, w="Black", stroke=3, a=q)
+            text(img, (W / 2, DC_C[1] + 70), "1.2 mm thick", 40, (235, 235, 245), w="Black", stroke=3, a=q)
+            text(img, (W / 2, DC_C[1] - 40), "SAME SHAPE", 76, acc, w="Black", stroke=4, a=ease((bp - 0.8) / 0.15))
+        return
+    if mode == "sun":
+        _disk(img, "cd", 1.0, *DC_C, a=0.9); _disk(img, "gal", 1.0, *DC_C, a=0.85 * ease(bp * 3))
+        q = ease((bp - 0.3) / 0.25); ang = math.radians(-35); rs = 31.2 / 60 * DC_R
+        sx, sy = DC_C[0] + rs * math.cos(ang), DC_C[1] + rs * math.sin(ang); d = ImageDraw.Draw(img)
+        if q > 0:
+            d.line([DC_C, (DC_C[0] + (sx - DC_C[0]) * q, DC_C[1] + (sy - DC_C[1]) * q)], fill=acc, width=6)
+            R.paste_c(img, R.radial(50, [(0, (255, 255, 255, 255)), (0.3, acc + (255,)), (1, acc + (0,))]), sx, sy, q)
+            text(img, (sx + 20, sy - 70), "YOU ARE HERE", 40, acc, w="Black", stroke=4, a=q)
+            text(img, ((DC_C[0] + sx) / 2 + 60, (DC_C[1] + sy) / 2 + 40), "31 mm", 44, (255, 255, 255), w="Black", stroke=4, a=ease((bp - 0.55) / 0.2))
+        return
+    if mode == "tiny":
+        rows = [("a CD", 120e-3, (220, 225, 235)), ("a human hair", 70e-6, (230, 200, 150)), ("a red blood cell", 7.5e-6, (255, 110, 110)),
+                ("a DNA strand", 2e-9, (130, 220, 255)), ("our Solar System", 1.14e-9, acc)]
+        lg0, lg1 = math.log10(2e-1), math.log10(5e-10); X0, X1 = 120, W - 120
+        X = lambda m: X0 + (X1 - X0) * (math.log10(m) - lg0) / (lg1 - lg0)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([50, 420, W - 50, 1430], 30, fill=(4, 6, 20, 225), outline=acc2 + (140,), width=3); img.alpha_composite(lay)
+        text(img, (W / 2, 470), "size on the CD · log scale", 32, (210, 215, 235), w="Bold", stroke=3)
+        d = ImageDraw.Draw(img); y0 = 560
+        for lab, mm in ((1e-1, "10 cm"), (1e-3, "1 mm"), (1e-6, "1 µm"), (1e-9, "1 nm")):
+            x = X(lab); d.line([(x, y0 - 20), (x, 1330)], fill=(70, 80, 110), width=2); text(img, (x, 1365), mm, 28, (190, 195, 215), w="Bold", stroke=2)
+        for i, (lab, m, col) in enumerate(rows):
+            q = ease((bp - i * 0.17) / 0.15)
+            if q <= 0: continue
+            y = y0 + 40 + i * 150; x = X(m)
+            d.line([(X0, y), (X0 + (x - X0) * q, y)], fill=col, width=10)
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=col) if q > 0.95 else None
+            text(img, (X0, y - 40), lab, 36, col, w="Black", stroke=3, anchor="lm", a=q)
+            val = {120e-3: "120 mm", 70e-6: "0.07 mm", 7.5e-6: "0.0075 mm", 2e-9: "2 nm wide", 1.14e-9: "1.1 nm"}[m]
+            text(img, (min(x, W - 150), y + 44), val, 32, (240, 240, 250), w="ExtraBold", stroke=3, a=q)
+        return
+
+# ---------------- scale44: "sunshare" (Earth catches 1 in 2.2 billion of the Sun's light) ----------------
+# Fraction = Earth's cross-section / sphere at 1 AU = R² / (4 d²), R = 6,371 km, d = 149.6 million km -> 4.53e-10 = 1 in 2.2 billion.
+# Same from power: 1,361 W/m² (NASA, TSI) × π R² = 1.74e17 W (174 PW) vs solar luminosity 3.828e26 W (IAU 2015 nominal).
+# 4K screen = 3840 × 2160 = 8,294,400 px -> 2.2e9 / 8.29e6 = 266 screens. Humanity's primary energy ~592–620 EJ/yr (Energy Institute,
+# Statistical Review of World Energy) -> sunlight hitting Earth supplies that in 57–60 minutes.
+SS_C = (W / 2, 900); SS_AU = 400.0; SS_EA = math.radians(-38)
+def _rays44(img, t, a=1.0, n=360, r1=SS_AU + 120):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rg = random.Random(44)
+    for k in range(n):
+        ang = 2 * math.pi * k / n + rg.uniform(-0.004, 0.004); sp = rg.uniform(0.55, 1.0)
+        for j in range(2):
+            ph = (t * 0.35 * sp + rg.random() + j * 0.5) % 1.0; r = 50 + (r1 - 50) * ph
+            x, y = SS_C[0] + r * math.cos(ang), SS_C[1] + r * math.sin(ang)
+            al = int(200 * a * (1 - ph) ** 0.6)
+            d.line([(x, y), (x + 14 * math.cos(ang), y + 14 * math.sin(ang))], fill=(255, 220, 120, al), width=2)
+    img.alpha_composite(lay)
+def _scene44(img, th, t, a=1.0, earth_lab=True):
+    acc = tuple(th["accent"]); _rays44(img, t, a)
+    d = ImageDraw.Draw(img)
+    for g in range(0, 360, 6): d.arc([SS_C[0] - SS_AU, SS_C[1] - SS_AU, SS_C[0] + SS_AU, SS_C[1] + SS_AU], g, g + 3, fill=(120, 170, 255), width=3)
+    R.paste_c(img, R.sun_sprite(46), *SS_C, a)
+    ex, ey = SS_C[0] + SS_AU * math.cos(SS_EA), SS_C[1] + SS_AU * math.sin(SS_EA)
+    d.ellipse([ex - 2, ey - 2, ex + 2, ey + 2], fill=(130, 190, 255))
+    d.ellipse([ex - 26, ey - 26, ex + 26, ey + 26], outline=acc, width=4)
+    if earth_lab: text(img, (ex + 40, ey - 44), "EARTH", 40, acc, w="Black", stroke=4, anchor="lm", a=a)
+    return ex, ey
+def _hook44(img, th, t):
+    _scene44(img, th, t)
+    text(img, (SS_C[0], SS_C[1] + SS_AU + 50), "every direction, 150 million km out", 32, (150, 190, 255), w="ExtraBold", stroke=3)
+def sunshare_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook44(img, th, t); return
+    if mode == "rays":
+        ex, ey = _scene44(img, th, t)
+        q = ease((bp - 0.35) / 0.2)
+        if q > 0:
+            mx, my = 300, 560; rr = 150
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.ellipse([mx - rr, my - rr, mx + rr, my + rr], fill=(2, 4, 12, int(245 * q)))
+            for k in range(-6, 7):
+                yy = my + k * 22; dl.line([(mx + 40, yy), (mx + rr - 8, yy)], fill=(255, 220, 120, int(150 * q)), width=2)
+            img.alpha_composite(lay); R.paste_c(img, R.earth_sprite(36), mx + 10, my, q)
+            d = ImageDraw.Draw(img); d.ellipse([mx - rr, my - rr, mx + rr, my + rr], outline=acc, width=6)
+            d.line([(mx + rr * 0.7, my + rr * 0.7), (ex - 20, ey + 18)], fill=acc, width=3)
+            text(img, (mx, my + rr + 40), "zoomed in", 30, acc, w="ExtraBold", stroke=3, a=q)
+            text(img, (W / 2, 1400), "the rest flies off into space", 42, (255, 255, 255), w="Black", stroke=4, a=ease((bp - 0.65) / 0.2))
+        return
+    if mode == "screens":
+        cols, rows = 14, 19; gx0, gy0, cw, ch = 80, 380, 66, 52; n = int(min(266, 1 + 265 * easeio((bp - 0.15) / 0.6)))
+        d = ImageDraw.Draw(img)
+        for k in range(n):
+            cx_, cy_ = gx0 + (k % cols) * cw, gy0 + (k // cols) * ch
+            d.rounded_rectangle([cx_, cy_, cx_ + cw - 8, cy_ + ch - 10], 4, fill=(18, 24, 48), outline=(90, 110, 170), width=2)
+        lit = 117; lx, ly = gx0 + (lit % cols) * cw + 36, gy0 + (lit // cols) * ch + 20
+        q = ease((bp - 0.78) / 0.12)
+        if q > 0:
+            R.paste_c(img, R.radial(90, [(0, (255, 255, 255, 255)), (0.12, acc + (255,)), (1, acc + (0,))]), lx, ly, q)
+            text(img, (W / 2, 1405), "one pixel = Earth's share", 46, acc, w="Black", stroke=4, a=q)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 1440, 620, 1530], 24, fill=(0, 0, 0, 210)); img.alpha_composite(lay)
+        text(img, (340, 1485), f"{n} × 4K screen{'s' if n > 1 else ''}", 50, acc2, w="Black", stroke=3)
+        return
+    if mode == "power":
+        # clock (minutes) vs a bar = all the energy humanity uses in a year
+        cx_, cy_, r = W / 2, 760, 230; m = 60 * easeio((bp - 0.1) / 0.7); d = ImageDraw.Draw(img)
+        d.ellipse([cx_ - r, cy_ - r, cx_ + r, cy_ + r], fill=(10, 14, 32), outline=(220, 225, 240), width=8)
+        if m > 0: d.pieslice([cx_ - r + 14, cy_ - r + 14, cx_ + r - 14, cy_ + r - 14], -90, -90 + 6 * m, fill=acc)
+        for k in range(12):
+            a_ = math.radians(k * 30 - 90); d.line([(cx_ + (r - 30) * math.cos(a_), cy_ + (r - 30) * math.sin(a_)), (cx_ + (r - 8) * math.cos(a_), cy_ + (r - 8) * math.sin(a_))], fill=(220, 225, 240), width=5)
+        text(img, (cx_, cy_), f"{m:.0f} min", 84, (255, 255, 255), w="Black", stroke=5)
+        text(img, (cx_, cy_ - r - 50), "sunlight hitting Earth", 38, acc, w="ExtraBold", stroke=3)
+        bx0, bx1, by = 110, W - 110, 1180; f = min(1.0, m / 57.0)
+        d.rounded_rectangle([bx0, by - 34, bx1, by + 34], 18, outline=(220, 225, 240), width=4)
+        if f > 0: d.rounded_rectangle([bx0 + 6, by - 28, bx0 + 6 + (bx1 - bx0 - 12) * f, by + 28], 14, fill=acc2)
+        text(img, (W / 2, by + 75), "all the energy humanity uses in a YEAR", 36, (240, 240, 250), w="ExtraBold", stroke=3)
+        if f >= 1: text(img, (W / 2, by - 80), "FULL", 52, acc2, w="Black", stroke=4)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -4094,10 +4315,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
