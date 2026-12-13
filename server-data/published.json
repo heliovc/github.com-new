@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T12:41:48.424291-03:00",
+  "thumb_retry_after": "2026-12-13T18:53:22.051979-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-014219-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T12:42:47.679353-03:00",
+  "thumb_retry_after": "2026-12-13T18:54:42.168688-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T12:43:45.654577-03:00",
+  "thumb_retry_after": "2026-12-13T18:55:57.241908-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2026-12-13T15:12:46.069847-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-13T12:44:47.494144-03:00"
+  "comment_retry_after": "2026-12-13T18:57:12.360633-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
