@@ -4468,6 +4468,8 @@
   "related_key": "cosmic-ep12-long",
   "pinned_comment": "Where do you think the other 2.2 billion rays end up? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
-  "related_done": "2026-12-13T07:37:24.662029-03:00"
+  "related_done": "2026-12-13T07:37:24.662029-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261213-182348-erro-comment-cosmic-scale44-short.png)"
  }
 }
