@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-13T08:15:44.829595-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-13T07:02:23.590789-03:00"
+  "comment_retry_after": "2026-12-13T13:26:52.321845-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4310,7 +4310,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d20a-urubu.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-13T07:21:51.959524-03:00"
+  "thumb_retry_after": "2026-12-13T13:28:02.485647-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -4405,5 +4405,59 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-13T12:57:37.014548-03:00"
+ },
+ "cosmic-rank37-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/rS6C6Lnf-wo",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-13T12:15:00-03:00",
+  "at": "2026-12-13T07:15:56.651582-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Brightest Supernovae Ever Seen (#1 Outshone Venus 10 Times Over) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-13T12:15:00-03:00",
+  "related_key": "cosmic-ep17-long",
+  "pinned_comment": "If a supernova lit up the sky tonight, would you rather it be bright enough to see in daylight, or safely far away? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
+  "related_attempts": 1,
+  "related_done": "2026-12-13T07:32:22.970568-03:00"
+ },
+ "cosmic-scale43-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/dr7L0NNTZHI",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-13T16:15:00-03:00",
+  "at": "2026-12-13T07:20:23.031548-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Our Galaxy Is as Thin as a CD (100 to 1) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-13T16:15:00-03:00",
+  "related_key": "cosmic-ep20-long",
+  "pinned_comment": "What should we shrink down next: a black hole, a nebula, or the whole observable universe? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
+  "related_attempts": 1,
+  "related_done": "2026-12-13T07:34:40.279567-03:00"
+ },
+ "cosmic-scale44-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/ziU1CdAtE-Y",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-13T18:15:00-03:00",
+  "at": "2026-12-13T07:23:51.805650-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Earth Catches 1 in 2.2 Billion of the Sun's Light #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-13T18:15:00-03:00",
+  "related_key": "cosmic-ep12-long",
+  "pinned_comment": "Where do you think the other 2.2 billion rays end up? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
+  "related_attempts": 1,
+  "related_done": "2026-12-13T07:37:24.662029-03:00"
  }
 }
