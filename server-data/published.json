@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T09:41:28.227018-03:00",
+  "thumb_retry_after": "2026-12-14T15:51:39.570554-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T09:42:36.646432-03:00",
+  "thumb_retry_after": "2026-12-14T15:52:42.269931-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-14T13:24:35.591951-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T09:43:40.610135-03:00",
+  "thumb_retry_after": "2026-12-14T15:54:06.092617-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-14T10:23:26.061709-03:00"
