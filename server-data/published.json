@@ -4548,8 +4548,8 @@
   "pinned_comment": "Which star should we cut open next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "related_attempts": 1,
   "related_done": "2026-12-14T17:57:59.037840-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-200556-erro-comment-cosmic-scale45-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-201249-erro-comment-cosmic-scale45-short.png)"
  },
  "cosmic-ep26-short": {
   "attempts": 1,
