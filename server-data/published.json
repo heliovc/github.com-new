@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T19:52:19.696423-03:00",
+  "thumb_retry_after": "2026-12-15T02:02:49.336419-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -4548,8 +4548,8 @@
   "pinned_comment": "Which star should we cut open next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "related_attempts": 1,
   "related_done": "2026-12-14T17:57:59.037840-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-195615-erro-comment-cosmic-scale45-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-200556-erro-comment-cosmic-scale45-short.png)"
  },
  "cosmic-ep26-short": {
   "attempts": 1,
