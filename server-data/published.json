@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T07:22:05.394129-03:00",
+  "thumb_retry_after": "2026-12-14T13:32:20.872221-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -3882,8 +3882,8 @@
   "publish_at": "2026-12-08T19:30:00-03:00",
   "pinned_comment": "Qual máquina antiga você quer ver por dentro no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261214-073338-erro-thumb-c5-d15b-coruja.png)",
   "thumb_retry_after": "2026-12-14T07:23:07.035044-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T07:24:22.458017-03:00"
+  "thumb_retry_after": "2026-12-14T13:34:49.036202-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
