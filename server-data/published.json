@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T13:16:48.912995-03:00",
+  "thumb_retry_after": "2026-12-14T19:21:23.233124-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T13:18:21.548478-03:00",
+  "thumb_retry_after": "2026-12-14T19:22:41.697641-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-014219-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-14T14:03:23.042121-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-14T13:19:31.481483-03:00"
+  "comment_retry_after": "2026-12-14T19:24:11.591311-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
