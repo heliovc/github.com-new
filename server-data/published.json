@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T19:41:28.447469-03:00",
+  "thumb_retry_after": "2026-12-15T01:52:03.997071-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T19:42:39.765009-03:00",
+  "thumb_retry_after": "2026-12-15T01:53:02.715564-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-15T00:03:18.575742-03:00"
@@ -4547,7 +4547,9 @@
   "related_key": "cosmic-ep26-long",
   "pinned_comment": "Which star should we cut open next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "related_attempts": 1,
-  "related_done": "2026-12-14T17:57:59.037840-03:00"
+  "related_done": "2026-12-14T17:57:59.037840-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-195615-erro-comment-cosmic-scale45-short.png)"
  },
  "cosmic-ep26-short": {
   "attempts": 1,
