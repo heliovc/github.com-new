@@ -4509,8 +4509,8 @@
   "publish_at": "2026-12-14T13:45:00-03:00",
   "related_key": "cosmic-ep26-long",
   "pinned_comment": "A golf ball of neutron star weighs 27 billion tonnes. What would you put on the scale next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=OaqHtdrnofE\", waiting until \"domcontentloaded\"\n (20261214-135519-erro-comment-cosmic-rank38-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-140201-erro-comment-cosmic-rank38-short.png)"
  },
  "cosmic-ep26-long": {
   "attempts": 1,
