@@ -164,6 +164,9 @@ Visuais (vis.type):
   "sunshare": a Terra pega 1 em 2,2 bilhões da luz do Sol; raios saindo do Sol em todas as direções + esfera tracejada de 1 UA + a Terra
              circulada; vis.mode = hook | rays (lupa com a Terra e raios paralelos, "the rest flies off") | screens (grade de 266 telas 4K
              enchendo, 1 pixel aceso) | power (relógio 0 -> 60 min x barra "toda a energia da humanidade em um ano" enchendo em ~57 min) | tail (scale44).
+  "suncore": Júpiter cabe no núcleo do Sol; corte do Sol em numpy (núcleo branco até 0,25 R, zona radiativa, zona convectiva com células);
+             vis.mode = hook/tail (zoom 2,6× no núcleo com Júpiter dentro) | cut (Sol cortado, raio 695.700 km, zoom até o núcleo 347.900 km)
+             | row (2,5 Júpiteres enfileirados no diâmetro do núcleo) | heavy (barras: 1,6% do volume x ~50% da massa, 15 milhões °C) (scale45).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
@@ -4242,6 +4245,99 @@ def sunshare_vis(img, v, th, t, dur, bp):
         return
 
 
+# ---------------- scale45: "suncore" (Jupiter fits inside the Sun's core) ----------------
+# Sun radius 695,700 km (NASA); core reaches about a quarter of the way out (UCAR/NASA) -> 0.25 R = 173,900 km radius, 347,900 km wide;
+# Jupiter mean radius 69,911 km (139,820 km wide) -> 2.49 across; Earth 12,742 km wide -> 27.3 across, ~20,000 by volume.
+# Core = 0.25³ = 1.6% of the volume; holds about half the Sun's mass (UCAR); ~15 million °C (NASA).
+SC_C = (W / 2, 900); SC_R = 460.0; SC_CORE = 0.25
+_sc45 = {}
+def _sun45(z=1.0):
+    key = round(z, 2)
+    if key in _sc45: return _sc45[key]
+    if len(_sc45) > 40: _sc45.clear()
+    rpx = SC_R * z; s = int(min(2 * rpx + 20, 2600)); half = s / 2
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); r = np.hypot(xx - half, yy - half) / rpx  # in solar radii
+    rng = np.random.default_rng(45); n = Image.fromarray((rng.random((96, 96)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+    nz = np.asarray(n, np.float32) / 255 - 0.5
+    rgb = np.zeros((s, s, 3), np.float32)
+    def band(mask, c0, c1, r0, r1, k=0.1):
+        u = np.clip((r - r0) / (r1 - r0), 0, 1)[..., None]
+        col = np.array(c0, np.float32) * (1 - u) + np.array(c1, np.float32) * u
+        rgb[mask] = (col * (1 + k * nz[..., None]))[mask]
+    band(r <= SC_CORE, (255, 255, 245), (255, 236, 160), 0, SC_CORE, 0.05)
+    band((r > SC_CORE) & (r <= 0.7), (255, 196, 80), (240, 130, 40), SC_CORE, 0.7, 0.06)
+    cells = Image.fromarray((rng.random((40, 40)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC).filter(ImageFilter.GaussianBlur(max(1, s / 200)))
+    cz = np.asarray(cells, np.float32) / 255 - 0.5
+    band((r > 0.7) & (r <= 1.0), (225, 100, 35), (200, 70, 25), 0.7, 1.0, 0.0)
+    m = (r > 0.7) & (r <= 1.0); rgb[m] *= (1 + 0.35 * cz[..., None])[m]
+    al = np.clip(rpx - np.hypot(xx - half, yy - half) + 1, 0, 1) * 255
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    _sc45[key] = im; return im
+def _ring45(img, frac, col, z=1.0, w=4, dash=False, c=SC_C):
+    d = ImageDraw.Draw(img); r = frac * SC_R * z; cx, cy = c
+    if dash:
+        for g in range(0, 360, 8): d.arc([cx - r, cy - r, cx + r, cy + r], g, g + 4, fill=col, width=w)
+    else: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=w)
+def _jup45(r): return R.planet_sprite(int(max(2, r)), (215, 175, 130), light=(-0.25, -0.2))
+def _hook45(img, th, t, z=2.6):
+    R.paste_c(img, _sun45(z), *SC_C)
+    _ring45(img, SC_CORE, (255, 120, 40), z=z, w=4, dash=True)
+    jr = 69911 / 695700 * SC_R * z
+    R.paste_c(img, _jup45(jr), *SC_C)
+    text(img, SC_C, "JUPITER", 50, (255, 255, 255), w="Black", stroke=4)
+    text(img, (SC_C[0], SC_C[1] + SC_CORE * SC_R * z + 44), "the Sun's core", 40, (255, 230, 150), w="Black", stroke=4)
+def suncore_vis(img, v, th, t, dur, bp):
+    acc = tuple(th["accent"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook45(img, th, t); return
+    if mode == "cut":
+        z = lerp(1.0, 2.6, easeio((bp - 0.45) / 0.5))
+        R.paste_c(img, _sun45(z), *SC_C)
+        q = ease((bp - 0.1) / 0.3)
+        if z < 1.05:
+            text(img, (SC_C[0], SC_C[1] + SC_R + 50), "the Sun, cut open", 40, (255, 220, 170), w="Black", stroke=4, a=q)
+            d = ImageDraw.Draw(img); r = SC_CORE * SC_R * z
+            d.line([SC_C, (SC_C[0] + SC_R * z, SC_C[1])], fill=(40, 20, 10), width=4)
+            text(img, (SC_C[0] + SC_R * 0.62, SC_C[1] - 30), "695,700 km", 34, (40, 20, 10), w="Black", a=q)
+        _ring45(img, SC_CORE, (255, 120, 40), z=z, w=4, dash=True)
+        q2 = ease((bp - 0.75) / 0.2)
+        if q2 > 0:
+            d = ImageDraw.Draw(img); r = SC_CORE * SC_R * z
+            d.line([(SC_C[0] - r, SC_C[1]), (SC_C[0] + r, SC_C[1])], fill=(90, 40, 10), width=5)
+            text(img, (SC_C[0], SC_C[1] - 36), "347,900 km", 50, (90, 40, 10), w="Black", a=q2)
+            text(img, (SC_C[0], SC_C[1] + r + 44), "the core: where fusion happens", 36, (255, 230, 150), w="Black", stroke=4, a=q2)
+        return
+    if mode == "row":
+        z = 2.6; R.paste_c(img, _sun45(z), *SC_C); _ring45(img, SC_CORE, (255, 120, 40), z=z, w=4, dash=True)
+        jr = 69911 / 695700 * SC_R * z; rc = SC_CORE * SC_R * z
+        n = 2.49; shown = min(n, 0.3 + bp * 3.2)
+        x0 = SC_C[0] - rc
+        for k in range(3):
+            frac = max(0.0, min(1.0, shown - k))
+            if frac <= 0: continue
+            cx = x0 + jr + k * 2 * jr
+            sp = _jup45(jr).copy()
+            if k == 2:
+                ww = sp.width; mk = Image.new("L", sp.size, 0); ImageDraw.Draw(mk).rectangle([0, 0, int(ww / 2 - jr + 2 * jr * 0.49), sp.height], fill=255)
+                sp.putalpha(Image.fromarray(np.minimum(np.asarray(sp.getchannel("A")), np.asarray(mk))))
+            R.paste_c(img, sp, cx, SC_C[1], min(1, frac * 3))
+        text(img, (SC_C[0], SC_C[1] + rc + 60), f"{min(shown, n):.1f} Jupiters across", 52, acc, w="Black", stroke=5)
+        text(img, (SC_C[0], SC_C[1] - rc - 50), "Jupiter: 139,820 km wide", 38, (255, 255, 255), w="ExtraBold", stroke=4)
+        return
+    if mode == "heavy":
+        z = 2.6; R.paste_c(img, _sun45(1.0), SC_C[0], SC_C[1] - 120); _ring45(img, SC_CORE, (255, 120, 40), w=3, dash=True, c=(SC_C[0], SC_C[1] - 120))
+        q = ease((bp - 0.1) / 0.3)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 1190, W - 60, 1520], 26, fill=(10, 6, 4, int(220 * q))); img.alpha_composite(lay)
+        rows = [("share of the volume", 1.6, "1.6%"), ("share of the mass", 50, "about 50%")]
+        d = ImageDraw.Draw(img)
+        for i, (lab, pct, s) in enumerate(rows):
+            y = 1260 + i * 130; p = ease((bp - 0.2 - i * 0.25) / 0.3)
+            text(img, (100, y), lab, 34, (255, 235, 210), w="ExtraBold", anchor="lm", a=q)
+            d.rounded_rectangle([100, y + 30, 100 + 880, y + 70], 12, fill=(60, 30, 20))
+            d.rounded_rectangle([100, y + 30, 100 + max(14, 880 * pct / 100 * p), y + 70], 12, fill=acc if i else (255, 240, 200))
+            text(img, (W - 100, y), s, 40, acc if i else (255, 240, 200), w="Black", anchor="rm", a=q)
+        text(img, (SC_C[0], SC_C[1] - 120), "15 MILLION °C", 60, (110, 40, 10), w="Black", a=ease((bp - 0.6) / 0.2))
+        return
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -4315,10 +4411,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

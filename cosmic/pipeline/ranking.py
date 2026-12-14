@@ -72,6 +72,9 @@ vis.type == "swarm" / THEME.hook/outro == "swarm": cada lua conhecida = um ponto
   rápidas, externas lentas, algumas inclinadas/ao contrário); os pontos aparecem enquanto o número sobe até vis.n; vis.kind = ringed |
   jupiter | ice | rock, vis.col, vis.r; vis.names = [(nome, raio relativo)] para poucos pontos rotulados (Marte); gancho = planeta escuro
   "?" com 285 pontos; outro = um quadradinho por lua, um bloco por planeta + "todos os outros juntos" (rank23).
+vis.type == "golfball" / THEME.hook/outro == "golfball": coisas mais densas; uma bolinha de golfe (40,7 cm³) do material cai numa balança de
+  plataforma, o visor sobe (log) até a massa + "pesa tanto quanto" desenhado por código (vis.eq = sugar | bottle | bowling | cars | pyramids,
+  vis.eqn, vis.eqlab) + barra log de densidade 1 -> 10^15 g/cm³ com a água; vis.rho, vis.col, vis.glow; outro = as 5 bolinhas com as massas (rank38).
 vis.type == "dwarfs" / THEME.hook/outro == "dwarfs": cada planeta anão oficial EM ESCALA (0,15 px/km) dentro do contorno tracejado da nossa
   Lua (vis.kind = ceres | makemake | haumea (ovo girando + anel) | eris | pluto (coração), vis.km, vis.col) + faixa em raiz quadrada da
   distância média ao Sol (vis.au) com "a luz do Sol leva N h"; gancho = mundo escuro "?" do tamanho de Plutão dentro da Lua; outro = os 5 em
@@ -2592,6 +2595,101 @@ def nova_vis(img, it, th, t, dur):
     if v.get("note"): text(img, (W / 2, 1085), v["note"], 36, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 1.2) / 0.4), stroke=3)
 
 
+# ---- rank38: "golfball" — densest things we know. One golf ball (42.67 mm, 40.7 cm³) of each material sits on a code-drawn platform
+# scale; the LCD counts up (log) to its mass; on the right, what it weighs as much as, drawn by code (vis.eq = sugar | bottle | bowling |
+# cars | pyramids, vis.eqn = how many). Below: LOG density bar 1 -> 10^15 g/cm³ with water (1) and earlier items as ticks.
+# Hook = glowing golf ball + flickering "? ? ?" LCD; outro = the five balls in a row with their masses.
+GB_X0, GB_X1 = 150, W - 150; GB_V = 40.7  # cm³
+def gb_x(rho): return lerp(GB_X0, GB_X1, math.log10(max(1.0, rho)) / 15.0)
+def gb_fmt(g):
+    if g >= 1e15: return f"{g / 1e15:,.0f} billion t"
+    if g >= 1e12: return f"{g / 1e12:,.0f} million t"
+    if g >= 1e6: return f"{g / 1e6:,.0f} t"
+    if g >= 1e3: return f"{g / 1e3:,.1f} kg"
+    return f"{g:,.0f} g"
+_gbs = {}
+def gb_ball(r, col, glow=False):
+    key = (int(r), col, glow)
+    if key in _gbs: return _gbs[key]
+    r = int(r); pad = int(r * (0.9 if glow else 0.15)) + 2; s = 2 * (r + pad)
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); nx, ny = (xx - s / 2) / r, (yy - s / 2) / r; rr = nx * nx + ny * ny
+    nz = np.sqrt(np.clip(1 - rr, 0, 1)); shade = np.clip(nx * -0.5 + ny * -0.6 + nz * 0.65, 0, 1) * 0.85 + 0.15
+    rng = np.random.default_rng(38); dim = np.zeros((s, s), np.float32)
+    for _ in range(110):  # dimples
+        u, w2 = rng.uniform(-1, 1), rng.uniform(0, 2 * math.pi); px, py = math.sqrt(1 - u * u) * math.cos(w2), u
+        if math.sqrt(1 - u * u) * math.sin(w2) < 0: continue
+        dim += np.exp(-((nx - px) ** 2 + (ny - py) ** 2) / (2 * 0.06 ** 2))
+    shade = shade * (1 - 0.25 * np.clip(dim, 0, 1))
+    rgb = np.array(col, np.float32)[None, None, :] * shade[..., None] + 40 * (shade[..., None] ** 8)
+    a = (rr <= 1).astype(np.float32) * 255
+    if glow:
+        d = np.sqrt(rr); g = np.clip((1.9 - d) / 0.9, 0, 1) ** 2 * (d > 1)
+        rgb = np.where((d > 1)[..., None], np.array(col, np.float32), rgb); a = np.maximum(a, g * 150)
+    im = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a]).astype(np.uint8), "RGBA"); _gbs[key] = im; return im
+def gb_scale(img, cx, base_y, lcd, acc, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([cx - 230, base_y, cx + 230, base_y + 40], 12, fill=(150, 156, 170, int(255 * a)))
+    d.rounded_rectangle([cx - 250, base_y + 40, cx + 250, base_y + 200], 22, fill=(52, 56, 70, int(255 * a)))
+    d.rounded_rectangle([cx - 190, base_y + 75, cx + 190, base_y + 165], 12, fill=(20, 34, 26, int(255 * a)))
+    img.alpha_composite(lay)
+    text(img, (cx, base_y + 120), lcd, 56 if len(lcd) < 13 else 44, (150, 255, 170), w="Black", a=a)
+def gb_eq(img, kind, n, cx, cy, q, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    if kind == "sugar":
+        d.rounded_rectangle([cx - 70, cy - 110, cx + 70, cy + 90], 18, fill=(235, 235, 240, al)); d.rectangle([cx - 70, cy - 40, cx + 70, cy + 10], fill=(70, 140, 220, al))
+        d.text((cx, cy - 15), "SUGAR", font=F(30, "Black"), fill=(255, 255, 255, al), anchor="mm")
+    elif kind == "bottle":
+        d.rounded_rectangle([cx - 55, cy - 80, cx + 55, cy + 120], 26, fill=(140, 200, 255, int(170 * a))); d.rectangle([cx - 22, cy - 140, cx + 22, cy - 80], fill=(140, 200, 255, int(170 * a)))
+        d.rectangle([cx - 26, cy - 160, cx + 26, cy - 138], fill=(40, 110, 220, al)); d.text((cx, cy + 20), "1 L", font=F(40, "Black"), fill=(255, 255, 255, al), anchor="mm")
+    elif kind == "bowling":
+        d.ellipse([cx - 110, cy - 110, cx + 110, cy + 110], fill=(70, 40, 120, al))
+        for ox, oy in ((-25, -50), (20, -55), (-2, -10)): d.ellipse([cx + ox - 13, cy + oy - 13, cx + ox + 13, cy + oy + 13], fill=(20, 10, 30, al))
+    elif kind == "cars":
+        shown = int(n * q)
+        for k in range(shown):
+            x = cx - 230 + (k % 10) * 46; y = cy - 150 + (k // 10) * 46
+            d.rounded_rectangle([x, y + 8, x + 38, y + 26], 6, fill=(230, 80, 70, al)); d.rounded_rectangle([x + 8, y, x + 30, y + 12], 4, fill=(230, 80, 70, al))
+            d.ellipse([x + 4, y + 22, x + 14, y + 32], fill=(20, 20, 20, al)); d.ellipse([x + 24, y + 22, x + 34, y + 32], fill=(20, 20, 20, al))
+    elif kind == "pyramids":
+        shown = int(n * q); per = 70; cols = per; sz = 7
+        for k in range(min(shown, 4600)):
+            x = cx - 240 + (k % cols) * sz * 1.0; y = cy - 170 + (k // cols) * sz * 0.72
+            d.polygon([(x, y + sz * 0.7), (x + sz / 2, y), (x + sz, y + sz * 0.7)], fill=(225, 190, 120, al))
+    img.alpha_composite(lay)
+def gb_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    for k in range(60):
+        u0, u1 = k / 60, (k + 1) / 60; c = mix((90, 120, 160), (255, 90, 160), u0)
+        d.rectangle([lerp(GB_X0, GB_X1, u0), y - 8, lerp(GB_X0, GB_X1, u1) + 1, y + 8], fill=c)
+    for e in (0, 3, 6, 9, 12, 15):
+        x = gb_x(10 ** e); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3)
+        d.text((x, y + 42), "1" if e == 0 else f"10{''.join('⁰¹²³⁴⁵⁶⁷⁸⁹'[int(c)] for c in str(e))}", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    x = gb_x(1); d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(120, 200, 255)); d.text((x + 14, y - 30), "water", font=F(22, "ExtraBold"), fill=(120, 200, 255), anchor="lm")
+    d.text((W / 2, y - 70), "density, grams per cm³ (log scale)", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = gb_x(o["vis"]["rho"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        d.text((x + {5: -40, 4: 0, 3: 40}.get(o["rank"], 0), y - 34 - (22 if o["rank"] == 4 else 0)), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = gb_x(10 ** (math.log10(cur["vis"]["rho"]) * prog))
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+def golfball_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); q = easeio((t - 0.4) / max(1.0, dur * 0.45)); acc = tuple(th["accent"])
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(10, 12, 28, int(200 * a))); img.alpha_composite(lay)
+    cx, by = 300, 840
+    drop = ease((t - 0.2) / 0.5); r = 80
+    R.paste_c(img, gb_ball(r, tuple(v["col"]), glow=v.get("glow", False)), cx, lerp(450, by - r, drop), a)
+    g = 10 ** (math.log10(v["rho"] * GB_V) * q) if q > 0 else 0
+    gb_scale(img, cx, by, gb_fmt(g) if q > 0 else "0 g", acc, a)
+    text(img, (cx, 470), "one golf ball of it", 30, (215, 220, 240), w="ExtraBold", a=a, stroke=3)
+    qq = ease((t - dur * 0.45) / 0.6)
+    text(img, (760, 470), "weighs as much as", 30, (215, 220, 240), w="ExtraBold", a=qq, stroke=3)
+    gb_eq(img, v["eq"], v.get("eqn", 1), 760, 760, ease((t - dur * 0.45) / max(0.8, dur * 0.35)), a=qq)
+    text(img, (760, 1040), v["eqlab"], 34, acc, w="Black", a=qq, stroke=3)
+    gb_bar(img, th, ALL_ITEMS, cur=it, prog=q, a=a)
+
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -2614,6 +2712,15 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "golfball":
+        # frame 0: big number + a glowing golf ball on the scale, LCD flickering
+        R.paste_c(img, gb_ball(110, tuple(th["star_col"]), glow=True), W / 2, 700 + 4 * math.sin(t * 3))
+        gb_scale(img, W / 2, 810, "? ? ?" if int(t * 6) % 2 else "8 8 8 8", tuple(th["accent"]))
+        text(img, (W / 2, 220), sc.get("big", ""), 120, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 340), sc["top"].upper(), 50, (255, 255, 255))
+        text(img, (W / 2, 1100), sc["sub"], 42, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        gb_bar(img, th, [], cur=None, y=1290)
+        return
     if th.get("hook") == "nova":
         # frame 0: big number + dark sky with a huge flare and "?"
         R.paste_c(img, nv_sky(0.0), (NV_BOX[0] + NV_BOX[2]) / 2, (NV_BOX[1] + NV_BOX[3]) / 2)
@@ -3101,6 +3208,8 @@ def seg_item(img, it, th, t, dur):
         plume_vis(img, it, th, t, dur)
     if v["type"] == "nova":
         nova_vis(img, it, th, t, dur)
+    if v["type"] == "golfball":
+        golfball_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3125,6 +3234,19 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1250), "WHICH WORLD", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
         text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
+    if th.get("outro") == "golfball":
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
+        for k2, o in enumerate(its):
+            x = 160 + k2 * 190; q = ease((t - 0.2 - k2 * 0.15) / 0.5)
+            R.paste_c(img, gb_ball(62, tuple(o["vis"]["col"]), glow=o["vis"].get("glow", False)), x, 700, q * a)
+            text(img, (x, 800), o["short"], 26, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+            text(img, (x, 845), gb_fmt(o["vis"]["rho"] * GB_V), 26, tuple(th["accent"]), w="Black", stroke=3, a=q * a)
+        if th.get("outro_note"): text(img, (W / 2, 520), th["outro_note"], 38, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        gb_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1060)
+        text(img, (W / 2, 1290), "WHAT SHOULD WE", 70, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1370), "WEIGH NEXT?", 70, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "nova":
         # the five on the same brightness bar + their stars side by side

@@ -263,6 +263,22 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   the cached layer, Andromeda gaps, cosmic timeline) and "core" (scale42, numpy Earth cutaway, Mars into the core with edge magnifier,
   zoom to the inner core: Pluto fits, Moon dashed). Learned: a reference-label column and an inset can't share the same corner; bars
   need a dark backing box when the zoomed slice fills the screen; Io plume heights vary by source (Pele 260–390 km) -> cite one.
+2026-12-14 (Monday) EP26 added scenes: blackclock (chapter card "MOMENT n OF 6": mission clock on a LOG time ring 1 s -> 10 Myr, 300° sweep,
+  arc fills from the previous chapter to v.t, black-hole Sun in the centre + "T + ..." readout, chapter pips; mode intro spins the ring;
+  mode catch = greyed dial + "?"), squeeze26 (hook = 5.9 KM over the Sun's dashed outline | shrink = log zoom 1,392,700 -> 5.9 km, disc fixed
+  at 300 px, Jupiter / Earth / Moon / Great Britain / Manhattan as dashed reference circles | orbit = same orbit + UNCHANGED panel, v.fall =
+  straight 65-day fall only if Earth stopped | approach = log distance ruler 695,700 -> 2.95 km with gravity + tidal readouts | dwarf =
+  Sun -> red giant -> white dwarf, black hole crossed out), lightsout (top-down, a dark front leaves the Sun at c; inner = linear to 1.7 AU,
+  LAST SUNLIGHT at 8:19, the Moon 1.3 s later | outer = sqrt scale to Neptune + list of when each planet fades from Earth's sky |
+  v.reverse = light returns), frostmap (Earth dims and frosts + temperature vs LOG time chart from Stevenson's estimates and our 36 K;
+  upto 2 = ocean cut with ice lid / liquid water / vent; upto 3 = air snow + N2/O2 freezing lines), einsteinring (simulated point-lens
+  view, 6 arcmin wide: per-pixel β = θ − θE²θ/|θ|² on a cached star field; empty | drift | ring with a bright star sliding behind into an
+  82″ ring; Jupiter inset at the same zoom). Helper _bhdot26 (horizon + ultraviolet photon ring). Palette horizon black / ultraviolet /
+  sodium amber / frost cyan. Structure NEW: "the blackout clock" (six moments after the switch, then the view and the catch).
+  Own numbers in calc26.py. Learned: 1,387 words + 34 scenes = 8.3 min; the full render took only ~13 min here (0.055 s/frame);
+  "closest black hole" lists are in flux in Dec 2026 (a new Gaia claim) -> avoid naming the nearest one. EP26 promised EP27: what if
+  Earth never had a Moon? ranking.py: vis "golfball" (rank38, densest things: one golf ball on a platform scale + what it weighs as much as).
+  scale_short.py: vis "suncore" (scale45, Jupiter inside the Sun's core, 2.5 across).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -7535,6 +7551,424 @@ def sc_coolcore(img, v, t, dur):
     d.text((sx0, sy + 40), "planet is born", font=F(24, "Medium"), fill=DIM, anchor="lm"); d.text((sx1, sy + 40), "4.5 billion years", font=F(24, "Medium"), fill=DIM, anchor="rm")
     alpha_text(img, (W / 2, 990), f"{gy:.1f} billion years", F(44, "Black"), EMB25, a)
     alpha_text(img, (W - 50, H - 36), "illustration: cooling speeds not to scale", F(22, "Medium"), DIM, a, anchor="rm", shadow=False)
+
+
+# ---------------- scenes (EP26: the blackout clock) ----------------
+HZ26, UV26, AMB26, FROST26, ASH26 = (6, 4, 14), (176, 120, 255), (255, 176, 60), (140, 220, 255), (120, 112, 140)
+CLOCK26 = [(1, "1 s"), (60, "1 min"), (3600, "1 h"), (86400, "1 day"), (604800, "1 wk"), (3.156e7, "1 yr"), (3.156e9, "100 yr"),
+           (3.156e11, "10,000 yr"), (3.156e13, "1 Myr"), (3.156e14, "10 Myr")]
+CHAP26 = [0, 499, 29520, 604800, 3.156e7, 3.156e13]
+
+def _tfmt26(s):
+    if s < 1: return "T + 0 s"
+    if s < 60: return f"T + {s:.0f} s"
+    if s < 3600: return f"T + {int(s // 60)} min {int(s % 60):02d} s"
+    if s < 86400: return f"T + {s / 3600:.1f} hours"
+    if s < 3.156e7: return f"T + {s / 86400:.0f} days" if s < 6e5 or s > 7e5 else "T + 1 week"
+    y = s / 3.156e7
+    if y < 1.5: return "T + 1 year"
+    if y < 1e6 * 0.95: return f"T + {y:,.0f} years"
+    return f"T + {y / 1e6:,.0f} million years"
+
+def _bhdot26(img, cx, cy, r, t, a=1.0):
+    """horizon (black) + photon-ring glow in ultraviolet"""
+    if a <= 0: return
+    s = int(r * 5) + 8
+    lay = radial(s, [(0, (0, 0, 0, 0)), (0.18, (0, 0, 0, 0)), (0.2, UV26 + (int(230 * a),)), (0.24, (120, 80, 220, int(120 * a))),
+                     (0.5, (60, 30, 120, int(40 * a))), (1.0, (0, 0, 0, 0))])
+    img.alpha_composite(lay, (int(cx - s / 2), int(cy - s / 2)))
+    d = ImageDraw.Draw(img); rr = r * 0.95
+    d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(0, 0, 0))
+    k = 0.5 + 0.5 * math.sin(t * 2.0)
+    d.arc([cx - r * 1.02, cy - r * 1.02, cx + r * 1.02, cy + r * 1.02], 0, 360, fill=mix(UV26, (235, 220, 255), 0.3 * k), width=max(2, int(r * 0.05)))
+
+def _clockx26(s):
+    return math.log10(max(1.0, s)) / math.log10(3.156e14)
+
+def sc_blackclock(img, v, t, dur):
+    """chapter card: mission clock on a LOG time ring 1 s -> 10 Myr (300° sweep). Arc fills to v.t, centre = black-hole Sun +
+    T+ readout; right: v.label, v.note, 6 chapter pips. mode intro = clock spins up; mode catch = greyed dial + big '?'"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=HZ26)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for k in range(9):
+        rr = 120 + k * 70; dl.ellipse([560 - rr, 540 - rr, 560 + rr, 540 + rr], outline=(60, 40, 110, 18), width=2)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    mode = v.get("mode", "")
+    cx, cy, R = 560, 560, 360
+    a0 = 120.0; sweep = 300.0
+    catch = mode == "catch"
+    # ticks
+    for s, lab in CLOCK26:
+        ang = math.radians(a0 + sweep * _clockx26(s))
+        x1, y1 = cx + (R + 14) * math.cos(ang), cy + (R + 14) * math.sin(ang)
+        x2, y2 = cx + (R + 40) * math.cos(ang), cy + (R + 40) * math.sin(ang)
+        d.line([(x1, y1), (x2, y2)], fill=(150, 140, 180), width=3)
+        tx, ty = cx + (R + 92) * math.cos(ang), cy + (R + 92) * math.sin(ang)
+        d.text((tx, ty), lab, font=F(26, "SemiBold"), fill=(150, 140, 180), anchor="mm")
+    d.arc([cx - R, cy - R, cx + R, cy + R], a0, a0 + sweep, fill=(40, 32, 64), width=26)
+    target = v.get("t", 0)
+    prev = max([c for c in CHAP26 if c < target], default=0)
+    p = easeio((t - 0.3) / max(0.8, dur * 0.35))
+    if mode == "intro": cur = 10 ** (lerp(0, math.log10(3.156e14), (t / max(1, dur)) % 1)) if t > 0.4 else 0
+    else: cur = 10 ** lerp(math.log10(max(1, prev)), math.log10(max(1, target)), p) if target > 0 else 0
+    fr = _clockx26(cur) if cur >= 1 else 0
+    col = ASH26 if catch else mix(UV26, AMB26, 0.0 if target < 400 else 0.0)
+    if fr > 0.002:
+        d.arc([cx - R, cy - R, cx + R, cy + R], a0, a0 + sweep * fr, fill=col, width=26)
+        ang = math.radians(a0 + sweep * fr)
+        hx, hy = cx + R * math.cos(ang), cy + R * math.sin(ang)
+        d.ellipse([hx - 20, hy - 20, hx + 20, hy + 20], fill=(240, 230, 255))
+    # previous chapter marks
+    for c in CHAP26:
+        if 0 < c <= target:
+            ang = math.radians(a0 + sweep * _clockx26(c))
+            x, y = cx + (R - 46) * math.cos(ang), cy + (R - 46) * math.sin(ang)
+            d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=AMB26 if c < target else (240, 230, 255))
+    _bhdot26(img, cx, cy - 40, 46, t, 0.4 if catch else 1.0)
+    alpha_text(img, (cx, cy + 70), _tfmt26(cur if mode != "intro" else cur), F(46 if cur < 3e7 else 40, "Black"), WHITE, ease(t / 0.4))
+    alpha_text(img, (cx, cy + 122), "since the switch", F(26, "Medium"), DIM, ease(t / 0.4))
+    a = ease((t - 0.15) / 0.5); tx = 1130
+    if mode == "intro":
+        alpha_text(img, (tx, 380), "THE BLACKOUT CLOCK", F(30, "Bold"), UV26, a, anchor="lm")
+        alpha_text(img, (tx, 470), "Sun → black hole", F(80, "Black"), WHITE, a, anchor="lm")
+        alpha_text(img, (tx, 560), "same mass · 5.9 km wide", F(40, "SemiBold"), AMB26, ease((t - 0.6) / 0.5), anchor="lm")
+        alpha_text(img, (tx, 630), "time ring is logarithmic: 1 second → 10 million years", F(26, "Medium"), DIM, ease((t - 1.0) / 0.5), anchor="lm")
+        return
+    n = sum(1 for c in CHAP26 if c <= target) if not catch else 0
+    alpha_text(img, (tx, 300), "THE CATCH" if catch else f"MOMENT {n} OF 6", F(30, "Bold"), ASH26 if catch else UV26, a, anchor="lm")
+    alpha_text(img, (tx, 400), v.get("label", ""), F(84 if len(v.get("label", "")) < 13 else 70, "Black"), WHITE, a, anchor="lm")
+    alpha_text(img, (tx, 490), v.get("note", ""), F(36, "SemiBold"), AMB26 if not catch else (200, 190, 220), ease((t - 0.6) / 0.5), anchor="lm")
+    if catch:
+        alpha_text(img, (cx, cy - 40), "?", F(130, "Black"), (220, 210, 240), ease((t - 0.5) / 0.5))
+    for i in range(6):
+        x = tx + i * 90; y = 620; on = (i + 1) <= n
+        d = ImageDraw.Draw(img)
+        d.ellipse([x - 16, y - 16, x + 16, y + 16], fill=(UV26 if (i + 1) == n else AMB26) if on else (40, 32, 64))
+        if i < 5: d.line([(x + 20, y), (x + 70, y)], fill=(60, 50, 90), width=3)
+
+SQZ26 = [(139820, "Jupiter"), (12742, "Earth"), (3474, "the Moon"), (590, "Great Britain, end to end*"), (21.6, "Manhattan, end to end*")]
+
+def sc_squeeze26(img, v, t, dur):
+    """the Sun -> 5.9 km black hole. mode hook | shrink (log zoom, disc stays 300 px, references pass by) | orbit (top-down, same orbit,
+    v.fall = ghost Earth falling straight in only if it stopped: 65 days) | approach (log distance ruler + capsule) | dwarf (fate: white dwarf)"""
+    mode = v.get("mode", "hook"); d = ImageDraw.Draw(img)
+    if mode == "hook":
+        d.rectangle([0, 0, W, H], fill=HZ26)
+        paste_c(img, sun_sprite(380), 560, 540, max(0, 1 - ease((t - 0.2) / 0.8)) * 0.9)
+        d = ImageDraw.Draw(img)
+        _dashcircle25(d, 560, 540, 380, (120, 90, 60), 3, 5)
+        _bhdot26(img, 560, 540, 54 + 4 * math.sin(t * 1.5), t)
+        alpha_text(img, (560, 960), "the Sun's real size (dashed) · black hole enlarged 25,000×", F(26, "Medium"), DIM, 1, shadow=False)
+        alpha_text(img, (1420, 400), "5.9 KM", F(200, "Black"), UV26, 1)
+        alpha_text(img, (1420, 560), "the whole Sun, squeezed", F(46, "SemiBold"), WHITE, ease(t / 0.4))
+        alpha_text(img, (1420, 630), "same mass · same pull on Earth", F(34, "Medium"), AMB26, ease((t - 0.6) / 0.4))
+        return
+    if mode == "shrink":
+        d.rectangle([0, 0, W, H], fill=HZ26)
+        p = easeio((t - 0.5) / max(1, dur * 0.75)); D = math.exp(lerp(math.log(1392700), math.log(5.9), p))
+        cx, cy, R = 700, 540, 300
+        heat = max(0.0, 1 - p * 1.25)
+        for km, lab in SQZ26:
+            rr = R * km / D
+            if 30 < rr < 1300:
+                fa = min(1, (rr - 30) / 40) * min(1, (1300 - rr) / 300)
+                _dashcircle25(d, cx, cy, rr, mix(HZ26, FROST26, fa), 3, max(2, int(400 / max(rr, 60))))
+                ly = cy - rr - 22
+                if 40 < ly: alpha_text(img, (cx, ly), lab, F(30, "Bold"), FROST26, fa, shadow=False)
+                d = ImageDraw.Draw(img)
+        if heat > 0.02: paste_c(img, sun_sprite(int(R * 0.98)), cx, cy, heat)
+        d = ImageDraw.Draw(img)
+        if heat < 0.4:
+            _bhdot26(img, cx, cy, R, t, 1 - heat / 0.4)
+        alpha_text(img, (1500, 400), f"{D:,.0f} km" if D >= 10 else f"{D:.1f} km", F(110, "Black"), mix(AMB26, UV26, p), 1)
+        alpha_text(img, (1500, 500), "width of the squeezed Sun", F(36, "SemiBold"), WHITE, 1)
+        alpha_text(img, (1500, 560), "log zoom: the disc stays the same size on screen", F(26, "Medium"), DIM, 1)
+        alpha_text(img, (1500, 990), "* lengths, as circles for comparison", F(22, "Medium"), DIM, 1, shadow=False)
+        return
+    if mode == "orbit":
+        d.rectangle([0, 0, W, H], fill=HZ26)
+        cx, cy, R = 640, 540, 390
+        for k in range(0, 360, 3):
+            a1 = math.radians(k); d.point((cx + R * math.cos(a1), cy + R * math.sin(a1)), fill=(80, 90, 130))
+        _dashcircle25(d, cx, cy, R, (60, 70, 110), 2, 4)
+        _bhdot26(img, cx, cy, 22, t)
+        alpha_text(img, (cx, cy + 62), "black hole · same mass", F(26, "SemiBold"), UV26, 1, shadow=False)
+        ang = -1.9 + t * 0.12
+        ex, ey = cx + R * math.cos(ang), cy + R * math.sin(ang)
+        d = ImageDraw.Draw(img)
+        for k in range(1, 30):
+            aa = ang - k * 0.012
+            d.ellipse([cx + R * math.cos(aa) - 3, cy + R * math.sin(aa) - 3, cx + R * math.cos(aa) + 3, cy + R * math.sin(aa) + 3], fill=mix(HZ26, (90, 150, 255), 1 - k / 30))
+        paste_c(img, earth_sprite(26, light=(-math.cos(ang), -math.sin(ang))), ex, ey)
+        d = ImageDraw.Draw(img)
+        ux, uy = (cx - ex) / R, (cy - ey) / R
+        d.line([(ex + ux * 40, ey + uy * 40), (ex + ux * 150, ey + uy * 150)], fill=AMB26, width=6)
+        hx, hy = ex + ux * 160, ey + uy * 160; px, py = -uy, ux
+        d.polygon([(hx, hy), (hx - ux * 26 + px * 14, hy - uy * 26 + py * 14), (hx - ux * 26 - px * 14, hy - uy * 26 - py * 14)], fill=AMB26)
+        if v.get("fall"):
+            fa = ease((t - 1.0) / 0.6); gx, gy = cx + R * math.cos(2.8), cy + R * math.sin(2.8)
+            q = ease((t - 1.6) / max(1, dur * 0.5)); fx, fy = lerp(gx, cx + 30 * math.cos(-0.3), q ** 2), lerp(gy, cy + 30 * math.sin(2.8), q ** 2)
+            for k in range(0, 100, 4):
+                s0 = k / 100; s1 = (k + 2) / 100
+                d.line([(lerp(gx, cx, s0), lerp(gy, cy, s0)), (lerp(gx, cx, s1), lerp(gy, cy, s1))], fill=mix(HZ26, (255, 110, 90), fa), width=3)
+            if fa > 0:
+                paste_c(img, earth_sprite(18, light=(-1, 0)), fx, fy, fa * 0.8)
+                alpha_text(img, (gx + 20, gy + 70), "only if Earth stopped dead:", F(28, "SemiBold"), (255, 130, 110), fa, anchor="lm")
+                alpha_text(img, (gx + 20, gy + 110), "a straight fall, about 65 days", F(28, "SemiBold"), (255, 130, 110), fa, anchor="lm")
+        rows = [("pull on Earth", "100%"), ("orbital speed", "29.8 km/s"), ("distance", "149.6 million km"), ("one year", "365.25 days")]
+        for i, (k, val) in enumerate(rows):
+            y = 260 + i * 120; a = ease((t - 0.3 - i * 0.2) / 0.4)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rounded_rectangle([1200, y - 46, 1840, y + 46], 14, fill=(20, 14, 38, int(230 * a)), outline=(70, 50, 120, int(255 * a)), width=2)
+            img.alpha_composite(lay)
+            alpha_text(img, (1230, y), k, F(32, "SemiBold"), (190, 180, 220), a, anchor="lm", shadow=False)
+            alpha_text(img, (1810, y), val, F(40, "Black"), WHITE, a, anchor="rm", shadow=False)
+        alpha_text(img, (1520, 780), "UNCHANGED", F(64, "Black"), (120, 220, 150), ease((t - 1.4) / 0.4))
+        alpha_text(img, (70, 1010), "orbit and black hole not to scale", F(24, "Medium"), DIM, 1, anchor="lm", shadow=False)
+        return
+    if mode == "approach":
+        d.rectangle([0, 0, W, H], fill=HZ26)
+        x0, x1, y = 160, 1760, 620
+        lo, hi = math.log10(2.95), math.log10(695700)
+        def X(km): return x1 - (x1 - x0) * (math.log10(km) - lo) / (hi - lo)
+        d.line([(x0, y), (x1, y)], fill=(90, 80, 130), width=4)
+        for km, lab in [(695700, "695,700"), (100000, "100,000"), (10000, "10,000"), (1000, "1,000"), (100, "100"), (10, "10"), (2.95, "2.95")]:
+            d.line([(X(km), y - 14), (X(km), y + 14)], fill=(150, 140, 180), width=3)
+            d.text((X(km), y + 44), lab, font=F(26, "SemiBold"), fill=(150, 140, 180), anchor="mm")
+        d.text(((x0 + x1) / 2, y + 96), "distance from the centre, km (log scale)", font=F(28, "Medium"), fill=DIM, anchor="mm")
+        _bhdot26(img, X(2.95) - 30, y, 26, t)
+        d = ImageDraw.Draw(img)
+        p = easeio((t - 0.5) / max(1, dur * 0.8)); km = 10 ** lerp(hi, math.log10(1000), p)
+        cxp = X(km); d.polygon([(cxp - 22, y - 70), (cxp + 22, y - 70), (cxp, y - 30)], fill=AMB26)
+        g = G_ * MSUN / (km * 1e3) ** 2 / GE; tg = tidal_g(1.0, km)
+        for (kk, lab, sub) in [(695700, "the Sun's old surface", "28 g, same as today"), (1000, "1,000 km", "stretch head to feet: 54 g")]:
+            d.line([(X(kk), y - 160), (X(kk), y - 20)], fill=(110, 100, 150), width=2)
+            d.text((X(kk), y - 210), lab, font=F(30, "Bold"), fill=WHITE, anchor="mm")
+            d.text((X(kk), y - 175), sub, font=F(26, "Medium"), fill=(190, 180, 220), anchor="mm")
+        alpha_text(img, (W / 2, 160), f"gravity: {g:,.0f} g" if g < 1e6 else f"gravity: {g / 1e6:,.1f} million g", F(60, "Black"), WHITE, 1)
+        alpha_text(img, (W / 2, 240), f"head-to-feet stretch: {fmt_g(tg)}", F(44, "Bold"), (255, 130, 110) if tg > 1 else (190, 180, 220), 1)
+        alpha_text(img, (W / 2, 900), "horizon: 2.95 km", F(32, "SemiBold"), UV26, 1)
+        return
+    if mode == "dwarf":
+        d.rectangle([0, 0, W, H], fill=HZ26)
+        items = [("today", "the Sun", "1.39 million km"), ("in ~5 billion years", "red giant", "much bigger"), ("after that", "white dwarf", "about Earth's size"), ("never", "black hole", "5.9 km")]
+        for i, (when, name, size) in enumerate(items):
+            x = 280 + i * 450; y = 500; a = ease((t - 0.3 - i * 0.6) / 0.5)
+            if a <= 0: continue
+            if i == 0: paste_c(img, sun_sprite(110), x, y, a)
+            elif i == 1:
+                spr = sun_sprite(170).copy(); arr = np.asarray(spr).astype(np.float32); arr[..., 1] *= 0.55; arr[..., 2] *= 0.35
+                paste_c(img, Image.fromarray(arr.astype(np.uint8), "RGBA"), x, y, a)
+            elif i == 2:
+                lay = radial(60, [(0, (255, 255, 255, 255)), (0.3, (220, 235, 255, 255)), (0.35, (180, 210, 255, 120)), (1, (100, 150, 255, 0))])
+                paste_c(img, lay, x, y, a)
+            else:
+                _bhdot26(img, x, y, 40, t, a * 0.5)
+                dd = ImageDraw.Draw(img); dd.line([(x - 70, y - 70), (x + 70, y + 70)], fill=(240, 90, 80), width=8); dd.line([(x - 70, y + 70), (x + 70, y - 70)], fill=(240, 90, 80), width=8)
+            alpha_text(img, (x, 760), name, F(46, "Black"), WHITE, a)
+            alpha_text(img, (x, 815), size, F(30, "SemiBold"), (190, 180, 220), a)
+            alpha_text(img, (x, 250), when, F(32, "Bold"), AMB26 if i < 3 else (240, 90, 80), a)
+        alpha_text(img, (W / 2, 1000), "sizes not to scale", F(24, "Medium"), DIM, 1, shadow=False)
+
+PL26 = [("Mercury", 0.387), ("Venus", 0.723), ("Earth", 1.0), ("Mars", 1.524), ("Jupiter", 5.203), ("Saturn", 9.537), ("Uranus", 19.19), ("Neptune", 30.07)]
+SEEN26 = {"Mars": 17, "Jupiter": 78, "Saturn": 150, "Uranus": 311, "Neptune": 492}
+
+def sc_lightsout(img, v, t, dur):
+    """top-down: a dark front leaves the black-hole Sun at light speed; planets go grey as it passes. mode inner (linear to 1.7 AU, 0 -> 20 min,
+    Earth + Moon dark at 8:19) | outer (square-root scale to 31 AU, 0 -> 9 h, side list of when each planet fades from Earth's sky);
+    v.reverse = sunlight comes back instead"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=HZ26)
+    outer = v.get("mode") == "outer"; rev = v.get("reverse", False)
+    cx, cy = (620 if outer else 760), 540
+    if outer:
+        def RP(au): return 40 + 430 * math.sqrt(au / 31)
+        tmax = 9 * 3600
+    else:
+        def RP(au): return 470 * au / 1.7
+        tmax = 20 * 60
+    p = min(1.0, max(0.0, (t - 0.4) / max(1, dur * 0.85)))
+    sim = tmax * (p ** (1.7 if outer else 1.0))
+    front_au = sim * 2.998e5 / 1.496e8
+    fr = RP(front_au) if front_au > 0 else 0
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    big = 1500
+    if not rev:
+        dl.ellipse([cx - big, cy - big, cx + big, cy + big], fill=(255, 190, 90, 26))
+        if fr > 0: dl.ellipse([cx - fr, cy - fr, cx + fr, cy + fr], fill=(4, 3, 10, 255))
+        if fr > 0: dl.ellipse([cx - fr, cy - fr, cx + fr, cy + fr], outline=(255, 200, 110, 160), width=3)
+    else:
+        if fr > 0:
+            dl.ellipse([cx - fr, cy - fr, cx + fr, cy + fr], fill=(255, 190, 90, 34)); dl.ellipse([cx - fr, cy - fr, cx + fr, cy + fr], outline=(255, 220, 140, 200), width=3)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for name, au in PL26:
+        r = RP(au)
+        if r > 1000: continue
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(50, 46, 80), width=2)
+    if rev: paste_c(img, sun_sprite(int(12 + 22 * ease(t / 1.5))), cx, cy, 1)
+    _bhdot26(img, cx, cy, 14, t, 1 - (ease(t / 1.5) if rev else 0))
+    for i, (name, au) in enumerate(PL26):
+        r = RP(au)
+        if r > 1000 or (outer and au < 1.2 and name != "Earth"): continue
+        ang = -0.6 + i * 1.7 + (0.02 * t if not outer else 0)
+        x, y = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        lit = (front_au < au) if not rev else (front_au >= au)
+        col = PCOL[name] if lit else (70, 68, 82)
+        rad = {"Jupiter": 16, "Saturn": 14, "Uranus": 11, "Neptune": 11}.get(name, 9 if outer else 13)
+        if lit:
+            g = radial(rad * 6, [(0, col + (200,)), (0.3, col + (80,)), (1, col + (0,))]); paste_c(img, g, x, y)
+        d = ImageDraw.Draw(img); d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=col)
+        d.text((x, y + rad + 22), name, font=F(24, "SemiBold"), fill=WHITE if lit else (120, 116, 140), anchor="mm")
+        if name == "Earth" and not outer:
+            mx, my = x + 34, y - 18; mlit = (sim < 499 + 1.28) if not rev else lit
+            d.ellipse([mx - 5, my - 5, mx + 5, my + 5], fill=(220, 220, 210) if mlit else (70, 68, 82))
+    s = int(sim)
+    clk = f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if outer else f"{s // 60:02d}:{s % 60:02d}"
+    alpha_text(img, (1560, 170), clk, F(110, "Black"), AMB26, 1)
+    alpha_text(img, (1560, 250), "hours since the switch" if outer else "minutes since the switch", F(28, "Medium"), DIM, 1)
+    if outer:
+        for i, (name, m) in enumerate(SEEN26.items()):
+            y = 380 + i * 104; gone = sim / 60 >= m
+            alpha_text(img, (1330, y), name, F(40, "Black"), (120, 116, 140) if gone else PCOL[name], 1, anchor="lm", shadow=False)
+            lab = f"{m} min" if m < 120 else f"{m / 60:.1f} h"
+            alpha_text(img, (1800, y), ("dark · " if gone else "") + lab, F(34, "Bold"), (190, 180, 220) if gone else WHITE, 1, anchor="rm", shadow=False)
+        alpha_text(img, (1560, 920), "when it fades from Earth's sky (closest)", F(24, "Medium"), DIM, 1, shadow=False)
+        alpha_text(img, (70, 1010), "square-root distance scale · time speeds up", F(24, "Medium"), DIM, 1, anchor="lm", shadow=False)
+    else:
+        if not rev and sim >= 499:
+            _stamp19(img, "LAST SUNLIGHT", (255, 176, 60), 1500, 600, ease((sim - 499) / 60))
+        if rev: alpha_text(img, (1560, 520), "sunlight = life", F(64, "Black"), AMB26, ease((t - 1.0) / 0.5))
+        alpha_text(img, (70, 1010), "distances to scale · planets enlarged", F(24, "Medium"), DIM, 1, anchor="lm", shadow=False)
+
+FROSTPTS26 = [(1.0, 15, "today ~15 °C"), (604800, -18, "1 week: below −18 °C"), (3.156e7, -73, "1 year: about −73 °C"), (3.156e13, -237, "1 million years: about −237 °C")]
+
+def sc_frostmap(img, v, t, dur):
+    """Earth globe dims and frosts + temperature vs LOG time chart (estimates: Stevenson via Popular Science; 36 K own calculation).
+    v.upto = how many steps are drawn (1 week / 1 year / 1 Myr); upto 2 adds an ocean cut (ice lid, liquid water, vent);
+    upto 3 adds falling air-snow and the nitrogen / oxygen freezing lines"""
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(5, 8, 16))
+    up = v.get("upto", 1)
+    cx, cy, r = 400, 520, 260
+    paste_c(img, earth_sprite(r, light=(-0.3, -0.2), glow=None), cx, cy)
+    k = [0, 0.55, 0.75, 0.92][up] * ease((t - 0.3) / 1.2)
+    lay = Image.new("RGBA", (2 * r + 4, 2 * r + 4), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.ellipse([2, 2, 2 * r + 2, 2 * r + 2], fill=(8, 10, 22, int(200 * k)))
+    if up >= 2:
+        rng = random.Random(7)
+        for _ in range(120):
+            a = rng.uniform(0, 6.28); rr = r * math.sqrt(rng.uniform(0, 0.96)); s = rng.uniform(8, 30)
+            x, y = r + 2 + rr * math.cos(a), r + 2 + rr * math.sin(a)
+            dl.ellipse([x - s, y - s * 0.6, x + s, y + s * 0.6], fill=(235, 245, 255, int(120 * k)))
+    paste_c(img, lay, cx, cy)
+    d = ImageDraw.Draw(img)
+    if up >= 3:
+        rng = random.Random(3)
+        for i in range(90):
+            x = rng.uniform(80, 760); y = (rng.uniform(0, 1000) + t * rng.uniform(30, 80)) % 1000 + 40
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(225, 240, 255))
+        alpha_text(img, (cx, cy + r + 70), "nitrogen and oxygen snow (illustration)", F(28, "SemiBold"), FROST26, ease((t - 1) / 0.5))
+    # chart
+    x0, x1, y0, y1 = 900, 1820, 200, 860
+    def X(s): return x0 + (x1 - x0) * math.log10(max(1, s)) / math.log10(3.156e14)
+    def Y(c): return y0 + (y1 - y0) * (20 - c) / 270
+    for c in (0, -50, -100, -150, -200, -250):
+        d.line([(x0, Y(c)), (x1, Y(c))], fill=(30, 36, 56), width=1)
+        d.text((x0 - 16, Y(c)), f"{c} °C", font=F(24, "SemiBold"), fill=DIM, anchor="rm")
+    for s, lab in [(1, "now"), (604800, "1 wk"), (3.156e7, "1 yr"), (3.156e9, "100 yr"), (3.156e11, "10k yr"), (3.156e13, "1 Myr")]:
+        d.text((X(s), y1 + 30), lab, font=F(24, "SemiBold"), fill=DIM, anchor="mm")
+    d.line([(x0, Y(0)), (x1, Y(0))], fill=(90, 160, 220), width=2); d.text((x1, Y(0) - 18), "water freezes", font=F(22, "SemiBold"), fill=(90, 160, 220), anchor="rm")
+    if up >= 3:
+        for c, lab in [(-210, "nitrogen freezes −210 °C"), (-219, "oxygen freezes −219 °C")]:
+            d.line([(x0, Y(c)), (x1, Y(c))], fill=(150, 200, 255), width=1)
+            d.text((x0 + 10, Y(c) - 14 if c == -210 else Y(c) + 14), lab, font=F(22, "SemiBold"), fill=(150, 200, 255), anchor="lm")
+    alpha_text(img, (x0, 120), "Average surface temperature", F(46, "Black"), WHITE, ease(t / 0.4), anchor="lm", shadow=False)
+    alpha_text(img, (x0, 165), "time since the lights went out (log scale) · estimates", F(24, "Medium"), DIM, ease(t / 0.4), anchor="lm", shadow=False)
+    pts = FROSTPTS26[: up + 1]
+    q = ease((t - 0.4) / max(0.8, dur * 0.4))
+    for i in range(len(pts) - 1):
+        s0, c0, _ = pts[i]; s1, c1, _ = pts[i + 1]
+        seg = 1.0 if i < len(pts) - 2 else q
+        xa, ya, xb, yb = X(s0), Y(c0), X(s1), Y(c1)
+        d.line([(xa, ya), (lerp(xa, xb, seg), lerp(ya, yb, seg))], fill=FROST26, width=6)
+    for i, (s, c, lab) in enumerate(pts):
+        if i == len(pts) - 1 and q < 1: continue
+        d.ellipse([X(s) - 11, Y(c) - 11, X(s) + 11, Y(c) + 11], fill=WHITE if i == len(pts) - 1 else FROST26)
+        tx = X(s) + (-16 if i >= 2 else 18); anc = "rm" if i >= 2 else "lm"
+        d.text((tx, Y(c) + (34 if i in (0, 2) else -34)), lab, font=F(28, "Bold"), fill=WHITE, anchor=anc)
+    if up == 2:
+        a = ease((t - 1.2) / 0.6); bx, by = 1290, 640
+        if a > 0:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rectangle([bx, by - 120, bx + 520, by + 160], fill=(10, 40, 90, int(240 * a)))
+            dl.rectangle([bx, by - 120, bx + 520, by - 80], fill=(225, 240, 255, int(255 * a)))
+            for k2 in range(6):
+                dl.ellipse([bx + 380 - k2 * 6, by + 140 - k2 * 30, bx + 400 + k2 * 6, by + 160 - k2 * 30], fill=(255, 140, 60, int(a * (200 - k2 * 30))))
+            dl.polygon([(bx + 370, by + 160), (bx + 390, by + 120), (bx + 410, by + 160)], fill=(60, 50, 50, int(255 * a)))
+            img.alpha_composite(lay)
+            alpha_text(img, (bx + 20, by - 50), "ice lid", F(26, "Bold"), WHITE, a, anchor="lm")
+            alpha_text(img, (bx + 20, by + 20), "liquid water below", F(26, "Bold"), (150, 210, 255), a, anchor="lm")
+            alpha_text(img, (bx + 330, by + 120), "vent", F(24, "Bold"), (255, 170, 90), a, anchor="rm")
+
+_lens26 = {}
+def _lensbase26():
+    if "src" in _lens26: return _lens26["src"]
+    rng = np.random.default_rng(26); h, w = 1080 + 600, 1920 + 600
+    img = np.zeros((h, w, 3), np.float32)
+    n = 2600; xs = rng.uniform(0, w, n); ys = rng.uniform(0, h, n); br = rng.uniform(0.2, 1.0, n) ** 3
+    cols = np.array([[170, 190, 255], [255, 230, 200], [255, 200, 150], [220, 230, 255]], np.float32)[rng.integers(0, 4, n)]
+    for x, y, b, c in zip(xs, ys, br, cols):
+        rad = 1.2 + 2.6 * b; xi, yi = int(x), int(y); R = int(rad * 2.5) + 1
+        ya, yb, xa, xb = max(0, yi - R), min(h, yi + R + 1), max(0, xi - R), min(w, xi + R + 1)
+        yy, xx = np.mgrid[ya:yb, xa:xb]
+        img[ya:yb, xa:xb] += c * (0.25 + b) * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * (rad * 0.6) ** 2))[..., None]
+    yy, xx = np.mgrid[0:h, 0:w]
+    for cx, cy, s, c in [(700, 500, 500, (40, 25, 80)), (1900, 1100, 600, (20, 40, 80))]:
+        img += np.array(c, np.float32) * np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * s * s))[..., None] * 0.6
+    _lens26["src"] = np.clip(img, 0, 255).astype(np.uint8)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); _lens26["grid"] = (xx, yy)
+    return _lens26["src"]
+
+def sc_einsteinring(img, v, t, dur):
+    """simulated point-lens view (6 arcmin wide, 5.33 px per arcsec): β = θ − θE² θ/|θ|², θE = 41″ = 219 px. mode empty = no bending,
+    crosshair on the 0.008″ horizon | drift = the lens drifts across the field, stars bend into arcs | ring = a bright star slides behind
+    it and becomes an 82″ Einstein ring; Jupiter (40″) inset at the same zoom"""
+    src = _lensbase26(); xx, yy = _lens26["grid"]; mode = v.get("mode", "ring")
+    pps = 1920 / 360.0; thE = 41.0 * pps
+    if mode == "drift": lx, ly = lerp(380, 1540, (t / max(1, dur))), 540 + 60 * math.sin(t * 0.3)
+    else: lx, ly = 960, 540
+    ox, oy = 300 + 0.0, 300 + 0.0
+    if mode == "empty":
+        arr = src[300:300 + H, 300:300 + W]
+    else:
+        dx, dy = xx - lx, yy - ly; r2 = dx * dx + dy * dy + 1e-3
+        kE = thE * thE * (ease(t / 1.2) if mode == "drift" else 1.0)
+        bx = lx + dx - kE * dx / r2 + ox; by = ly + dy - kE * dy / r2 + oy
+        bxi = np.clip(bx, 0, src.shape[1] - 1).astype(np.int32); byi = np.clip(by, 0, src.shape[0] - 1).astype(np.int32)
+        arr = src[byi, bxi].astype(np.float32)
+        if mode == "ring":
+            p = easeio((t - 0.6) / max(1, dur * 0.6)); sx, sy = lerp(lx + 420, lx, p), lerp(ly - 160, ly, p)
+            sig = 7.0; I = np.exp(-((bx - ox - sx) ** 2 + (by - oy - sy) ** 2) / (2 * sig * sig))
+            arr = arr + I[..., None] * np.array([255, 235, 200], np.float32) * 1.6
+        hole = r2 < 9
+        arr[hole] = 0
+        arr = np.clip(arr, 0, 255).astype(np.uint8)
+    base = Image.fromarray(np.ascontiguousarray(arr)).convert("RGBA")
+    img.paste(base, (0, 0)); d = ImageDraw.Draw(img)
+    if mode == "empty":
+        a = ease((t - 0.5) / 0.5)
+        for k in (1, -1):
+            d.line([(lx + k * 40, ly), (lx + k * 110, ly)], fill=UV26, width=3); d.line([(lx, ly + k * 40), (lx, ly + k * 110)], fill=UV26, width=3)
+        alpha_text(img, (lx, ly + 160), "the black hole is here: 0.008″ wide, far smaller than one pixel", F(32, "Bold"), WHITE, a)
+    if mode != "empty":
+        _dashcircle25(d, lx, ly, thE, (176, 120, 255), 2, 4)
+        alpha_text(img, (lx, ly - thE - 30), "Einstein ring: 82″ across", F(28, "Bold"), UV26, ease((t - 0.8) / 0.5))
+    # inset: Jupiter at the same zoom
+    jr = 20 * pps
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle([1560, 720, 1860, 1020], 18, fill=(6, 4, 14, 220), outline=(90, 80, 130, 255), width=2)
+    img.alpha_composite(lay)
+    paste_c(img, planet_sprite(int(jr), (215, 175, 130), light=(-0.6, -0.4)), 1710, 850)
+    alpha_text(img, (1710, 985), "Jupiter in our sky, same zoom", F(22, "SemiBold"), WHITE, 1, shadow=False)
+    alpha_text(img, (70, 1010), "simulated view, 6 arcminutes wide · point-lens equation · stars drawn by code", F(24, "Medium"), DIM, 1, anchor="lm")
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 

@@ -1,0 +1,535 @@
+1
+00:00:00,200 --> 00:00:02,978
+Right now, the Sun turns into a black hole.
+
+2
+00:00:02,978 --> 00:00:06,080
+Same mass, just five point nine kilometers wide.
+
+3
+00:00:06,080 --> 00:00:09,117
+And for eight minutes, nobody on Earth notices.
+
+4
+00:00:09,817 --> 00:00:17,520
+Today we start a stopwatch at the moment of the switch, and we watch what happens to Earth, minute by minute, then year by year.
+
+5
+00:00:17,520 --> 00:00:20,048
+The answer is not what most people expect.
+
+6
+00:00:20,048 --> 00:00:21,733
+Earth doesn't get sucked in.
+
+7
+00:00:21,733 --> 00:00:23,598
+Something much quieter happens.
+
+8
+00:00:24,298 --> 00:00:26,282
+What if the Sun turned into a black hole?
+
+9
+00:00:26,982 --> 00:00:27,829
+Zero seconds.
+
+10
+00:00:27,829 --> 00:00:28,546
+The switch.
+
+11
+00:00:28,546 --> 00:00:34,868
+To become a black hole, the Sun has to fit inside a sphere just under three kilometers in radius.
+
+12
+00:00:34,868 --> 00:00:38,778
+Its real radius is almost seven hundred thousand kilometers.
+
+13
+00:00:38,778 --> 00:00:42,428
+So we squeeze it two hundred thirty five thousand times.
+
+14
+00:00:43,128 --> 00:00:44,111
+Watch the width.
+
+15
+00:00:44,111 --> 00:00:50,379
+One point four million kilometers, then the width of Jupiter, the width of Earth, the width of a city.
+
+16
+00:00:50,379 --> 00:00:52,776
+It stops at five point nine kilometers.
+
+17
+00:00:52,776 --> 00:00:56,525
+A space you could walk across in about an hour and a quarter.
+
+18
+00:00:57,225 --> 00:00:58,872
+Here's the first surprise.
+
+19
+00:00:58,872 --> 00:01:00,836
+Nothing about its pull changes.
+
+20
+00:01:00,836 --> 00:01:04,320
+Gravity depends on mass and distance, and we kept both.
+
+21
+00:01:04,320 --> 00:01:11,859
+Earth is still a hundred fifty million kilometers away, still pulled by the same two times ten to the thirty kilograms.
+
+22
+00:01:12,560 --> 00:01:13,777
+NASA puts it simply.
+
+23
+00:01:13,777 --> 00:01:19,258
+If the Sun were replaced by a black hole of the same mass, Earth's orbit would not change.
+
+24
+00:01:19,258 --> 00:01:22,790
+We'd keep circling at almost thirty kilometers per second.
+
+25
+00:01:22,790 --> 00:01:25,957
+A year would still be three hundred sixty five days.
+
+26
+00:01:26,657 --> 00:01:28,981
+The other planets don't notice either.
+
+27
+00:01:28,981 --> 00:01:33,016
+Mercury still races around the black hole every eighty eight days.
+
+28
+00:01:33,016 --> 00:01:35,034
+Jupiter still takes twelve years.
+
+29
+00:01:35,034 --> 00:01:36,869
+Neptune, a hundred sixty five.
+
+30
+00:01:36,869 --> 00:01:42,678
+The whole solar system keeps ticking as if nothing happened, because, for gravity, nothing did.
+
+31
+00:01:43,378 --> 00:01:45,496
+A black hole isn't a vacuum cleaner.
+
+32
+00:01:45,496 --> 00:01:50,909
+It only swallows things that come very close, or that lose their speed and fall straight in.
+
+33
+00:01:50,909 --> 00:01:54,792
+To fall into this one, Earth would have to stop dead in its orbit.
+
+34
+00:01:55,492 --> 00:01:57,587
+Eight minutes and nineteen seconds.
+
+35
+00:01:57,587 --> 00:02:00,941
+That's how long light takes to cross from the Sun to us.
+
+36
+00:02:00,941 --> 00:02:04,295
+The last sunlight the Sun ever made is still on its way.
+
+37
+00:02:04,295 --> 00:02:07,289
+For eight minutes, the sky looks perfectly normal.
+
+38
+00:02:07,989 --> 00:02:09,377
+And what about gravity?
+
+39
+00:02:09,377 --> 00:02:12,576
+Changes in gravity also travel at the speed of light.
+
+40
+00:02:12,576 --> 00:02:21,267
+In twenty seventeen, gravitational waves from two colliding neutron stars arrived together with the light, after a hundred thirty million years.
+
+41
+00:02:21,267 --> 00:02:24,586
+They matched to within one part in a thousand trillion.
+
+42
+00:02:25,286 --> 00:02:29,382
+But since the mass didn't change, there's no gravity news to deliver.
+
+43
+00:02:29,382 --> 00:02:35,258
+At eight minutes and nineteen seconds, the last light arrives, and the day side of Earth goes dark.
+
+44
+00:02:35,258 --> 00:02:38,107
+One point three seconds later, so does the Moon.
+
+45
+00:02:38,807 --> 00:02:41,111
+Then the planets go out, one by one.
+
+46
+00:02:41,111 --> 00:02:46,295
+They shine with reflected sunlight, and that light needs time to come back to us.
+
+47
+00:02:46,295 --> 00:02:48,919
+Mars fades after about seventeen minutes.
+
+48
+00:02:48,919 --> 00:02:51,991
+Jupiter, after about an hour and twenty minutes.
+
+49
+00:02:51,991 --> 00:02:54,231
+Saturn, after two and a half hours.
+
+50
+00:02:54,931 --> 00:02:56,229
+Neptune is the last.
+
+51
+00:02:56,229 --> 00:03:02,454
+The darkness takes four hours to reach it, and its final glow takes four more hours to reach us.
+
+52
+00:03:02,454 --> 00:03:06,475
+Eight hours after the switch, every planet in our sky is gone.
+
+53
+00:03:06,475 --> 00:03:07,902
+Only the stars remain.
+
+54
+00:03:08,602 --> 00:03:09,186
+One week.
+
+55
+00:03:09,186 --> 00:03:10,159
+Now we feel it.
+
+56
+00:03:10,159 --> 00:03:14,829
+Without sunlight, Earth loses heat to space every second, day and night.
+
+57
+00:03:14,829 --> 00:03:18,266
+Within days, most of the planet drops below freezing.
+
+58
+00:03:18,966 --> 00:03:22,131
+And the nights are the darkest anyone has ever seen.
+
+59
+00:03:22,131 --> 00:03:24,748
+No moonlight, no planets, no zodiacal glow.
+
+60
+00:03:24,748 --> 00:03:28,826
+Only starlight, and our own lights, for as long as the power lasts.
+
+61
+00:03:28,826 --> 00:03:35,094
+The average temperature of the planet slides from fifteen degrees toward the bottom of the thermometer.
+
+62
+00:03:35,794 --> 00:03:45,815
+Caltech planetary scientist David Stevenson has estimated that within a week, the average surface temperature would fall below minus eighteen degrees Celsius.
+
+63
+00:03:45,815 --> 00:03:49,240
+Plants stop making food the moment the light goes out.
+
+64
+00:03:49,240 --> 00:03:51,143
+Small plants die within weeks.
+
+65
+00:03:51,143 --> 00:03:54,568
+Big trees, with stored sugar, could hang on for years.
+
+66
+00:03:55,268 --> 00:03:55,831
+One year.
+
+67
+00:03:55,831 --> 00:04:00,586
+The same estimate puts the average surface near minus seventy three degrees.
+
+68
+00:04:00,586 --> 00:04:03,276
+Colder than almost anywhere on Earth today.
+
+69
+00:04:03,276 --> 00:04:05,529
+The oceans freeze from the top down.
+
+70
+00:04:06,229 --> 00:04:07,863
+But here's a strange gift.
+
+71
+00:04:07,863 --> 00:04:09,748
+Ice floats, and ice insulates.
+
+72
+00:04:09,748 --> 00:04:16,283
+A crust of ice on the ocean acts like a lid, and the water beneath it stays liquid for a very long time.
+
+73
+00:04:16,283 --> 00:04:22,191
+Down at the sea floor, hot springs called hydrothermal vents keep running on Earth's own heat.
+
+74
+00:04:22,191 --> 00:04:25,898
+Life there never needed the Sun's light in the first place.
+
+75
+00:04:26,598 --> 00:04:29,154
+Something else ends around the same time.
+
+76
+00:04:29,154 --> 00:04:34,825
+The Sun's wind, the stream of particles that blows a bubble around our solar system, stops.
+
+77
+00:04:34,825 --> 00:04:43,613
+Its last gusts drift outward at about four hundred kilometers per second, and after about a year and a half they pass the edge of the bubble.
+
+78
+00:04:43,613 --> 00:04:44,860
+Slowly, it deflates.
+
+79
+00:04:45,560 --> 00:04:46,716
+One million years.
+
+80
+00:04:46,716 --> 00:04:52,116
+Earth's only heat now comes from inside, from its hot core and its radioactive rock.
+
+81
+00:04:52,116 --> 00:04:55,394
+That heat leaks out at about forty seven terawatts.
+
+82
+00:04:55,394 --> 00:05:00,536
+Spread over the whole planet, it's less than a tenth of a watt per square meter.
+
+83
+00:05:01,235 --> 00:05:06,348
+A planet that warm can only glow at a temperature of about thirty six kelvin.
+
+84
+00:05:06,348 --> 00:05:09,933
+That's minus two hundred thirty seven degrees Celsius.
+
+85
+00:05:09,933 --> 00:05:12,921
+Stevenson's estimate lands in the same place.
+
+86
+00:05:12,921 --> 00:05:15,643
+The air itself freezes and falls as snow.
+
+87
+00:05:15,643 --> 00:05:19,561
+Nitrogen and oxygen pile up on the ground in layers of ice.
+
+88
+00:05:20,261 --> 00:05:22,273
+So what would we see in the sky?
+
+89
+00:05:22,273 --> 00:05:24,851
+Where the Sun used to be, almost nothing.
+
+90
+00:05:24,851 --> 00:05:33,089
+A ball five point nine kilometers wide, seen from a hundred fifty million kilometers, covers less than a hundredth of an arcsecond.
+
+91
+00:05:33,089 --> 00:05:35,855
+No telescope on Earth could see it directly.
+
+92
+00:05:36,555 --> 00:05:39,678
+But it would bend the light of every star behind it.
+
+93
+00:05:39,678 --> 00:05:42,560
+Our real Sun already bends starlight a tiny bit.
+
+94
+00:05:42,560 --> 00:05:48,203
+That's how Arthur Eddington tested Einstein's theory, during the eclipse of nineteen nineteen.
+
+95
+00:05:48,903 --> 00:05:51,473
+Astronomers use this exact effect today.
+
+96
+00:05:51,473 --> 00:05:56,676
+When a dark object drifts in front of a distant star, the star briefly brightens.
+
+97
+00:05:56,676 --> 00:05:58,282
+It's called microlensing.
+
+98
+00:05:58,282 --> 00:06:06,376
+In twenty twenty two, it revealed the first black hole found drifting alone through our galaxy, with no companion star at all.
+
+99
+00:06:07,076 --> 00:06:11,245
+Squeezed into a black hole, the bending gets much stronger near it.
+
+100
+00:06:11,245 --> 00:06:18,651
+Whenever a star lined up exactly behind it, the star would stretch into a perfect ring, about eighty arcseconds across.
+
+101
+00:06:18,651 --> 00:06:21,639
+Roughly twice the size Jupiter looks in our sky.
+
+102
+00:06:21,639 --> 00:06:23,630
+A glowing circle around nothing.
+
+103
+00:06:24,330 --> 00:06:25,933
+And the black hole itself?
+
+104
+00:06:25,933 --> 00:06:29,940
+Stephen Hawking showed that black holes should glow very faintly.
+
+105
+00:06:29,940 --> 00:06:35,858
+A black hole with the Sun's mass would have a temperature of about sixty billionths of a kelvin.
+
+106
+00:06:35,858 --> 00:06:40,543
+Far colder than the two point seven kelvin glow left over from the Big Bang.
+
+107
+00:06:41,244 --> 00:06:45,755
+So instead of fading away, it would soak up more energy than it gives off.
+
+108
+00:06:45,755 --> 00:06:51,242
+Even in an empty universe, it would take around ten to the sixty seven years to evaporate.
+
+109
+00:06:51,242 --> 00:06:54,961
+It would be the coldest, quietest object in the solar system.
+
+110
+00:06:55,661 --> 00:06:56,583
+Could you visit?
+
+111
+00:06:56,583 --> 00:07:02,057
+Fly to where the Sun's surface used to be, and you'd feel exactly the same pull as there today.
+
+112
+00:07:02,057 --> 00:07:04,074
+Twenty eight times Earth's gravity.
+
+113
+00:07:04,074 --> 00:07:11,853
+Keep going, and at a thousand kilometers from the center, the stretch between your head and your feet would already reach fifty four g.
+
+114
+00:07:12,553 --> 00:07:13,399
+Now the catch.
+
+115
+00:07:13,399 --> 00:07:14,971
+The Sun can never do this.
+
+116
+00:07:14,971 --> 00:07:16,120
+It's far too light.
+
+117
+00:07:16,120 --> 00:07:22,772
+Stars normally need to be about twenty times heavier than the Sun to collapse into a black hole when they die.
+
+118
+00:07:23,472 --> 00:07:29,680
+In about five billion years, our Sun will swell into a red giant, then shrink into a white dwarf.
+
+119
+00:07:29,680 --> 00:07:34,608
+A glowing ember about the size of Earth, still pulling with most of its mass.
+
+120
+00:07:34,608 --> 00:07:36,080
+Still not a black hole.
+
+121
+00:07:36,780 --> 00:07:38,286
+So here's the stopwatch.
+
+122
+00:07:38,286 --> 00:07:44,059
+At zero seconds, the Sun becomes a five kilometer black hole and Earth doesn't move an inch.
+
+123
+00:07:44,059 --> 00:07:46,318
+At eight minutes, the lights go out.
+
+124
+00:07:46,318 --> 00:07:48,514
+At eight hours, the planets vanish.
+
+125
+00:07:48,514 --> 00:07:50,334
+After a week, below freezing.
+
+126
+00:07:50,334 --> 00:07:53,597
+After a year, frozen seas with liquid water beneath.
+
+127
+00:07:53,597 --> 00:07:56,108
+After a million years, snow made of air.
+
+128
+00:07:56,808 --> 00:08:00,660
+The scariest thing about a black hole Sun isn't the black hole.
+
+129
+00:08:00,660 --> 00:08:02,066
+It's the missing light.
+
+130
+00:08:02,066 --> 00:08:03,595
+Gravity kept us in place.
+
+131
+00:08:03,595 --> 00:08:05,490
+Sunlight is what kept us alive.
+
+132
+00:08:06,190 --> 00:08:08,862
+Next time: what if Earth never had a Moon at all?
+
+133
+00:08:08,862 --> 00:08:11,424
+Subscribe to Cosmic Scale so you don't miss it.
+
+134
+00:08:11,424 --> 00:08:16,494
+And tell me in the comments: what would you do in the eight minutes before the lights go out?
