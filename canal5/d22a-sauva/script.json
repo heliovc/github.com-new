@@ -1,0 +1,308 @@
+{
+ "key": "c5-d22a-sauva",
+ "title": "E se você fosse uma saúva?",
+ "animal": "saúva (formiga-cortadeira)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "sauva",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 1 cm · FORMIGUEIRO: 7 m",
+ "music": {
+  "bpm": 100,
+  "root": 52,
+  "prog": [
+   0,
+   4,
+   3,
+   5
+  ],
+  "seed": 241,
+  "inst": "pluck",
+  "density": 0.55
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu carrego uma folha *8 vezes* o meu peso. E não vou comer."
+  },
+  {
+   "scene": "fert",
+   "text": "Sou uma saúva. Essa folha não é comida. É *adubo*."
+  },
+  {
+   "scene": "nest",
+   "text": "No formigueiro, até 7 metros abaixo da terra, plantamos um *fungo* nela."
+  },
+  {
+   "scene": "food",
+   "text": "O fungo cresce bolinhas cheias de açúcar. *Isso* é o nosso almoço."
+  },
+  {
+   "scene": "vision",
+   "text": "Quase não enxergo. Mas quando corto, eu *canto*: a folha vibra e chama ajuda."
+  },
+  {
+   "scene": "warn",
+   "text": "Se uma folha faz mal pro fungo, ele *avisa*."
+  },
+  {
+   "scene": "stop",
+   "text": "Em umas 10 horas, a colônia inteira para de cortar aquela *planta*."
+  },
+  {
+   "scene": "loop",
+   "text": "Quem escolhe o cardápio é o fungo. Eu só *carrego*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*8×* O MEU PESO",
+     "at": "vezes"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 3.0,
+     "rate": 12,
+     "gain": -24
+    },
+    {
+     "type": "thud",
+     "at": "vezes",
+     "gain": -15
+    }
+   ]
+  },
+  "fert": {
+   "labels": [
+    {
+     "text": "não é comida: *ADUBO*",
+     "at": "adubo"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "folha",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "adubo",
+     "gain": -12
+    }
+   ]
+  },
+  "nest": {
+   "labels": [
+    {
+     "text": "até *7 m* debaixo da terra",
+     "at": "metros"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "formigueiro",
+     "d": 1.2,
+     "f0": 700,
+     "f1": 180,
+     "gain": -20
+    },
+    {
+     "type": "blip_up",
+     "at": "fungo",
+     "gain": -12
+    }
+   ]
+  },
+  "food": {
+   "labels": [
+    {
+     "text": "bolinhas de *AÇÚCAR*",
+     "at": "bolinhas"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "bolinhas",
+     "gain": -13
+    },
+    {
+     "type": "pop",
+     "at": "almoço",
+     "gain": -12
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *tremor na folha*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "canto",
+     "d": 1.6,
+     "f0": 180,
+     "gain": -18
+    },
+    {
+     "type": "steps",
+     "at": "ajuda",
+     "d": 1.2,
+     "rate": 14,
+     "gain": -20
+    }
+   ]
+  },
+  "warn": {
+   "labels": [
+    {
+     "text": "o fungo *AVISA*",
+     "at": "avisa"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "mal",
+     "d": 0.9,
+     "gain": -20
+    },
+    {
+     "type": "blip_up",
+     "at": "avisa",
+     "gain": -11
+    }
+   ]
+  },
+  "stop": {
+   "labels": [
+    {
+     "text": "*10 HORAS* depois",
+     "at": "horas"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "Em",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "horas",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "planta",
+     "gain": -14
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "quem escolhe é o *FUNGO*",
+     "at": "fungo"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "cardápio",
+     "gain": -13
+    },
+    {
+     "type": "steps",
+     "at": "carrego",
+     "d": 1.8,
+     "rate": 12,
+     "gain": -24
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1160
+  ],
+  "title": [
+   "*UMA SAÚVA*",
+   "FAZENDEIRA?"
+  ],
+  "hook": "CARREGA 8× O PESO",
+  "hook_y": 1740,
+  "sprite_s": 640,
+  "sprite_rot": -6,
+  "you": [
+   700,
+   1270
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma saúva? #shorts",
+  "description": "A saúva, a formiga-cortadeira do Brasil, carrega pedaços de folha que pesam até umas 8 vezes o próprio corpo (medido em formigas-cortadeiras Atta: cerca de 8,8 vezes no máximo). Mas ela não come a folha. Lá embaixo, em câmaras que podem passar de 7 metros de profundidade, as operárias picam as folhas e usam como adubo de uma horta de fungo. O fungo produz umas bolinhas ricas em açúcar e nutrientes (os gongilídios), que alimentam as larvas e as operárias. E tem mais: se uma planta faz mal ao fungo, as formigas param de buscar essa planta horas depois. Em laboratório, com folhas tratadas com um fungicida que as formigas não sentem, a rejeição começou cerca de 10 horas depois que as folhas entraram na horta (Acromyrmex lundi). Quem escolhe o cardápio, no fim, é o fungo. Que bicho da sua casa ou do quintal a gente mostra no próximo?\n\nVisão do Bicho: a saúva enxerga pouco e se guia pelo cheiro e pelo tremor. Quando corta uma folha boa, ela esfrega uma lixinha do corpo (estridulação) e a folha vibra; as vizinhas sentem a vibração pelas patas e vêm ajudar.\n\nFontes: Moll et al. 2019, Journal of Experimental Biology (Atta cephalotes carrega até ~8,8× a massa do corpo); Moreira et al., ninhos de Atta sexdens (Biota Neotropica/SciELO: até ~7 m e milhares de câmaras); Herz et al. 2008, Behavioral Ecology (rejeição atrasada ~10 h); revisões sobre o fungo Leucoagaricus gongylophorus e os gongilídios (PMC); Roces et al. 1993 / Tautz et al. 1995 (estridulação recruta ajudantes). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #sauva #formiga #natureza #curiosidades",
+  "tags": [
+   "saúva",
+   "formiga cortadeira",
+   "fungo",
+   "formigueiro",
+   "natureza",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-15T12:00:00-03:00",
+  "pinned_comment": "Que bicho da sua casa ou do quintal a gente mostra no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Moll, K. et al. 2019, Large ants do not carry their fair share: maximal load-carrying performance of leaf-cutter ants (Atta cephalotes), J. Exp. Biol. 222 — carga máxima ~8,8× a massa do corpo. https://par.nsf.gov/biblio/10231559",
+  "Moreira, A. A. et al., arquitetura de ninhos de Atta sexdens (SciELO / Biota Neotropica) — câmaras de fungo até ~7 m de profundidade, de 1.149 a 7.864 câmaras. https://www.scielo.br/j/bjb/a/sBLs3xPWVxtYj5vwJZD6Kxj/",
+  "Herz, H. et al. 2008, Delayed rejection in a leaf-cutting ant after foraging on plants unsuitable for the symbiotic fungus, Behav. Ecol. 19:575 — rejeição começa ~10 h depois. https://ideas.repec.org/a/oup/beheco/v19y2008i3p575-582.html",
+  "Revisão sobre Leucoagaricus gongylophorus e gongilídios (alimento das larvas e operárias) — PMC. https://pmc.ncbi.nlm.nih.gov/articles/PMC5992151",
+  "Roces, F. et al. 1993 / Tautz, Roces & Hölldobler 1995 — estridulação durante o corte vibra a folha e recruta companheiras."
+ ]
+}
