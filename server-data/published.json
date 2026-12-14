@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-14T15:24:14.981235-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-14T14:02:10.382540-03:00"
+  "comment_retry_after": "2026-12-14T20:14:02.970494-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4310,7 +4310,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d20a-urubu.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-14T14:03:23.042121-03:00",
+  "thumb_retry_after": "2026-12-14T20:15:40.913259-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-14T19:24:11.591311-03:00"
@@ -4509,8 +4509,8 @@
   "publish_at": "2026-12-14T13:45:00-03:00",
   "related_key": "cosmic-ep26-long",
   "pinned_comment": "A golf ball of neutron star weighs 27 billion tonnes. What would you put on the scale next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-140201-erro-comment-cosmic-rank38-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-142013-erro-comment-cosmic-rank38-short.png)"
  },
  "cosmic-ep26-long": {
   "attempts": 1,
