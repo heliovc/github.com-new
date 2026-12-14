@@ -4510,7 +4510,9 @@
   "related_key": "cosmic-ep26-long",
   "pinned_comment": "A golf ball of neutron star weighs 27 billion tonnes. What would you put on the scale next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "comment_attempts": 3,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-142013-erro-comment-cosmic-rank38-short.png)"
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-142013-erro-comment-cosmic-rank38-short.png)",
+  "related_attempts": 1,
+  "related_done": "2026-12-14T17:54:13.896992-03:00"
  },
  "cosmic-ep26-long": {
   "attempts": 1,
@@ -4525,7 +4527,9 @@
   "title": "What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "kind": "long",
   "publish_at": "2026-12-14T17:45:00-03:00",
-  "pinned_comment": "You get 8 minutes before the lights go out. What do you do first?"
+  "pinned_comment": "You get 8 minutes before the lights go out. What do you do first?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-14T17:55:56.840921-03:00"
  },
  "cosmic-scale45-short": {
   "attempts": 1,
@@ -4541,7 +4545,9 @@
   "kind": "short",
   "publish_at": "2026-12-14T19:45:00-03:00",
   "related_key": "cosmic-ep26-long",
-  "pinned_comment": "Which star should we cut open next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch"
+  "pinned_comment": "Which star should we cut open next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
+  "related_attempts": 1,
+  "related_done": "2026-12-14T17:57:59.037840-03:00"
  },
  "cosmic-ep26-short": {
   "attempts": 1,
@@ -4557,6 +4563,8 @@
   "kind": "short",
   "publish_at": "2026-12-14T21:45:00-03:00",
   "related_key": "cosmic-ep26-long",
-  "pinned_comment": "Would you rather lose the Sun's light or its gravity? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch"
+  "pinned_comment": "Would you rather lose the Sun's light or its gravity? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
+  "related_attempts": 1,
+  "related_done": "2026-12-14T17:59:41.575479-03:00"
  }
 }
