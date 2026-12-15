@@ -4630,7 +4630,9 @@
   "related_key": "cosmic-ep24-long",
   "pinned_comment": "Did you think Earth was perfectly round? What should we shrink next? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 1,
-  "related_done": "2026-12-15T06:55:52.894375-03:00"
+  "related_done": "2026-12-15T06:55:52.894375-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-195357-erro-comment-cosmic-scale47-short.png)"
  },
  "c5-d23a-aedes": {
   "attempts": 1,
