@@ -4337,6 +4337,217 @@ def suncore_vis(img, v, th, t, dur, bp):
             text(img, (W - 100, y), s, 40, acc if i else (255, 240, 200), w="Black", anchor="rm", a=q)
         text(img, (SC_C[0], SC_C[1] - 120), "15 MILLION °C", 60, (110, 40, 10), w="Black", a=ease((bp - 0.6) / 0.2))
         return
+# ---------------- scale46: "eclipse" (the Sun is 400 times wider than the Moon, and about 389 times farther away) ----------------
+# NASA fact sheets: Sun volumetric mean radius 695,700 km (1,391,400 km wide), Moon 3,474.8 km wide, Moon mean distance 384,400 km,
+# 1 AU = 149.6 million km -> 400.4× wider, 389× farther; angular sizes 0.533° (Sun) vs 0.518° (Moon, mean).
+# NASA: the Moon recedes about 3.8 cm per year (Apollo laser ranging). NASA eclipse data: total eclipse of 2 Aug 2027, up to 6 min 23 s.
+EC_C = (W / 2, 880); EC_R = 300.0
+_ec = {}
+def _sky46(dark=0.0):
+    key = round(dark, 1)
+    if key in _ec: return _ec[key]
+    x0, y0, x1, y1 = 60, 400, W - 60, 1420; w, h = x1 - x0, y1 - y0
+    yy = np.linspace(0, 1, h)[:, None, None]
+    top = np.array((70, 130, 220), np.float32) * (1 - key) + np.array((6, 8, 26), np.float32) * key
+    bot = np.array((175, 210, 245), np.float32) * (1 - key) + np.array((60, 40, 70), np.float32) * key
+    rgb = np.repeat(top * (1 - yy) + bot * yy, w, axis=1)
+    im = Image.fromarray(np.concatenate([rgb, np.full((h, w, 1), 255, np.float32)], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 40, fill=255); im.putalpha(m)
+    if key > 0.5:
+        d = ImageDraw.Draw(im); rg = random.Random(46)
+        for _ in range(60):
+            x, y = rg.uniform(0, w), rg.uniform(0, h * 0.7); b = int(200 * (key - 0.5) * 2); d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(b, b, b, 255))
+    _ec[key] = im; return im
+def _corona46(r, a=1.0):
+    s = int(r * 5); half = s / 2
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); dx, dy = xx - half, yy - half; d = np.hypot(dx, dy) / r; th = np.arctan2(dy, dx)
+    rng = np.random.default_rng(46); streak = np.zeros_like(d)
+    for k in range(14):
+        a0 = rng.uniform(-math.pi, math.pi); wdt = rng.uniform(0.05, 0.18); L = rng.uniform(0.6, 1.6)
+        dd = np.angle(np.exp(1j * (th - a0))); streak += np.exp(-(dd / wdt) ** 2) * L
+    lum = np.clip((np.exp(-(d - 1) / 0.18) + 0.5 * streak * np.exp(-(d - 1) / 0.7)) * (d >= 1), 0, 1.2)
+    al = np.clip(lum, 0, 1) * 255 * a
+    rgb = np.dstack([np.full_like(d, 240), np.full_like(d, 245), np.full_like(d, 255)])
+    return Image.fromarray(np.dstack([rgb, al]).astype(np.uint8), "RGBA")
+_cor46 = {}
+def _sun46(img, c, r, a=1.0):
+    R.paste_c(img, R.sun_sprite(max(2, r)), c[0], c[1], a)
+def _moon46(img, c, r, col=(18, 18, 26), a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=col + (int(255 * a),)); img.alpha_composite(lay)
+def _total46(img, t, cover=1.0, rm=None, dark=1.0):
+    R.paste_c(img, _sky46(dark), (60 + W - 60) / 2, (400 + 1420) / 2)
+    if cover >= 0.999 and (rm is None or rm >= EC_R):
+        if 300 not in _cor46: _cor46[300] = _corona46(EC_R)
+        R.paste_c(img, _cor46[300], *EC_C, 0.95)
+    _sun46(img, EC_C, EC_R, 1.0 if cover < 0.999 or (rm is not None and rm < EC_R) else 0.0)
+    rm = rm if rm is not None else EC_R * 1.003
+    off = (1 - cover) * 1.6 * EC_R
+    _moon46(img, (EC_C[0] - off, EC_C[1] + off * 0.25), rm, a=min(1.0, cover * 3))
+def _hook46(img, th, t):
+    _total46(img, t)
+    text(img, (EC_C[0], EC_C[1]), "MOON", 54, (230, 235, 255), w="Black", stroke=4)
+    text(img, (EC_C[0], EC_C[1] + EC_R + 120), "covering a Sun 400× wider", 40, (255, 230, 170), w="Black", stroke=4)
+def eclipse_vis(img, v, th, t, dur, bp):
+    acc = tuple(th["accent"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook46(img, th, t); return
+    if mode == "row":
+        # the Sun EN ESCALA (raio 440 px) e Luas de 1,1 px de raio em fila no diâmetro, contador até 400
+        c = (W / 2, 880); rs = 440.0; rmo = rs / 400.4
+        _sun46(img, c, rs)
+        n = min(400, int(400 * min(1, bp * 1.15)))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(n):
+            x = c[0] - rs + rmo + 2 * rmo * k; d.ellipse([x - rmo, c[1] - rmo, x + rmo, c[1] + rmo], fill=(25, 25, 40, 255))
+        img.alpha_composite(lay)
+        # lens on the first moons
+        lr = 130; lx, ly = 250, 1260; z = 40
+        lens = Image.new("RGBA", (2 * lr, 2 * lr), (0, 0, 0, 0)); ld = ImageDraw.Draw(lens)
+        ld.ellipse([0, 0, 2 * lr, 2 * lr], fill=(255, 200, 90, 255))
+        for k in range(min(n, 4)):
+            mx = lr - 70 + k * 2 * rmo * z; ld.ellipse([mx - rmo * z, lr - rmo * z, mx + rmo * z, lr + rmo * z], fill=(30, 30, 44, 255), outline=(200, 205, 225, 255), width=2)
+        mk = Image.new("L", lens.size, 0); ImageDraw.Draw(mk).ellipse([0, 0, 2 * lr - 1, 2 * lr - 1], fill=255); lens.putalpha(mk)
+        dd = ImageDraw.Draw(img); dd.line([(c[0] - rs + 4, c[1]), (lx + 40, ly - lr + 10)], fill=(255, 255, 255), width=3)
+        img.alpha_composite(lens, (lx - lr, ly - lr)); dd.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], outline=(255, 255, 255), width=4)
+        text(img, (lx, ly + lr + 34), "40× zoom: Moons", 30, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (720, 1280), f"{n} Moons", 80, acc, w="Black", stroke=5)
+        text(img, (720, 1360), "across the Sun, to scale", 34, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "cone":
+        # line of sight: eye at the bottom, the Sun at the top; the Moon sits at 1/389 of the way and fills the same cone (angle exaggerated)
+        ex, ey = W / 2, 1450; sy = 560; rs = 300.0; Dpx = ey - sy; tan = rs / Dpx
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.polygon([(ex, ey), (ex - rs, sy), (ex + rs, sy)], fill=(255, 230, 150, 40))
+        d.line([(ex, ey), (ex - rs, sy)], fill=(255, 230, 150, 200), width=3); d.line([(ex, ey), (ex + rs, sy)], fill=(255, 230, 150, 200), width=3)
+        img.alpha_composite(lay)
+        _sun46(img, (ex, sy), rs * 0.98)
+        d = ImageDraw.Draw(img); d.ellipse([ex - 22, ey - 12, ex + 22, ey + 12], fill=(255, 255, 255)); d.ellipse([ex - 9, ey - 9, ex + 9, ey + 9], fill=(40, 70, 120))
+        mpx = Dpx / 389.2; mr = mpx * tan  # true spot of the Moon (2.4 px up)
+        q = ease((bp - 0.1) / 0.3)
+        # magnifier: ×110 around the eye
+        z = 110; lr = 190; lx, ly = 860, 1150
+        lens = Image.new("RGBA", (2 * lr, 2 * lr), (10, 14, 34, 255)); ld = ImageDraw.Draw(lens)
+        lex, ley = lr, 2 * lr - 30
+        ld.polygon([(lex, ley), (lex - tan * 400, ley - 400), (lex + tan * 400, ley - 400)], fill=(255, 230, 150, 50))
+        ld.line([(lex, ley), (lex - tan * 400, ley - 400)], fill=(255, 230, 150, 220), width=3); ld.line([(lex, ley), (lex + tan * 400, ley - 400)], fill=(255, 230, 150, 220), width=3)
+        my = ley - mpx * z; mrz = mr * z
+        ld.ellipse([lex - mrz, my - mrz, lex + mrz, my + mrz], fill=(150, 150, 165, 255))
+        ld.ellipse([lex - 22, ley - 12, lex + 22, ley + 12], fill=(255, 255, 255))
+        mk = Image.new("L", lens.size, 0); ImageDraw.Draw(mk).ellipse([0, 0, 2 * lr - 1, 2 * lr - 1], fill=255); lens.putalpha(mk)
+        R.paste_c(img, lens, lx, ly, q)
+        d = ImageDraw.Draw(img); d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], outline=(255, 255, 255), width=4)
+        d.line([(ex + 24, ey - 6), (lx - lr + 30, ly + 90)], fill=(255, 255, 255), width=3)
+        text(img, (lx, ly - 30), "MOON", 34, (20, 20, 30), w="Black", a=q)
+        text(img, (lx, ly + lr + 32), "zoom near your eye", 28, (255, 255, 255), w="ExtraBold", stroke=3, a=q)
+        q2 = ease((bp - 0.45) / 0.3)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([70, 980, 520, 1250], 24, fill=(8, 10, 24, int(220 * q2))); img.alpha_composite(lay)
+        text(img, (295, 1030), "400× wider", 54, acc, w="Black", a=q2)
+        text(img, (295, 1110), "389× farther", 54, tuple(th["accent2"]), w="Black", a=q2)
+        text(img, (295, 1190), "same size in the sky", 30, (255, 255, 255), w="ExtraBold", a=q2)
+        text(img, (W / 2, 1520), "angles exaggerated", 26, (190, 195, 215), w="Bold")
+        return
+    if mode == "total":
+        # 2 Aug 2027: the Moon slides in, the sky goes dark, timer to 6:23
+        cover = easeio(bp / 0.45); dark = easeio((bp - 0.3) / 0.2)
+        _total46(img, t, cover=cover, dark=dark)
+        tot = max(0.0, min(1.0, (bp - 0.5) / 0.45)) * 383
+        text(img, (W / 2, 470), "2 AUGUST 2027", 44, (255, 255, 255), w="Black", stroke=4)
+        text(img, (W / 2, 1330), f"totality {int(tot // 60)}:{int(tot % 60):02d}", 66, acc, w="Black", stroke=5, a=ease((bp - 0.45) / 0.1))
+        return
+    if mode == "drift":
+        # the Moon drifts away 3.8 cm/yr; already at its farthest it leaves a ring of fire (annular eclipse)
+        rm = lerp(EC_R * 1.003, EC_R * 0.94, easeio(bp / 0.6))
+        _total46(img, t, cover=1.0, rm=rm, dark=0.85)
+        text(img, (W / 2, 470), "+3.8 cm every year", 48, (255, 255, 255), w="Black", stroke=4)
+        text(img, (W / 2, 1330), "ring of fire", 66, acc, w="Black", stroke=5, a=ease((bp - 0.55) / 0.15))
+        return
+
+# ---------------- scale47: "poolball" (Earth shrunk to a pool ball: smoother than the rules ask, but not round enough) ----------------
+# Pool ball 2¼ in = 57.15 mm, tolerance ±0.005 in = 0.127 mm (WPA equipment specifications). Earth mean diameter 12,742 km (NASA)
+# -> 1 km = 0.004485 mm. Everest 8,848.86 m (Nepal/China survey 2020) -> 39.7 µm; Challenger Deep about 10,935 m -> 49 µm; together 89 µm.
+# Earth equatorial radius 6,378.137 km, polar 6,356.752 km (WGS84 / NASA) -> 42.8 km difference in diameter -> 0.19 mm > 0.127 mm.
+# Human hair about 17 to 181 µm thick (Ley 1999) -> "roughly 70 microns".
+PB_C = (W / 2, 860)
+def _felt47(img, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([40, 390, W - 40, 1450], 40, fill=(70, 40, 22, int(255 * a)))
+    d.rounded_rectangle([80, 430, W - 80, 1410], 26, fill=(18, 110, 70, int(255 * a)))
+    for x, y in ((80, 430), (W - 80, 430), (80, 1410), (W - 80, 1410)): d.ellipse([x - 34, y - 34, x + 34, y + 34], fill=(8, 10, 10, int(255 * a)))
+    img.alpha_composite(lay)
+def _ball47(img, c, r, a=1.0):
+    R.paste_c(img, R.earth_sprite(int(r), light=(-0.6, -0.7), glow=None), c[0], c[1], a)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([c[0] - r * 0.55, c[1] - r * 0.7, c[0] - r * 0.15, c[1] - r * 0.45], fill=(255, 255, 255, int(120 * a)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(max(1, r / 25))))
+def _hook47(img, th, t):
+    _felt47(img); _ball47(img, PB_C, 300)
+    d = ImageDraw.Draw(img)
+    text(img, (PB_C[0], PB_C[1] + 360), "Earth, as a 57 mm pool ball", 40, (255, 255, 255), w="Black", stroke=4)
+def _profile47(img, th, bp, show_band=False, y0=1000, a=1.0):
+    """magnified edge: 1 µm = 4 px; Everest bump up, trench scratch down, a hair for scale"""
+    acc = tuple(th["accent"]); k = 4.0; x0, x1 = 100, W - 100
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([60, y0 - 560, W - 60, y0 + (540 if show_band else 330)], 30, fill=(8, 12, 26, int(235 * a)))
+    if show_band:
+        q = ease(bp / 0.3)
+        d.rectangle([x0, y0 - 127 * k * q, x1, y0 + 127 * k * q], fill=(120, 255, 160, int(40 * a)))
+        d.line([(x0, y0 - 127 * k * q), (x1, y0 - 127 * k * q)], fill=(120, 255, 160, int(200 * a)), width=3)
+        d.line([(x0, y0 + 127 * k * q), (x1, y0 + 127 * k * q)], fill=(120, 255, 160, int(200 * a)), width=3)
+    ev = 39.7 * k * ease((bp - 0.05) / 0.3); tr = 49.0 * k * ease((bp - 0.25) / 0.3)
+    pts = [(x0, y0)]; ex = 380; tx = 700
+    for x in range(x0, x1 + 1, 6):
+        yv = y0 - ev * math.exp(-((x - ex) / 55) ** 2) + tr * math.exp(-((x - tx) / 18) ** 2) + 2 * math.sin(x / 9)
+        pts.append((x, yv))
+    pts += [(x1, y0 + 260), (x0, y0 + 260)]
+    d.polygon(pts, fill=(60, 120, 200, int(255 * a)))
+    d.line(pts[:-2], fill=(220, 235, 255, int(255 * a)), width=3)
+    # hair
+    hq = ease((bp - 0.5) / 0.2)
+    if hq > 0: d.ellipse([830 - 35 * k, y0 - 70 * k - 40, 830 + 35 * k, y0 - 40], fill=(120, 80, 50, int(255 * a * hq)))
+    img.alpha_composite(lay)
+    text(img, (ex, y0 - ev - 40), f"Everest {39.7 * ease((bp - 0.05) / 0.3):.0f} µm", 34, (255, 255, 255), w="Black", stroke=4, a=a)
+    text(img, (tx, y0 + tr + 50), f"deepest trench {49 * ease((bp - 0.25) / 0.3):.0f} µm", 30, (255, 255, 255), w="Black", stroke=4, a=a * ease((bp - 0.25) / 0.2))
+    if hq > 0: text(img, (830, y0 - 70 * k - 70), "a hair ~70 µm", 30, (255, 220, 180), w="Black", stroke=4, a=hq * a)
+    text(img, (W / 2, y0 + 300), "the ball's edge, magnified · 1 mm = 4,000 px", 26, (190, 200, 220), w="Bold", a=a)
+def poolball_vis(img, v, th, t, dur, bp):
+    acc = tuple(th["accent"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook47(img, th, t); return
+    if mode == "shrink":
+        _felt47(img)
+        q = easeio(bp / 0.8); r = lerp(560, 300, q)
+        _ball47(img, PB_C, r)
+        mm = 10 ** lerp(math.log10(12742e6), math.log10(57.15), q)
+        s = f"{mm / 1e6:,.0f} km" if mm >= 1e6 else (f"{mm / 1e3:,.1f} m" if mm >= 1e3 else f"{mm:,.2f} mm")
+        text(img, (PB_C[0], PB_C[1] + r + 70 if r < 450 else 1330), s, 76, acc, w="Black", stroke=5)
+        text(img, (PB_C[0], 1400), "1,000 km → 4.5 mm", 40, (255, 255, 255), w="ExtraBold", stroke=4, a=ease((bp - 0.6) / 0.2))
+        return
+    if mode == "edge":
+        _profile47(img, th, bp); return
+    if mode == "rule":
+        _profile47(img, th, 1.0, show_band=True)
+        q = ease((bp - 0.35) / 0.2)
+        text(img, (W / 2, 520), "pool rules: ±127 µm", 46, (120, 255, 160), w="Black", stroke=4)
+        text(img, (W / 2, 1440), "Earth: 89 µm top to bottom  ✓ PASS", 44, (120, 255, 160), w="Black", stroke=5, a=q)
+        return
+    if mode == "round":
+        _felt47(img)
+        sq = ease(bp / 0.3) * 0.12  # bulge drawn 100× exaggerated (real: 0.34%)
+        r = 280; cx, cy = PB_C
+        sp = R.earth_sprite(r, light=(-0.6, -0.7), glow=None).resize((int((2 * r + 2 * int(r * 0.6) + 8) * (1 + sq)), 2 * r + 2 * int(r * 0.6) + 8))
+        R.paste_c(img, sp, cx, cy)
+        d = ImageDraw.Draw(img); rw = r * (1 + sq)
+        for y in (cy - r - 40, cy + r + 40): d.line([(cx - rw, y), (cx + rw, y)], fill=(255, 255, 255), width=4)
+        d.line([(cx - rw, cy - r - 55), (cx - rw, cy + r + 55)], fill=(255, 255, 255), width=4); d.line([(cx + rw, cy - r - 55), (cx + rw, cy + r + 55)], fill=(255, 255, 255), width=4)
+        text(img, (W / 2, 470), "equator vs pole to pole", 40, (255, 255, 255), w="Black", stroke=4)
+        text(img, (W / 2, 1250), "0.19 mm wider", 76, acc, w="Black", stroke=5, a=ease((bp - 0.25) / 0.2))
+        q = ease((bp - 0.55) / 0.15)
+        if q > 0:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+            ld.rounded_rectangle([cx - 300, cy - 80, cx + 300, cy + 80], 20, outline=(255, 70, 70, int(255 * q)), width=10)
+            img.alpha_composite(lay.rotate(-12, center=(cx, cy)))
+            text(img, (cx, cy), "DISQUALIFIED", 76, (255, 80, 80), w="Black", stroke=5, a=q)
+        text(img, (W / 2, 1340), "bulge drawn 100× exaggerated", 26, (230, 235, 245), w="Bold", stroke=3)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -4411,10 +4622,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

@@ -279,6 +279,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   "closest black hole" lists are in flux in Dec 2026 (a new Gaia claim) -> avoid naming the nearest one. EP26 promised EP27: what if
   Earth never had a Moon? ranking.py: vis "golfball" (rank38, densest things: one golf ball on a platform scale + what it weighs as much as).
   scale_short.py: vis "suncore" (scale45, Jupiter inside the Sun's core, 2.5 across).
+- 15/12 (Tuesday, no long; 3 Shorts): ranking.py vis/hook/outro "lookback" (rank39, farthest naked-eye objects: night sky + stargazer,
+  code-drawn cluster / irregular cloud / tilted spiral, light pulse to the eye, "when this light set off" card with code-drawn icons,
+  log light-year bar). scale_short.py vis "eclipse" (scale46, Sun 400× wider and 389× farther than the Moon: 400 Moons to scale, sight
+  cone with eye lens, totality timer 2 Aug 2027, ring of fire) and "poolball" (scale47, Earth as a pool ball: 1 µm = 4 px edge profile,
+  ±127 µm tolerance band, equator calipers + DISQUALIFIED). Learned: science.nasa.gov is blocked in this cloud; cite NASA figures found
+  via search snippets. Pool-ball tolerance in the WPA text is often shown as "+.005" (encoding) -> say "within 0.005 inch".
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

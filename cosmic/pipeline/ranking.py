@@ -2689,6 +2689,142 @@ def golfball_vis(img, it, th, t, dur):
     text(img, (760, 1040), v["eqlab"], 34, acc, w="Black", a=qq, stroke=3)
     gb_bar(img, th, ALL_ITEMS, cur=it, prog=q, a=a)
 
+# ---- rank39: "lookback" — farthest things you can see with the naked eye. Top panel: night sky over a code-drawn hill with a stargazer;
+# the object (vis.kind = cluster | cloud | spiral; vis.tilt, vis.col) glows high in the sky and a pulse of light travels down to the
+# stargazer's eye; on the right, a "when this light left" card with a code-drawn icon (vis.era = cave | human | tool | lucy) and a counter
+# of years. Below: LOG light-year bar 1,000 -> 10,000,000 ly with earlier items as ticks. Hook = sky with a faint smudge and "?" + a pulse;
+# outro = the five objects in a row with their distances on the bar.
+LB_X0, LB_X1 = 150, W - 150; LB_BOX = (60, 410, W - 60, 1100)
+def lb_x(ly): return lerp(LB_X0, LB_X1, (math.log10(max(1e3, ly)) - 3) / 4.0)
+_lbo = {}
+def lb_object(kind, s, col, tilt=0.0, seed=39):
+    key = (kind, int(s), col, tilt)
+    if key in _lbo: return _lbo[key]
+    s = int(s); n = 2 * s; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); x, y = (xx - s) / s, (yy - s) / s
+    rng = np.random.default_rng(seed); c = np.array(col, np.float32)
+    if kind == "cluster":
+        r = np.hypot(x, y); lum = np.exp(-(r / 0.28) ** 2) * 0.9
+        for _ in range(900):
+            rr = abs(rng.normal(0, 0.33)); a = rng.uniform(0, 2 * math.pi); px, py = rr * math.cos(a), rr * math.sin(a)
+            lum += 0.9 * np.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * 0.012 ** 2))
+    elif kind == "cloud":
+        lo = Image.fromarray((rng.random((12, 12)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC)
+        nz = np.asarray(lo, np.float32) / 255
+        ca, sa = math.cos(tilt), math.sin(tilt); u, v = x * ca + y * sa, -x * sa + y * ca
+        lum = np.exp(-(u / 0.62) ** 2 - (v / 0.32) ** 2) * (0.4 + 0.9 * nz) + 0.6 * np.exp(-(u / 0.35) ** 2 - (v / 0.08) ** 2)
+        for _ in range(260):
+            px, py = rng.normal(0, 0.35), rng.normal(0, 0.18); px, py = px * ca - py * sa, px * sa + py * ca
+            lum += 0.5 * np.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * 0.01 ** 2))
+    else:  # spiral, seen tilted
+        ca, sa = math.cos(tilt), math.sin(tilt); u, v = x * ca + y * sa, (-x * sa + y * ca) / 0.38
+        r = np.hypot(u, v) + 1e-6; th = np.arctan2(v, u)
+        arm = np.cos(2 * (th - 2.6 * np.log(r + 0.05))) * 0.5 + 0.5
+        lum = np.exp(-(r / 0.16) ** 2) * 1.2 + np.exp(-r / 0.38) * (0.25 + 0.55 * arm ** 3) * (r < 1)
+    lum = np.clip(lum, 0, 1.4)
+    rgb = c[None, None, :] * np.clip(lum, 0, 1)[..., None] + 255 * np.clip(lum - 0.9, 0, 0.5)[..., None]
+    al = np.clip(lum * 1.6, 0, 1) * 255
+    im = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), al]).astype(np.uint8), "RGBA")
+    _lbo[key] = im; return im
+def lb_sky(img, a=1.0, ground=True, person=True):
+    x0, y0, x1, y1 = LB_BOX
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([x0, y0, x1, y1], 34, fill=(4, 6, 20, int(225 * a)), outline=(80, 110, 170, int(120 * a)), width=2)
+    rg = random.Random(39)
+    for _ in range(170):
+        x, y = rg.uniform(x0 + 20, x1 - 20), rg.uniform(y0 + 20, y1 - 140); b = int(rg.uniform(90, 230))
+        s = rg.choice((1, 1, 2)); d.ellipse([x - s, y - s, x + s, y + s], fill=(b, b, min(255, b + 25), int(255 * a)))
+    if ground:
+        gy = y1 - 95
+        pts = [(x0, y1)] + [(x, gy + 22 * math.sin((x - x0) / 160) + 10 * math.sin((x - x0) / 41)) for x in range(x0, x1 + 1, 10)] + [(x1, y1)]
+        d.polygon(pts, fill=(10, 14, 22, int(255 * a)))
+        if person:  # stargazer looking up (left)
+            px, py = 230, gy + 2; c = (10, 14, 22, int(255 * a))
+            d.ellipse([px - 16, py - 118, px + 16, py - 86], fill=(30, 36, 52, int(255 * a)))
+            d.line([(px, py - 86), (px - 4, py - 30)], fill=(30, 36, 52, int(255 * a)), width=14)
+            d.line([(px - 4, py - 30), (px - 18, py + 4)], fill=(30, 36, 52, int(255 * a)), width=11)
+            d.line([(px - 4, py - 30), (px + 12, py + 4)], fill=(30, 36, 52, int(255 * a)), width=11)
+    img.alpha_composite(lay)
+LB_EYE = (238, LB_BOX[3] - 200)
+def lb_pulse(img, src, q, col, a=1.0):
+    """light pulse from the object (src) down to the stargazer's eye; q = 0..1 along the path"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    sx, sy = src; ex, ey = LB_EYE
+    for k in range(0, 40):
+        u = k / 40
+        if u > q: break
+        d.point((lerp(sx, ex, u), lerp(sy, ey, u)), fill=col + (int(90 * a),))
+    d.line([(sx, sy), (lerp(sx, ex, q), lerp(sy, ey, q))], fill=col + (int(70 * a),), width=2)
+    hx, hy = lerp(sx, ex, q), lerp(sy, ey, q)
+    for k in range(10):
+        u = max(0, q - k * 0.012); r = 11 - k
+        d.ellipse([lerp(sx, ex, u) - r, lerp(sy, ey, u) - r, lerp(sx, ex, u) + r, lerp(sy, ey, u) + r], fill=col + (int(230 * (1 - k / 10) * a),))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.2)))
+def lb_icon(img, era, cx, cy, q=1.0, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    if era == "cave":  # cave wall + a painted animal (bison-ish blobs) + hand stencil
+        d.rounded_rectangle([cx - 150, cy - 95, cx + 150, cy + 95], 30, fill=(120, 84, 56, al))
+        c = (60, 26, 16, al)
+        d.ellipse([cx - 95, cy - 40, cx + 25, cy + 25], fill=c); d.ellipse([cx + 5, cy - 50, cx + 60, cy - 5], fill=c)
+        for lx in (-80, -45, -5, 15): d.line([(cx + lx, cy + 15), (cx + lx, cy + 55)], fill=c, width=8)
+        d.line([(cx + 40, cy - 45), (cx + 62, cy - 66)], fill=c, width=5)
+        hx, hy = cx + 105, cy + 20; hc = (200, 90, 50, int(200 * a))
+        d.ellipse([hx - 22, hy - 18, hx + 22, hy + 30], fill=hc)
+        for k, (fx, fy) in enumerate(((-20, -40), (-8, -52), (5, -54), (17, -46), (28, -10))): d.line([(hx + fx * 0.4, hy - 8), (hx + fx, hy + fy)], fill=hc, width=9)
+    elif era == "human":  # two modern humans by a fire
+        for k, x in enumerate((cx - 70, cx + 70)):
+            c = (215, 190, 160, al); d.ellipse([x - 18, cy - 92, x + 18, cy - 56], fill=c)
+            d.line([(x, cy - 56), (x, cy + 10)], fill=c, width=16); d.line([(x, cy + 10), (x - 16, cy + 70)], fill=c, width=12); d.line([(x, cy + 10), (x + 16, cy + 70)], fill=c, width=12)
+            d.line([(x, cy - 40), (x + (30 if k == 0 else -30), cy - 5)], fill=c, width=10)
+        fl = 0.8 + 0.2 * math.sin(q * 40)
+        d.polygon([(cx - 26, cy + 70), (cx, cy + 70 - 70 * fl), (cx + 26, cy + 70)], fill=(255, 150, 40, al))
+        d.polygon([(cx - 12, cy + 70), (cx, cy + 70 - 40 * fl), (cx + 12, cy + 70)], fill=(255, 235, 140, al))
+    elif era == "tool":  # a knapped stone flake
+        pts = [(cx - 90, cy + 50), (cx - 60, cy - 60), (cx + 10, cy - 85), (cx + 85, cy - 30), (cx + 95, cy + 40), (cx + 10, cy + 75)]
+        d.polygon(pts, fill=(150, 140, 125, al), outline=(220, 210, 190, al), width=4)
+        for k in range(6):
+            x0_ = cx - 70 + k * 28; d.line([(x0_, cy - 40 + k * 6), (x0_ + 30, cy + 30)], fill=(105, 98, 88, al), width=5)
+    else:  # lucy: small upright hominin footprints
+        c = (210, 175, 130, al)
+        for k in range(4):
+            x = cx - 105 + k * 70; y = cy + (30 if k % 2 else -20)
+            d.ellipse([x - 16, y - 34, x + 16, y + 30], fill=c)
+            for j in range(5): d.ellipse([x - 16 + j * 7, y - 50, x - 9 + j * 7, y - 40], fill=c)
+    img.alpha_composite(lay)
+def lb_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    for k in range(60):
+        u0, u1 = k / 60, (k + 1) / 60; c = mix((255, 210, 140), (110, 150, 255), u0)
+        d.rectangle([lerp(LB_X0, LB_X1, u0), y - 8, lerp(LB_X0, LB_X1, u1) + 1, y + 8], fill=c)
+    for e, lab in ((3, "1,000"), (4, "10,000"), (5, "100,000"), (6, "1 million"), (7, "10 million")):
+        x = lb_x(10 ** e); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3)
+        d.text((x, y + 42), lab, font=F(22, "Bold"), fill=(200, 205, 225), anchor="mm")
+    x = lb_x(1e5); d.text((x, y + 72), "our galaxy's width", font=F(20, "ExtraBold"), fill=(140, 220, 170), anchor="mm")
+    d.text((W / 2, y - 70), "distance in light-years (log scale)", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = lb_x(o["vis"]["ly"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        d.text((x + {4: -30, 3: 30, 2: -60, 1: 60}.get(o["rank"], 0), y - 34), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = lb_x(10 ** (3 + (math.log10(cur["vis"]["ly"]) - 3) * prog))
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+LB_OBJ = (560, 600)
+def lookback_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); q = easeio((t - 0.4) / max(1.0, dur * 0.5)); acc = tuple(th["accent"])
+    lb_sky(img, a)
+    s = v.get("size", 150) * (0.85 + 0.15 * ease(t / 1.2))
+    R.paste_c(img, lb_object(v["kind"], s, tuple(v["col"]), v.get("tilt", 0.0)), *LB_OBJ, a)
+    text(img, (LB_OBJ[0], LB_OBJ[1] + s * 0.75 + 30), v.get("label", it["short"]), 30, (220, 225, 245), w="ExtraBold", stroke=3, a=a)
+    lb_pulse(img, LB_OBJ, min(1.0, q * 1.05), (255, 245, 200), a)
+    # "when this light left" card
+    qq = ease((t - dur * 0.4) / 0.6)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([640, 760, W - 80, 1080], 26, fill=(14, 18, 34, int(235 * qq)), outline=acc + (int(150 * qq),), width=3); img.alpha_composite(lay)
+    text(img, (840, 795), "when this light set off", 26, (200, 205, 225), w="ExtraBold", a=qq)
+    lb_icon(img, v["era"], 840, 920, t, a=qq)
+    text(img, (840, 1045), v["eralab"], 26, acc, w="Black", a=qq, stroke=2)
+    text(img, (360, 470), f"light takes {v['ly']:,.0f} years" if v["ly"] < 1e6 else f"light takes {v['ly'] / 1e6:g} million years", 30, (255, 240, 200), w="ExtraBold", a=a, stroke=3)
+    lb_bar(img, th, ALL_ITEMS, cur=it, prog=q, a=a)
+
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2712,6 +2848,17 @@ def draw_caption(img, chunks, gt, y=1585):
 
 def seg_hook(img, sc, th, t, dur):
     col = tuple(th["star_col"]); acc = tuple(th["accent"])
+    if th.get("hook") == "lookback":
+        # frame 0: big number + night sky with a faint smudge, a "?" and a light pulse heading for the stargazer
+        lb_sky(img)
+        R.paste_c(img, lb_object("spiral", 120, (190, 200, 255), 0.5), *LB_OBJ, 0.45 + 0.1 * math.sin(t * 3))
+        text(img, LB_OBJ, "?", 110, (255, 255, 255), stroke=4)
+        lb_pulse(img, LB_OBJ, (0.15 + t * 0.35) % 1.0, (255, 245, 200))
+        text(img, (W / 2, 220), sc.get("big", ""), 112, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 335), sc["top"].upper(), 46, (255, 255, 255))
+        text(img, (W / 2, 1050), sc["sub"], 40, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        lb_bar(img, th, [], cur=None, y=1290)
+        return
     if th.get("hook") == "golfball":
         # frame 0: big number + a glowing golf ball on the scale, LCD flickering
         R.paste_c(img, gb_ball(110, tuple(th["star_col"]), glow=True), W / 2, 700 + 4 * math.sin(t * 3))
@@ -3210,6 +3357,8 @@ def seg_item(img, it, th, t, dur):
         nova_vis(img, it, th, t, dur)
     if v["type"] == "golfball":
         golfball_vis(img, it, th, t, dur)
+    if v["type"] == "lookback":
+        lookback_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3234,6 +3383,19 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1250), "WHICH WORLD", 84, (255, 255, 255), a=ease((t - 0.3) / 0.5))
         text(img, (W / 2, 1345), "IS NEXT?", 84, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1460), "SUBSCRIBE to Cosmic Scale", 56, tuple(th["accent"]), a=ease((t - 0.8) / 0.5))
+        return
+    if th.get("outro") == "lookback":
+        lb_sky(img, a, person=False)
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
+        for k2, o in enumerate(its):
+            x = 170 + k2 * 185; y = 640 + (60 if k2 % 2 else -40); q = ease((t - 0.2 - k2 * 0.15) / 0.5)
+            R.paste_c(img, lb_object(o["vis"]["kind"], 80, tuple(o["vis"]["col"]), o["vis"].get("tilt", 0.0)), x, y, q * a)
+            text(img, (x, y + 95), o["short"], 24, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 36, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        lb_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1180)
+        text(img, (W / 2, 1310), "WHAT SHOULD WE", 70, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1390), "LOOK FOR NEXT?", 70, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "golfball":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
