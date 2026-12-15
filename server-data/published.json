@@ -4611,8 +4611,8 @@
   "pinned_comment": "Will you be under the 2027 eclipse? Where would you watch it from? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "related_attempts": 1,
   "related_done": "2026-12-15T06:53:06.147785-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-175409-erro-comment-cosmic-scale46-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-180228-erro-comment-cosmic-scale46-short.png)"
  },
  "cosmic-scale47-short": {
   "attempts": 1,
