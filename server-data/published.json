@@ -4590,7 +4590,9 @@
   "related_key": "cosmic-ep12-long",
   "pinned_comment": "The light from #1 left 3 million years ago. What's the farthest thing you've ever seen with your own eyes? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 2,
-  "related_done": "2026-12-15T07:05:54.431379-03:00"
+  "related_done": "2026-12-15T07:05:54.431379-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-135423-erro-comment-cosmic-rank39-short.png)"
  },
  "cosmic-scale46-short": {
   "attempts": 1,
