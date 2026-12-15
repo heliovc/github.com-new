@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T13:52:17.826815-03:00",
+  "thumb_retry_after": "2026-12-15T20:03:26.276415-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T13:53:30.285490-03:00",
+  "thumb_retry_after": "2026-12-15T20:04:49.661936-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-014219-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-15T13:54:58.139107-03:00"
+  "comment_retry_after": "2026-12-15T20:06:25.987771-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -4591,8 +4591,8 @@
   "pinned_comment": "The light from #1 left 3 million years ago. What's the farthest thing you've ever seen with your own eyes? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 2,
   "related_done": "2026-12-15T07:05:54.431379-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-135423-erro-comment-cosmic-rank39-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-141009-erro-comment-cosmic-rank39-short.png)"
  },
  "cosmic-scale46-short": {
   "attempts": 1,
