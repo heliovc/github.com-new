@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-15T18:02:03.466343-03:00"
+  "thumb_retry_after": "2026-12-16T00:13:51.395646-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T18:03:24.348835-03:00",
+  "thumb_retry_after": "2026-12-16T00:15:15.073122-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
  },
@@ -4611,8 +4611,8 @@
   "pinned_comment": "Will you be under the 2027 eclipse? Where would you watch it from? Full video: What If Earth Were the Size of the Moon? You'd Lose the Moon Within a Year",
   "related_attempts": 1,
   "related_done": "2026-12-15T06:53:06.147785-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-180228-erro-comment-cosmic-scale46-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261215-181828-erro-comment-cosmic-scale46-short.png)"
  },
  "cosmic-scale47-short": {
   "attempts": 1,
