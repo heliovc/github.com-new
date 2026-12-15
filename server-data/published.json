@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T20:13:19.068495-03:00",
+  "thumb_retry_after": "2026-12-16T02:23:02.313119-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T20:14:45.670194-03:00",
+  "thumb_retry_after": "2026-12-16T02:24:18.102248-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2026-12-15T22:42:51.168513-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-15T20:16:07.771481-03:00"
+  "comment_retry_after": "2026-12-16T02:25:36.227935-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
@@ -4492,7 +4492,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d22a-sauva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T20:17:26.481701-03:00",
+  "thumb_retry_after": "2026-12-16T02:26:53.043342-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-16T00:51:53.337954-03:00"
