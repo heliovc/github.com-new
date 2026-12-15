@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-15T06:39:35-03:00",
+ "items": [
+  {
+   "key": "c5-d23a-aedes",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um mosquito no ar-condicionado? #shorts",
+   "description": "O ar-condicionado não fabrica frio: ele tira calor do quarto e joga lá fora. Dentro da parte que fica na parede, um gás refrigerante passa gelado pela serpentina e rouba o calor do ar que o ventilador empurra. Um cano leva esse calor até a caixa de fora, onde o compressor (o motor) e o ventilador jogam o calor na rua. E tem mais: quando o ar do quarto encosta na serpentina gelada, a umidade vira água, como o copo gelado que sua. Um aparelho de 12 mil BTU pode pingar uns 3 litros num dia de uso (estimativa; muda com a umidade do ar). Se essa água fica parada numa bandeja ou num balde, vira criadouro do mosquito da dengue. A dica das campanhas contra a dengue: esvaziar e lavar a bandeja do ar-condicionado toda semana, ou ligar o dreno direto num ralo. Qual canto da sua casa você acha que o mosquito mais gosta?\n\nVisão do Bicho: as pontinhas das antenas do Aedes aegypti sentem o calor infravermelho da pele até uns 70 cm de distância. Sozinho esse calor não basta: ele funciona junto com o gás carbônico do seu bafo e o cheiro do corpo.\n\nFontes: Chandel, DeBeaubien et al. 2024, Nature (Aedes aegypti detecta infravermelho térmico até ~70 cm, com o canal TRPA1 na ponta da antena); Ministério da Saúde e prefeituras, orientações de combate ao Aedes (bandeja do ar-condicionado entre os criadouros a vigiar toda semana); Danfoss / Penn State (ciclo de refrigeração: evaporador, compressor, condensador); estimativa de ~300 ml/h de água num split de 12 mil BTU (projetos de reaproveitamento da água do ar-condicionado). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #dengue #mosquito #arcondicionado #curiosidades",
+   "tags": [
+    "mosquito da dengue",
+    "aedes aegypti",
+    "ar-condicionado",
+    "como funciona",
+    "dengue",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-16T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual canto da sua casa você acha que o mosquito mais gosta?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
