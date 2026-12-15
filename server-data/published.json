@@ -4567,6 +4567,8 @@
   "related_key": "cosmic-ep26-long",
   "pinned_comment": "Would you rather lose the Sun's light or its gravity? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "related_attempts": 1,
-  "related_done": "2026-12-14T17:59:41.575479-03:00"
+  "related_done": "2026-12-14T17:59:41.575479-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261214-215421-erro-comment-cosmic-ep26-short.png)"
  }
 }
