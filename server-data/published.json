@@ -4643,5 +4643,20 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-15T13:09:16.693502-03:00"
+ },
+ "c5-longo-20261216": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/zivhYxJWsEU",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-16T11:30:00-03:00",
+  "at": "2026-12-15T07:24:43.591735-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um camaleão? Como funcionam os olhos, a língua e a cor por dentro",
+  "kind": "long",
+  "publish_at": "2026-12-16T11:30:00-03:00",
+  "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?"
  }
 }
