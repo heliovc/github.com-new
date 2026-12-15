@@ -1,0 +1,1285 @@
+{
+ "key": "c5-longo-20261216",
+ "format": "long",
+ "title": "E se você fosse um camaleão? (longo original)",
+ "animal": "camaleão-pantera (Furcifer pardalis)",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "camaleao_longo",
+ "accent": [
+  255,
+  110,
+  70
+ ],
+ "hud_series": "E SE VOCÊ FOSSE… UM CAMALEÃO",
+ "hud": "VOCÊ: 45 cm · GRILO: 3 cm",
+ "music": {
+  "bpm": 92,
+  "root": 55,
+  "prog": [
+   0,
+   5,
+   2,
+   4
+  ],
+  "seed": 263,
+  "inst": "pluck",
+  "density": 0.42
+ },
+ "music_db": -22.0,
+ "tail": 1.5,
+ "say_map": {},
+ "chapters": [
+  {
+   "scene": null,
+   "title": "Abertura"
+  },
+  {
+   "scene": "ch1",
+   "title": "1. Quem sou eu: mãos de pinça e a quinta mão"
+  },
+  {
+   "scene": "ch2",
+   "title": "2. Os olhos que giram sozinhos (e medem pelo foco)"
+  },
+  {
+   "scene": "ch3",
+   "title": "3. A língua de mola: 264 G"
+  },
+  {
+   "scene": "ch4",
+   "title": "4. A cor sem tinta: cristais na pele"
+  },
+  {
+   "scene": "ch5",
+   "title": "5. Ossos que brilham no ultravioleta"
+  },
+  {
+   "scene": "ch6",
+   "title": "6. O primo que vive quase só como ovo"
+  }
+ ],
+ "thumb": {
+  "words": [
+   "LÍNGUA DE",
+   "*264 G*"
+  ],
+  "at": [
+   560,
+   600
+  ],
+  "sprite_s": 520,
+  "sprite_rot": -4,
+  "text_side": "right",
+  "size": 190
+ },
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Meus olhos giram cada um pra um lado, ao mesmo *tempo*."
+  },
+  {
+   "scene": "hook",
+   "text": "E a minha língua sai da boca mais rápido do que você consegue *piscar*."
+  },
+  {
+   "scene": "hook2",
+   "text": "E a minha cor muda sem nenhuma tinta. Quem pinta é a *luz*."
+  },
+  {
+   "scene": "title",
+   "text": "Hoje você vai passar um dia inteiro na pele de um *camaleão*."
+  },
+  {
+   "scene": "title",
+   "text": "Vou te mostrar como funcionam esses olhos, essa língua e essa *cor*."
+  },
+  {
+   "scene": "title2",
+   "text": "E um segredo que só aparece no *ultravioleta*."
+  },
+  {
+   "scene": "title2",
+   "text": "No final, um primo meu que passa quase a vida inteira dentro do *ovo*."
+  },
+  {
+   "scene": "ch1",
+   "text": "Parte um: quem sou *eu*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "who",
+   "text": "Eu sou um camaleão-pantera. Moro em Madagascar, uma ilha enorme do lado da *África*."
+  },
+  {
+   "scene": "who",
+   "text": "Com a cauda, eu tenho uns 45 *centímetros*."
+  },
+  {
+   "scene": "who",
+   "text": "Eu passo o dia nas árvores, caçando insetos, quase sem descer pro *chão*."
+  },
+  {
+   "scene": "species",
+   "text": "No mundo existem mais de 200 espécies de *camaleão*."
+  },
+  {
+   "scene": "species",
+   "text": "E quase metade delas vive só aqui, na minha *ilha*."
+  },
+  {
+   "scene": "sizes",
+   "text": "Tem primo meu do tamanho de uma semente de *girassol*."
+  },
+  {
+   "scene": "sizes",
+   "text": "E tem primo que passa de meio *metro*."
+  },
+  {
+   "scene": "hand",
+   "text": "Agora olha as minhas mãos. Os dedos são grudados em dois grupos, como uma *pinça*."
+  },
+  {
+   "scene": "hand",
+   "text": "Dois de um lado, três do outro. Eu não piso no galho. Eu *abraço*."
+  },
+  {
+   "scene": "hand2",
+   "text": "E a sola tem umas pontinhas microscópicas que aumentam o *atrito*."
+  },
+  {
+   "scene": "hand2",
+   "text": "Não é cola, como na lagartixa. É aperto e *atrito*."
+  },
+  {
+   "scene": "tail",
+   "text": "A minha cauda enrola no galho como uma quinta *mão*."
+  },
+  {
+   "scene": "tail",
+   "text": "Quando eu atravesso de um galho pro outro, é ela que me *segura*."
+  },
+  {
+   "scene": "sway",
+   "text": "Eu ando devagar, balançando pra frente e pra trás, igual uma folha no *vento*."
+  },
+  {
+   "scene": "sway",
+   "text": "Eu não preciso correr. Eu tenho uma ferramenta pra cada *problema*."
+  },
+  {
+   "scene": "ch2",
+   "text": "Parte dois: os *olhos*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "eye",
+   "text": "Repara nos meus olhos. A pálpebra cobre quase tudo, e sobra só um furinho pra *pupila*."
+  },
+  {
+   "scene": "eye",
+   "text": "Cada olho fica numa torre que gira quase meia volta pra cada *lado*."
+  },
+  {
+   "scene": "eye",
+   "text": "E cada torre tem os seus próprios músculos. Uma não depende da *outra*."
+  },
+  {
+   "scene": "eye2",
+   "text": "Juntando os dois, eu vejo quase tudo em volta, sem mexer a *cabeça*."
+  },
+  {
+   "scene": "eye2",
+   "text": "Uma mosca chegando por trás? Eu *vejo*."
+  },
+  {
+   "scene": "vis",
+   "text": "E o mais estranho: cada olho procura uma coisa *diferente*."
+  },
+  {
+   "scene": "vis",
+   "text": "Com um, eu vigio o céu, atrás de ave de rapina. Com o outro, eu procuro *comida*."
+  },
+  {
+   "scene": "vis2",
+   "text": "Pra você, seria como ler dois livros ao mesmo tempo, um com cada *olho*."
+  },
+  {
+   "scene": "lock",
+   "text": "Aí o olho de baixo acha um grilo. E o outro gira e vem *junto*."
+  },
+  {
+   "scene": "lock",
+   "text": "Cientistas mediram isso: os olhos passeiam soltos, mas na caçada eles *sincronizam*."
+  },
+  {
+   "scene": "focus",
+   "text": "Agora eu preciso saber a distância *exata*. Errou, perdeu o almoço."
+  },
+  {
+   "scene": "focus",
+   "text": "Você usa os dois olhos pra medir distância. Eu consigo medir com um *só*."
+  },
+  {
+   "scene": "lens",
+   "text": "A minha lente é ao contrário da sua: ela espalha a luz em vez de *juntar*."
+  },
+  {
+   "scene": "lens",
+   "text": "Junto com o resto do olho, vira uma teleobjetiva, uma lente de zoom *natural*."
+  },
+  {
+   "scene": "focus2",
+   "text": "Eu ajusto o foco até o grilo ficar nítido. E o quanto eu ajustei me diz a *distância*."
+  },
+  {
+   "scene": "focus2",
+   "text": "Num teste com um olho tapado, camaleões continuaram acertando o *alvo*."
+  },
+  {
+   "scene": "tease1",
+   "text": "Distância medida. Mira travada. Agora vem a parte que acontece rápido demais pra você *ver*."
+  },
+  {
+   "scene": "ch3",
+   "text": "Parte três: a *língua*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "xhead",
+   "text": "A minha língua fica enrolada dentro da boca, enfiada num osso fino, como uma meia num *cabo*."
+  },
+  {
+   "scene": "xhead",
+   "text": "Em volta desse osso tem várias capas de colágeno, a mesma proteína dos seus *tendões*."
+  },
+  {
+   "scene": "spring",
+   "text": "Antes do tiro, um músculo aperta essas capas e estica tudo, como quem puxa um *estilingue*."
+  },
+  {
+   "scene": "spring",
+   "text": "A energia fica guardada nessas molas. Músculo sozinho nunca seria tão *rápido*."
+  },
+  {
+   "scene": "lockv",
+   "text": "E na hora do tiro, os meus dois olhos ficam no grilo, *juntos*."
+  },
+  {
+   "scene": "shot",
+   "text": "Aí eu solto. E as molas disparam a língua pra *frente*."
+  },
+  {
+   "scene": "shot",
+   "text": "Ela chega a mais de uma vez e meia o tamanho do meu corpo, sem contar a *cauda*."
+  },
+  {
+   "scene": "shot",
+   "text": "E vai e volta em menos de um *segundo*."
+  },
+  {
+   "scene": "pygmy",
+   "text": "E quanto menor o camaleão, mais forte o *tiro*."
+  },
+  {
+   "scene": "pygmy",
+   "text": "Um primo meu, do tamanho do seu dedo, dispara a ponta com 264 vezes a força da *gravidade*."
+  },
+  {
+   "scene": "astro",
+   "text": "Um astronauta, na decolagem, sente uns *3*."
+  },
+  {
+   "scene": "cold",
+   "text": "E tem mais: como quem dispara são as molas, o tiro funciona até numa manhã *fria*."
+  },
+  {
+   "scene": "cold",
+   "text": "O meu corpo pode estar lento de frio. A língua, *não*."
+  },
+  {
+   "scene": "sticky",
+   "text": "Na ponta tem uma saliva grossa, umas 400 vezes mais grossa que a *sua*."
+  },
+  {
+   "scene": "sticky",
+   "text": "Ela gruda no grilo, e a língua volta puxando tudo pra minha *boca*."
+  },
+  {
+   "scene": "sticky",
+   "text": "Pra ver esse tiro, os cientistas filmam com milhares de quadros por *segundo*."
+  },
+  {
+   "scene": "ch4",
+   "text": "Parte quatro: a *cor*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "myth",
+   "text": "Agora, a fama. Dizem que eu mudo de cor pra me esconder. Não é bem *assim*."
+  },
+  {
+   "scene": "myth",
+   "text": "Na maior parte do tempo, mudar de cor é pra *conversar*. E pra controlar o calor."
+  },
+  {
+   "scene": "skin",
+   "text": "E não tem tinta nenhuma se mexendo aqui. Olha a minha pele por *dentro*."
+  },
+  {
+   "scene": "skin",
+   "text": "Embaixo da superfície tem uma camada de células cheias de cristais *minúsculos*."
+  },
+  {
+   "scene": "lat",
+   "text": "Os cristais ficam arrumados em fileiras, como uma grade, bem *pertinho*."
+  },
+  {
+   "scene": "lat",
+   "text": "Quando eu estou calmo, a grade fica apertada e reflete luz *azul*."
+  },
+  {
+   "scene": "lat2",
+   "text": "Por cima tem um pigmento amarelo. E azul com amarelo dá *verde*."
+  },
+  {
+   "scene": "lat3",
+   "text": "Quando eu fico agitado, a pele estica e os cristais se *afastam*."
+  },
+  {
+   "scene": "lat3",
+   "text": "Aí a grade reflete outra cor: amarelo, laranja, *vermelho*. Sem tinta nova."
+  },
+  {
+   "scene": "lat3",
+   "text": "Cientistas descobriram isso em 2015, estudando camaleões como *eu*."
+  },
+  {
+   "scene": "lat3",
+   "text": "É a mesma física do brilho colorido de uma bolha de *sabão*."
+  },
+  {
+   "scene": "heat",
+   "text": "E tem uma segunda camada, mais funda, que reflete o *infravermelho*."
+  },
+  {
+   "scene": "heat",
+   "text": "Os cientistas acham que ela funciona como um protetor contra o calor do *sol*."
+  },
+  {
+   "scene": "rival",
+   "text": "Agora olha o que acontece quando aparece outro *macho*."
+  },
+  {
+   "scene": "rival",
+   "text": "Eu fico mais claro, mais colorido, e encho o corpo pra parecer *maior*."
+  },
+  {
+   "scene": "rival",
+   "text": "Muitas vezes a briga acaba sem nenhuma mordida. Ganha quem convence pela *cor*."
+  },
+  {
+   "scene": "rival2",
+   "text": "E eu enxergo cor muito bem. Pra mim, essa briga é um *show*."
+  },
+  {
+   "scene": "rival2",
+   "text": "Quem fica mais vivo, ganha. Quem perde, escurece e vai *embora*."
+  },
+  {
+   "scene": "rival2",
+   "text": "Comparando várias espécies, os cientistas viram: quem mais muda de cor é quem mais se *exibe*."
+  },
+  {
+   "scene": "bask",
+   "text": "E de manhã, com frio, eu fico mais escuro, pra esquentar mais rápido no *sol*."
+  },
+  {
+   "scene": "tease2",
+   "text": "Mas a minha cor mais bonita, você nunca viu. Ela está nos meus *ossos*."
+  },
+  {
+   "scene": "ch5",
+   "text": "Parte cinco: o brilho *secreto*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "uvsun",
+   "text": "A luz do sol traz uma cor que os seus olhos não enxergam: o *ultravioleta*."
+  },
+  {
+   "scene": "skull",
+   "text": "Na minha cabeça tem uns carocinhos de osso, colados quase na *pele*."
+  },
+  {
+   "scene": "skull",
+   "text": "Em cima deles, a pele é tão fina que vira uma *janela*."
+  },
+  {
+   "scene": "glow",
+   "text": "O ultravioleta entra, bate no osso, e o osso devolve uma luz *azul*."
+  },
+  {
+   "scene": "glow",
+   "text": "É fluorescência, igual caneta marca-texto na luz *negra*."
+  },
+  {
+   "scene": "lab",
+   "text": "Em 2018, cientistas apontaram luz ultravioleta pra camaleões de museu e viram pontinhos azuis *acesos*."
+  },
+  {
+   "scene": "lab",
+   "text": "Acharam isso em pelo menos 8 dos 12 grupos de *camaleão*."
+  },
+  {
+   "scene": "lab",
+   "text": "Foi a primeira vez que se viu osso brilhando pra fora num bicho com *esqueleto*."
+  },
+  {
+   "scene": "uvview",
+   "text": "E olhos de camaleão captam o ultravioleta. Então esse desenho pode ser um *recado*."
+  },
+  {
+   "scene": "uvview",
+   "text": "Em muitas espécies, os machos têm mais pontinhos que as *fêmeas*."
+  },
+  {
+   "scene": "uvview",
+   "text": "Os cientistas acham que serve pra reconhecer quem é da mesma *espécie*."
+  },
+  {
+   "scene": "uvview",
+   "text": "E na floresta, esse azul aparece bem contra o fundo verde e marrom das *folhas*."
+  },
+  {
+   "scene": "tease3",
+   "text": "E agora, o primo que vive mais rápido do que *todos*."
+  },
+  {
+   "scene": "ch6",
+   "text": "Parte seis: a vida *curta*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "labord",
+   "text": "No sudoeste da minha ilha mora o camaleão de *Labord*."
+  },
+  {
+   "scene": "labord",
+   "text": "Cientistas acompanharam esses camaleões por 5 temporadas, quase 400 bichos *contados*."
+  },
+  {
+   "scene": "labord",
+   "text": "Lá, o ano tem uma seca longa e uma estação de chuva *curta*."
+  },
+  {
+   "scene": "hatch",
+   "text": "Quando a chuva chega, em novembro, os ovos se abrem quase ao mesmo *tempo*."
+  },
+  {
+   "scene": "grow",
+   "text": "Os filhotes crescem muito rápido. Em uns 2 meses, já são *adultos*."
+  },
+  {
+   "scene": "grow",
+   "text": "Eles brigam, namoram, e as fêmeas enterram os *ovos*."
+  },
+  {
+   "scene": "grow",
+   "text": "Comer, crescer, brigar e namorar, tudo na pressa, em poucas *semanas*."
+  },
+  {
+   "scene": "die",
+   "text": "Aí a seca volta, e os adultos morrem. *Todos*."
+  },
+  {
+   "scene": "die",
+   "text": "Depois de sair do ovo, ele vive só uns 4 ou 5 *meses*."
+  },
+  {
+   "scene": "die",
+   "text": "É a vida mais curta já registrada entre os bichos de quatro *patas*."
+  },
+  {
+   "scene": "eggs",
+   "text": "E aqui vem a parte mais estranha. Durante uns 8 meses do ano, a espécie inteira existe só como *ovo*."
+  },
+  {
+   "scene": "eggs",
+   "text": "Nenhum adulto vivo. Só ovos enterrados, esperando a próxima *chuva*."
+  },
+  {
+   "scene": "eggs",
+   "text": "Pra eles, a vida inteira de adulto cabe numa única estação de *chuva*."
+  },
+  {
+   "scene": "rank",
+   "text": "Então, recapitulando a vida na minha *pele*:"
+  },
+  {
+   "scene": "rank",
+   "text": "Olhos que giram sozinhos e medem distância pelo foco. E uma língua de mola de *264 G*."
+  },
+  {
+   "scene": "rank2",
+   "text": "Cor feita de cristais. Ossos que brilham no ultravioleta. E um primo que vive quase só como *ovo*."
+  },
+  {
+   "scene": "end",
+   "text": "Qual dessas você queria ter? Escreve aqui nos *comentários*."
+  },
+  {
+   "scene": "end",
+   "text": "E me diz qual bicho você quer ser no próximo *episódio*.",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "fn": "hook",
+   "v": 0,
+   "labels": [
+    {
+     "text": "cada olho pra um *LADO*",
+     "at": "lado"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 140,
+     "gain": -24
+    },
+    {
+     "type": "whoosh",
+     "at": "piscar",
+     "gain": -10
+    },
+    {
+     "type": "pop",
+     "at": "piscar",
+     "gain": -10
+    }
+   ]
+  },
+  "hook2": {
+   "fn": "hook",
+   "v": 1,
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "cor",
+     "d": 1.4,
+     "f0": 300,
+     "f1": 900,
+     "gain": -20
+    }
+   ]
+  },
+  "title": {
+   "fn": "title",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "title2": {
+   "fn": "title",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "ch1": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "1",
+   "title": "QUEM SOU EU"
+  },
+  "who": {
+   "fn": "mapsc",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*MADAGASCAR*",
+     "at": "Madagascar"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "species": {
+   "fn": "mapsc",
+   "v": 1,
+   "labels": [
+    {
+     "text": "+ de *200* espécies",
+     "at": "200"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "sizes": {
+   "fn": "sizes",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "hand": {
+   "fn": "hand",
+   "v": 0,
+   "labels": [
+    {
+     "text": "mão de *PINÇA*",
+     "at": "pinça"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "abraço",
+     "gain": -12
+    }
+   ]
+  },
+  "hand2": {
+   "fn": "hand",
+   "v": 1,
+   "labels": [
+    {
+     "text": "aperto + *ATRITO*",
+     "at": "atrito"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "tail": {
+   "fn": "tail",
+   "v": 0,
+   "labels": [
+    {
+     "text": "a *5ª MÃO*",
+     "at": "quinta"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "sway": {
+   "fn": "sway",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": "scene",
+     "gain": -28
+    }
+   ]
+  },
+  "ch2": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "2",
+   "title": "OS OLHOS"
+  },
+  "eye": {
+   "fn": "eye",
+   "v": 0,
+   "labels": [
+    {
+     "text": "quase *MEIA VOLTA*",
+     "at": "meia"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "eye2": {
+   "fn": "eye",
+   "v": 1,
+   "labels": [
+    {
+     "text": "vê *QUASE TUDO*",
+     "at": "tudo"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "vis": {
+   "fn": "twoeyes",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *cada olho num lado*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "vis2": {
+   "fn": "twoeyes",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "lock": {
+   "fn": "twoeyes",
+   "v": 2,
+   "labels": [
+    {
+     "text": "os olhos *SINCRONIZAM*",
+     "at": "sincronizam"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "junto",
+     "gain": -11
+    }
+   ]
+  },
+  "focus": {
+   "fn": "focus",
+   "v": 0,
+   "labels": [
+    {
+     "text": "distância com *1 OLHO*",
+     "at": "só"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "lens": {
+   "fn": "lens",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*TELEOBJETIVA*",
+     "at": "teleobjetiva"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "focus2": {
+   "fn": "focus",
+   "v": 1,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o foco mede a distância*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "nítido",
+     "gain": -12
+    }
+   ]
+  },
+  "tease1": {
+   "fn": "tease",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 90,
+     "gain": -24
+    }
+   ]
+  },
+  "ch3": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "3",
+   "title": "A LÍNGUA"
+  },
+  "xhead": {
+   "fn": "xhead",
+   "v": 0,
+   "labels": [
+    {
+     "text": "capas de *COLÁGENO*",
+     "at": "colágeno"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "spring": {
+   "fn": "springs",
+   "v": 0,
+   "labels": [
+    {
+     "text": "molas *CARREGANDO*",
+     "at": "estica"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "estica",
+     "d": 1.6,
+     "f0": 200,
+     "f1": 700,
+     "gain": -20
+    }
+   ]
+  },
+  "lockv": {
+   "fn": "lockv",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *os dois olhos na mira*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "juntos",
+     "gain": -11
+    }
+   ]
+  },
+  "shot": {
+   "fn": "shot",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*1,5×* o corpo",
+     "at": "vez"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "solto",
+     "gain": -8
+    },
+    {
+     "type": "pop",
+     "at": "frente",
+     "gain": -10
+    }
+   ]
+  },
+  "pygmy": {
+   "fn": "pygmy",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*264 G*",
+     "at": "gravidade"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "264",
+     "gain": -12
+    }
+   ]
+  },
+  "astro": {
+   "fn": "astro",
+   "v": 0,
+   "sfx_cut": "pop"
+  },
+  "cold": {
+   "fn": "cold",
+   "v": 0,
+   "labels": [
+    {
+     "text": "funciona no *FRIO*",
+     "at": "fria"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": "scene",
+     "gain": -28
+    }
+   ]
+  },
+  "sticky": {
+   "fn": "sticky",
+   "v": 0,
+   "labels": [
+    {
+     "text": "saliva *400×* mais grossa",
+     "at": "400"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "gruda",
+     "gain": -10
+    }
+   ]
+  },
+  "ch4": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "4",
+   "title": "A COR"
+  },
+  "myth": {
+   "fn": "myth",
+   "v": 0,
+   "labels": [
+    {
+     "text": "é pra *CONVERSAR*",
+     "at": "conversar"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "skin": {
+   "fn": "skin",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*CRISTAIS* na pele",
+     "at": "cristais"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "lat": {
+   "fn": "lattice",
+   "v": 0,
+   "labels": [
+    {
+     "text": "grade apertada = *AZUL*",
+     "at": "azul"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "lat2": {
+   "fn": "lattice",
+   "v": 1,
+   "labels": [
+    {
+     "text": "azul + amarelo = *VERDE*",
+     "at": "verde"
+    }
+   ],
+   "sfx_cut": "pop"
+  },
+  "lat3": {
+   "fn": "lattice",
+   "v": 2,
+   "labels": [
+    {
+     "text": "grade aberta = *VERMELHO*",
+     "at": "vermelho"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "afastam",
+     "d": 1.2,
+     "f0": 300,
+     "f1": 800,
+     "gain": -20
+    }
+   ]
+  },
+  "heat": {
+   "fn": "heat",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*INFRAVERMELHO*",
+     "at": "infravermelho"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "sol",
+     "d": 1.0,
+     "gain": -22
+    }
+   ]
+  },
+  "rival": {
+   "fn": "rival",
+   "v": 0,
+   "labels": [
+    {
+     "text": "outro *MACHO*",
+     "at": "macho"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "rival2": {
+   "fn": "rival",
+   "v": 1,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *as cores da briga*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "bask": {
+   "fn": "bask",
+   "v": 0,
+   "labels": [
+    {
+     "text": "escuro = *ESQUENTA*",
+     "at": "escuro"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "tease2": {
+   "fn": "tease",
+   "v": 1,
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": "scene",
+     "f0": 110,
+     "gain": -24
+    }
+   ]
+  },
+  "ch5": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "5",
+   "title": "O BRILHO SECRETO"
+  },
+  "uvsun": {
+   "fn": "uvsun",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*ULTRAVIOLETA*",
+     "at": "ultravioleta"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "skull": {
+   "fn": "skull",
+   "v": 0,
+   "labels": [
+    {
+     "text": "pele fina = *JANELA*",
+     "at": "janela"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "glow": {
+   "fn": "skull",
+   "v": 1,
+   "labels": [
+    {
+     "text": "o osso *BRILHA*",
+     "at": "azul"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "azul",
+     "gain": -11
+    }
+   ]
+  },
+  "lab": {
+   "fn": "lab",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*8 de 12* grupos",
+     "at": "8"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "uvview": {
+   "fn": "uvview",
+   "v": 0,
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *ultravioleta*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "tease3": {
+   "fn": "tease",
+   "v": 2,
+   "sfx_cut": "whoosh_lo"
+  },
+  "ch6": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "num": "6",
+   "title": "A VIDA CURTA"
+  },
+  "labord": {
+   "fn": "mapsc",
+   "v": 2,
+   "labels": [
+    {
+     "text": "camaleão de *LABORD*",
+     "at": "Labord"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "hatch": {
+   "fn": "hatch",
+   "v": 0,
+   "labels": [
+    {
+     "text": "chuva de *NOVEMBRO*",
+     "at": "novembro"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "chuva",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "abrem",
+     "gain": -12
+    }
+   ]
+  },
+  "grow": {
+   "fn": "grow",
+   "v": 0,
+   "labels": [
+    {
+     "text": "adulto em *2 MESES*",
+     "at": "meses"
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "die": {
+   "fn": "die",
+   "v": 0,
+   "labels": [
+    {
+     "text": "vida de *4 a 5 MESES*",
+     "at": "meses"
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "eggs": {
+   "fn": "eggs",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*8 MESES* só como ovo",
+     "at": "ovo"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "ovo",
+     "gain": -12
+    }
+   ]
+  },
+  "rank": {
+   "fn": "rank",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "rank2": {
+   "fn": "rank",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "end": {
+   "fn": "end",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  }
+ },
+ "publish": {
+  "title": "E se você fosse um camaleão? Como funcionam os olhos, a língua e a cor por dentro",
+  "description": "Passe um dia na pele de um camaleão-pantera de Madagascar: olhos que giram cada um pra um lado e medem a distância pelo foco, uma língua disparada por molas de colágeno (no camaleão-pigmeu, a ponta sai com 264 G), uma cor feita de cristais e não de tinta, ossos da cabeça que brilham azul no ultravioleta e o primo de Labord, que passa uns 8 meses do ano só como ovo.\n\nQual dessas você queria ter? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n{CAPITULOS}\n\nFontes:\n- Ott (2001), Experimental Brain Research 139: 173–179 — os olhos do camaleão se movem de forma independente, mas sincronizam na perseguição da presa.\n- Ott & Schaeffel (1995), Nature 373: 692–694 — lente com poder negativo (o olho funciona como teleobjetiva); o camaleão mede a distância pelo foco. Harkness (1977), Nature 267: 346–349 — com um olho tapado, camaleões continuam acertando a presa.\n- de Groot & van Leeuwen (2004), Proc. R. Soc. B 271: 761–770 — bainhas de colágeno em volta do osso guardam a energia do tiro (catapulta elástica).\n- Anderson (2016), Scientific Reports 6: 18625 — no camaleão-pigmeu Rhampholeon spinosus (~5 cm), a ponta da língua chega a 264 G; espécies pequenas têm o tiro mais forte e língua de até ~2,5× o corpo.\n- Anderson & Deban (2010), PNAS 107: 5495–5499 — o disparo elástico mantém o desempenho em temperaturas baixas.\n- Brau et al. (2016), Nature Physics 12: 931–935 — o muco da ponta da língua é ~400 vezes mais viscoso que a saliva humana.\n- Teyssier et al. (2015), Nature Communications 6: 6368 — camaleões-pantera mudam de cor ajustando uma grade de nanocristais de guanina (iridóforos); a camada funda reflete o infravermelho (provável proteção térmica).\n- Stuart-Fox & Moussalli (2008), PLoS Biology 6: e25 — a capacidade de mudar de cor evoluiu para sinais sociais, não para camuflagem.\n- Prötzel et al. (2018), Scientific Reports 8: 698 — tubérculos de osso da cabeça brilham azul sob ultravioleta, vistos através de 'janelas' de pele fina; em pelo menos 8 dos 12 gêneros; mais nos machos em Calumma.\n- Karsten et al. (2008), PNAS 105: 8980–8984 — Furcifer labordi vive só 4–5 meses depois de sair do ovo; por cerca de 8–9 meses do ano a população existe só como ovos.\n- Universidade de Calgary (2013), estudo da pele da sola de camaleões — estruturas microscópicas aumentam o atrito, sem adesão; estudo com Chamaeleo calyptratus (bioRxiv, 2020) — a cauda dá estabilidade ao atravessar vãos.\n- Glaw et al. (2021), Scientific Reports 11: 2522 — Brookesia nana, um dos menores répteis (macho ~2 cm no total).\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #camaleao #animais #comofunciona #ciencia",
+  "tags": [
+   "camaleão",
+   "como funciona",
+   "língua do camaleão",
+   "olhos do camaleão",
+   "mudar de cor",
+   "Madagascar",
+   "e se você fosse",
+   "na pele de"
+  ],
+  "publish_at": "2026-12-16T11:00:00-03:00",
+  "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Ott (2001), Experimental Brain Research 139: 173–179 — os olhos do camaleão se movem de forma independente, mas sincronizam na perseguição da presa.",
+  "Ott & Schaeffel (1995), Nature 373: 692–694 — lente com poder negativo (o olho funciona como teleobjetiva); o camaleão mede a distância pelo foco. Harkness (1977), Nature 267: 346–349 — com um olho tapado, camaleões continuam acertando a presa.",
+  "de Groot & van Leeuwen (2004), Proc. R. Soc. B 271: 761–770 — bainhas de colágeno em volta do osso guardam a energia do tiro (catapulta elástica).",
+  "Anderson (2016), Scientific Reports 6: 18625 — no camaleão-pigmeu Rhampholeon spinosus (~5 cm), a ponta da língua chega a 264 G; espécies pequenas têm o tiro mais forte e língua de até ~2,5× o corpo.",
+  "Anderson & Deban (2010), PNAS 107: 5495–5499 — o disparo elástico mantém o desempenho em temperaturas baixas.",
+  "Brau et al. (2016), Nature Physics 12: 931–935 — o muco da ponta da língua é ~400 vezes mais viscoso que a saliva humana.",
+  "Teyssier et al. (2015), Nature Communications 6: 6368 — camaleões-pantera mudam de cor ajustando uma grade de nanocristais de guanina (iridóforos); a camada funda reflete o infravermelho (provável proteção térmica).",
+  "Stuart-Fox & Moussalli (2008), PLoS Biology 6: e25 — a capacidade de mudar de cor evoluiu para sinais sociais, não para camuflagem.",
+  "Prötzel et al. (2018), Scientific Reports 8: 698 — tubérculos de osso da cabeça brilham azul sob ultravioleta, vistos através de 'janelas' de pele fina; em pelo menos 8 dos 12 gêneros; mais nos machos em Calumma.",
+  "Karsten et al. (2008), PNAS 105: 8980–8984 — Furcifer labordi vive só 4–5 meses depois de sair do ovo; por cerca de 8–9 meses do ano a população existe só como ovos.",
+  "Universidade de Calgary (2013), estudo da pele da sola de camaleões — estruturas microscópicas aumentam o atrito, sem adesão; estudo com Chamaeleo calyptratus (bioRxiv, 2020) — a cauda dá estabilidade ao atravessar vãos.",
+  "Glaw et al. (2021), Scientific Reports 11: 2522 — Brookesia nana, um dos menores répteis (macho ~2 cm no total)."
+ ]
+}
