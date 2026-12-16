@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T22:51:30.753862-03:00",
+  "thumb_retry_after": "2026-12-16T05:02:08.216668-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-15T22:52:49.024175-03:00"
+  "comment_retry_after": "2026-12-16T05:03:55.172903-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4163,8 +4163,8 @@
   "pinned_comment": "Que bicho de lugar extremo você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261215-225416-erro-thumb-c5-d18a-pinguim.png)",
-  "thumb_retry_after": "2026-12-15T22:42:51.168513-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-16T05:05:15.768266-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-16T02:25:36.227935-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-15T22:53:51.136926-03:00",
+  "thumb_retry_after": "2026-12-16T05:06:43.198295-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-15T23:23:34.943797-03:00"
