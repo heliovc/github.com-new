@@ -72,6 +72,8 @@ vis.type == "swarm" / THEME.hook/outro == "swarm": cada lua conhecida = um ponto
   rápidas, externas lentas, algumas inclinadas/ao contrário); os pontos aparecem enquanto o número sobe até vis.n; vis.kind = ringed |
   jupiter | ice | rock, vis.col, vis.r; vis.names = [(nome, raio relativo)] para poucos pontos rotulados (Marte); gancho = planeta escuro
   "?" com 285 pontos; outro = um quadradinho por lua, um bloco por planeta + "todos os outros juntos" (rank23).
+vis.type == "touchdown" / THEME.hook/outro == "touchdown": menores mundos já tocados por uma sonda; corpo desenhado por código (vis.shape) em escala com
+  um marco (Burj Khalifa / Everest), sonda pousa com poeira + régua log 100 m – 100 km (rank40).
 vis.type == "golfball" / THEME.hook/outro == "golfball": coisas mais densas; uma bolinha de golfe (40,7 cm³) do material cai numa balança de
   plataforma, o visor sobe (log) até a massa + "pesa tanto quanto" desenhado por código (vis.eq = sugar | bottle | bowling | cars | pyramids,
   vis.eqn, vis.eqlab) + barra log de densidade 1 -> 10^15 g/cm³ com a água; vis.rho, vis.col, vis.glow; outro = as 5 bolinhas com as massas (rank38).
@@ -2826,6 +2828,102 @@ def lookback_vis(img, it, th, t, dur):
     lb_bar(img, th, ALL_ITEMS, cur=it, prog=q, a=a)
 
 
+
+# ---- rank40: "touchdown" — smallest worlds a spacecraft has touched. Each body is drawn by code from its shape type (vis.shape =
+# banana | duck | top | peanut) at a per-item scale, next to a same-scale landmark (vis.ref = burj 828 m | everest 8,849 m) standing on
+# a ground line; a spacecraft (not to scale) descends and touches with a dust puff; mission card (vis.craft, vis.year). Below: LOG
+# length bar 100 m -> 100 km with earlier items as ticks. Hook = dark Itokawa silhouette with "?" beside the Burj; outro = five bodies.
+TD_X0, TD_X1 = 150, W - 150; TD_GY = 1060
+def td_x(m): return lerp(TD_X0, TD_X1, (math.log10(max(100.0, m)) - 2) / 3.0)
+_tdr = {}
+def td_rock(shape, L, col, seed=40):
+    L = max(16, int(L)); key = (shape, L, col)
+    if key in _tdr: return _tdr[key]
+    S = int(L * 1.15) + 8; yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); x, y = (xx - S / 2) / L, (yy - S / 2) / L
+    def ell(cx, cy, rx, ry): return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1
+    if shape == "peanut": m = ell(-0.22, 0.02, 0.28, 0.2) | ell(0.24, -0.02, 0.25, 0.17) | ell(0.0, 0.0, 0.2, 0.12)
+    elif shape == "top": m = (np.abs(x) / 0.5) ** 1.35 + (np.abs(y) / 0.44) ** 1.35 <= 1
+    elif shape == "duck": m = ell(-0.17, 0.08, 0.33, 0.27) | ell(0.3, -0.14, 0.2, 0.18) | ell(0.08, -0.04, 0.15, 0.12)
+    else: m = ((x / 0.5) ** 2 + ((y + 0.11 * (1 - 4 * x * x)) / 0.16) ** 2) <= 1  # banana
+    rng = np.random.default_rng(seed)
+    nz = np.asarray(Image.fromarray((rng.random((24, 24)) * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC), np.float32) / 255
+    sh = np.clip(0.75 - x * 0.7 - y * 0.9, 0.2, 1.15) * (0.8 + 0.35 * nz)
+    out = np.zeros((S, S, 4), np.float32); out[..., :3] = np.array(col, np.float32) * sh[..., None]; out[..., 3] = m * 255
+    im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"); d = ImageDraw.Draw(im); r2 = random.Random(seed)
+    for _ in range(40):
+        px, py = r2.uniform(0.1, 0.9) * S, r2.uniform(0.25, 0.75) * S; rr = r2.uniform(0.006, 0.025) * L
+        if 0 <= int(py) < S and 0 <= int(px) < S and m[int(py), int(px)]:
+            d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=tuple(int(c * 0.55) for c in col) + (200,))
+    al = np.array(im.getchannel("A")); al[~m] = 0; im.putalpha(Image.fromarray(al))
+    _tdr[key] = im; return im
+def td_ref(img, kind, k, x, a=1.0):
+    """same-scale landmark standing on the ground line; k = px per metre"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a); c = (150, 165, 200, al)
+    if kind == "burj":
+        h = 828 * k; w0 = max(6, 0.12 * h)
+        steps = [(0.0, 1.0), (0.3, 0.75), (0.55, 0.5), (0.75, 0.3), (0.88, 0.14)]
+        for (f0, wf), (f1, _) in zip(steps, steps[1:] + [(1.0, 0)]):
+            d.rectangle([x - w0 * wf / 2, TD_GY - h * f1, x + w0 * wf / 2, TD_GY - h * f0], fill=c)
+        d.line([(x, TD_GY - h), (x, TD_GY - h * 1.0 - 4)], fill=c, width=2)
+        lab, top = "Burj Khalifa · 828 m", TD_GY - h
+    else:
+        h = 8849 * k
+        d.polygon([(x - h * 1.3, TD_GY), (x - h * 0.2, TD_GY - h * 0.75), (x, TD_GY - h), (x + h * 0.35, TD_GY - h * 0.7), (x + h * 1.4, TD_GY)], fill=c)
+        d.polygon([(x - h * 0.13, TD_GY - h * 0.85), (x, TD_GY - h), (x + h * 0.12, TD_GY - h * 0.86)], fill=(240, 245, 255, al))
+        lab, top = "Mount Everest · 8,849 m", TD_GY - h
+    d.line([(80, TD_GY), (W - 80, TD_GY)], fill=(120, 130, 160, al), width=3)
+    img.alpha_composite(lay)
+    text(img, (max(150, x), top - 34), lab, 28, (200, 210, 235), w="ExtraBold", a=a, stroke=3)
+def td_craft(img, x, y, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    d.rectangle([x - 70, y - 14, x - 22, y + 6], fill=(70, 110, 210, al)); d.rectangle([x + 22, y - 14, x + 70, y + 6], fill=(70, 110, 210, al))
+    d.rounded_rectangle([x - 20, y - 22, x + 20, y + 14], 5, fill=(220, 200, 120, al)); d.line([(x, y + 14), (x, y + 40)], fill=(220, 220, 230, al), width=4)
+    img.alpha_composite(lay)
+def td_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    for kk in range(60):
+        u0, u1 = kk / 60, (kk + 1) / 60
+        d.rectangle([lerp(TD_X0, TD_X1, u0), y - 8, lerp(TD_X0, TD_X1, u1) + 1, y + 8], fill=mix((120, 200, 255), (255, 170, 90), u0))
+    for m, lab in ((100, "100 m"), (1000, "1 km"), (10000, "10 km"), (100000, "100 km")):
+        x = td_x(m); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 42), lab, font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    d.text((W / 2, y - 70), "longest length (log scale)", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = td_x(o["vis"]["m"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        d.text((x + {1: -46, 2: 4, 3: 52}.get(o["rank"], 0), y - 34), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = td_x(10 ** lerp(5.0, math.log10(cur["vis"]["m"]), prog))
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+def touchdown_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); acc = tuple(th["accent"])
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)
+    refm = 828 if v["ref"] == "burj" else 8849
+    k = min(600 / refm, 480 / v["m"]); Lpx = v["m"] * k
+    g = ease((t - 0.2) / 0.7)
+    td_ref(img, v["ref"], k, 190, a)
+    rc = (640, 800)
+    rot = td_rock(v["shape"], Lpx, tuple(v["col"]), v.get("seed", 40)).rotate(v.get("rot", 0) + t * 2, resample=Image.BICUBIC, expand=True)
+    R.paste_c(img, rot, rc[0], rc[1], g)
+    d = ImageDraw.Draw(img); half = Lpx / 2
+    d.line([(rc[0] - half, 1035), (rc[0] + half, 1035)], fill=acc, width=4)
+    for xx in (rc[0] - half, rc[0] + half): d.line([(xx, 1022), (xx, 1048)], fill=acc, width=4)
+    # spacecraft descent
+    q = easeio((t - 0.5) / max(1.0, dur * 0.45)); top = rc[1] - v.get("toph", 0.22) * Lpx
+    cx, cy = lerp(W - 200, rc[0] + 40, q), lerp(470, top - 40, q)
+    td_craft(img, cx, cy, a)
+    if q >= 0.99:
+        pf = ease((t - 0.5 - dur * 0.45) / 0.6)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); rng = random.Random(4)
+        for _ in range(30):
+            an = rng.uniform(math.pi, 2 * math.pi); r_ = rng.uniform(10, 70) * pf
+            dl.ellipse([cx + r_ * math.cos(an) - 4, top + r_ * math.sin(an) * 0.4 - 4, cx + r_ * math.cos(an) + 4, top + r_ * math.sin(an) * 0.4 + 4], fill=(220, 210, 190, int(200 * (1 - pf * 0.7))))
+        img.alpha_composite(lay)
+        text(img, (W - 110, 990), "TOUCHDOWN", 44, acc, w="Black", a=pf, stroke=4, anchor="rm")
+    text(img, (W - 110, 460), f"{v['craft']} · {v['year']}", 34, (255, 255, 255), w="Black", a=a, stroke=3, anchor="rm")
+    text(img, (W - 110, 505), "spacecraft not to scale", 24, (170, 180, 205), w="Bold", a=a, anchor="rm")
+    td_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.4) / 1.5), a=a)
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -2858,6 +2956,18 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 335), sc["top"].upper(), 46, (255, 255, 255))
         text(img, (W / 2, 1050), sc["sub"], 40, tuple(th["accent2"]), w="ExtraBold", stroke=3)
         lb_bar(img, th, [], cur=None, y=1290)
+        return
+    if th.get("hook") == "touchdown":
+        # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
+        k = 600 / 828; td_ref(img, "burj", k, 190)
+        R.paste_c(img, td_rock("peanut", 535 * k, (40, 40, 50)), 640, 760)
+        text(img, (640, 760), "?", 130, (255, 255, 255), stroke=5)
+        td_craft(img, W - 220, 520 + 8 * math.sin(t * 4), 0.6 + 0.4 * (int(t * 4) % 2))
+        text(img, (W / 2, 220), sc.get("big", ""), 120, tuple(th["accent"]), stroke=3)
+        text(img, (W / 2, 335), sc["top"].upper(), 46, (255, 255, 255))
+        text(img, (W / 2, 1140), sc["sub"], 40, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+        td_bar(img, th, [], cur=None, y=1290)
         return
     if th.get("hook") == "golfball":
         # frame 0: big number + a glowing golf ball on the scale, LCD flickering
@@ -3359,6 +3469,8 @@ def seg_item(img, it, th, t, dur):
         golfball_vis(img, it, th, t, dur)
     if v["type"] == "lookback":
         lookback_vis(img, it, th, t, dur)
+    if v["type"] == "touchdown":
+        touchdown_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3395,6 +3507,19 @@ def seg_outro(img, sc, th, t, dur):
         lb_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1180)
         text(img, (W / 2, 1310), "WHAT SHOULD WE", 70, (255, 255, 255), a=ease((t - 0.3) / 0.5))
         text(img, (W / 2, 1390), "LOOK FOR NEXT?", 70, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+        text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
+        return
+    if th.get("outro") == "touchdown":
+        its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)
+        for k2, o in enumerate(its):
+            x = 170 + k2 * 185; y = 700 + (70 if k2 % 2 else -40); q = ease((t - 0.2 - k2 * 0.15) / 0.5); vv = o["vis"]
+            R.paste_c(img, td_rock(vv["shape"], 150, tuple(vv["col"]), vv.get("seed", 40)), x, y, q * a)
+            text(img, (x, y + 95), o["short"], 26, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+        if th.get("outro_note"): text(img, (W / 2, 470), th["outro_note"], 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+        td_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1180)
+        text(img, (W / 2, 1310), "WHERE SHOULD WE", 70, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+        text(img, (W / 2, 1390), "LAND NEXT?", 70, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
         return
     if th.get("outro") == "golfball":

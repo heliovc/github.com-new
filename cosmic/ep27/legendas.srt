@@ -1,0 +1,559 @@
+1
+00:00:00,200 --> 00:00:01,120
+Erase the Moon.
+
+2
+00:00:01,120 --> 00:00:02,041
+Not destroy it.
+
+3
+00:00:02,041 --> 00:00:04,804
+Erase it from history, as if it never formed.
+
+4
+00:00:04,804 --> 00:00:07,383
+The first thing you'd notice is the night.
+
+5
+00:00:07,383 --> 00:00:10,269
+But the biggest change is hiding on your clock.
+
+6
+00:00:10,969 --> 00:00:12,318
+So let's run a test.
+
+7
+00:00:12,318 --> 00:00:14,004
+Two Earths, side by side.
+
+8
+00:00:14,004 --> 00:00:15,218
+On the left, ours.
+
+9
+00:00:15,218 --> 00:00:20,006
+On the right, the same planet, same Sun, same orbit, but no Moon, ever.
+
+10
+00:00:20,006 --> 00:00:23,918
+In each chapter we flip one switch and count what changes.
+
+11
+00:00:24,618 --> 00:00:26,154
+What if Earth never had a Moon?
+
+12
+00:00:26,854 --> 00:00:28,204
+Difference number one.
+
+13
+00:00:28,204 --> 00:00:28,817
+The night.
+
+14
+00:00:28,817 --> 00:00:30,964
+The Moon makes no light of its own.
+
+15
+00:00:30,964 --> 00:00:38,204
+It's a dark grey rock, about as reflective as old asphalt, and still it's by far the brightest thing in our night sky.
+
+16
+00:00:38,904 --> 00:00:42,544
+Under a full Moon, a clear night gets around a tenth of a lux.
+
+17
+00:00:42,544 --> 00:00:46,066
+Enough to walk without a flashlight and see your own shadow.
+
+18
+00:00:46,066 --> 00:00:51,291
+On the moonless Earth, the best you get is starlight and the faint glow of the upper air.
+
+19
+00:00:51,291 --> 00:00:53,112
+About two thousandths of a lux.
+
+20
+00:00:53,812 --> 00:00:56,874
+That's roughly fifty times darker than a full Moon night.
+
+21
+00:00:56,874 --> 00:00:58,164
+Every night of the year.
+
+22
+00:00:58,864 --> 00:01:00,299
+Here's the strange part.
+
+23
+00:01:00,299 --> 00:01:02,871
+You've already lived on the moonless Earth.
+
+24
+00:01:02,871 --> 00:01:06,998
+Once a month, at new Moon, our sky looks exactly like the right side.
+
+25
+00:01:06,998 --> 00:01:10,587
+The difference is that our darkness ends after a few nights.
+
+26
+00:01:10,587 --> 00:01:11,664
+Theirs never does.
+
+27
+00:01:12,364 --> 00:01:13,415
+And life noticed.
+
+28
+00:01:13,415 --> 00:01:19,851
+On the Great Barrier Reef, corals release their eggs together on a few nights a year, timed by the Moon.
+
+29
+00:01:19,851 --> 00:01:24,430
+Lab experiments found that without moonlight, the corals lose that rhythm.
+
+30
+00:01:24,430 --> 00:01:31,052
+In South Africa, some dung beetles steer by polarized moonlight to roll their dung balls in straight lines.
+
+31
+00:01:31,752 --> 00:01:33,621
+Even our calendars come from it.
+
+32
+00:01:33,621 --> 00:01:35,667
+The word month comes from the Moon.
+
+33
+00:01:35,667 --> 00:01:38,472
+On the right side, nobody would ever invent one.
+
+34
+00:01:39,172 --> 00:01:41,151
+Farmers would lose something too.
+
+35
+00:01:41,151 --> 00:01:46,670
+Around the start of autumn, the full Moon rises soon after sunset several evenings in a row.
+
+36
+00:01:46,670 --> 00:01:52,609
+People called it the harvest Moon, because it gave them extra hours of light to bring in the crops.
+
+37
+00:01:52,609 --> 00:01:55,129
+On the right side, the work stops at dusk.
+
+38
+00:01:55,829 --> 00:01:57,145
+Difference number two.
+
+39
+00:01:57,145 --> 00:01:57,744
+The tides.
+
+40
+00:01:57,744 --> 00:02:00,317
+Most people think the Moon makes the tides.
+
+41
+00:02:00,317 --> 00:02:03,189
+That's mostly true, but the Sun makes tides too.
+
+42
+00:02:03,889 --> 00:02:12,882
+The Sun is twenty seven million times heavier than the Moon, but almost four hundred times farther away, and tidal pull drops with the cube of distance.
+
+43
+00:02:12,882 --> 00:02:17,734
+Do the math and the Sun's tidal pull comes out at forty six percent of the Moon's.
+
+44
+00:02:18,434 --> 00:02:20,845
+So the moonless Earth still has tides.
+
+45
+00:02:20,845 --> 00:02:22,494
+Two a day, just like ours.
+
+46
+00:02:22,494 --> 00:02:25,222
+But they're smaller, and they never change.
+
+47
+00:02:25,222 --> 00:02:28,393
+No big spring tides when the Sun and Moon line up.
+
+48
+00:02:28,393 --> 00:02:30,296
+No weak neap tides in between.
+
+49
+00:02:30,296 --> 00:02:32,770
+The same small swing, every single day.
+
+50
+00:02:33,470 --> 00:02:38,205
+Compared to our spring tides, those Sun-only tides are about a third as high.
+
+51
+00:02:38,205 --> 00:02:42,756
+And the strip of shore that floods and drains every day shrinks with them.
+
+52
+00:02:42,756 --> 00:02:48,659
+That strip is home to crabs, mussels, starfish and seaweed that live half in water, half in air.
+
+53
+00:02:49,359 --> 00:02:51,239
+Tides also stir the deep ocean.
+
+54
+00:02:51,239 --> 00:03:03,973
+Friction from the tides turns about three point seven terawatts of energy into heat and motion, and close to a terawatt of that mixes the deep sea, helping drive slow currents that carry heat around the planet.
+
+55
+00:03:03,973 --> 00:03:08,581
+With only the Sun's smaller tides, that stirring would shrink to a fraction.
+
+56
+00:03:09,281 --> 00:03:10,715
+Difference number three.
+
+57
+00:03:10,715 --> 00:03:11,194
+The day.
+
+58
+00:03:11,194 --> 00:03:13,644
+And this is the one hiding on your clock.
+
+59
+00:03:13,644 --> 00:03:16,334
+Earth's tides don't sit right under the Moon.
+
+60
+00:03:16,334 --> 00:03:21,654
+Earth spins faster than the Moon orbits, so the bulge of water is dragged slightly ahead.
+
+61
+00:03:22,354 --> 00:03:26,406
+The Moon pulls back on that bulge, like a hand on a spinning wheel.
+
+62
+00:03:26,406 --> 00:03:30,216
+Earth slows down, and the Moon gets pushed into a bigger orbit.
+
+63
+00:03:30,216 --> 00:03:34,267
+Today it drifts away by about three point eight centimeters a year.
+
+64
+00:03:34,267 --> 00:03:38,077
+Laser echoes from mirrors left by Apollo astronauts measure it.
+
+65
+00:03:38,777 --> 00:03:39,873
+The brake is tiny.
+
+66
+00:03:39,873 --> 00:03:43,771
+Tides alone add about two milliseconds to the day every century.
+
+67
+00:03:43,771 --> 00:03:46,329
+But give it hundreds of millions of years.
+
+68
+00:03:47,029 --> 00:03:55,441
+Six hundred twenty million years ago, layers of tidal mud in South Australia recorded a day of just twenty one point nine hours.
+
+69
+00:03:55,441 --> 00:03:57,675
+About four hundred days in a year.
+
+70
+00:03:57,675 --> 00:04:04,970
+A 2023 study even suggests that for about a billion years, the day stayed stuck near nineteen and a half hours.
+
+71
+00:04:05,670 --> 00:04:11,343
+On the moonless Earth, the Sun's weaker tides would still brake the planet, but far more gently.
+
+72
+00:04:11,343 --> 00:04:15,716
+So its day today would almost certainly be shorter than twenty four hours.
+
+73
+00:04:15,716 --> 00:04:21,094
+How much shorter depends on how fast Earth spun at the start, and nobody knows that number.
+
+74
+00:04:21,794 --> 00:04:24,230
+A faster spin changes the weather too.
+
+75
+00:04:24,230 --> 00:04:29,615
+Computer models of faster rotating planets show more bands of wind, packed narrower.
+
+76
+00:04:29,615 --> 00:04:31,345
+Think of Jupiter's stripes.
+
+77
+00:04:31,345 --> 00:04:35,192
+Storms would form and move differently, with stronger winds.
+
+78
+00:04:35,891 --> 00:04:37,295
+Difference number four.
+
+79
+00:04:37,295 --> 00:04:37,844
+The tilt.
+
+80
+00:04:37,844 --> 00:04:41,321
+Earth's axis leans about twenty three and a half degrees.
+
+81
+00:04:41,321 --> 00:04:42,969
+That's why we have seasons.
+
+82
+00:04:42,969 --> 00:04:45,470
+And the Moon helps hold that lean steady.
+
+83
+00:04:46,170 --> 00:04:48,382
+Our tilt wobbles, but only a little.
+
+84
+00:04:48,382 --> 00:04:54,955
+Between about twenty two and twenty four and a half degrees, back and forth every forty one thousand years.
+
+85
+00:04:54,955 --> 00:04:57,903
+Even that small rocking helps pace the ice ages.
+
+86
+00:04:58,603 --> 00:04:59,696
+Now look at Mars.
+
+87
+00:04:59,696 --> 00:05:02,204
+It has no big Moon, just two tiny ones.
+
+88
+00:05:02,204 --> 00:05:08,632
+In only the last ten million years, its tilt has swung between about fifteen and forty five degrees.
+
+89
+00:05:08,632 --> 00:05:12,939
+When it leans far over, ice from its poles moves toward its middle.
+
+90
+00:05:13,639 --> 00:05:23,598
+In 1993, a team led by Jacques Laskar calculated that a moonless Earth could wander chaotically, anywhere from almost zero to eighty five degrees.
+
+91
+00:05:23,598 --> 00:05:26,872
+Seasons that come and go over millions of years.
+
+92
+00:05:26,872 --> 00:05:29,192
+Poles that sometimes face the Sun.
+
+93
+00:05:29,891 --> 00:05:31,110
+Picture the extreme.
+
+94
+00:05:31,110 --> 00:05:34,461
+Tip Earth over until its axis points almost at the Sun.
+
+95
+00:05:34,461 --> 00:05:41,651
+Then half the planet gets months of sunlight without a single sunset, while the other half sits in months of darkness.
+
+96
+00:05:41,651 --> 00:05:43,418
+Half a year later, they swap.
+
+97
+00:05:43,418 --> 00:05:45,977
+Even the tropics would get a polar winter.
+
+98
+00:05:46,677 --> 00:05:54,138
+But in 2011, a team led by Jack Lissauer ran longer simulations and found the wandering is much slower than feared.
+
+99
+00:05:54,138 --> 00:06:00,431
+Over hundreds of millions of years, the tilt would usually stay within a band of tens of degrees.
+
+100
+00:06:00,431 --> 00:06:04,000
+So the moonless Earth is less stable, but not hopeless.
+
+101
+00:06:04,699 --> 00:06:06,183
+Difference number five.
+
+102
+00:06:06,183 --> 00:06:06,699
+The sky.
+
+103
+00:06:06,699 --> 00:06:12,825
+The Moon is about four hundred times smaller than the Sun, and about four hundred times closer.
+
+104
+00:06:12,825 --> 00:06:16,307
+So from Earth, they look almost exactly the same size.
+
+105
+00:06:16,307 --> 00:06:18,822
+That's why we get total solar eclipses.
+
+106
+00:06:19,522 --> 00:06:22,453
+On the moonless Earth, there would never be one.
+
+107
+00:06:22,453 --> 00:06:25,751
+No total eclipses, no partial ones, no blood red Moon.
+
+108
+00:06:25,751 --> 00:06:27,949
+And eclipses taught us real science.
+
+109
+00:06:28,649 --> 00:06:35,803
+During the eclipse of 1868, astronomers spotted a bright yellow line in the light of the Sun's edge.
+
+110
+00:06:35,803 --> 00:06:39,523
+It belonged to an element nobody had found on Earth.
+
+111
+00:06:39,523 --> 00:06:42,027
+It was named after the Sun: helium.
+
+112
+00:06:42,027 --> 00:06:47,678
+And in 1919, an eclipse let Arthur Eddington test Einstein's theory of gravity.
+
+113
+00:06:48,378 --> 00:06:49,645
+Difference number six.
+
+114
+00:06:49,645 --> 00:06:50,335
+The journey.
+
+115
+00:06:50,335 --> 00:06:52,811
+The Moon was our first step off the planet.
+
+116
+00:06:52,811 --> 00:06:54,653
+Twelve people have walked on it.
+
+117
+00:06:54,653 --> 00:06:58,682
+They brought back three hundred eighty two kilograms of rock and dust.
+
+118
+00:06:59,382 --> 00:07:05,614
+Those rocks dated the giant impact that probably made the Moon, about four and a half billion years ago.
+
+119
+00:07:05,614 --> 00:07:09,330
+Without a Moon, there would be no nearby world to practise on.
+
+120
+00:07:09,330 --> 00:07:14,124
+The first trip beyond Earth orbit would have to go all the way to Mars or Venus.
+
+121
+00:07:14,824 --> 00:07:15,658
+Now the twist.
+
+122
+00:07:15,658 --> 00:07:21,437
+For the Moon to never exist, the collision that probably made it would also have to never happen.
+
+123
+00:07:21,437 --> 00:07:26,322
+A body about the size of Mars hit the young Earth, and the debris formed the Moon.
+
+124
+00:07:27,022 --> 00:07:32,763
+That impact melted Earth, mixed its insides, and may have changed its spin and tilt from day one.
+
+125
+00:07:32,763 --> 00:07:36,669
+So a moonless Earth isn't just our planet minus a rock in the sky.
+
+126
+00:07:36,669 --> 00:07:39,568
+It's a different planet with a different history.
+
+127
+00:07:39,568 --> 00:07:43,001
+Whether life would still appear there is an open question.
+
+128
+00:07:43,701 --> 00:07:45,049
+So here's the tally.
+
+129
+00:07:45,049 --> 00:07:46,802
+Nights fifty times darker.
+
+130
+00:07:46,802 --> 00:07:49,702
+Tides a third as high, and always the same.
+
+131
+00:07:49,702 --> 00:07:52,197
+A day shorter than twenty four hours.
+
+132
+00:07:52,197 --> 00:07:53,545
+A tilt that wanders.
+
+133
+00:07:53,545 --> 00:07:54,759
+No eclipses, ever.
+
+134
+00:07:54,759 --> 00:07:56,714
+And no first step into space.
+
+135
+00:07:57,414 --> 00:07:59,886
+We tend to think of the Moon as decoration.
+
+136
+00:07:59,886 --> 00:08:00,404
+It isn't.
+
+137
+00:08:00,404 --> 00:08:05,521
+It sets the length of your day, the height of the sea, and the steadiness of the seasons.
+
+138
+00:08:06,221 --> 00:08:09,899
+Next time: what if other planets took the Moon's place in our sky?
+
+139
+00:08:09,899 --> 00:08:12,518
+Subscribe to Cosmic Scale so you don't miss it.
+
+140
+00:08:12,518 --> 00:08:16,418
+And tell me in the comments: which difference would you miss the most?

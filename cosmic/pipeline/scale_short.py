@@ -4,6 +4,7 @@ Roteiro: TITLE, THEME {accent, accent2, tint}, BIG {num, top, sub} (número gran
 - O 1º beat é o gancho (≤ 2 s falado); o último termina com uma pergunta e emenda no 1º (loop): o frame final repete a composição do frame 0.
 - Sem fade no início; legenda grande queimada (3 palavras por bloco); narração Kokoro af_heart.
 Visuais (vis.type):
+  "drift": a Lua se afasta 3,8 cm/ano; laser no espelho da Apollo 11, unha x Lua, régua 2,18 m desde 1969, razão 1 em 176 milhões (scale48).
   "ownwidth": a Terra anda a própria largura a cada 7 min 8 s (29,78 km/s); cronômetro acelerado; vis.mode = hook (Terra + 4 fantasmas
              a uma largura de distância) | clock (desliza 12.742 km, 0 -> 7:08) | moon (régua de 30 Terras até a Lua, 3 h 35 min) | sun
              (atravessa o diâmetro do Sol, 109 Terras, ~13 h) | tail (sun, depois o gancho = loop) (scale29).
@@ -4549,6 +4550,119 @@ def poolball_vis(img, v, th, t, dur, bp):
         return
 
 
+# ---------------- scale48: "drift" (the Moon recedes 3.8 cm a year: 2.2 m since the Apollo 11 mirror) ----------------
+# NASA Goddard: lunar laser ranging to the Apollo retroreflectors shows the Moon receding about 3.8 cm/yr; Apollo 11 placed its laser
+# ranging retroreflector on 21 July 1969 -> to Dec 2026 = 57.4 yr -> 2.18 m (own calc). Mean distance 384,400 km -> round trip 2.56 s;
+# 2.18 m / 384,400 km = 1 part in 176 million. Fingernails: 3.47 mm/month = 4.2 cm/yr (Yaemsiri et al. 2010).
+# Armstrong was about 1.80 m tall. Modes: hook | mirror | nail | ruler | ratio | tail.
+DR_E, DR_M = (250, 1260), (830, 600)
+def _beam48(img, p0, p1, q, a=1.0, w=5):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.line([p0, p1], fill=(80, 255, 120, int(70 * a)), width=w * 4); d.line([p0, p1], fill=(150, 255, 170, int(200 * a)), width=w)
+    px, py = lerp(p0[0], p1[0], q), lerp(p0[1], p1[1], q)
+    d.ellipse([px - 16, py - 16, px + 16, py + 16], fill=(220, 255, 220, int(255 * a)))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1)))
+def _hook48(img, th, t):
+    R.paste_c(img, R.radial(300, [(0, (120, 180, 255, 120)), (1, (60, 120, 255, 0))]), *DR_E)
+    R.paste_c(img, R.earth_sprite(130, glow=None), *DR_E)
+    R.paste_c(img, R.radial(220, [(0, (230, 230, 240, 120)), (1, (200, 200, 220, 0))]), *DR_M)
+    R.paste_c(img, R.planet_sprite(56, (185, 185, 190), light=(-0.6, 0.3)), DR_M[0] + 6 * math.sin(t * 2), DR_M[1])
+    q = (t * 0.8) % 2.0; q = q if q < 1 else 2 - q
+    _beam48(img, DR_E, DR_M, q)
+    d = ImageDraw.Draw(img)
+    for k in range(3):  # "moving away" chevrons
+        x, y = DR_M[0] + 70 + k * 34, DR_M[1] - 70 - k * 34; al = 0.4 + 0.6 * ((t * 2 - k * 0.3) % 1.0)
+        d.line([(x - 18, y), (x, y - 18), (x + 18, y)], fill=tuple(int(c * al) for c in th["accent"]), width=6)
+    text(img, (W / 2, 1460), "the Moon, getting farther away", 40, (255, 255, 255), w="Black", stroke=4)
+def _ground48(img, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(48)
+    d.polygon([(0, 1150)] + [(x, 1130 + 18 * math.sin(x / 90)) for x in range(0, W + 1, 30)] + [(W, 1500), (0, 1500)], fill=(120, 118, 115, int(255 * a)))
+    for _ in range(70):
+        x, y, r = rng.uniform(0, W), rng.uniform(1170, 1490), rng.uniform(4, 26)
+        d.ellipse([x - r, y - r * 0.35, x + r, y + r * 0.35], fill=(90, 88, 86, int(255 * a)))
+    img.alpha_composite(lay)
+def _mirror48(img, cx, cy, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.polygon([(cx - 190, cy + 40), (cx + 190, cy - 10), (cx + 190, cy - 200), (cx - 190, cy - 150)], fill=(150, 150, 160, int(255 * a)))
+    for i in range(10):
+        for j in range(5):
+            u, v_ = (i + 0.5) / 10, (j + 0.5) / 5
+            x = lerp(cx - 190, cx + 190, u); y = lerp(cy + 40, cy - 150, v_) - 50 * u
+            d.ellipse([x - 13, y - 11, x + 13, y + 11], fill=(30, 40, 60, int(255 * a)), outline=(210, 230, 255, int(255 * a)), width=2)
+    d.line([(cx - 150, cy + 34), (cx - 150, cy + 110)], fill=(200, 200, 205, int(255 * a)), width=6); d.line([(cx + 150, cy - 4), (cx + 150, cy + 100)], fill=(200, 200, 205, int(255 * a)), width=6)
+    img.alpha_composite(lay)
+def _finger48(img, cx, cy, grow, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([cx - 110, cy - 60, cx + 110, cy + 520], 110, fill=(225, 170, 140, int(255 * a)))
+    d.rounded_rectangle([cx - 80, cy - 20, cx + 80, cy + 200], 70, fill=(245, 200, 190, int(255 * a)))
+    d.rounded_rectangle([cx - 80, cy - 20 - grow, cx + 80, cy + 30], 40, fill=(250, 245, 235, int(255 * a)))
+    img.alpha_composite(lay)
+def drift_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook48(img, th, t); return
+    if mode == "mirror":
+        _ground48(img); _mirror48(img, W / 2 + 60, 1250)
+        el = min(2.56, max(0.0, (t - 0.3) * 1.0)); q = el / 2.56
+        _beam48(img, (W / 2 + 60, 1180), (W / 2 + 60 - 260, 380), 1 - abs(1 - 2 * q))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([90, 440, 520, 640], 24, fill=(6, 12, 10, 220), outline=(80, 255, 120, 200), width=3); img.alpha_composite(lay)
+        text(img, (305, 485), "laser echo", 32, (150, 255, 170), w="ExtraBold")
+        text(img, (305, 575), f"{el:4.2f} s", 84, (255, 255, 255), w="Black")
+        text(img, (W / 2, 1420), "Apollo 11 mirror · July 1969", 40, (255, 255, 255), w="Black", stroke=4)
+        return
+    if mode == "nail":
+        yrs = ease(bp / 0.85)
+        _finger48(img, 300, 560, 30 * yrs)
+        text(img, (300, 1150), f"nail: +{4.2 * yrs:.1f} cm", 44, (255, 225, 210), w="Black", stroke=4)
+        # Moon drift ruler (cm, 1 cm = 60 px), vertical
+        x0, y0 = 760, 1100; d = ImageDraw.Draw(img)
+        d.rectangle([x0 - 40, y0 - 300, x0 + 40, y0], fill=(240, 220, 120));
+        for c in range(0, 6):
+            d.line([(x0 - 40, y0 - c * 60), (x0 - 5, y0 - c * 60)], fill=(30, 30, 30), width=3); d.text((x0 + 50, y0 - c * 60), f"{c} cm", font=F(26, "Bold"), fill=(230, 230, 240), anchor="lm")
+        d.rectangle([x0 - 120, y0 - 3.8 * 60 * yrs, x0 - 70, y0], fill=acc)
+        d.rectangle([x0 - 180, y0 - 4.2 * 60 * yrs, x0 - 130, y0], fill=(255, 200, 185))
+        text(img, (x0 - 155, y0 - 4.2 * 60 * yrs - 28), "nail", 26, (255, 210, 195), w="Black", stroke=3, a=ease(yrs * 3))
+        text(img, (x0 - 95, y0 - 3.8 * 60 * yrs - 28), "Moon", 26, acc, w="Black", stroke=3, a=ease(yrs * 3))
+        text(img, (x0 - 40, 1150), f"Moon: +{3.8 * yrs:.1f} cm", 44, acc, w="Black", stroke=4)
+        text(img, (W / 2, 1300), f"after {yrs:.2f} years", 40, (255, 255, 255), w="ExtraBold", stroke=4)
+        text(img, (W / 2, 1380), "drawn by code · nail rate: Yaemsiri et al. 2010", 26, (200, 205, 225), w="Bold", stroke=3)
+        return
+    if mode == "ruler":
+        k = 300; base = 1380; x0 = 700; d = ImageDraw.Draw(img)
+        d.rectangle([x0 - 30, base - 2.5 * k, x0 + 30, base], fill=(240, 220, 120))
+        for c in range(0, 26):
+            L = 30 if c % 5 == 0 else 14
+            d.line([(x0 - 30, base - c * k / 10), (x0 - 30 + L, base - c * k / 10)], fill=(30, 30, 30), width=3)
+            if c % 5 == 0: d.text((x0 + 44, base - c * k / 10), f"{c / 10:.1f} m", font=F(26, "Bold"), fill=(230, 230, 240), anchor="lm")
+        q = ease(bp / 0.8); hgt = 2.18 * q * k
+        d.rectangle([x0 - 140, base - hgt, x0 - 60, base], fill=acc)
+        # astronaut silhouette 1.80 m
+        hx = 330; h = 1.8 * k; c = (220, 225, 240)
+        d.ellipse([hx - 45, base - h, hx + 45, base - h + 90], fill=c); d.rounded_rectangle([hx - 70, base - h + 95, hx + 70, base - h * 0.45], 30, fill=c)
+        d.rectangle([hx - 60, base - h * 0.45, hx - 12, base], fill=c); d.rectangle([hx + 12, base - h * 0.45, hx + 60, base], fill=c)
+        d.rectangle([hx - 30, base - h + 25, hx + 30, base - h + 60], fill=(200, 160, 60))
+        d.line([(hx - 120, base - h), (x0 - 30, base - h)], fill=(200, 205, 225), width=2)
+        text(img, (hx, base - h - 40), "astronaut ~1.8 m", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (W / 2, 1450), f"{int(1969 + 57 * q)}: +{2.18 * q:.2f} m", 54, acc, w="Black", stroke=4)
+        return
+    if mode == "ratio":
+        q = ease(bp / 0.5); d = ImageDraw.Draw(img)
+        ex, mx, yy = 120, 960, 800
+        R.paste_c(img, R.earth_sprite(28, glow=None), ex, yy); R.paste_c(img, R.planet_sprite(8, (185, 185, 190)), mx, yy)
+        d.line([(ex + 30, yy), (mx - 10, yy)], fill=(200, 205, 225), width=2)
+        text(img, ((ex + mx) / 2, yy - 50), "384,400 km · to scale", 36, (255, 255, 255), w="ExtraBold", stroke=3)
+        # magnifier
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.ellipse([560, 900, 1000, 1340], fill=(8, 10, 24, 235), outline=acc + (255,), width=6); dl.line([(mx, yy + 10), (850, 905)], fill=acc + (200,), width=3)
+        img.alpha_composite(lay)
+        text(img, (780, 1060), "the 2.2 m drift", 34, acc, w="Black", a=q)
+        text(img, (780, 1120), "0.000005 pixel", 46, (255, 255, 255), w="Black", a=q)
+        text(img, (780, 1180), "at this scale", 30, (210, 215, 235), w="Bold", a=q)
+        text(img, (330, 1120), "1 part in", 44, (255, 255, 255), w="Black", a=q, stroke=4)
+        text(img, (330, 1190), "176 million", 54, acc, w="Black", a=q, stroke=4)
+        text(img, (W / 2, 1440), "and it slows Earth's spin", 44, acc2, w="Black", stroke=4, a=ease((bp - 0.5) / 0.2))
+        return
+
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -4622,10 +4736,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

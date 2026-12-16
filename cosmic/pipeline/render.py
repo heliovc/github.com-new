@@ -285,6 +285,20 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   cone with eye lens, totality timer 2 Aug 2027, ring of fire) and "poolball" (scale47, Earth as a pool ball: 1 µm = 4 px edge profile,
   ±127 µm tolerance band, equator calipers + DISQUALIFIED). Learned: science.nasa.gov is blocked in this cloud; cite NASA figures found
   via search snippets. Pool-ball tolerance in the WPA text is often shown as "+.005" (encoding) -> say "within 0.005 inch".
+2026-12-16 (Wednesday) EP27 added scenes: splitearth (chapter card of the twin test: our Earth with the Moon orbiting a tilted ring vs the
+  moonless twin with a dashed empty orbit and a "no Moon" ghost; card "DIFFERENCE n OF 6" + 6 pips NIGHT..JOURNEY; mode hook = ERASE THE
+  MOON | twist = right Earth turns molten | outro = all pips), nightlux (twin landscape panels drawn by code, cached per kind: full = moonlit
+  ground + person's shadow vs starlit dark + log lux meters 0.1 vs 0.002 | new = both dark + SAME TONIGHT stamp | harvest = orange Moon at
+  dusk over hay bales | eclipse = totality vs plain Sun + NO ECLIPSE, EVER), tidepier (month = twin harbour gauges, M2 12.42 h + S2 12 h vs
+  S2 only, month charts with SPRING/NEAP | shore = intertidal band on a rocky slope, 32% as tall), dayspin (brake = top-down tidal bulge
+  dragged ahead, pull arrows, laser-echo box | history = day-length chart: 2023 19.5 h plateau, 21.9 h at 620 Myr, 24 h today | twin =
+  24-hour clock vs "? hours"), tiltwander (globe with axis at the current tilt + tilt chart 0-90°: ours 22.1-24.5° | mars illustrative 15-45°
+  | moonless illustrative chaotic walk | debate = Laskar 0-85° band vs Lissauer narrower band). Palette moonlight silver / tide teal / dusk
+  violet / clock amber. Structure NEW: "the twin test" (two Earths side by side, one switch per chapter, then the twist). Own numbers in
+  calc27.py. Learned: 1,362 words + 36 scenes = 7.95 min -> +1 scene, 1,420 words + 37 scenes = 8.3 min; render ~12 min. EP27 promised
+  EP28: what if other planets replaced our Moon? ranking.py: vis "touchdown" (rank40, smallest worlds touched by a spacecraft, same-scale
+  Burj Khalifa / Everest, keep bar ticks to items ALREADY shown). scale_short.py: vis "drift" (scale48, Moon recedes 3.8 cm/yr, 2.2 m
+  since the Apollo 11 mirror).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -7975,6 +7989,428 @@ def sc_einsteinring(img, v, t, dur):
     paste_c(img, planet_sprite(int(jr), (215, 175, 130), light=(-0.6, -0.4)), 1710, 850)
     alpha_text(img, (1710, 985), "Jupiter in our sky, same zoom", F(22, "SemiBold"), WHITE, 1, shadow=False)
     alpha_text(img, (70, 1010), "simulated view, 6 arcminutes wide · point-lens equation · stars drawn by code", F(24, "Medium"), DIM, 1, anchor="lm")
+
+
+# ---------------- scenes (EP27: what if Earth never had a Moon) ----------------
+SILV27, TIDE27, DUSK27, AMB27, WARN27 = (200, 215, 240), (90, 220, 210), (150, 120, 255), (255, 190, 90), (255, 110, 100)
+_c27 = {}
+def _panel27(img, x0, y0, x1, y1, col=(10, 14, 30), a=215, outline=None):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([x0, y0, x1, y1], 24, fill=col + (a,), outline=(outline + (200,)) if outline else None, width=3)
+    img.alpha_composite(lay)
+
+def sc_splitearth(img, v, t, dur):
+    """chapter card of the twin test: left = our Earth with the Moon orbiting, right = the same Earth, empty dashed orbit.
+    v.n = active difference (0..6), v.label, v.note; mode hook | card | twist (right Earth molten) | outro (all pips lit)"""
+    mode = v.get("mode", "card"); n = v.get("n", 0); a = ease(t / 0.5)
+    lx, rx, cy, er = W * 0.27, W * 0.73, 470 if mode != "hook" else 560, 165
+    d = ImageDraw.Draw(img)
+    # seam
+    for y in range(120, H - 60, 18): d.line([(W / 2, y), (W / 2, y + 9)], fill=(90, 100, 140), width=2)
+    alpha_text(img, (lx, 130), "OUR EARTH", F(46, "Black"), SILV27, a)
+    alpha_text(img, (rx, 130), "MOONLESS EARTH", F(46, "Black"), DUSK27, a)
+    # orbits (tilted ellipses)
+    orx, ory = 330, 120
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.ellipse([lx - orx, cy - ory, lx + orx, cy + ory], outline=SILV27 + (90,), width=2)
+    for k in range(0, 360, 8):
+        a0, a1 = math.radians(k), math.radians(k + 4)
+        dl.line([(rx + orx * math.cos(a0), cy + ory * math.sin(a0)), (rx + orx * math.cos(a1), cy + ory * math.sin(a1))], fill=DUSK27 + (110,), width=2)
+    img.alpha_composite(lay)
+    ang = t * 0.55 + 0.6; mx, my = lx + orx * math.cos(ang), cy + ory * math.sin(ang)
+    behind = math.sin(ang) < 0
+    if behind: paste_c(img, moon8(46), mx, my, a)
+    paste_c(img, earth24(er), lx, cy, a)
+    if not behind: paste_c(img, moon8(46), mx, my, a)
+    if mode == "twist":
+        q = ease((t - 0.8) / 1.2)
+        paste_c(img, earth24(er), rx, cy, a * (1 - q))
+        paste_c(img, planet_sprite(er, (205, 85, 40), light=(-0.8, -0.35), glow=(255, 120, 60)), rx, cy, a * q)
+        alpha_text(img, (rx, cy - er - 55), "a different collision?", F(34, "ExtraBold"), WARN27, q)
+    else:
+        paste_c(img, earth24(er), rx, cy, a)
+        # ghost of the missing Moon
+        gx, gy = rx + orx * math.cos(ang), cy + ory * math.sin(ang)
+        dl2 = ImageDraw.Draw(img); _dashcircle25(dl2, gx, gy, 46, DUSK27, 2, 30)
+        alpha_text(img, (gx, gy - 70), "no Moon", F(26, "Bold"), DUSK27, a * 0.9)
+    if mode == "hook":
+        q = ease((t - 0.3) / 0.6)
+        alpha_text(img, (W / 2, 860), "ERASE THE MOON", F(120, "Black"), WHITE, q)
+        alpha_text(img, (W / 2, 960), "one switch · six differences", F(44, "SemiBold"), SILV27, ease((t - 0.9) / 0.6))
+        return
+    # chapter card
+    _panel27(img, 140, 700, W - 140, 1000, outline=(60, 70, 110))
+    q = ease((t - 0.25) / 0.5)
+    kick = "THE TEST" if n == 0 else ("DIFFERENCE %d OF 6" % n if mode == "card" else v.get("label", ""))
+    alpha_text(img, (W / 2, 750), kick if mode == "card" else ("AFTER 6 DIFFERENCES" if mode == "outro" else "BEFORE DAY ONE"), F(34, "Bold"), AMB27, q, shadow=False)
+    alpha_text(img, (W / 2, 830), v.get("label", ""), F(92, "Black"), WHITE, q, dy=(1 - q) * 20, shadow=False)
+    alpha_text(img, (W / 2, 905), v.get("note", ""), F(40, "SemiBold"), SILV27, ease((t - 0.6) / 0.5), shadow=False)
+    # pips
+    names = ["NIGHT", "TIDES", "DAY", "TILT", "SKY", "JOURNEY"]
+    for k in range(6):
+        x = W / 2 + (k - 2.5) * 180; y = 968
+        lit = (k + 1) < n or mode in ("outro", "twist") or ((k + 1) == n and q > 0.5)
+        cur = (k + 1) == n and mode == "card"
+        col = AMB27 if cur else (SILV27 if lit else (60, 66, 90))
+        d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=col)
+        d.text((x + 16, y), names[k], font=F(20, "Bold"), fill=col, anchor="lm")
+
+def _sky27(w, h, top, bot):
+    g = np.linspace(0, 1, h)[:, None, None]
+    arr = np.array(top, np.float32)[None, None, :] * (1 - g) + np.array(bot, np.float32)[None, None, :] * g
+    return Image.fromarray(np.repeat(arr, w, axis=1).astype(np.uint8)).convert("RGBA")
+
+def _scene27(kind, lit, w=860, h=600):
+    """night landscape panel (cached). kind = moon | stars | harvest | dark | eclipse | sun. lit = 0..1 ground brightness"""
+    key = (kind, round(lit, 2))
+    if key in _c27: return _c27[key]
+    if kind in ("eclipse",): top, bot = (10, 12, 28), (60, 55, 80)
+    elif kind == "sun": top, bot = (70, 140, 230), (170, 210, 245)
+    elif kind == "harvest": top, bot = (24, 26, 60), (150, 90, 70)
+    elif kind == "moon": top, bot = (14, 22, 52), (40, 60, 100)
+    else: top, bot = (3, 4, 10), (10, 12, 22)
+    im = _sky27(w, h, top, bot); d = ImageDraw.Draw(im); rng = random.Random(27)
+    if kind in ("stars", "dark", "moon", "harvest"):
+        nst = 520 if kind in ("stars", "dark") else 90
+        for _ in range(nst):
+            x, y = rng.uniform(0, w), rng.uniform(0, h * 0.7); b = rng.uniform(0.3, 1) ** 2
+            c = tuple(int(c0 * b) for c0 in (235, 238, 255)); r = 1.6 if rng.random() < 0.08 else 0.9
+            d.ellipse([x - r, y - r, x + r, y + r], fill=c + (255,))
+        if kind in ("stars", "dark"):  # faint Milky Way band
+            band = Image.new("RGBA", (w, h), (0, 0, 0, 0)); db = ImageDraw.Draw(band)
+            for k in range(60):
+                x = k / 59 * w; y = h * 0.15 + k / 59 * h * 0.35
+                db.ellipse([x - 60, y - 34, x + 60, y + 34], fill=(150, 150, 190, 10))
+            im.alpha_composite(band.filter(ImageFilter.GaussianBlur(18)))
+    # ground: hills, a tree, a house, a field
+    gcol = mix((6, 7, 10), (70, 92, 120) if kind != "harvest" else (120, 95, 60), lit)
+    if kind == "sun": gcol = (70, 130, 70)
+    if kind == "eclipse": gcol = (28, 34, 40)
+    d.polygon([(0, h * 0.72)] + [(x, h * 0.72 - 30 * math.sin(x / 140) - 18 * math.sin(x / 57)) for x in range(0, w + 1, 20)] + [(w, h), (0, h)], fill=gcol)
+    hc = mix(gcol, (0, 0, 0), 0.45)
+    d.rectangle([w * 0.62, h * 0.62, w * 0.74, h * 0.74], fill=hc); d.polygon([(w * 0.6, h * 0.62), (w * 0.68, h * 0.54), (w * 0.76, h * 0.62)], fill=hc)
+    win = (255, 200, 110) if kind in ("dark", "stars", "moon") else hc
+    d.rectangle([w * 0.66, h * 0.66, w * 0.69, h * 0.70], fill=win)
+    d.rectangle([w * 0.22, h * 0.56, w * 0.235, h * 0.74], fill=hc); d.ellipse([w * 0.16, h * 0.42, w * 0.3, h * 0.6], fill=hc)
+    if kind == "harvest":
+        for k in range(7):
+            x = 60 + k * 110; y = h * 0.86 + (k % 2) * 18
+            d.ellipse([x - 34, y - 26, x + 34, y + 26], fill=mix((40, 30, 15), (200, 160, 80), lit))
+    _c27[key] = im
+    return im
+
+def _person27(d, x, y, col, shadow=0.0):
+    if shadow > 0: d.polygon([(x - 6, y), (x + 6, y), (x + 70, y + 16), (x + 54, y + 22)], fill=(0, 0, 0, int(140 * shadow)))
+    d.ellipse([x - 9, y - 70, x + 9, y - 52], fill=col); d.line([(x, y - 52), (x, y - 22)], fill=col, width=7)
+    d.line([(x, y - 22), (x - 10, y)], fill=col, width=6); d.line([(x, y - 22), (x + 10, y)], fill=col, width=6)
+    d.line([(x, y - 46), (x - 14, y - 28)], fill=col, width=5); d.line([(x, y - 46), (x + 14, y - 28)], fill=col, width=5)
+
+LUX27 = (-4.0, 1.0)  # log10 lux axis for the meters
+def _luxbar27(img, x0, x1, y, val, col, lab, a=1.0, prog=1.0):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x0, y - 14, x1, y + 14], 14, fill=(30, 34, 50))
+    lv = math.log10(val); f = (lv - LUX27[0]) / (LUX27[1] - LUX27[0]) * prog
+    d.rounded_rectangle([x0, y - 14, x0 + max(28, (x1 - x0) * f), y + 14], 14, fill=col)
+    d.text((x0, y - 40), lab, font=F(26, "Bold"), fill=WHITE, anchor="lm")
+    shown = 10 ** (LUX27[0] + (lv - LUX27[0]) * prog)
+    d.text((x1, y - 40), (f"{shown:.3f} lux" if shown < 0.05 else f"{shown:.2f} lux"), font=F(30, "Black"), fill=col, anchor="rm")
+
+def sc_nightlux(img, v, t, dur):
+    """twin night landscapes. mode full (full Moon vs starlight + lux meters) | new (new Moon: both the same) | harvest (orange
+    Moon at dusk over a field vs dark field) | eclipse (total eclipse vs plain Sun, NO ECLIPSE EVER)"""
+    mode = v.get("mode", "full"); a = ease(t / 0.5)
+    pw, ph = 860, 600; lx0, rx0, y0 = 80, W - 80 - pw, 150
+    if mode == "full" or mode == "harvest":
+        L = _scene27("moon" if mode == "full" else "harvest", 0.75); Rr = _scene27("dark" if mode == "full" else "dark", 0.04)
+    elif mode == "new":
+        L = _scene27("dark", 0.04); Rr = _scene27("dark", 0.04)
+    else:
+        L = _scene27("eclipse", 0.3); Rr = _scene27("sun", 1.0)
+    img.alpha_composite(L, (lx0, y0)); img.alpha_composite(Rr, (rx0, y0))
+    d = ImageDraw.Draw(img)
+    if mode == "full":
+        mx, my = lx0 + 640, y0 + 130
+        paste_c(img, radial(260, [(0, (220, 230, 255, 120)), (1, (220, 230, 255, 0))]), mx, my)
+        paste_c(img, moon8(38, light=(-0.05, -0.05)), mx, my)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        _person27(dl, lx0 + 420, y0 + 520, (20, 24, 34, 255), shadow=1.0); _person27(dl, rx0 + 420, y0 + 520, (14, 15, 20, 255))
+        img.alpha_composite(lay)
+    if mode == "new":
+        mx, my = lx0 + 640, y0 + 130
+        _dashcircle25(d, mx, my, 38, (80, 90, 120), 2, 30)
+        alpha_text(img, (mx, my + 64), "new Moon", F(26, "Bold"), SILV27, a)
+        q = ease((t - 1.2) / 0.5)
+        if q > 0: _stamp19(img, "SAME TONIGHT", AMB27, W / 2, y0 + ph / 2, q)
+    if mode == "harvest":
+        mx, my = lx0 + 180, y0 + 360 - 40 * ease(t / max(1.0, dur))
+        paste_c(img, radial(300, [(0, (255, 190, 110, 150)), (1, (255, 160, 80, 0))]), mx, my)
+        paste_c(img, planet_sprite(44, (250, 175, 95), light=(-0.05, -0.05)), mx, my)
+        alpha_text(img, (lx0 + pw / 2, y0 + ph - 40), "harvest Moon: light after sunset", F(30, "ExtraBold"), AMB27, a)
+        alpha_text(img, (rx0 + pw / 2, y0 + ph - 40), "work stops at dusk", F(30, "ExtraBold"), DUSK27, a)
+    if mode == "eclipse":
+        sx, sy = lx0 + 560, y0 + 170
+        paste_c(img, radial(340, [(0, (255, 255, 255, 230)), (0.3, (230, 235, 255, 150)), (1, (200, 210, 255, 0))]), sx, sy)
+        d.ellipse([sx - 52, sy - 52, sx + 52, sy + 52], fill=(4, 4, 8))
+        paste_c(img, sun_sprite(46), rx0 + 560, y0 + 170)
+        alpha_text(img, (lx0 + pw / 2, y0 + ph - 40), "total solar eclipse", F(32, "ExtraBold"), WHITE, a)
+        q = ease((t - 1.0) / 0.5)
+        if q > 0: _stamp19(img, "NO ECLIPSE, EVER", WARN27, rx0 + pw / 2, y0 + ph / 2 + 60, q)
+    # frames + titles
+    d = ImageDraw.Draw(img)
+    for x0_, col, lab in ((lx0, SILV27, "OUR EARTH"), (rx0, DUSK27, "MOONLESS EARTH")):
+        d.rounded_rectangle([x0_, y0, x0_ + pw, y0 + ph], 18, outline=col, width=4)
+        d.rounded_rectangle([x0_ + 20, y0 + 18, x0_ + 20 + F(28, "Black").getlength(lab) + 30, y0 + 64], 12, fill=(6, 8, 16))
+        d.text((x0_ + 35, y0 + 41), lab, font=F(28, "Black"), fill=col, anchor="lm")
+    if mode in ("full", "new"):
+        p = easeio((t - 0.4) / 1.6)
+        lv = 0.1 if mode == "full" else 0.002
+        _panel27(img, 80, 800, W - 80, 1010)
+        _luxbar27(img, 140, 900, 930, lv, SILV27, "brightness tonight (log scale)", a, p)
+        _luxbar27(img, 1020, 1780, 930, 0.002, DUSK27, "every night", a, p)
+        alpha_text(img, (W / 2, 985), "full Moon ≈ 0.1 lux · starlight + airglow ≈ 0.002 lux · typical values", F(24, "Medium"), DIM, a, shadow=False)
+    else:
+        alpha_text(img, (W / 2, 830), "drawn by code · illustration", F(26, "Medium"), DIM, a)
+
+def _tidelevel27(hours, moon=True):
+    lvl = 0.46 * math.cos(2 * math.pi * hours / 12.0)
+    if moon: lvl += math.cos(2 * math.pi * hours / 12.42)
+    return lvl
+
+def sc_tidepier(img, v, t, dur):
+    """mode month: twin harbour gauges over a month squeezed into the scene (M2 12.42 h + S2 12 h vs S2 only) + month charts with
+    SPRING / NEAP | mode shore: twin rocky shores, intertidal band (between high and low water) shaded, ~1/3 as tall on the right"""
+    mode = v.get("mode", "month"); a = ease(t / 0.5)
+    days = 29.5 * min(1.0, max(0.0, (t - 0.3) / max(1.0, dur - 1.0))); hrs = days * 24
+    d = ImageDraw.Draw(img)
+    if mode == "month":
+        for k, (x0, moon, col, lab) in enumerate(((80, True, SILV27, "OUR EARTH: Moon + Sun"), (int(W / 2 + 40), False, DUSK27, "MOONLESS EARTH: Sun only"))):
+            x1 = x0 + 800
+            _panel27(img, x0, 150, x1, 1000, outline=col)
+            d = ImageDraw.Draw(img)
+            d.text((x0 + 400, 195), lab, font=F(36, "Black"), fill=col, anchor="mm")
+            # gauge post + water
+            gy, sc = 470, 120
+            lvl = _tidelevel27(hrs, moon)
+            wy = gy - lvl * sc
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rectangle([x0 + 20, wy, x1 - 20, gy + 220], fill=(30, 110, 160, 200))
+            for xx in range(x0 + 20, x1 - 20, 40): dl.arc([xx, wy - 8, xx + 40, wy + 8], 180, 360, fill=(170, 230, 255, 200), width=3)
+            img.alpha_composite(lay); d = ImageDraw.Draw(img)
+            px = x0 + 560
+            d.rectangle([px - 14, gy - 230, px + 14, gy + 220], fill=(230, 220, 190))
+            for m in range(-3, 4):
+                yy = gy - m * sc / 1.5
+                d.line([(px - 14, yy), (px + 30, yy)], fill=(40, 40, 40), width=3)
+            d.rectangle([x0 + 60, gy - 250, x0 + 380, gy - 230], fill=(110, 80, 50))  # pier deck
+            for pxx in (x0 + 90, x0 + 230, x0 + 350): d.rectangle([pxx - 8, gy - 230, pxx + 8, gy + 220], fill=(90, 65, 40))
+            # chart of the month so far
+            cx0, cx1, cy = x0 + 40, x1 - 40, 850
+            d.line([(cx0, cy), (cx1, cy)], fill=(70, 80, 110), width=2)
+            pts = []
+            n = int(400 * days / 29.5)
+            for i in range(max(2, n)):
+                hh = i / 400 * 29.5 * 24
+                pts.append((lerp(cx0, cx1, i / 400), cy - _tidelevel27(hh, moon) * 70))
+            if len(pts) > 1: d.line(pts, fill=col, width=2)
+            d.text((cx0, cy + 115), "day 0", font=F(22, "Bold"), fill=DIM, anchor="lm"); d.text((cx1, cy + 115), "day 29.5", font=F(22, "Bold"), fill=DIM, anchor="rm")
+            if moon and days > 2:
+                d.text((cx0 + 10, cy - 125), "SPRING", font=F(24, "Black"), fill=AMB27, anchor="lm")
+            if moon and days > 9:
+                d.text((lerp(cx0, cx1, 7.4 / 29.5), cy - 125), "NEAP", font=F(24, "Black"), fill=TIDE27, anchor="mm")
+            if not moon and days > 2:
+                d.text((cx0 + 10, cy - 125), "the same every day", font=F(24, "Black"), fill=DUSK27, anchor="lm")
+        alpha_text(img, (W / 2, 1035), f"day {days:4.1f} of a lunar month · tide heights relative (Moon's tide = 1, Sun's = 0.46)", F(26, "SemiBold"), DIM, a, shadow=False)
+        return
+    # shore
+    for k, (x0, rng_, col, lab) in enumerate(((80, 1.46, SILV27, "OUR EARTH · spring tide"), (int(W / 2 + 40), 0.46, DUSK27, "MOONLESS EARTH"))):
+        x1 = x0 + 800
+        _panel27(img, x0, 150, x1, 1000, outline=col)
+        d = ImageDraw.Draw(img); d.text((x0 + 400, 195), lab, font=F(36, "Black"), fill=col, anchor="mm")
+        mid, sc = 600, 170
+        hi, lo = mid - rng_ * sc, mid + rng_ * sc
+        lvl = mid - rng_ * sc * math.cos(t * 1.4)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        # intertidal band
+        q = ease((t - 0.6) / 0.6)
+        dl.rectangle([x0 + 20, hi, x1 - 20, lo], fill=TIDE27 + (int(45 * q),))
+        dl.line([(x0 + 20, hi), (x1 - 20, hi)], fill=TIDE27 + (int(220 * q),), width=3); dl.line([(x0 + 20, lo), (x1 - 20, lo)], fill=TIDE27 + (int(220 * q),), width=3)
+        dl.rectangle([x0 + 20, lvl, x1 - 20, 980], fill=(30, 110, 160, 190))
+        # sloping rocky shore
+        dl.polygon([(x0 + 20, 300), (x0 + 330, 300), (x1 - 20, 980), (x0 + 20, 980)], fill=(84, 74, 66, 255))
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        # little residents in the band (shore line x for a given y)
+        for j, (yy, kind) in enumerate([(hi + (lo - hi) * f, kd) for f, kd in ((0.2, "crab"), (0.5, "star"), (0.8, "mussel"))]):
+            xs = lerp(x0 + 330, x1 - 20, (yy - 300) / 680) - 60
+            if kind == "crab":
+                d.ellipse([xs - 16, yy - 10, xs + 16, yy + 10], fill=(220, 90, 60)); d.line([(xs - 16, yy), (xs - 28, yy - 10)], fill=(220, 90, 60), width=3); d.line([(xs + 16, yy), (xs + 28, yy - 10)], fill=(220, 90, 60), width=3)
+            elif kind == "star":
+                pts = [(xs + (18 if i % 2 == 0 else 7) * math.cos(i * math.pi / 5 - math.pi / 2), yy + (18 if i % 2 == 0 else 7) * math.sin(i * math.pi / 5 - math.pi / 2)) for i in range(10)]
+                d.polygon(pts, fill=(250, 150, 60))
+            else:
+                d.ellipse([xs - 14, yy - 7, xs + 14, yy + 7], fill=(40, 40, 70))
+        d.text((x0 + 60, (hi + lo) / 2), f"shore zone\n{rng_ / 1.46:.0%} as tall" if k else "shore zone\n100%", font=F(30, "Black"), fill=TIDE27, anchor="lm")
+    alpha_text(img, (W / 2, 1035), "high-water and low-water lines · relative heights from the tidal pull · drawn by code", F(26, "SemiBold"), DIM, a, shadow=False)
+
+def _clock27(img, cx, cy, r, hours, col, lab, a=1.0, spin=0.0, unknown=False):
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(14, 16, 30), outline=col, width=6)
+    for k in range(24):
+        an = 2 * math.pi * k / 24 - math.pi / 2; r0 = r * (0.86 if k % 6 else 0.78)
+        d.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)), (cx + r * 0.94 * math.cos(an), cy + r * 0.94 * math.sin(an))], fill=(170, 175, 200), width=3 if k % 6 else 5)
+    if hours < 24 and not unknown:  # the part of the dial a shorter day never reaches
+        a0 = -90 + 360 * hours / 24
+        d.pieslice([cx - r * 0.74, cy - r * 0.74, cx + r * 0.74, cy + r * 0.74], a0, 270, fill=(60, 30, 40))
+    an = spin - math.pi / 2
+    d.line([(cx, cy), (cx + r * 0.7 * math.cos(an), cy + r * 0.7 * math.sin(an))], fill=col, width=8)
+    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=col)
+    alpha_text(img, (cx, cy + r + 60), lab, F(64, "Black"), col, a)
+
+def sc_dayspin(img, v, t, dur):
+    """mode brake: Earth from above with its tidal bulge dragged ahead of the Moon (angle exaggerated), Moon's pull back on the bulge,
+    bulge's pull forward on the Moon, Moon spirals out 3.8 cm/yr + laser echo timer | history: day length vs time chart (19.5 h plateau
+    suggested 2023, 21.9 h at 620 Myr, 24 h today) | twin: 24-hour clock vs a moonless clock with an unknown, shorter day"""
+    mode = v.get("mode", "brake"); a = ease(t / 0.5); d = ImageDraw.Draw(img)
+    if mode == "brake":
+        ex, ey = 640, 560; spin = t * 1.3
+        mang = -0.35 + t * 0.06; mx, my = ex + 640 * math.cos(mang), ey + 640 * math.sin(mang) * 0.62
+        bang = math.atan2(my - ey, mx - ex) + 0.42
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        pts = [(ex + (190 + 60 * math.cos(2 * (u - bang))) * math.cos(u), ey + (190 + 60 * math.cos(2 * (u - bang))) * math.sin(u)) for u in np.linspace(0, 2 * math.pi, 120)]
+        dl.polygon(pts, fill=(70, 160, 230, 120), outline=(140, 210, 255, 220))
+        img.alpha_composite(lay)
+        paste_c(img, earth24(170), ex, ey)
+        paste_c(img, moon8(44), mx, my)
+        d = ImageDraw.Draw(img)
+        d.arc([ex - 230, ey - 230, ex + 230, ey + 230], 200, 250, fill=WHITE, width=5)
+        d.text((ex - 260, ey - 260), "Earth spins", font=F(30, "Bold"), fill=WHITE, anchor="mm")
+        bx, by = ex + 250 * math.cos(bang), ey + 250 * math.sin(bang)
+        alpha_text(img, (bx + 40, by + 10), "tidal bulge,", F(28, "ExtraBold"), (140, 210, 255), a, anchor="lm")
+        alpha_text(img, (bx + 40, by + 44), "dragged ahead", F(28, "ExtraBold"), (140, 210, 255), a, anchor="lm")
+        q = ease((t - 1.0) / 0.6)
+        if q > 0:
+            d.line([(bx, by), (lerp(bx, mx, 0.35 * q), lerp(by, my, 0.35 * q))], fill=WARN27, width=6)
+            alpha_text(img, (mx + 40, my + 140), "Moon pulls back on the bulge → Earth slows", F(30, "ExtraBold"), WARN27, q)
+        q2 = ease((t - 2.2) / 0.6)
+        if q2 > 0:
+            tx, ty = -math.sin(mang), math.cos(mang) * 0.62
+            d.line([(mx, my), (mx + tx * 140 * q2, my + ty * 140 * q2)], fill=AMB27, width=6)
+            alpha_text(img, (mx, my - 90), "bulge tugs the Moon forward → it drifts out", F(30, "ExtraBold"), AMB27, q2)
+        # laser echo box
+        _panel27(img, 1320, 760, 1860, 1010, outline=(80, 200, 120))
+        d = ImageDraw.Draw(img); el = (t * 1.0) % 2.56
+        d.text((1590, 800), "laser echo, Earth → Moon → Earth", font=F(26, "Bold"), fill=(140, 240, 170), anchor="mm")
+        d.text((1590, 875), f"{el:4.2f} s", font=F(70, "Black"), fill=WHITE, anchor="mm")
+        d.text((1590, 955), "Moon drifts out 3.8 cm per year", font=F(30, "ExtraBold"), fill=AMB27, anchor="mm")
+        alpha_text(img, (70, 1010), "top-down view · bulge size and angle exaggerated", F(24, "Medium"), DIM, a, anchor="lm", shadow=False)
+        return
+    if mode == "history":
+        x0, x1, y0, y1 = 220, 1500, 220, 900
+        def X(gyr): return lerp(x0, x1, (2.0 - gyr) / 2.0)
+        def Y(h): return lerp(y1, y0, (h - 18) / 7)
+        _panel27(img, 120, 150, 1840, 1010)
+        d = ImageDraw.Draw(img)
+        for h_ in range(18, 26):
+            d.line([(x0, Y(h_)), (x1, Y(h_))], fill=(40, 46, 70), width=1); d.text((x0 - 20, Y(h_)), f"{h_} h", font=F(24, "Bold"), fill=DIM, anchor="rm")
+        for g in (2.0, 1.5, 1.0, 0.5, 0.0):
+            d.text((X(g), y1 + 40), "today" if g == 0 else f"{g:g} billion yrs ago", font=F(24, "Bold"), fill=DIM, anchor="mm")
+        q = easeio((t - 0.3) / 2.0)
+        # suggested plateau (2023)
+        xe = lerp(X(2.0), X(0.65), min(1, q * 1.5))
+        for xx in range(int(X(2.0)), int(xe), 24): d.line([(xx, Y(19.5)), (min(xe, xx + 12), Y(19.5))], fill=DUSK27, width=6)
+        if q > 0.3: d.text((X(1.3), Y(19.5) + 40), "suggested ~19.5 h plateau (2023 study)", font=F(28, "ExtraBold"), fill=DUSK27, anchor="mm")
+        q2 = ease((t - 1.6) / 0.6)
+        if q2 > 0:
+            d.line([(X(0.62), Y(21.9)), (lerp(X(0.62), X(0.0), q2), lerp(Y(21.9), Y(24.0), q2))], fill=AMB27, width=6)
+            d.ellipse([X(0.62) - 14, Y(21.9) - 14, X(0.62) + 14, Y(21.9) + 14], fill=AMB27)
+            d.text((X(0.62) - 20, Y(21.9) - 40), "620 million years ago: 21.9 h", font=F(30, "Black"), fill=AMB27, anchor="rm")
+            d.text((X(0.62) - 20, Y(21.9) - 2), "from tidal mud layers · ~400 days a year", font=F(24, "Bold"), fill=WHITE, anchor="rm")
+        q3 = ease((t - 2.4) / 0.5)
+        if q3 > 0:
+            d.ellipse([X(0) - 14, Y(24) - 14, X(0) + 14, Y(24) + 14], fill=WHITE)
+            alpha_text(img, (X(0) + 30, Y(24)), "24 h", F(40, "Black"), WHITE, q3, anchor="lm")
+        _clock27(img, 1680, 560, 120, 24, AMB27, "", a, spin=t * 2.0)
+        alpha_text(img, (1680, 750), "length of one day", F(28, "Bold"), WHITE, a)
+        return
+    # twin clocks
+    _clock27(img, W * 0.3, 520, 260, 24, AMB27, "24 hours", a, spin=t * 0.9)
+    _clock27(img, W * 0.7, 520, 260, 24, DUSK27, "? hours", a, spin=t * 1.6, unknown=True)
+    alpha_text(img, (W * 0.3, 140), "OUR EARTH", F(46, "Black"), SILV27, a)
+    alpha_text(img, (W * 0.7, 140), "MOONLESS EARTH", F(46, "Black"), DUSK27, a)
+    alpha_text(img, (W * 0.7, 940), "shorter · exact length unknown", F(34, "ExtraBold"), WHITE, ease((t - 0.8) / 0.5))
+    alpha_text(img, (W * 0.3, 940), "braked by the Moon for billions of years", F(30, "ExtraBold"), WHITE, ease((t - 0.5) / 0.5))
+
+def _tiltglobe27(img, cx, cy, r, deg, col, sprite=None, a=1.0):
+    d = ImageDraw.Draw(img)
+    for k in range(0, int(r * 1.5), 14): d.line([(cx, cy - r * 1.5 + k), (cx, cy - r * 1.5 + k + 7)], fill=(120, 130, 160), width=2)
+    paste_c(img, sprite if sprite is not None else earth24(r), cx, cy, a)
+    an = math.radians(deg); ux, uy = math.sin(an), -math.cos(an)
+    d = ImageDraw.Draw(img)
+    d.line([(cx - ux * r * 1.4, cy - uy * r * 1.4), (cx + ux * r * 1.45, cy + uy * r * 1.45)], fill=col, width=6)
+    d.arc([cx - r * 1.2, cy - r * 1.2, cx + r * 1.2, cy + r * 1.2], -90, -90 + deg, fill=col, width=4)
+    alpha_text(img, (cx, cy + r + 70), f"{deg:4.1f}°", F(64, "Black"), col, a)
+
+def _walk27(n=600, seed=27):
+    if "walk" in _c27: return _c27["walk"]
+    rng = np.random.default_rng(seed); x = 23.4; out = []
+    for i in range(n):
+        x += rng.normal(0, 3.2) + 0.02 * (45 - x)
+        if x < 2: x = 4 - x
+        if x > 84: x = 168 - x
+        out.append(x)
+    sm = np.convolve(out, np.ones(5) / 5, mode="same"); sm[:3] = out[:3]
+    _c27["walk"] = list(sm); return _c27["walk"]
+
+def sc_tiltwander(img, v, t, dur):
+    """axial tilt over time. Left: globe with its axis at the current tilt; right: tilt chart 0–90°.
+    mode ours (22.1–24.5°, 41,000 yr) | mars (illustrative 15–45° swings over 10 Myr) | moonless (illustrative chaotic wander up to 85°
+    over a billion years) | debate (Laskar 1993 0–85° band vs Lissauer et al.: slower, narrower; example 12–38°)"""
+    mode = v.get("mode", "ours"); a = ease(t / 0.5); q = min(1.0, max(0.0, (t - 0.3) / max(1.0, dur - 0.8)))
+    x0, x1, y0, y1 = 760, 1800, 200, 860
+    def Y(deg): return lerp(y1, y0, deg / 90)
+    _panel27(img, 680, 140, 1860, 1000)
+    d = ImageDraw.Draw(img)
+    for g in (0, 15, 30, 45, 60, 75, 90):
+        d.line([(x0, Y(g)), (x1, Y(g))], fill=(40, 46, 70), width=1); d.text((x0 - 14, Y(g)), f"{g}°", font=F(24, "Bold"), fill=DIM, anchor="rm")
+    if mode == "ours":
+        xs = np.linspace(0, 1, 300); vals = 23.3 + 1.2 * np.sin(2 * math.pi * xs * 400 / 41)
+        lab, col = "the last 400,000 years", TIDE27
+    elif mode == "mars":
+        xs = np.linspace(0, 1, 400); env = 0.5 + 0.5 * np.sin(2 * math.pi * xs * 10 / 1.25 + 1.0)
+        vals = 30 + (5 + 10 * env) * np.sin(2 * math.pi * xs * 10 / 0.12)
+        lab, col = "the last 10 million years (shape illustrative)", (230, 120, 80)
+    else:
+        w = _walk27(); xs = np.linspace(0, 1, len(w)); vals = np.array(w)
+        lab, col = "a billion years · illustrative chaotic path", DUSK27
+    if mode == "debate":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rectangle([x0, Y(85), x1, Y(0)], fill=WARN27 + (int(50 * a),))
+        qq = ease((t - 1.5) / 0.8)
+        dl.rectangle([x0, Y(38), x1, Y(12)], fill=TIDE27 + (int(120 * qq),))
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        d.text((x0 + 20, Y(80)), "Laskar et al. 1993: anywhere from ~0° to 85°", font=F(30, "Black"), fill=WARN27, anchor="lm")
+        if qq > 0: d.text((x0 + 20, Y(44)), "Lissauer et al.: slower and narrower (e.g. 12°–38°)", font=F(30, "Black"), fill=TIDE27, anchor="lm")
+        d.line([(x0, Y(23.4)), (x1, Y(23.4))], fill=WHITE, width=2); d.text((x1 - 10, Y(23.4) - 20), "today 23.4°", font=F(24, "Bold"), fill=WHITE, anchor="rm")
+        _tiltglobe27(img, 360, 520, 160, 23.4 + 14 * math.sin(t * 0.7) * qq, TIDE27, a=a)
+        alpha_text(img, (360, 150), "MOONLESS EARTH", F(44, "Black"), DUSK27, a)
+        alpha_text(img, (W / 2 + 280, 930), "two studies, two answers · bands are schematic", F(26, "SemiBold"), DIM, a, shadow=False)
+        return
+    n = max(2, int(len(xs) * q))
+    pts = [(lerp(x0, x1, xs[i]), Y(vals[i])) for i in range(n)]
+    d.line(pts, fill=col, width=3)
+    cur = vals[n - 1]
+    d.ellipse([pts[-1][0] - 9, pts[-1][1] - 9, pts[-1][0] + 9, pts[-1][1] + 9], fill=WHITE)
+    d.text((x0 + (x1 - x0) / 2, 930), lab, font=F(28, "Bold"), fill=WHITE, anchor="mm")
+    d.text((x0 - 14, 935), "past", font=F(22, "Bold"), fill=DIM, anchor="lm"); d.text((x1, 935), "now", font=F(22, "Bold"), fill=DIM, anchor="rm")
+    if mode == "mars":
+        _tiltglobe27(img, 360, 520, 150, float(cur), col, sprite=planet_sprite(150, (196, 92, 58), light=(-0.8, -0.3)), a=a)
+        alpha_text(img, (360, 150), "MARS", F(52, "Black"), col, a)
+    else:
+        _tiltglobe27(img, 360, 520, 160, float(cur), col, a=a)
+        alpha_text(img, (360, 150), "OUR EARTH" if mode == "ours" else "MOONLESS EARTH", F(44, "Black"), SILV27 if mode == "ours" else DUSK27, a)
+    if mode == "ours":
+        d.text((x1 - 10, Y(30)), "22.1° – 24.5°, one cycle every 41,000 years", font=F(28, "ExtraBold"), fill=TIDE27, anchor="rm")
+    if mode == "moonless":
+        d.text((x1 - 10, Y(88)), "possible range: ~0° to 85° (Laskar et al. 1993)", font=F(28, "ExtraBold"), fill=WARN27, anchor="rm")
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 
