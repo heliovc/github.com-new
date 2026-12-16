@@ -2105,7 +2105,7 @@
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-16T12:32:26.523486-03:00"
+  "thumb_retry_after": "2026-12-16T18:42:01.571752-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-16T12:33:33.505110-03:00",
+  "thumb_retry_after": "2026-12-16T18:43:13.675594-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
  },
@@ -4651,7 +4651,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-16T13:36:20.803892-03:00"
+  "thumb_retry_after": "2026-12-16T13:36:20.803892-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-16T18:44:42.797044-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4687,7 +4690,9 @@
   "related_key": "cosmic-ep14-long",
   "pinned_comment": "#1 is shorter than the world's tallest building. Which tiny world should we land on next? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
-  "related_done": "2026-12-16T07:19:12.748129-03:00"
+  "related_done": "2026-12-16T07:19:12.748129-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-124813-erro-comment-cosmic-rank40-short.png)"
  },
  "cosmic-ep27-long": {
   "attempts": 1,
