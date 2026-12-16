@@ -4728,8 +4728,8 @@
   "pinned_comment": "How far will the Moon have drifted by the time you're 80? Full video: What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours",
   "related_attempts": 1,
   "related_done": "2026-12-16T16:46:45.499698-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-185914-erro-comment-cosmic-scale48-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-190246-erro-comment-cosmic-scale48-short.png)"
  },
  "cosmic-ep27-short": {
   "attempts": 1,
