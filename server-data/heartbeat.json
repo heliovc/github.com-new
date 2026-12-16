@@ -1,10 +1,7 @@
 {
- "last_run": "2026-12-16T07:34:58.133030-03:00",
- "pending": 2,
- "post_tasks": 1,
+ "last_run": "2026-12-16T07:37:51.939523-03:00",
+ "pending": 0,
+ "post_tasks": 2,
  "errors": [],
- "published_now": [
-  "c5-d24a-sagui: https://youtube.com/shorts/voKS3PuAIsE",
-  "c5-x02-cupim-rainha: https://youtube.com/shorts/m7sUECooVNY"
- ]
+ "published_now": []
 }

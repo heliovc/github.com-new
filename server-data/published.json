@@ -4651,7 +4651,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-16T07:31:30.151814-03:00"
+  "thumb_retry_after": "2026-12-16T13:36:20.803892-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4768,8 +4768,8 @@
   "related_key": "c5-longo-20261209",
   "pinned_comment": "Quem você acha que manda de verdade no cupinzeiro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-x02-cupim-rainha.jpg",
-  "related_attempts": 1,
-  "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-073348-erro-related-c5-x02-cupim-rainha.png)",
+  "related_attempts": 2,
+  "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-073748-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-16T13:34:54.904180-03:00"
