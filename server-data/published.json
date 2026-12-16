@@ -4691,8 +4691,8 @@
   "pinned_comment": "#1 is shorter than the world's tallest building. Which tiny world should we land on next? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-16T07:19:12.748129-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-124813-erro-comment-cosmic-rank40-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-125253-erro-comment-cosmic-rank40-short.png)"
  },
  "cosmic-ep27-long": {
   "attempts": 1,
