@@ -1,0 +1,317 @@
+{
+ "key": "c5-x02-cupim-rainha",
+ "title": "E se você fosse a rainha dos cupins?",
+ "animal": "rainha de cupim (Macrotermes)",
+ "grupo": "inseto",
+ "tipo": "extra",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "cupim_rainha",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 10 cm · SEUS FILHOS: 5 mm",
+ "music": {
+  "bpm": 92,
+  "root": 53,
+  "prog": [
+   0,
+   4,
+   2,
+   5
+  ],
+  "seed": 283,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu sou uma rainha de cupim, 20 vezes maior que os meus *filhos*."
+  },
+  {
+   "scene": "who",
+   "text": "Mas um dia eu fui do tamanho deles. E tinha *asas*."
+  },
+  {
+   "scene": "flight",
+   "text": "Numa noite de chuva, milhares de nós saímos voando da *torre*."
+  },
+  {
+   "scene": "vision",
+   "text": "Naquela noite eu tinha olhos. E voava direto pra *luz*."
+  },
+  {
+   "scene": "pair",
+   "text": "Quase todos viraram comida de sapo. Eu larguei as asas, achei um *rei* e cavamos."
+  },
+  {
+   "scene": "grow",
+   "text": "Aí a minha barriga esticou, até ficar do tamanho de um *dedo*."
+  },
+  {
+   "scene": "eggs",
+   "text": "Porque eu boto uns 20 mil ovos por dia. Um a cada 4 *segundos*."
+  },
+  {
+   "scene": "loop",
+   "text": "Um operário vive uns 2 meses. Eu posso chegar a *20 anos*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*20×* maior que os filhos",
+     "at": "filhos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 3.0,
+     "f0": 90,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "filhos",
+     "gain": -12
+    }
+   ]
+  },
+  "who": {
+   "labels": [
+    {
+     "text": "antes eu tinha *ASAS*",
+     "at": "asas"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "tamanho",
+     "d": 0.8,
+     "f0": 400,
+     "f1": 1200,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "asas",
+     "gain": -12
+    }
+   ]
+  },
+  "flight": {
+   "labels": [
+    {
+     "text": "a *REVOADA*",
+     "at": "voando"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 3.0,
+     "gain": -22
+    },
+    {
+     "type": "whoosh",
+     "at": "voando",
+     "gain": -14
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olhos de voo*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "vision": {
+    "type": "compound",
+    "cell": 30,
+    "amount": 0.85
+   },
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "olhos",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1100,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "luz",
+     "gain": -12
+    }
+   ]
+  },
+  "pair": {
+   "labels": [
+    {
+     "text": "achei um *REI*",
+     "at": "rei"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "sapo",
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": "asas",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "rei",
+     "gain": -12
+    }
+   ]
+  },
+  "grow": {
+   "labels": [
+    {
+     "text": "do tamanho de um *DEDO*",
+     "at": "dedo"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "barriga",
+     "d": 1.6,
+     "f0": 200,
+     "f1": 700,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "dedo",
+     "gain": -12
+    }
+   ]
+  },
+  "eggs": {
+   "labels": [
+    {
+     "text": "*1 OVO* a cada 4 s",
+     "at": "segundos"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "boto",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "mil",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "segundos",
+     "gain": -11
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "rainha: *20 ANOS*",
+     "at": "anos"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "meses",
+     "gain": -13
+    },
+    {
+     "type": "thud",
+     "at": "anos",
+     "gain": -14
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1150
+  ],
+  "title": [
+   "*A RAINHA*",
+   "DOS CUPINS?"
+  ],
+  "hook": "1 OVO A CADA 4 s",
+  "hook_y": 1740,
+  "sprite_s": 560,
+  "sprite_rot": -6,
+  "you": [
+   860,
+   1110
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse a rainha dos cupins? #shorts",
+  "description": "Toda rainha de cupim já foi um cupim comum com asas. Numa noite depois da chuva, milhares de cupins alados (as aleluias, ou siriris) saem do cupinzeiro ao mesmo tempo e voam em volta das lâmpadas. Quase todos viram comida de sapo, ave e até de gente. Os poucos que sobram largam as asas, formam um casal, cavam um buraco e viram rei e rainha. Nos cupins-de-montículo africanos (Macrotermes), a barriga da rainha estica até uns 10 cm, umas 20 vezes o tamanho de um operário, e ela bota cerca de 20 mil ovos por dia: um a cada 4 segundos. Um operário vive uns 2 meses; a rainha pode chegar a uns 20 anos. Quem você acha que manda de verdade no cupinzeiro?\n\nVisão do Bicho: os cupins operários são cegos, mas os alados têm olhos compostos, usados no voo de acasalamento (por isso as aleluias aparecem em volta da luz).\n\nEste Short é um trecho do episódio longo \"Como funciona um cupinzeiro por dentro? Um dia na pele de um cupim\", no canal.\n\nFontes: Kaib / Universidade de Freiburg e Séité et al. 2022, Communications Biology (rainha de Macrotermes: ~20 mil ovos por dia, até ~20 anos; operários ~56 dias); conta: 86.400 s ÷ 20.000 ≈ 4 s. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #cupim #rainha #insetos #curiosidades",
+  "tags": [
+   "cupim",
+   "rainha dos cupins",
+   "aleluia",
+   "siriri",
+   "cupinzeiro",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-18T15:00:00-03:00",
+  "pinned_comment": "Quem você acha que manda de verdade no cupinzeiro?",
+  "related_key": "c5-longo-20261209",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Séité et al. (2022), Communications Biology 5: 29; Kaib / Universidade de Freiburg — rainha de Macrotermes bota cerca de 20 mil ovos por dia e pode viver ~20 anos; operários vivem em média ~56 dias (mesmas fontes do longo de 09/12).",
+  "Revoada de cupins alados (aleluias/siriris) depois da chuva, atraídos pela luz; os alados têm olhos compostos e os operários são cegos (Embrapa e literatura geral de biologia de cupins, já usada no longo de 09/12).",
+  "Contas: rainha ~10 cm ÷ operário ~5 mm = 20×; 86.400 s ÷ 20.000 ≈ 4,3 s."
+ ]
+}

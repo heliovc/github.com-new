@@ -1,0 +1,308 @@
+{
+ "key": "c5-d24a-sagui",
+ "title": "E se você fosse um sagui no fio da internet?",
+ "animal": "sagui-de-tufos-brancos (Callithrix jacchus)",
+ "grupo": "mamífero",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "cidade",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "sagui",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 350 g · FIO: 1 cm",
+ "music": {
+  "bpm": 96,
+  "root": 57,
+  "prog": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "seed": 277,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu peso uns 350 gramas. E atravesso a sua rua num fio de *internet*."
+  },
+  {
+   "scene": "who",
+   "text": "Sou um sagui. E dentro deste fio não passa nenhuma *eletricidade*."
+  },
+  {
+   "scene": "glass",
+   "text": "Passa *luz*, num miolo de vidro 10 vezes mais fino que um cabelo."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu nem veria essa luz. Pra mim, até *vermelho* e verde se misturam."
+  },
+  {
+   "scene": "bounce",
+   "text": "Ela bate na parede do vidro e *volta*, como num espelho. Nunca escapa."
+  },
+  {
+   "scene": "speed",
+   "text": "Num segundo, essa luz daria umas *5 voltas* na Terra."
+  },
+  {
+   "scene": "blink",
+   "text": "E pisca bilhões de vezes por segundo. Acesa é 1. Apagada é *0*."
+  },
+  {
+   "scene": "loop",
+   "text": "Talvez este vídeo tenha passado bem debaixo das minhas *patas*.",
+   "pause_before": 0.3,
+   "payoff": true
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "350 g no *FIO*",
+     "at": "internet"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 3.5,
+     "gain": -24
+    },
+    {
+     "type": "tic",
+     "at": "atravesso",
+     "gain": -13
+    }
+   ]
+  },
+  "who": {
+   "labels": [
+    {
+     "text": "aqui *NÃO* tem eletricidade",
+     "at": "eletricidade"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "sagui",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "eletricidade",
+     "gain": -12
+    }
+   ]
+  },
+  "glass": {
+   "labels": [
+    {
+     "text": "*10×* mais fino que um cabelo",
+     "at": "cabelo"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "luz",
+     "d": 0.8,
+     "f0": 400,
+     "f1": 1400,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "cabelo",
+     "gain": -12
+    }
+   ]
+  },
+  "bounce": {
+   "labels": [
+    {
+     "text": "a luz *VOLTA*",
+     "at": "volta"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "bate",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "volta",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "espelho",
+     "gain": -12
+    }
+   ]
+  },
+  "blink": {
+   "labels": [
+    {
+     "text": "acesa = 1 · apagada = *0*",
+     "at": "Acesa"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "pisca",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "Acesa",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "Apagada",
+     "gain": -13
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *vermelho = verde*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "veria",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1100,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "vermelho",
+     "gain": -12
+    }
+   ]
+  },
+  "speed": {
+   "labels": [
+    {
+     "text": "*5 VOLTAS* por segundo",
+     "at": "voltas"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "segundo",
+     "gain": -13
+    },
+    {
+     "type": "thud",
+     "at": "voltas",
+     "gain": -14
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "debaixo das *PATAS*",
+     "at": "patas"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "patas",
+     "gain": -12
+    },
+    {
+     "type": "wind",
+     "at": "patas",
+     "d": 1.8,
+     "gain": -24
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1150
+  ],
+  "title": [
+   "*UM SAGUI* NO",
+   "FIO DA INTERNET?"
+  ],
+  "hook": "LUZ DENTRO DO FIO",
+  "hook_y": 1740,
+  "sprite_s": 620,
+  "sprite_rot": 0,
+  "you": [
+   380,
+   930
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um sagui no fio da internet? #shorts",
+  "description": "O fio de internet que passa na sua rua (fibra óptica) não leva eletricidade: leva luz. Dentro dele tem um miolo de vidro de uns 9 milésimos de milímetro, cerca de 10 vezes mais fino que um fio de cabelo, envolvido por outra camada de vidro. A luz bate na parede entre os dois vidros e volta para dentro (reflexão total), quilômetro após quilômetro. O sinal é a luz piscando bilhões de vezes por segundo: acesa é 1, apagada é 0. E ela é infravermelha (1310 e 1550 nanômetros), invisível para nós e para o sagui. No vidro, a luz anda a uns 200 mil km por segundo: daria umas 5 voltas na Terra em 1 segundo. Qual fio da sua rua você queria ver por dentro?\n\nVisão do Bicho: todo sagui macho enxerga só duas cores básicas, e vermelho e verde ficam parecidos para ele. Parte das fêmeas vê três cores, como nós, porque o gene do pigmento fica no cromossomo X.\n\nSaguis usam fios como ponte nas cidades, mas os fios de ENERGIA podem matar. Não alimente saguis e, se vir um machucado, chame o órgão ambiental da sua cidade.\n\nFontes: Corning, glossário de fibra óptica e materiais de aula da USP (núcleo monomodo ~9 µm, casca 125 µm, reflexão total, janelas de 1310 e 1550 nm); velocidade da luz no vidro = c / índice de refração (~1,46); Mollon, Bowmaker & Jacobs e estudos com Callithrix jacchus (visão de cores ligada ao X: machos dicromatas, parte das fêmeas tricromatas). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #sagui #fibraoptica #comofunciona #curiosidades",
+  "tags": [
+   "sagui",
+   "fibra óptica",
+   "internet",
+   "como funciona",
+   "visão de cores",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-17T12:00:00-03:00",
+  "pinned_comment": "Qual fio da sua rua você queria ver por dentro?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Corning, Optical Fiber Glossary of Terms — núcleo, casca, reflexão interna total, janelas de 1310/1550 nm. https://www.corning.com/optical-communications/cala/pt/home/products/fiber/optical-fiber-resource-center/glossary-of-terms.html",
+  "USP e-Disciplinas, Fibras Ópticas (2023) — monomodo: núcleo ~9 µm, casca 125 µm, capa ~245 µm; índice de refração ~1,46 → luz a ~200 mil km/s no vidro (cálculo c/n). https://edisciplinas.usp.br/pluginfile.php/7837831/mod_resource/content/10/Fibras_Opticas_2023_V5.pdf",
+  "Visão de cores do sagui (Callithrix jacchus): gene do pigmento M/L no cromossomo X, 3 alelos; todos os machos dicromatas, fêmeas heterozigotas tricromatas. https://pmc.ncbi.nlm.nih.gov/articles/PMC1665047 ; https://omia.org/OMIA002686/9483",
+  "Peso do sagui-de-tufos-brancos adulto: ~300–450 g (Animal Diversity Web, Callithrix jacchus)."
+ ]
+}
