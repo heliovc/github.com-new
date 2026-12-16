@@ -3559,7 +3559,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d13a-mosca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-16T20:43:23.739175-03:00",
+  "thumb_retry_after": "2026-12-17T02:52:45.704431-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-014219-erro-comment-c5-d13a-mosca.png)",
   "comment_retry_after": "2026-12-09T01:13:50.415431-03:00"
@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-16T20:44:54.332245-03:00"
+  "comment_retry_after": "2026-12-17T02:54:41.394118-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -4748,8 +4748,8 @@
   "pinned_comment": "Would you want a shorter day or a longer one? Full video: What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours",
   "related_attempts": 1,
   "related_done": "2026-12-16T16:49:02.151801-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-204351-erro-comment-cosmic-ep27-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261216-205807-erro-comment-cosmic-ep27-short.png)"
  },
  "c5-d24a-sagui": {
   "attempts": 1,
