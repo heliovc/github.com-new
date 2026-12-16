@@ -4044,8 +4044,8 @@
   "pinned_comment": "Que outro sentido de bicho você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261215-233228-erro-thumb-c5-d17a-tubarao.png)",
-  "thumb_retry_after": "2026-12-15T23:22:12.444706-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-16T05:42:12.848619-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-16T04:23:56.987270-03:00"
