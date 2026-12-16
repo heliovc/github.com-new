@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-16T08:43:23.106503-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-16T06:51:47.518935-03:00"
+  "comment_retry_after": "2026-12-16T13:13:13.950486-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-16T08:35:28.490697-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-16T07:02:23.108237-03:00"
+  "comment_retry_after": "2026-12-16T13:14:40.862472-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4667,5 +4667,70 @@
   "kind": "long",
   "publish_at": "2026-12-16T11:30:00-03:00",
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?"
+ },
+ "cosmic-rank40-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/X_F9uAOmXKI",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-16T12:30:00-03:00",
+  "at": "2026-12-16T06:57:05.782560-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Smallest Worlds We've Ever Touched (#1 Is Shorter Than a Skyscraper) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-16T12:30:00-03:00",
+  "related_key": "cosmic-ep14-long",
+  "pinned_comment": "#1 is shorter than the world's tallest building. Which tiny world should we land on next? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
+  "related_attempts": 1,
+  "related_done": "2026-12-16T07:19:12.748129-03:00"
+ },
+ "cosmic-ep27-long": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/mVq3sPbKnyA",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-16T16:30:00-03:00",
+  "at": "2026-12-16T07:01:57.845346-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours",
+  "kind": "long",
+  "publish_at": "2026-12-16T16:30:00-03:00",
+  "pinned_comment": "Of the six differences, which one would you miss the most: the moonlit nights, the tides, the eclipses, or the 24-hour day?"
+ },
+ "cosmic-scale48-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/jFNxYW1t848",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-16T18:30:00-03:00",
+  "at": "2026-12-16T07:06:14.917957-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "The Moon Is Running Away. 2.2 Meters Since Apollo 11 #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-16T18:30:00-03:00",
+  "related_key": "cosmic-ep27-long",
+  "pinned_comment": "How far will the Moon have drifted by the time you're 80? Full video: What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours"
+ },
+ "cosmic-ep27-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/in3SM7k9ywM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-16T20:30:00-03:00",
+  "at": "2026-12-16T07:10:16.620548-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Without the Moon, Your Day Wouldn't Be 24 Hours #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-16T20:30:00-03:00",
+  "related_key": "cosmic-ep27-long",
+  "pinned_comment": "Would you want a shorter day or a longer one? Full video: What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours"
  }
 }
