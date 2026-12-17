@@ -2105,7 +2105,7 @@
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-17T19:31:48.817303-03:00"
+  "thumb_retry_after": "2026-12-18T01:41:47.629884-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
@@ -4870,6 +4870,8 @@
   "related_key": "cosmic-ep17-long",
   "pinned_comment": "A 3.4 km rock out-sized the Sun. What should we compare next? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
-  "related_done": "2026-12-17T07:25:53.170422-03:00"
+  "related_done": "2026-12-17T07:25:53.170422-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-194513-erro-comment-cosmic-scale50-short.png)"
  }
 }
