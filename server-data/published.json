@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T11:52:12.815101-03:00",
+  "thumb_retry_after": "2026-12-17T18:01:56.775248-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-17T11:53:21.106401-03:00"
+  "comment_retry_after": "2026-12-17T18:03:20.119044-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T11:54:41.733876-03:00",
+  "thumb_retry_after": "2026-12-17T18:04:37.251597-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-17T15:28:19.685982-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T11:55:47.742037-03:00",
+  "thumb_retry_after": "2026-12-17T18:06:06.268390-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-17T12:22:41.073551-03:00"
