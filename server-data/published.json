@@ -4831,8 +4831,8 @@
   "pinned_comment": "Utopia is almost as wide as the Moon. Which one surprised you most? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-17T07:20:47.204544-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-134320-erro-comment-cosmic-rank41-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-135212-erro-comment-cosmic-rank41-short.png)"
  },
  "cosmic-scale49-short": {
   "attempts": 1,
