@@ -4850,7 +4850,9 @@
   "related_key": "cosmic-ep27-long",
   "pinned_comment": "So did the Apollo astronauts ever really leave Earth's air? What do you think? Full video: What If Earth Never Had a Moon? A Day Wouldn't Last 24 Hours",
   "related_attempts": 1,
-  "related_done": "2026-12-17T07:23:21.906967-03:00"
+  "related_done": "2026-12-17T07:23:21.906967-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-174330-erro-comment-cosmic-scale49-short.png)"
  },
  "cosmic-scale50-short": {
   "attempts": 1,
