@@ -1,0 +1,292 @@
+{
+ "key": "c5-d25a-abelha",
+ "title": "E se você fosse uma abelha na colmeia?",
+ "animal": "abelha-europeia (Apis mellifera)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "colmeia",
+ "accent": [
+  255,
+  205,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 1 cm · PAREDE DO FAVO: 0,07 mm",
+ "music": {
+  "bpm": 118,
+  "root": 48,
+  "prog": [
+   0,
+   5,
+   4,
+   3
+  ],
+  "seed": 293,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 1 centímetro. E a minha barriga fabrica *tijolos*."
+  },
+  {
+   "scene": "glands",
+   "text": "Sou uma abelha. Debaixo da barriga, 8 glândulas soltam escamas de *cera*."
+  },
+  {
+   "scene": "cost",
+   "text": "Só que cera custa caro. Pra 1 quilo, a colmeia gasta uns *8 quilos* de mel."
+  },
+  {
+   "scene": "hexa",
+   "text": "Por isso, nossos quartos são *hexágonos*. Encaixam sem buraco e gastam menos parede."
+  },
+  {
+   "scene": "vision",
+   "text": "Aqui dentro é breu. Eu sinto o favo tremer pelas *patas*."
+  },
+  {
+   "scene": "store",
+   "text": "E 1 quilo de cera guarda mais de *20 quilos* de mel."
+  },
+  {
+   "scene": "proof",
+   "text": "Um matemático só provou que o hexágono é o melhor em *1999*."
+  },
+  {
+   "scene": "loop",
+   "text": "A gente faz isso desde antes de existir gente. Sem régua: com a *barriga*."
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "a barriga faz *TIJOLO*",
+     "at": "tijolos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 3.0,
+     "f0": 220,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "tijolos",
+     "gain": -13
+    }
+   ]
+  },
+  "glands": {
+   "labels": [
+    {
+     "text": "*8* glândulas de cera",
+     "at": "glândulas"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "glândulas",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "cera",
+     "gain": -12
+    }
+   ]
+  },
+  "cost": {
+   "labels": [
+    {
+     "text": "1 kg de cera = *8 kg* de mel",
+     "at": "quilos"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "quilo",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "quilos",
+     "gain": -14
+    }
+   ]
+  },
+  "hexa": {
+   "labels": [
+    {
+     "text": "*HEXÁGONO*: sem buraco",
+     "at": "hexágonos"
+    }
+   ],
+   "sfx_cut": "pop",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "hexágonos",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "encaixam",
+     "gain": -12
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *tremor no favo*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "tremer",
+     "d": 1.6,
+     "f0": 240,
+     "gain": -17
+    }
+   ]
+  },
+  "store": {
+   "labels": [
+    {
+     "text": "1 kg de cera guarda *20 kg*",
+     "at": "quilos"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "cera",
+     "d": 1.2,
+     "f0": 200,
+     "f1": 700,
+     "gain": -20
+    },
+    {
+     "type": "thud",
+     "at": "quilos",
+     "gain": -14
+    }
+   ]
+  },
+  "proof": {
+   "labels": [
+    {
+     "text": "provado só em *1999*",
+     "at": "1999"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "matemático",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "1999",
+     "gain": -13
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "sem régua: com a *BARRIGA*",
+     "at": "barriga"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "sizzle",
+     "at": "régua",
+     "d": 0.6,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "barriga",
+     "gain": -12
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1180
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1170
+  ],
+  "title": [
+   "*UMA ABELHA*",
+   "NA COLMEIA?"
+  ],
+  "hook": "CERA DE 8 KG DE MEL",
+  "hook_y": 1740,
+  "sprite_s": 700,
+  "sprite_rot": -6,
+  "you": [
+   700,
+   1150
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma abelha na colmeia? #shorts",
+  "description": "Uma abelha-operária jovem tem 8 glândulas de cera embaixo da barriga (4 pares). Elas soltam escamas finíssimas, que a abelha mastiga e cola na parede do favo. Só que cera custa caro: estima-se que a colmeia gaste uns 8 kg de mel para fazer 1 kg de cera (o experimento clássico de Whitcomb, 1946, deu de 6,7 a 8,8 kg). Por isso o favo é feito de hexágonos: eles encaixam sem deixar buraco e, para a mesma área, usam a menor quantidade de parede. Resultado: 1 kg de cera guarda cerca de 22 kg de mel. A ideia é antiga (Pápus de Alexandria já falava das abelhas), mas a prova matemática de que a grade de hexágonos é a que gasta menos parede só veio em 1999, com o matemático Thomas Hales. Qual bicho construtor a gente mostra no próximo?\n\nVisão do Bicho: dentro da colmeia é escuro. As abelhas sentem a vibração do favo pelas patas; é assim, também, que as companheiras percebem a dança de quem achou flores.\n\nFontes: Hales 1999, The Honeycomb Conjecture (arXiv math/9906042); Bees for Development (cerca de 8 kg de mel por 1 kg de cera); Whitcomb 1946 e dados de 22 kg de mel por 1 kg de cera (verbete Beeswax / Wikipedia, com referências); Tautz e colegas sobre a vibração do favo na dança (Nieh & Tautz 2000). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #abelha #colmeia #matematica #natureza",
+  "tags": [
+   "abelha",
+   "colmeia",
+   "favo",
+   "hexágono",
+   "matemática",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-18T12:00:00-03:00",
+  "pinned_comment": "Qual bicho construtor a gente mostra no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Hales, T. C. 1999, The Honeycomb Conjecture, Discrete Comput. Geom. 25 (arXiv math/9906042) — a grade de hexágonos tem o menor perímetro total entre as divisões do plano em áreas iguais. https://arxiv.org/abs/math/9906042",
+  "Bees for Development Journal 120 (2016) — cerca de 8 kg de mel consumidos por 1 kg de cera. https://issuu.com/beesfd/docs/120_bfdj_sep2016/s/12905418",
+  "Verbete Beeswax (Wikipedia, com referências): Whitcomb 1946, 6,66–8,80 kg de mel por kg de cera; 1 kg de cera guarda ~22 kg de mel; 8 glândulas de cera (4 pares) nas operárias. https://en.wikipedia.org/wiki/Beeswax",
+  "Parede da célula ~0,073 mm (Frisch & Frisch 1974; Tautz 2008, citado em Apidologie). https://link.springer.com/article/10.1007/s13592-020-00807-9",
+  "Nieh & Tautz 2000 / Tautz 1996 — vibrações do favo e a dança; as abelhas sentem a vibração pelas patas (órgão subgenual)."
+ ]
+}

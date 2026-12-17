@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-17T06:38:44-03:00",
+ "items": [
+  {
+   "key": "c5-d25a-abelha",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse uma abelha na colmeia? #shorts",
+   "description": "Uma abelha-operária jovem tem 8 glândulas de cera embaixo da barriga (4 pares). Elas soltam escamas finíssimas, que a abelha mastiga e cola na parede do favo. Só que cera custa caro: estima-se que a colmeia gaste uns 8 kg de mel para fazer 1 kg de cera (o experimento clássico de Whitcomb, 1946, deu de 6,7 a 8,8 kg). Por isso o favo é feito de hexágonos: eles encaixam sem deixar buraco e, para a mesma área, usam a menor quantidade de parede. Resultado: 1 kg de cera guarda cerca de 22 kg de mel. A ideia é antiga (Pápus de Alexandria já falava das abelhas), mas a prova matemática de que a grade de hexágonos é a que gasta menos parede só veio em 1999, com o matemático Thomas Hales. Qual bicho construtor a gente mostra no próximo?\n\nVisão do Bicho: dentro da colmeia é escuro. As abelhas sentem a vibração do favo pelas patas; é assim, também, que as companheiras percebem a dança de quem achou flores.\n\nFontes: Hales 1999, The Honeycomb Conjecture (arXiv math/9906042); Bees for Development (cerca de 8 kg de mel por 1 kg de cera); Whitcomb 1946 e dados de 22 kg de mel por 1 kg de cera (verbete Beeswax / Wikipedia, com referências); Tautz e colegas sobre a vibração do favo na dança (Nieh & Tautz 2000). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #abelha #colmeia #matematica #natureza",
+   "tags": [
+    "abelha",
+    "colmeia",
+    "favo",
+    "hexágono",
+    "matemática",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-18T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Qual bicho construtor a gente mostra no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
