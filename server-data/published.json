@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-17T15:54:49.830993-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-17T13:51:49.828349-03:00"
+  "comment_retry_after": "2026-12-17T20:03:39.122517-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-17T15:29:26.068028-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-17T13:53:13.010791-03:00"
+  "comment_retry_after": "2026-12-17T20:05:37.421932-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4831,8 +4831,8 @@
   "pinned_comment": "Utopia is almost as wide as the Moon. Which one surprised you most? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
   "related_done": "2026-12-17T07:20:47.204544-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-135212-erro-comment-cosmic-rank41-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261217-140911-erro-comment-cosmic-rank41-short.png)"
  },
  "cosmic-scale49-short": {
   "attempts": 1,
