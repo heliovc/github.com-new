@@ -168,6 +168,15 @@ Visuais (vis.type):
   "suncore": Júpiter cabe no núcleo do Sol; corte do Sol em numpy (núcleo branco até 0,25 R, zona radiativa, zona convectiva com células);
              vis.mode = hook/tail (zoom 2,6× no núcleo com Júpiter dentro) | cut (Sol cortado, raio 695.700 km, zoom até o núcleo 347.900 km)
              | row (2,5 Júpiteres enfileirados no diâmetro do núcleo) | heavy (barras: 1,6% do volume x ~50% da massa, 15 milhões °C) (scale45).
+  "geocorona": a Lua orbita DENTRO da geocorona (hidrogênio, ESA/SOHO: ~630.000 km); brilho em tela cheia (numpy, falloff log, cache por
+             escala); vis.mode = hook (borda tracejada 630.000 km + órbita da Lua + Terra em escala) | thin (corte do limbo 1 km = 1,6 px, linha de
+             Kármán 100 km, estação 400 km) | zoom (log de 16.000 km até o halo inteiro) | density (1 cm³ ao nível do mar x 5 cm³ perto da Lua com
+             1 átomo) | apollo (câmera UV da Apollo 16 no chão lunar, Terra com halo) | tail (scale49).
+  "comabloom": cometa 17P/Holmes (núcleo 3,4 km) com coma de 1,4 milhão de km > Sol (1,39); vis.mode = hook (Sol x coma na mesma escala, núcleo
+             circulado) | burst (céu em Perseu, contador "× brighter" de mag 17 -> 2 em 42 h) | grow (coma passando do contorno do Sol + fila de 110
+             Terras em escala) | core (núcleo com jatos + andarilho, 45 min) | grain (grão de 1 mm -> nuvem de 412 m sobre 4 campos de futebol) | tail (scale50).
+Aprendizados (17/12): Sol com glow ao lado de outro objeto "do mesmo tamanho" parece maior -> disco de borda dura (radial sem halo);
+  halo em tela cheia por numpy custa ~50 ms/quadro só quando a escala muda (zoom) -> cache por (centro, escala).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
@@ -4662,6 +4671,235 @@ def drift_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1440), "and it slows Earth's spin", 44, acc2, w="Black", stroke=4, a=ease((bp - 0.5) / 0.2))
         return
 
+# ---------------- scale49: "geocorona" (the Moon orbits inside Earth's hydrogen halo, which reaches 630,000 km) ----------------
+# ESA/SOHO (Baliukin et al. 2019, JGR Space Physics; SWAN data 1996–98): the geocorona reaches about 630,000 km, ~50 Earth diameters;
+# about 0.2 hydrogen atoms per cm³ at the Moon's distance. Moon mean distance 384,400 km (NASA) -> 630,000 / 384,400 = 1.64×.
+# Air at sea level: ~2.5e19 molecules per cm³ (Loschmidt). Apollo 16 (1972): first images of the geocorona, taken from the Moon with
+# George Carruthers' far-ultraviolet camera. Modes: hook | thin | zoom | density | apollo | tail.
+GC_C = (540, 930); GC_R = 520  # hook: 630,000 km = 520 px
+_gch = {}
+def _halo49(cx, cy, s, a=1.0, r_edge=630000.0):
+    """hydrogen glow over the full frame; s = px per km; brightness follows log(r) (drawn far brighter than reality)"""
+    key = (int(cx), int(cy), round(s, 9))
+    if key not in _gch:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.hypot(xx - cx, yy - cy) / s
+        r = np.maximum(r, 6371.0)
+        I = 1 - np.log10(r / 6371.0) / math.log10(r_edge / 6371.0)
+        I = np.clip(I, 0, 1) ** 0.55
+        lay = np.zeros((H, W, 4), np.uint8); lay[..., 0] = 160; lay[..., 1] = 125; lay[..., 2] = 240
+        lay[..., 3] = (I * 115).astype(np.uint8)
+        if len(_gch) > 40: _gch.clear()
+        _gch[key] = Image.fromarray(lay, "RGBA")
+    im = _gch[key]
+    if a < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    return im
+def _scene49(img, th, t, cx, cy, s, a=1.0, labels=True):
+    img.alpha_composite(_halo49(cx, cy, s, a))
+    d = ImageDraw.Draw(img); acc = tuple(th["accent"])
+    re_ = 630000 * s; rm = 384400 * s
+    if re_ < 3000: _dashcircle(img, cx, cy, re_, acc, w=5, seg=3)
+    if rm < 3000: d.ellipse([cx - rm, cy - rm, cx + rm, cy + rm], outline=(200, 200, 215), width=2)
+    er = max(5, 6371 * s)
+    R.paste_c(img, R.earth_sprite(int(er), glow=None), cx, cy, a)
+    ang = -0.6 + t * 0.35; mx, my = cx + rm * math.cos(ang), cy + rm * math.sin(ang)
+    if rm < 3000:
+        R.paste_c(img, R.planet_sprite(max(8, int(1737 * s)), (200, 200, 206)), mx, my, a)
+        if labels: text(img, (mx + 70, my - 30), "MOON", 34, (235, 235, 245), w="Black", stroke=3, a=a)
+    if labels and re_ < 1400:
+        text(img, (cx, cy + re_ - 40 if cy + re_ < 1500 else 1430), "edge of the hydrogen glow", 32, acc, w="ExtraBold", stroke=3, a=a)
+        text(img, (cx + 40, cy + 45), "Earth (to scale)", 28, (190, 215, 255), w="Bold", stroke=3, a=a, anchor="lm")
+def _hook49(img, th, t):
+    _scene49(img, th, t, *GC_C, GC_R / 630000)
+    text(img, (W / 2, 1480), "drawn by code · glow brightened to be visible", 26, (200, 200, 225), w="Bold", stroke=3)
+def geocorona_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook49(img, th, t); return
+    if mode == "thin":
+        # side view of Earth's limb: 1 km = 1.6 px; surface at y = 1380
+        k = 1.6; gy = 1380; Rpx = 6371 * k; cxl = W / 2; cyl = gy + Rpx
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        alt = (Rpx - np.hypot(xx - cxl, yy - cyl)) * -1 / k  # km above the surface
+        air = np.clip(np.exp(-np.maximum(alt, 0) / 9.0), 0, 1) * (alt > 0)
+        outer = np.clip(1 - np.log10(np.maximum(alt, 1) + 6371) / math.log10(636371), 0, 1) * 0 + (alt > 0) * 0.18 * ease(bp / 0.6)
+        lay = np.zeros((H, W, 4), np.uint8); lay[..., 0] = (90 * air + 175 * outer * (1 - air)).astype(np.uint8)
+        lay[..., 1] = (160 * air + 130 * outer * (1 - air)).astype(np.uint8); lay[..., 2] = 255
+        lay[..., 3] = np.clip(air * 230 + outer * 255, 0, 255).astype(np.uint8)
+        ground = alt <= 0; lay[ground] = (22, 55, 110, 255)
+        img.alpha_composite(Image.fromarray(lay, "RGBA"))
+        d = ImageDraw.Draw(img)
+        for km, lab, col in ((100, "100 km · space officially starts", acc2), (400, "400 km · space station", (235, 235, 245))):
+            y = gy - km * k
+            for x0 in range(60, W - 60, 36): d.line([(x0, y), (x0 + 20, y)], fill=col, width=3)
+            text(img, (80, y - 28), lab, 32, col, w="ExtraBold", stroke=3, anchor="lm")
+        y = gy - 400 * k; x = 760
+        d.rectangle([x - 70, y - 6, x + 70, y + 6], fill=(220, 220, 230)); d.rectangle([x - 110, y - 26, x - 75, y + 26], fill=(70, 110, 210)); d.rectangle([x + 75, y - 26, x + 110, y + 26], fill=(70, 110, 210))
+        text(img, (W / 2, 470), "the faint hydrogen keeps going ↑", 40, acc, w="Black", stroke=4, a=ease((bp - 0.35) / 0.3))
+        text(img, (W / 2, 1440), "to scale: 1 km = 1.6 px", 28, (200, 205, 225), w="Bold", stroke=3)
+        return
+    if mode == "zoom":
+        q = easeio(bp / 0.85); z = 10 ** lerp(1.9, 0.0, q); s = GC_R / 630000 * z
+        _scene49(img, th, t, *GC_C, s, labels=q > 0.95)
+        far = 6371 + (GC_R * 1.25) / s
+        if q <= 0.95: text(img, (W / 2, 1400), f"view width: {2 * 540 / s:,.0f} km", 40, (255, 255, 255), w="Black", stroke=4)
+        if q > 0.95:
+            text(img, (GC_C[0], GC_C[1] - GC_R + 50), "630,000 km", 44, acc, w="Black", stroke=4)
+            text(img, (W / 2, 1480), "1.6× farther than the Moon", 40, acc2, w="ExtraBold", stroke=3)
+        return
+    if mode == "density":
+        # two 1-cm cubes: sea level (packed) vs the Moon's distance (one atom per five cubes)
+        d = ImageDraw.Draw(img); rng = random.Random(49)
+        bx = [100, 980]; y0, y1 = 520, 900
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([bx[0], y0, bx[1], y1], 24, fill=(70, 130, 255, 60), outline=(140, 190, 255, 255), width=4)
+        for _ in range(int(2600 * ease(bp / 0.3))):
+            x, y = rng.uniform(bx[0] + 10, bx[1] - 10), rng.uniform(y0 + 10, y1 - 10); dl.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(170, 210, 255, 220))
+        img.alpha_composite(lay)
+        text(img, (W / 2, y0 - 40), "1 cm³ of air at sea level", 38, (190, 215, 255), w="ExtraBold", stroke=3)
+        text(img, (W / 2, (y0 + y1) / 2), "25,000,000,000,000,000,000", 50, (255, 255, 255), w="Black", stroke=5)
+        a2 = ease((bp - 0.45) / 0.25); yb = 1080
+        text(img, (W / 2, yb - 45), "5 × 1 cm³ near the Moon", 38, acc, w="ExtraBold", stroke=3, a=a2)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(5):
+            x = 110 + i * 176
+            dl.rounded_rectangle([x, yb, x + 150, yb + 150], 16, fill=(150, 100, 255, int(50 * a2)), outline=acc + (int(255 * a2),), width=4)
+            if i == 3 and int(t * 3) % 3 != 2:
+                dl.ellipse([x + 66, yb + 66, x + 84, yb + 84], fill=(255, 240, 255, int(255 * a2)))
+        img.alpha_composite(lay)
+        text(img, (W / 2, yb + 210), "one hydrogen atom", 44, (255, 255, 255), w="Black", stroke=4, a=a2)
+        return
+    if mode == "apollo":
+        # lunar ground + a gold far-UV camera on a tripod, Earth in the black sky wrapped in its violet halo
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); rng = random.Random(16)
+        dl.polygon([(0, 1150)] + [(x, 1135 + 14 * math.sin(x / 70)) for x in range(0, W + 1, 30)] + [(W, 1520), (0, 1520)], fill=(128, 126, 122, 255))
+        for _ in range(60):
+            x, y, r = rng.uniform(0, W), rng.uniform(1170, 1500), rng.uniform(4, 22); dl.ellipse([x - r, y - r * 0.35, x + r, y + r * 0.35], fill=(96, 94, 92, 255))
+        img.alpha_composite(lay)
+        ex, ey = 700, 620; q = ease(bp / 0.5)
+        R.paste_c(img, R.radial(520, [(0, (180, 130, 255, int(200 * q))), (0.5, (160, 110, 255, int(90 * q))), (1, (140, 90, 255, 0))]), ex, ey)
+        R.paste_c(img, R.earth_sprite(48, glow=None, light=(-0.9, 0.1)), ex, ey)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        cx, cy = 330, 1060
+        for dx in (-70, 0, 70): dl.line([(cx, cy), (cx + dx, cy + 130)], fill=(200, 200, 205, 255), width=6)
+        dl.polygon([(cx - 80, cy - 40), (cx + 60, cy - 110), (cx + 95, cy - 50), (cx - 45, cy + 20)], fill=(215, 170, 60, 255))
+        dl.ellipse([cx + 52, cy - 112, cx + 112, cy - 46], fill=(40, 40, 60, 255), outline=(240, 230, 200, 255), width=4)
+        img.alpha_composite(lay)
+        text(img, (cx, cy + 190), "far-ultraviolet camera", 30, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (ex, ey + 300), "Earth's glow, seen from the Moon", 36, acc, w="Black", stroke=4, a=q)
+        text(img, (W / 2, 1460), "Apollo 16 · April 1972 · drawn by code", 34, (255, 255, 255), w="Black", stroke=4)
+        return
+
+# ---------------- scale50: "comabloom" (comet 17P/Holmes, a 3.4 km core, blew up a cloud wider than the Sun) ----------------
+# NASA/Hubble: nucleus ~3.4 km across. U. Hawaii IfA (Stevenson, Kleyna, Lacerda), NASA APOD 21 Nov 2007: coma ~1.4 million km wide
+# on 9 Nov 2007; Sun 1,391,400 km (NASA). Outburst 23–24 Oct 2007: from ~17th to ~2nd–3rd magnitude in about 42 h, roughly a
+# million times brighter (Stevenson & Jewitt 2012). Own calc: 1.4e6 / 3.4 = 412,000× -> a 1 mm grain makes a 412 m cloud.
+# Holmes was in the constellation Perseus. Modes: hook | burst | grow | grain | core | tail.
+HM_SUN, HM_COMA = (285, 860), (795, 860); HM_K = 235 / 695700  # px per km (Sun radius = 235 px)
+_cm = {}
+def _coma50(r, a=1.0):
+    r = max(4, int(r)); key = r
+    if key not in _cm:
+        S = 2 * r + 40; yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); d = np.hypot(xx - S / 2, yy - S / 2) / r
+        I = np.clip(1 - d, 0, 1) ** 0.8 * 0.75 + np.exp(-d * 9) * 0.6 + np.clip(1 - np.abs(d - 0.97) / 0.05, 0, 1) * 0.35
+        out = np.zeros((S, S, 4), np.float32); out[..., 0] = 200 + 55 * np.exp(-d * 6); out[..., 1] = 255; out[..., 2] = 190 + 50 * np.exp(-d * 6)
+        out[..., 3] = np.clip(I, 0, 1) * 235 * (d < 1.03)
+        if len(_cm) > 60: _cm.clear()
+        _cm[key] = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+    im = _cm[key]
+    return im
+def _sun50(img, c, r, a=1.0):
+    # hard-edged disc with limb darkening (no glow: a glow makes it look bigger than its true scale)
+    R.paste_c(img, R.radial(int(2 * r) + 2, [(0, (255, 245, 200, 255)), (0.7, (255, 205, 100, 255)), (0.985, (240, 140, 40, 255)), (1, (240, 140, 40, 0))]), *c, a)
+def _hook50(img, th, t):
+    _sun50(img, HM_SUN, 695700 * HM_K)
+    R.paste_c(img, _coma50(700000 * HM_K * (1 + 0.006 * math.sin(t * 3))), *HM_COMA)
+    d = ImageDraw.Draw(img); x, y = HM_COMA
+    d.ellipse([x - 9, y - 9, x + 9, y + 9], outline=(255, 90, 90), width=3)
+    text(img, (HM_SUN[0], 1150), "THE SUN", 40, (255, 210, 120), w="Black", stroke=4)
+    text(img, (HM_SUN[0], 1200), "1.39 million km", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+    text(img, (HM_COMA[0], 1150), "COMET HOLMES", 40, tuple(th["accent"]), w="Black", stroke=4)
+    text(img, (HM_COMA[0], 1200), "1.4 million km", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+    text(img, (W / 2, 1290), "same scale · Nov 2007 · drawn by code", 28, (200, 205, 225), w="Bold", stroke=3)
+    text(img, (x, y + 42), "core: 3.4 km", 26, (255, 150, 150), w="Black", stroke=3)
+def _nucleus50(img, cx, cy, r, t, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(50)
+    pts = [(cx + r * (1 + 0.18 * math.sin(3 * k * 0.26 + 1) + 0.1 * math.cos(5 * k * 0.26)) * math.cos(k * 0.26) * 1.25,
+            cy + r * (1 + 0.15 * math.cos(2 * k * 0.26)) * math.sin(k * 0.26) * 0.85) for k in range(25)]
+    d.polygon(pts, fill=(70, 66, 62, int(255 * a)))
+    for _ in range(14):
+        x, y, rr = cx + rng.uniform(-0.8, 0.8) * r, cy + rng.uniform(-0.5, 0.5) * r, rng.uniform(0.05, 0.14) * r
+        d.ellipse([x - rr, y - rr * 0.7, x + rr, y + rr * 0.7], fill=(45, 42, 40, int(255 * a)))
+    for j in range(5):  # jets
+        an = -1.9 + j * 0.45 + 0.05 * math.sin(t * 4 + j); L = r * (1.6 + 0.3 * math.sin(t * 5 + j))
+        x0, y0 = cx + r * 0.9 * math.cos(an), cy + r * 0.7 * math.sin(an)
+        for w_, al_ in ((int(r * 0.35), 40), (int(r * 0.18), 70), (int(r * 0.07), 120)):
+            d.line([(x0, y0), (x0 + L * math.cos(an), y0 + L * math.sin(an))], fill=(200, 255, 210, int(al_ * a)), width=w_)
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(9)))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.polygon(pts, fill=(70, 66, 62, int(255 * a)))
+    for _ in range(14):
+        x, y, rr = cx + rng.uniform(-0.8, 0.8) * r, cy + rng.uniform(-0.5, 0.5) * r, rng.uniform(0.05, 0.14) * r
+        d.ellipse([x - rr, y - rr * 0.7, x + rr, y + rr * 0.7], fill=(45, 42, 40, int(255 * a)))
+    img.alpha_composite(lay)
+def comabloom_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook50(img, th, t); return
+    if mode == "burst":
+        # night sky in Perseus; the comet goes from a faint dot to a bright ball
+        q = easeio(bp / 0.85); d = ImageDraw.Draw(img)
+        per = [(250, 520), (360, 600), (450, 700), (540, 760), (620, 880), (520, 960), (700, 720), (820, 640)]
+        for a_, b_ in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (3, 6), (6, 7)): d.line([per[a_], per[b_]], fill=(90, 110, 160), width=2)
+        for p in per: R.paste_c(img, R.radial(26, [(0, (255, 255, 255, 255)), (1, (200, 210, 255, 0))]), *p)
+        text(img, (250, 480), "Perseus", 30, (160, 175, 215), w="Bold")
+        mag = lerp(17.0, 2.0, q); f = 10 ** (0.4 * (17.0 - mag))
+        cx, cy = 700, 1010; r = 8 + 70 * q
+        R.paste_c(img, _coma50(r), cx, cy, min(1.0, 0.15 + q))
+        text(img, (W / 2, 1230), f"× {f:,.0f} brighter", 62, acc, w="Black", stroke=4)
+        text(img, (W / 2, 1310), f"{42 * q:4.1f} hours · 23–25 Oct 2007", 38, (255, 255, 255), w="ExtraBold", stroke=3)
+        if q > 0.75: text(img, (cx, cy + r + 50), "naked eye!", 40, acc2, w="Black", stroke=4, a=ease((q - 0.75) / 0.2))
+        return
+    if mode == "grow":
+        q = easeio(bp / 0.9); km = 1.4e6 * q; c = (W / 2, 860)
+        _dashcircle(img, c[0], c[1], 695700 * HM_K * 1.45, (255, 200, 90), w=4, seg=3)
+        R.paste_c(img, _coma50(km / 2 * HM_K * 1.45), *c)
+        text(img, (c[0], c[1] - 695700 * HM_K * 1.45 - 34), "the Sun's width (same scale)", 30, (255, 210, 120), w="ExtraBold", stroke=3)
+        # row of Earths to scale along the bottom (12,742 km each)
+        d = ImageDraw.Draw(img); ek = 12742 * HM_K * 1.45; x0 = c[0] - 1.4e6 / 2 * HM_K * 1.45
+        n = int(110 * q)
+        for i in range(n): d.ellipse([x0 + i * ek, 1260, x0 + (i + 1) * ek - 0.5, 1260 + ek], fill=(90, 150, 255))
+        text(img, (W / 2, 1320), f"{n} Earths across", 34, (190, 215, 255), w="ExtraBold", stroke=3)
+        day = int(lerp(24, 40, q)); dd = f"{day} Oct 2007" if day <= 31 else f"{day - 31} Nov 2007"
+        text(img, (W / 2, 1420), f"{km:,.0f} km · {dd}", 46, (255, 255, 255), w="Black", stroke=4)
+        return
+    if mode == "grain":
+        # 1 mm grain of sand -> a 412 m cloud; four football fields (105 m) beside it, top view, 1 m = 1.6 px
+        k = 1.6; c = (W / 2, 830); q = ease(bp / 0.6)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(4):  # four pitches end to end (4 × 105 m = 420 m)
+            x = c[0] - 2 * 105 * k + i * 105 * k
+            dl.rectangle([x + 2, c[1] - 34 * k, x + 105 * k - 2, c[1] + 34 * k], fill=(50, 130, 70, 200), outline=(230, 240, 230, 220), width=2)
+            dl.line([(x + 52.5 * k, c[1] - 34 * k), (x + 52.5 * k, c[1] + 34 * k)], fill=(230, 240, 230, 200), width=2)
+        img.alpha_composite(lay)
+        R.paste_c(img, _coma50(206 * k * q), *c, 0.75)
+        d = ImageDraw.Draw(img); d.ellipse([c[0] - 7, c[1] - 7, c[0] + 7, c[1] + 7], fill=(255, 215, 150), outline=(0, 0, 0), width=2)
+        text(img, (c[0] + 30, c[1] - 30), "1 mm grain (dot enlarged)", 30, (255, 225, 170), w="Black", stroke=3, anchor="lm")
+        text(img, (W / 2, 1250), f"cloud: {412 * q:,.0f} m wide", 56, acc, w="Black", stroke=4)
+        text(img, (W / 2, 1330), "≈ 4 football fields", 40, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "core":
+        _nucleus50(img, W / 2, 820, 170, t)
+        d = ImageDraw.Draw(img); x0, x1 = W / 2 - 212, W / 2 + 212
+        d.line([(x0, 1070), (x1, 1070)], fill=acc, width=5)
+        for xx in (x0, x1): d.line([(xx, 1055), (xx, 1085)], fill=acc, width=5)
+        text(img, (W / 2, 1120), "3.4 km", 48, acc, w="Black", stroke=4)
+        # walker crossing in ~45 min at 4.5 km/h
+        q = (t / max(1.0, dur)) ; wx = lerp(x0, x1, q); wy = 1035
+        d.ellipse([wx - 7, wy - 32, wx + 7, wy - 18], fill=(255, 255, 255)); d.line([(wx, wy - 18), (wx, wy)], fill=(255, 255, 255), width=4)
+        d.line([(wx, wy), (wx - 8 * math.sin(t * 8), wy + 16)], fill=(255, 255, 255), width=4); d.line([(wx, wy), (wx + 8 * math.sin(t * 8), wy + 16)], fill=(255, 255, 255), width=4)
+        text(img, (W / 2, 1260), f"walk across: {45 * q:2.0f} min", 46, (255, 255, 255), w="Black", stroke=4)
+        text(img, (W / 2, 1330), "drawn by code · walker not to scale", 26, (200, 205, 225), w="Bold", stroke=3)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -4736,10 +4974,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

@@ -102,6 +102,9 @@ vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (a
   por código em escala própria (vis.r0/r1/rp em km, vis.gaps, vis.kind = main | dust | many, vis.tilt2 = inclinação extra do anel de Febe,
   vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
   Sol->Mercúrio e Sol->Terra; gancho = anéis escuros com "?"; outro = os 5 alcances empilhados (rank34).
+vis.type == "basin" / THEME.hook/outro == "basin": maiores bacias de impacto do Sistema Solar; o mundo (vis.world = mercury | moon | mars) numa
+  ESCALA COMUM (0,11 px/km), meteoro + clarão + anéis abrindo até a corda projetada 2R·sen(D/2R) (vis.buried = borda tracejada, Utopia);
+  barra linear 0–3.600 km com a largura da Lua inteira; outro = as 5 bordas planas na mesma escala dentro da Lua tracejada (rank41).
 Tudo desenhado por código; narração Kokoro (VOICE, padrão af_heart); legenda grande queimada.
 vis.type == "plume" / THEME.hook/outro == "plume": vista lateral do chão + eixo de altura LOG 1–20.000 km (Everest, estação espacial, largura da
   Terra); pluma de partículas por vis.kind = column | mushroom | spray | umbrella | fan, vis.col, vis.ground, vis.r_km (inset do mundo EM ESCALA
@@ -2923,6 +2926,95 @@ def touchdown_vis(img, it, th, t, dur):
     text(img, (W - 110, 460), f"{v['craft']} · {v['year']}", 34, (255, 255, 255), w="Black", a=a, stroke=3, anchor="rm")
     text(img, (W - 110, 505), "spacecraft not to scale", 24, (170, 180, 205), w="Bold", a=a, anchor="rm")
     td_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.4) / 1.5), a=a)
+# ---- rank41: "basin" — biggest impact basins in the Solar System. The host world is drawn by code (vis.world = mercury | moon | mars)
+# at ONE common scale (BS_K px per km, Mars = 746 px wide); an impactor streaks in, flashes, and the basin's rings open to the true
+# projected size (chord = 2R·sin(D/2R)); vis.buried = only a faint dashed rim (Utopia, found from topography and gravity). Below:
+# LINEAR width bar 0–3,600 km with the Moon's whole width marked (3,475 km) and earlier items as ticks. Hook = dark Mars with a "?"
+# ring; outro = the five rims as flat circles at one scale inside a dashed outline of the whole Moon.
+BS_K = 0.11; BS_C = (540, 760); BS_X0, BS_X1 = 120, W - 120
+BS_WORLD = {"mercury": (4879, (150, 140, 128)), "moon": (3474.8, (178, 178, 182)), "mars": (6779, (190, 98, 62))}
+def bs_x(km): return lerp(BS_X0, BS_X1, km / 3600.0)
+def bs_ring(img, cx, cy, r, col, buried=False, a=1.0, q=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    r = max(3, r * q)
+    if buried:
+        for k in range(0, 360, 10): d.arc([cx - r, cy - r, cx + r, cy + r], k, k + 6, fill=col + (al,), width=5)
+        d.ellipse([cx - r * 0.9, cy - r * 0.9, cx + r * 0.9, cy + r * 0.9], fill=col + (int(40 * a),))
+    else:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(int(c * 0.55) for c in col) + (int(150 * a),))
+        d.ellipse([cx - r * 0.72, cy - r * 0.72, cx + r * 0.72, cy + r * 0.72], fill=tuple(int(c * 0.75) for c in col) + (int(130 * a),))
+        for f, w in ((1.0, 7), (1.22, 3), (0.72, 3)):
+            d.ellipse([cx - r * f, cy - r * f, cx + r * f, cy + r * f], outline=col + (int(al * (1.0 if f == 1.0 else 0.55)),), width=w)
+    img.alpha_composite(lay)
+def bs_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    d.rectangle([BS_X0, y - 8, BS_X1, y + 8], fill=(70, 75, 95))
+    for km in (0, 1000, 2000, 3000):
+        x = bs_x(km); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 42), f"{km:,} km", font=F(22, "Bold"), fill=(200, 205, 225), anchor="mm")
+    xm = bs_x(3474.8); d.line([(xm, y - 30), (xm, y + 24)], fill=(235, 235, 245), width=3)
+    d.text((xm, y + 66), "the whole Moon", font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mm")
+    d.text((BS_X0 - 30, y - 70), "rim to rim", font=F(22, "Bold"), fill=(200, 205, 225), anchor="lm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = bs_x(o["num"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        yl = y - 34 if o["rank"] % 2 else y - 60
+        if o["rank"] % 2 == 0: d.line([(x, y - 30), (x, yl)], fill=(200, 205, 225), width=2)
+        d.text((x, yl), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = bs_x(cur["num"] * prog); d.rectangle([BS_X0, y - 8, x, y + 8], fill=tuple(th["accent"]))
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+def bs_panel(img, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 400, W - 60, 1110], 30, fill=(6, 8, 18, int(200 * a))); img.alpha_composite(lay)
+def basin_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); acc = tuple(th["accent"])
+    bs_panel(img, a)
+    Dw, col = BS_WORLD[v["world"]]; Rw = Dw / 2 * BS_K
+    R.paste_c(img, R.planet_sprite(int(Rw), col, light=(-0.5, -0.45)), *BS_C, a)
+    rkm = Dw / 2 * math.sin(it["num"] / Dw); rp = rkm * BS_K
+    # impactor streak -> flash -> rings open
+    ti = (t - 0.3) / 0.5
+    if 0 <= ti < 1:
+        x0, y0 = W - 80, 420; x = lerp(x0, BS_C[0], ease(ti)); y = lerp(y0, BS_C[1], ease(ti))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.line([(lerp(x0, x, 0.6), lerp(y0, y, 0.6)), (x, y)], fill=(255, 230, 180, 200), width=8); img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)))
+    q = ease((t - 0.8) / 1.0)
+    if t > 0.8: bs_ring(img, *BS_C, rp, tuple(v.get("col", acc)), buried=v.get("buried", False), a=a, q=q)
+    fl = max(0.0, 1 - abs(t - 0.85) / 0.25)
+    if fl > 0: R.paste_c(img, R.radial(int(rp * 2.2) + 40, [(0, (255, 250, 230, int(240 * fl))), (1, (255, 200, 120, 0))]), *BS_C)
+    text(img, (BS_C[0], BS_C[1] + Rw + 34 if BS_C[1] + Rw + 34 < 1095 else 1085), f"{v['wname']} · {Dw:,.0f} km wide · same scale for all 5", 28, (215, 220, 240), w="ExtraBold", stroke=3, a=a)
+    if v.get("note"): text(img, (W / 2, 450), v["note"], 34, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.6) / 0.5))
+    bs_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.6) / 1.4), a=a)
+def basin_hook(img, sc, th, t):
+    bs_panel(img)
+    Dw, col = BS_WORLD["mars"]; Rw = Dw / 2 * BS_K
+    R.paste_c(img, R.planet_sprite(int(Rw), (60, 38, 32), light=(-0.5, -0.45)), *BS_C)
+    rp = Dw / 2 * math.sin(3300 / Dw) * BS_K
+    bs_ring(img, *BS_C, rp, tuple(th["accent"]), buried=True, a=0.6 + 0.4 * math.sin(t * 5) ** 2)
+    text(img, BS_C, "?", 150, (255, 255, 255), stroke=5)
+    ti = (t * 0.9) % 1.0
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); x = lerp(W - 80, 200, ti); y = lerp(420, 1100, ti)
+    dl.line([(x + 90, y - 85), (x, y)], fill=(255, 230, 180, 220), width=7); img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)))
+    text(img, (W / 2, 220), sc.get("big", ""), 120, tuple(th["accent"]), stroke=3)
+    text(img, (W / 2, 335), sc["top"].upper(), 46, (255, 255, 255))
+    text(img, (W / 2, 1155), sc["sub"], 38, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+    bs_bar(img, th, [], cur=None, y=1290)
+def basin_outro(img, sc, th, t, dur):
+    a = ease(t / 0.5); bs_panel(img, a); k = 0.16; c = (540, 740)
+    rm = 3474.8 / 2 * k; d = ImageDraw.Draw(img)
+    for kk in range(0, 360, 6): d.arc([c[0] - rm, c[1] - rm, c[0] + rm, c[1] + rm], kk, kk + 3, fill=(235, 235, 245), width=3)
+    text(img, (c[0], c[1] - rm - 30), "the whole Moon (dashed), same scale", 28, (235, 235, 245), w="ExtraBold", stroke=3, a=a)
+    for k2, o in enumerate(sorted(ALL_ITEMS, key=lambda o: o["rank"])):
+        q = ease((t - 0.2 - k2 * 0.15) / 0.5); r = o["num"] / 2 * k
+        cc = tuple(o["vis"].get("col", th["accent"])); dd = ImageDraw.Draw(img)
+        if q > 0.05:
+            dd.ellipse([c[0] - r * q, c[1] - r * q, c[0] + r * q, c[1] + r * q], outline=cc, width=5)
+            th_ = math.radians([-90, -30, 30, 150, 210][k2]); lx, ly = c[0] + (r + 6) * math.cos(th_), c[1] + (r + 6) * math.sin(th_)
+            text(img, (lx, ly), o["short"], 24, cc, w="Black", stroke=4, a=q * a)
+    bs_bar(img, th, ALL_ITEMS, cur=None, a=a, y=1180)
+    text(img, (W / 2, 1310), "WHICH SCAR SHOULD", 66, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+    text(img, (W / 2, 1390), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+    text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
 
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
@@ -2957,6 +3049,8 @@ def seg_hook(img, sc, th, t, dur):
         text(img, (W / 2, 1050), sc["sub"], 40, tuple(th["accent2"]), w="ExtraBold", stroke=3)
         lb_bar(img, th, [], cur=None, y=1290)
         return
+    if th.get("hook") == "basin":
+        basin_hook(img, sc, th, t); return
     if th.get("hook") == "touchdown":
         # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
@@ -3471,6 +3565,8 @@ def seg_item(img, it, th, t, dur):
         lookback_vis(img, it, th, t, dur)
     if v["type"] == "touchdown":
         touchdown_vis(img, it, th, t, dur)
+    if v["type"] == "basin":
+        basin_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3509,6 +3605,8 @@ def seg_outro(img, sc, th, t, dur):
         text(img, (W / 2, 1390), "LOOK FOR NEXT?", 70, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
         text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
         return
+    if th.get("outro") == "basin":
+        basin_outro(img, sc, th, t, dur); return
     if th.get("outro") == "touchdown":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)
