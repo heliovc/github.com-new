@@ -4651,7 +4651,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T01:51:26.787636-03:00",
+  "thumb_retry_after": "2026-12-17T08:02:20.216110-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-17T07:04:45.162834-03:00"
@@ -4768,7 +4768,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d24a-sagui.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T01:52:40.799725-03:00"
+  "thumb_retry_after": "2026-12-17T08:03:25.871162-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -4790,6 +4790,6 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-17T01:53:58.441365-03:00"
+  "thumb_retry_after": "2026-12-17T08:04:38.340643-03:00"
  }
 }
