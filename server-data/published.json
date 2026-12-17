@@ -2103,9 +2103,9 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d01b-lagartixa.jpg",
   "comment_error": "comentário postado mas não ficou fixado (20261128-064346-erro-comment-c5-d01b-lagartixa.png)",
   "thumb_attempts": 2,
-  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261217-071035-erro-thumb-c5-d01b-lagartixa.png)",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "comment_retry_after": "2026-11-28T06:22:32.629921-03:00",
-  "thumb_retry_after": "2026-12-17T07:02:15.139715-03:00"
+  "thumb_retry_after": "2026-12-17T13:28:34.308265-03:00"
  },
  "cosmic-rank18-short": {
   "attempts": 1,
