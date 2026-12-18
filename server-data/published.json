@@ -4910,7 +4910,9 @@
   "kind": "short",
   "publish_at": "2026-12-18T12:45:00-03:00",
   "related_key": "cosmic-ep28-long",
-  "pinned_comment": "Did you guess Venus would beat Jupiter? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide"
+  "pinned_comment": "Did you guess Venus would beat Jupiter? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-125403-erro-comment-cosmic-rank42-short.png)"
  },
  "cosmic-ep28-long": {
   "attempts": 1,
