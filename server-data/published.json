@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-18T22:53:44.869483-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T20:41:55.178504-03:00"
+  "comment_retry_after": "2026-12-19T02:52:17.016891-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-18T22:18:09.173583-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T20:43:27.269997-03:00"
+  "comment_retry_after": "2026-12-19T02:53:51.534164-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4972,6 +4972,8 @@
   "related_key": "cosmic-ep28-long",
   "pinned_comment": "Would you rather have Jupiter or Saturn in our sky? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
   "related_attempts": 1,
-  "related_done": "2026-12-18T17:02:22.295167-03:00"
+  "related_done": "2026-12-18T17:02:22.295167-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-205731-erro-comment-cosmic-ep28-short.png)"
  }
 }
