@@ -1,0 +1,102 @@
+{
+ "key": "c5-d26a-perereca",
+ "title": "E se você fosse uma perereca no vaso sanitário?",
+ "animal": "perereca-de-banheiro (Scinax)",
+ "grupo": "anfíbio",
+ "tipo": "B",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "casa",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "scene_module": "perereca",
+ "accent": [255, 205, 40],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 4 cm · VASO: 40 cm",
+ "music": {"bpm": 92, "root": 50, "prog": [0, 3, 4, 5], "seed": 311, "inst": "pluck", "density": 0.5},
+ "say_map": {},
+ "beats": [
+  {"scene": "hook", "text": "Eu tenho 4 centímetros. E moro dentro do seu *vaso sanitário*."},
+  {"scene": "situ", "text": "Sou uma perereca. Aqui é fresco, úmido, e sempre aparece *mosquito*."},
+  {"scene": "flush", "text": "Aí vem a tempestade: a descarga solta uns *6 litros* de uma vez."},
+  {"scene": "siphon", "text": "A água enche o cano curvo, e ele vira um *sifão*: puxa tudo."},
+  {"scene": "air", "text": "Quando entra ar: *glu-glu*."},
+  {"scene": "vision", "text": "Meus olhos quase apagam o que está parado. Só o que *se mexe* acende."},
+  {"scene": "vent", "text": "Mas água descendo puxa ar junto. Sem ar, ela *sugaria* os ralos."},
+  {"scene": "roof", "text": "Por isso o esgoto tem um cano de *respiro* no telhado."},
+  {"scene": "loop", "text": "E foi por esse cano que eu *desci* até aqui.", "payoff": true, "pause_before": 0.3}
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [{"text": "moro no *VASO*", "at": "vaso"}],
+   "sfx": [{"type": "drip", "at": 0, "gain": -14}, {"type": "pop", "at": "vaso", "gain": -13}]
+  },
+  "situ": {
+   "labels": [{"text": "úmido + *mosquito*", "at": "mosquito"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "hum", "at": "fresco", "d": 1.6, "f0": 520, "gain": -24}, {"type": "pop", "at": "mosquito", "gain": -12}]
+  },
+  "flush": {
+   "labels": [{"text": "descarga: *6 LITROS*", "at": "litros"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "hiss", "at": "descarga", "d": 2.2, "gain": -15}, {"type": "thud", "at": "litros", "gain": -14}]
+  },
+  "siphon": {
+   "labels": [{"text": "cano cheio = *SIFÃO*", "at": "sifão"}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "rise", "at": "enche", "d": 1.2, "f0": 180, "f1": 600, "gain": -19}, {"type": "whoosh", "at": "puxa", "gain": -13}]
+  },
+  "air": {
+   "labels": [{"text": "entrou ar: *GLU-GLU*", "at": "glu"}],
+   "sfx_cut": "pop",
+   "sfx": [{"type": "drip", "at": "glu", "gain": -11}, {"type": "pop", "at": "ar", "gain": -12}]
+  },
+  "vision": {
+   "labels": [{"text": "VISÃO DO BICHO · *só o que se mexe*", "style": "vision", "at": 0}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "hum", "at": "mexe", "d": 1.4, "f0": 600, "gain": -20}, {"type": "blip_up", "at": "acende", "gain": -12}]
+  },
+  "vent": {
+   "labels": [{"text": "água desce, *puxa ar*", "at": "puxa"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "whoosh", "at": "descendo", "gain": -14}, {"type": "hiss", "at": "sugaria", "d": 1.0, "gain": -16}]
+  },
+  "roof": {
+   "labels": [{"text": "cano de *RESPIRO*", "at": "respiro"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "wind", "at": 0, "d": 2.5, "gain": -22}, {"type": "blip_up", "at": "respiro", "gain": -12}]
+  },
+  "loop": {
+   "labels": [{"text": "eu *DESCI* por aqui", "at": "desci"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "steps", "at": "cano", "d": 1.0, "gain": -18}, {"type": "drip", "at": "aqui", "gain": -13}]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [540, 1150],
+  "zoom": 1.0,
+  "at": [540, 1180],
+  "title": ["*UMA PERERECA*", "NO SEU VASO?"],
+  "hook": "DESCARGA DE 6 LITROS",
+  "hook_y": 1740,
+  "sprite_s": 720,
+  "sprite_rot": -4,
+  "you": [600, 1010],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma perereca no vaso sanitário? #shorts",
+  "description": "Pererecas pequenas (como a perereca-de-banheiro, do gênero Scinax, com uns 4 cm) adoram banheiro: é fresco, úmido e tem mosquito. Quando você dá a descarga, uns 6 litros descem de uma vez (é o volume das bacias atuais no Brasil). A água enche o cano curvo atrás do vaso, ele vira um sifão e puxa tudo; quando entra ar, o sifão quebra e faz o glu-glu. Só que água descendo pelo cano puxa ar junto: sem ar entrando, ela sugaria a água que veda os ralos e o cheiro do esgoto subiria. Por isso a rede de esgoto tem um cano de ventilação que sai no telhado. Segundo encanadores, muitas vezes é por esse cano, quando está sem tela, que pererecas e sapos chegam ao vaso, principalmente na época de chuva. Achou uma? Pegue com um pote, sem apertar, e solte num jardim ou perto de plantas. E coloque uma tela na saída do respiro. Qual cômodo da casa a gente explora no próximo?\n\nVisão do Bicho: o olho do sapo e da perereca responde muito mais ao que se mexe do que ao que está parado; um inseto pequeno andando acende o alerta (Lettvin e colegas, 1959).\n\nFontes: Lettvin, Maturana, McCulloch & Pitts 1959, What the frog's eye tells the frog's brain (Proc. IRE); norma de bacias sanitárias de 6 litros (ABNT NBR 15097 / 16727) e estudos de bacias de ação sifônica (Ambiente Construído / UFRGS); ventilação do esgoto (ABNT NBR 8160); Olhar Digital, sapos no vaso pelo tubo de ventilação. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #perereca #comofunciona #banheiro #curiosidades",
+  "tags": ["perereca", "vaso sanitário", "descarga", "sifão", "como funciona", "e se você fosse", "shorts"],
+  "publish_at": "2026-12-19T12:00:00-03:00",
+  "pinned_comment": "Qual cômodo da casa a gente explora no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Lettvin, Maturana, McCulloch & Pitts (1959), What the frog's eye tells the frog's brain, Proc. IRE 47: 1940–1951 — células da retina da rã respondem a objetos pequenos e escuros em movimento; o que fica parado quase não dispara resposta.",
+  "Bacias sanitárias de ação sifônica com ~6 L por descarga (ABNT NBR 15097-1 / NBR 16727-1; estudo de bacias em Ambiente Construído/UFRGS). https://seer.ufrgs.br/index.php/ambienteconstruido/article/view/75072 · https://www.scielo.br/j/ac/a/Jgf9j8yMVMJKSQ6FwH7Z4yq/abstract/?lang=en",
+  "ABNT NBR 8160 — sistemas prediais de esgoto: ventilação para não sifonar o fecho hídrico dos desconectores (ralos e sifões).",
+  "Olhar Digital — sapos no vaso: entram pelo tubo de ventilação do telhado sem tela, mais na época de chuva. https://olhardigital.com.br/curiosidades/?p=16532",
+  "Scinax fuscovarius / Scinax x-signatus, chamadas de perereca-de-banheiro (EOL; Agência FAPESP). https://media.eol.org/media/29304855"
+ ]
+}
