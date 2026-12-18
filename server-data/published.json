@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-18T18:05:16.972277-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T16:42:06.507858-03:00"
+  "comment_retry_after": "2026-12-18T22:52:24.556653-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T16:43:14.556701-03:00",
+  "thumb_retry_after": "2026-12-18T22:53:44.869483-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-18T20:41:55.178504-03:00"
@@ -4915,7 +4915,9 @@
   "related_key": "cosmic-ep28-long",
   "pinned_comment": "Did you guess Venus would beat Jupiter? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
   "comment_attempts": 3,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-131226-erro-comment-cosmic-rank42-short.png)"
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-131226-erro-comment-cosmic-rank42-short.png)",
+  "related_attempts": 1,
+  "related_done": "2026-12-18T16:57:39.078736-03:00"
  },
  "cosmic-ep28-long": {
   "attempts": 1,
@@ -4930,7 +4932,9 @@
   "title": "What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
   "kind": "long",
   "publish_at": "2026-12-18T16:45:00-03:00",
-  "pinned_comment": "Which planet would you actually want hanging in our sky instead of the Moon?"
+  "pinned_comment": "Which planet would you actually want hanging in our sky instead of the Moon?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-18T16:59:49.956432-03:00"
  },
  "cosmic-scale51-short": {
   "attempts": 1,
@@ -4964,6 +4968,8 @@
   "kind": "short",
   "publish_at": "2026-12-18T20:45:00-03:00",
   "related_key": "cosmic-ep28-long",
-  "pinned_comment": "Would you rather have Jupiter or Saturn in our sky? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide"
+  "pinned_comment": "Would you rather have Jupiter or Saturn in our sky? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
+  "related_attempts": 1,
+  "related_done": "2026-12-18T17:02:22.295167-03:00"
  }
 }
