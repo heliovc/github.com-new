@@ -4769,8 +4769,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-18T15:12:59.049933-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=voKS3PuAIsE\", waiting until \"domcontentloaded\"\n (20261218-122232-erro-comment-c5-d24a-sagui.png)",
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=voKS3PuAIsE\", waiting until \"domcontentloaded\"\n (20261218-123251-erro-comment-c5-d24a-sagui.png)",
   "comment_retry_after": "2026-12-18T12:12:29.796499-03:00"
  },
  "c5-x02-cupim-rainha": {
