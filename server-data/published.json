@@ -4953,8 +4953,8 @@
   "pinned_comment": "What should we weigh against the Sun next? Full video: What If the Sun Turned Into a Black Hole? Earth Wouldn't Move an Inch",
   "related_attempts": 1,
   "related_done": "2026-12-18T07:24:52.826551-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-190449-erro-comment-cosmic-scale51-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-191210-erro-comment-cosmic-scale51-short.png)"
  },
  "cosmic-ep28-short": {
   "attempts": 1,
