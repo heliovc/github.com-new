@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-18T16:43:14.556701-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T14:31:56.248117-03:00"
+  "comment_retry_after": "2026-12-18T20:41:55.178504-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-18T16:06:39.691573-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T14:33:20.676488-03:00"
+  "comment_retry_after": "2026-12-18T20:43:27.269997-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
