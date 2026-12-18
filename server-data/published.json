@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T13:52:59.520958-03:00",
+  "thumb_retry_after": "2026-12-18T20:02:13.365829-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
  },
@@ -4654,7 +4654,7 @@
   "thumb_retry_after": "2026-12-18T15:11:51.934741-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T13:54:10.909423-03:00"
+  "comment_retry_after": "2026-12-18T20:03:38.752908-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4812,7 +4812,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T13:55:11.154373-03:00",
+  "thumb_retry_after": "2026-12-18T20:04:45.363071-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-18T17:22:27.620735-03:00"
