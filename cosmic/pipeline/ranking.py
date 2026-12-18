@@ -102,6 +102,8 @@ vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (a
   por código em escala própria (vis.r0/r1/rp em km, vis.gaps, vis.kind = main | dust | many, vis.tilt2 = inclinação extra do anel de Febe,
   vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
   Sol->Mercúrio e Sol->Terra; gancho = anéis escuros com "?"; outro = os 5 alcances empilhados (rank34).
+vis.type == "eyepiece" / THEME.hook/outro == "eyepiece": maiores planetas NO NOSSO CÉU (diâmetro aparente máximo, NASA); planeta numa ocular
+  de telescópio com a MESMA ampliação (Vênus 66″ = 400 px) na fase em que parece maior + borda da Lua cheia na mesma escala + barra 0–70″ (rank42).
 vis.type == "basin" / THEME.hook/outro == "basin": maiores bacias de impacto do Sistema Solar; o mundo (vis.world = mercury | moon | mars) numa
   ESCALA COMUM (0,11 px/km), meteoro + clarão + anéis abrindo até a corda projetada 2R·sen(D/2R) (vis.buried = borda tracejada, Utopia);
   barra linear 0–3.600 km com a largura da Lua inteira; outro = as 5 bordas planas na mesma escala dentro da Lua tracejada (rank41).
@@ -3016,6 +3018,89 @@ def basin_outro(img, sc, th, t, dur):
     text(img, (W / 2, 1390), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
     text(img, (W / 2, 1475), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
 
+# ---- rank42: "eyepiece" — biggest planets in OUR sky (largest apparent diameter, NASA NSSDC fact sheets, arcseconds). Each planet is
+# drawn in a telescope eyepiece at ONE common magnification (EP_K px per arcsecond, Venus 66″ = 400 px) at the phase it has when it
+# looks biggest (Venus / Mercury = thin crescents near inferior conjunction, the outer planets full at opposition); the Moon's limb
+# (1,865″ wide at this scale = 11,300 px) curves across the eyepiece edge for comparison. Below: LINEAR bar 0–70″ with earlier items
+# as ticks. Hook = eyepiece with a "?" crescent; outro = the five side by side at the same scale + the Moon's edge.
+EP_K = 400 / 66.0; EP_C = (540, 745); EP_R = 330
+EP_X0, EP_X1 = 120, W - 120
+def ep_x(arc): return lerp(EP_X0, EP_X1, arc / 70.0)
+def ep_eyepiece(img, a=1.0, moon=True):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cx, cy = EP_C
+    d.rectangle([0, 395, W, 1110], fill=(0, 0, 0, int(225 * a)))
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([cx - EP_R, cy - EP_R, cx + EP_R, cy + EP_R], fill=255)
+    inner = Image.new("RGBA", img.size, (10, 14, 30, int(255 * a)))
+    if moon:  # the Moon's limb at the same magnification: a circle of radius 932.5″ × EP_K px, centre far to the lower right
+        rm = 932.5 * EP_K; mx, my = cx + EP_R * 0.55 + rm * 0.7071, cy + EP_R * 0.55 + rm * 0.7071
+        ImageDraw.Draw(inner).ellipse([mx - rm, my - rm, mx + rm, my + rm], fill=(150, 150, 156, int(255 * a)))
+    lay.paste(inner, (0, 0), m)
+    d = ImageDraw.Draw(lay)
+    d.ellipse([cx - EP_R - 14, cy - EP_R - 14, cx + EP_R + 14, cy + EP_R + 14], outline=(60, 64, 80, int(255 * a)), width=20)
+    d.ellipse([cx - EP_R, cy - EP_R, cx + EP_R, cy + EP_R], outline=(120, 125, 145, int(255 * a)), width=3)
+    img.alpha_composite(lay)
+    if moon: text(img, (cx + EP_R * 0.62, cy + EP_R * 0.95), "edge of the full Moon", 24, (220, 220, 230), w="Black", stroke=3, a=a)
+def ep_planet(img, kind, arc, cx, cy, phase=-1.0, a=1.0):
+    r = max(3, int(arc / 2 * EP_K)); spr = R.gas28(r, kind)
+    if phase > -0.99: spr = R.phase28(spr, phase)
+    if kind == "saturn": R.rings28(img, cx, cy, r, 22, False, a)
+    R.paste_c(img, spr, cx, cy, a)
+    if kind == "saturn": R.rings28(img, cx, cy, r, 22, True, a)
+def ep_bar(img, th, items, cur=None, prog=1.0, y=1215, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 92, W - 40, y + 92], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    d.rectangle([EP_X0, y - 8, EP_X1, y + 8], fill=(70, 75, 95))
+    for s_ in (0, 20, 40, 60):
+        x = ep_x(s_); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 42), f"{s_}″", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    d.text((EP_X0 - 30, y - 70), "widest it ever looks, arcseconds (the Moon: ~1,865″)", font=F(22, "Bold"), fill=(200, 205, 225), anchor="lm")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = ep_x(o["num"]); d.polygon([(x, y - 12), (x - 9, y - 28), (x + 9, y - 28)], fill=(255, 255, 255))
+        d.text((x, y - 34), o["short"], font=F(20, "ExtraBold"), fill=(235, 235, 245), anchor="mb")
+    if cur is not None:
+        x = ep_x(cur["num"] * prog); d.rectangle([EP_X0, y - 8, x, y + 8], fill=tuple(th["accent"]))
+        d.polygon([(x, y - 12), (x - 14, y - 36), (x + 14, y - 36)], fill=tuple(th["accent"]))
+def eyepiece_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35)
+    ep_eyepiece(img, a)
+    q = ease((t - 0.3) / 0.9)
+    ep_planet(img, v["kind"], it["num"], EP_C[0] - 40, EP_C[1] - 40, v.get("phase", -1.0), a * q)
+    if v.get("ring_arc"):
+        d = ImageDraw.Draw(img); rr = v["ring_arc"] / 2 * EP_K; y = EP_C[1] - 40 + 70
+        text(img, (EP_C[0] - 40, EP_C[1] + 90), f"rings: {v['ring_arc']:.0f}″", 30, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.4) / 0.5))
+    text(img, (W / 2, 440), v.get("note", ""), 32, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.2) / 0.5))
+    text(img, (EP_C[0], 1090), "same magnification for all 5 · drawn by code", 24, (200, 205, 225), w="Bold", stroke=3, a=a)
+    ep_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.6) / 1.4), a=a)
+def eyepiece_hook(img, sc, th, t):
+    ep_eyepiece(img)
+    spr = R.phase28(R.gas28(200, "venus"), 0.8)
+    a_ = np.asarray(spr, np.float32).copy(); a_[..., :3] *= 0.25; R.paste_c(img, Image.fromarray(a_.astype(np.uint8), "RGBA"), EP_C[0] - 40, EP_C[1] - 40)
+    text(img, (EP_C[0] - 40, EP_C[1] - 40), "?", 150, (255, 255, 255), stroke=5)
+    text(img, (W / 2, 220), sc.get("big", ""), 130, tuple(th["accent"]), stroke=3)
+    text(img, (W / 2, 335), sc["top"].upper(), 46, (255, 255, 255))
+    text(img, (W / 2, 1150), sc["sub"], 36, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+    ep_bar(img, th, [], cur=None, y=1290)
+def eyepiece_outro(img, sc, th, t, dur):
+    global EP_K
+    a = ease(t / 0.5)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, 400, W - 40, 1060], 30, fill=(8, 10, 24, int(215 * a))); img.alpha_composite(lay)
+    rm = 932.5 * EP_K * 0.62
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([W / 2 - rm, 1000 - 30, W / 2 + rm, 1000 - 30 + 2 * rm], fill=(150, 150, 156, int(255 * a)))
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rounded_rectangle([40, 400, W - 40, 1060], 30, fill=255)
+    img.paste(lay, (0, 0), Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m))))
+    text(img, (W / 2, 1030), "the full Moon's edge, same scale", 26, (30, 30, 40), w="Black", a=a)
+    its = sorted(ALL_ITEMS, key=lambda o: -o["rank"]); xs = [120, 285, 455, 655, 900]
+    k0 = EP_K; EP_K = k0 * 0.62
+    for k2, o in enumerate(its):
+        q = ease((t - 0.2 - k2 * 0.15) / 0.5)
+        ep_planet(img, o["vis"]["kind"], o["num"], xs[k2], 700, o["vis"].get("phase", -1.0), q * a)
+        text(img, (xs[k2], 820), o["short"], 26, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+    EP_K = k0
+    text(img, (W / 2, 470), th.get("outro_note", ""), 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+    text(img, (W / 2, 1180), "WHICH PLANET WOULD", 66, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+    text(img, (W / 2, 1260), "YOU PUT HERE?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+    text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -3051,6 +3136,8 @@ def seg_hook(img, sc, th, t, dur):
         return
     if th.get("hook") == "basin":
         basin_hook(img, sc, th, t); return
+    if th.get("hook") == "eyepiece":
+        eyepiece_hook(img, sc, th, t); return
     if th.get("hook") == "touchdown":
         # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
@@ -3567,6 +3654,8 @@ def seg_item(img, it, th, t, dur):
         touchdown_vis(img, it, th, t, dur)
     if v["type"] == "basin":
         basin_vis(img, it, th, t, dur)
+    if v["type"] == "eyepiece":
+        eyepiece_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3607,6 +3696,8 @@ def seg_outro(img, sc, th, t, dur):
         return
     if th.get("outro") == "basin":
         basin_outro(img, sc, th, t, dur); return
+    if th.get("outro") == "eyepiece":
+        eyepiece_outro(img, sc, th, t, dur); return
     if th.get("outro") == "touchdown":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)

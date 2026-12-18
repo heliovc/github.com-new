@@ -299,6 +299,22 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   EP28: what if other planets replaced our Moon? ranking.py: vis "touchdown" (rank40, smallest worlds touched by a spacecraft, same-scale
   Burj Khalifa / Everest, keep bar ticks to items ALREADY shown). scale_short.py: vis "drift" (scale48, Moon recedes 3.8 cm/yr, 2.2 m
   since the Apollo 11 mirror).
+2026-12-18 (Friday) EP28 added scenes: candcard (chapter card of "the audition": stage spotlight on the candidate + scorecard WIDTH IN OUR SKY
+  / BRIGHTNESS AT FULL / TIDAL PULL as log bars 1× -> 100,000× the Moon and ONE MONTH in days, 7 pips; mode hook = Moon -> Jupiter "SWAP THE
+  MOON" | twist = Earth + Moon vs Jupiter + Ganymede, planets drawn the same size), skyswap (dusk harbour skyline city28() cached, candidate
+  over the water at TRUE angular size, 30 px per degree, reflection column, the real Moon beside it, 10° "fist" bracket; sky lifts with
+  log brightness; v.rise, v.tilt = Saturn ring opening (0 = edge-on hairline), label "RED SPOT" rings the Great Red Spot with 6 Moons;
+  mode eclipse = daytime, the Sun slides behind Jupiter, timer to 2:11 | lineup = all seven + the Moon at true size, Saturn without
+  rings), balance28 (who circles whom: top view, sizes and 384,400 km to one scale, both bodies circling the barycentre, inset zoom on
+  the body nearest it, readout + verdict stamp INSIDE EARTH / OUTSIDE EARTH / DOUBLE PLANET / WE'RE THE MOON). Helpers CAND28 (NSSDC
+  masses, diameters, geometric albedos), stats28(), gas28(r, kind) (one r=360 base per kind resized; jupiter now has a Great Red Spot),
+  phase28, rings28, draw_cand28. Palette stage magenta / spotlight cream / scoreboard green / dusk violet. Structure NEW: "the audition"
+  (one empty spot, seven candidates, the same four measurements each). Own numbers in calc28.py (incl. Gladman tidal-locking estimate:
+  Jupiter would lock Earth within ~3-30 years; despin heat ~7× the energy to boil the oceans). Learned: 1,190 words = 7.9 min was short
+  only because of long scene pauses -> 1,380 words + 39 scenes = 8.2 min; the barycentre of Earth + Mercury (20,135 km) is already OUTSIDE
+  Earth, and for Uranus / Neptune it falls inside the planet. EP28 promised EP29: what if Earth were hollow?
+  ranking.py: vis "eyepiece" (rank42, biggest planets in our sky by maximum apparent diameter, one magnification, the Moon's limb at the
+  eyepiece edge). scale_short.py: vis "pyramids" (scale51, the Sun turns 4.26 million t/s into light = 1 Great Pyramid every 1.39 s).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -8411,6 +8427,363 @@ def sc_tiltwander(img, v, t, dur):
         d.text((x1 - 10, Y(30)), "22.1° – 24.5°, one cycle every 41,000 years", font=F(28, "ExtraBold"), fill=TIDE27, anchor="rm")
     if mode == "moonless":
         d.text((x1 - 10, Y(88)), "possible range: ~0° to 85° (Laskar et al. 1993)", font=F(28, "ExtraBold"), fill=WARN27, anchor="rm")
+
+# ---------------- EP28: what if other planets replaced our Moon? ----------------
+STAGE28, SPOT28, SCORE28, DUSK28 = (230, 80, 170), (255, 236, 200), (120, 240, 160), (120, 90, 170)
+# name: (mass kg, eq. diameter km, mean diameter km, geometric albedo, colour, kind)  -- NASA NSSDC fact sheets; own numbers in calc28.py
+CAND28 = {"Moon": (7.346e22, 3474.8, 3474.8, 0.12, (178, 178, 182), "moon"),
+          "Mercury": (3.301e23, 4879, 4879, 0.142, (150, 142, 132), "rock"), "Mars": (6.417e23, 6792, 6779, 0.170, (196, 96, 60), "mars"),
+          "Venus": (4.867e24, 12104, 12104, 0.689, (236, 218, 170), "venus"), "Uranus": (8.681e25, 51118, 50724, 0.488, (170, 222, 228), "uranus"),
+          "Neptune": (1.024e26, 49528, 49244, 0.442, (70, 110, 235), "neptune"), "Saturn": (5.683e26, 120536, 116460, 0.499, (226, 204, 150), "saturn"),
+          "Jupiter": (1.898e27, 142984, 139822, 0.538, (215, 175, 130), "jupiter")}
+ORDER28 = ["Mercury", "Mars", "Venus", "Uranus", "Neptune", "Saturn", "Jupiter"]
+D28, ME28, G28 = 384400.0, 5.972e24, 6.674e-11
+def stats28(name):
+    m, de, dm, al, col, kind = CAND28[name]
+    ang = 2 * math.degrees(math.asin(de / 2 / D28)); moon = 2 * math.degrees(math.asin(3474.8 / 2 / D28))
+    T = 2 * math.pi * math.sqrt((D28 * 1e3) ** 3 / (G28 * (ME28 + m))) / 86400
+    return {"ang": ang, "wide": ang / moon, "bright": (dm / 3474.8) ** 2 * al / 0.12, "tide": m / 7.346e22, "month": T,
+            "bary": D28 * m / (ME28 + m), "r": de / 2, "mass": m / ME28}
+def _fmtx28(x):
+    return f"{x:,.0f}×" if x >= 20 else (f"{x:.1f}×" if x < 9.95 else f"{x:.0f}×")
+
+_g28 = {}
+def gas28(r, kind):
+    """code-drawn planet discs for EP28, one base per kind at r=360 then resized (never one array per radius)"""
+    r = max(3, int(r)); key = (kind, r)
+    if key in _g28: return _g28[key]
+    if (kind, 360) not in _g28:
+        if kind == "jupiter":
+            base = jup10(360, 0.0).copy(); c0 = base.width / 2; lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            gx, gy, gw, gh = c0 - 0.2 * 360, c0 + 0.37 * 360, 0.114 * 360, 0.065 * 360  # GRS ~16,350 km of 142,984
+            dl.ellipse([gx - gw - 6, gy - gh - 5, gx + gw + 6, gy + gh + 5], fill=(240, 225, 200, 160))
+            dl.ellipse([gx - gw, gy - gh, gx + gw, gy + gh], fill=(196, 96, 66, 235)); dl.ellipse([gx - gw * 0.6, gy - gh * 0.55, gx + gw * 0.6, gy + gh * 0.55], fill=(214, 120, 84, 235))
+            base.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)))
+        elif kind == "moon": base = moon8(360, light=(-0.2, -0.1))
+        else:
+            R0 = 360; pad = int(R0 * 0.6) + 4; S = 2 * R0 + 2 * pad
+            yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); nx, ny = (xx - S / 2) / R0, (yy - S / 2) / R0
+            rr = nx ** 2 + ny ** 2; inside = rr <= 1; nz = np.sqrt(np.clip(1 - rr, 0, 1))
+            col = np.array(CAND28[{"rock": "Mercury", "mars": "Mars", "venus": "Venus", "uranus": "Uranus", "neptune": "Neptune", "saturn": "Saturn"}[kind]][4], np.float32)
+            rgb = np.zeros((S, S, 3), np.float32) + col; rng = np.random.default_rng(28)
+            def noise(n, sd):
+                g = np.random.default_rng(sd).random((n, n)).astype(np.float32)
+                return np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC), np.float32) / 255 - 0.5
+            if kind == "saturn":
+                rgb += (np.sin(ny * 26) * 10 + np.sin(ny * 61) * 5)[..., None]
+                rgb[ny < -0.75] = rgb[ny < -0.75] * 0.85 + np.array([60, 80, 110]) * 0.15
+            elif kind == "uranus":
+                rgb += (noise(6, 3) * 10)[..., None]
+            elif kind == "neptune":
+                rgb += (np.sin(ny * 18) * 7 + noise(8, 4) * 12)[..., None]
+                spot = np.exp(-(((nx + 0.25) / 0.16) ** 2 + ((ny - 0.25) / 0.08) ** 2)); rgb *= (1 - 0.45 * spot)[..., None]
+                streak = np.exp(-(((nx - 0.1) / 0.3) ** 2 + ((ny + 0.42) / 0.025) ** 2)); rgb += (streak * 140)[..., None]
+            elif kind == "venus":
+                sw = noise(10, 5) * 30 + np.sin(nx * 7 + ny * 4 + noise(6, 9) * 6) * 8; rgb += sw[..., None]
+            elif kind in ("rock", "mars"):
+                rgb += (noise(24, 7) * 40 + noise(60, 8) * 20)[..., None]
+                for _ in range(40 if kind == "rock" else 12):
+                    cx, cy, cr = rng.uniform(-0.9, 0.9), rng.uniform(-0.9, 0.9), rng.uniform(0.02, 0.09)
+                    dd = np.hypot(nx - cx, ny - cy); rgb *= (1 - 0.25 * ((dd < cr) & (dd > cr * 0.7)))[..., None]
+                if kind == "mars":
+                    dark = np.clip(noise(7, 11) * 3, 0, 1) * (np.abs(ny) < 0.5); rgb *= (1 - 0.35 * dark)[..., None]
+                    vm = np.exp(-(((ny + 0.05) / 0.035) ** 2)) * (nx > -0.55) * (nx < 0.25); rgb *= (1 - 0.5 * vm)[..., None]  # Valles Marineris streak
+                    cap = np.clip((np.abs(ny) - 0.86) / 0.04, 0, 1); rgb = rgb * (1 - cap[..., None]) + 245 * cap[..., None]
+            shade = np.clip(nz * 0.75 + 0.25, 0, 1) ** 0.8
+            rgb = rgb * shade[..., None]
+            a = np.where(inside, 255, 0).astype(np.float32)
+            if kind in ("venus", "uranus", "neptune"):
+                dd = np.sqrt(rr); gl = np.clip((1.06 - dd) / 0.06, 0, 1) * (dd > 1); a = np.maximum(a, gl * 120)
+                rgb = np.where((dd > 1)[..., None], col, rgb)
+            base = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a]).astype(np.uint8), "RGBA")
+        _g28[(kind, 360)] = base
+    b = _g28[(kind, 360)]
+    if r == 360: return b
+    if len(_g28) > 60:
+        for k in [k for k in _g28 if k[1] != 360][:20]: _g28.pop(k)
+    _g28[key] = b.resize((max(4, int(b.width * r / 360)), max(4, int(b.height * r / 360))), Image.LANCZOS if r < 360 else Image.BILINEAR)
+    return _g28[key]
+
+def phase28(spr, k, lx=1.0):
+    """darken the side away from the Sun: k = cos(phase angle) (-1 full ... 1 new); lit side towards +x if lx > 0"""
+    if k <= -0.99: return spr
+    a = np.asarray(spr, np.float32).copy(); s = a.shape[0]; r = s / 2 / (1.0 + (0.6 if s > 20 else 0))
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); nx, ny = (xx - s / 2) / (s / 2), (yy - s / 2) / (s / 2)
+    # sprite discs fill 1/(1+2*pad ratio) of the square; estimate radius from alpha
+    al = a[..., 3] > 128; rows = np.where(al.any(axis=1))[0]
+    rad = (rows[-1] - rows[0]) / 2 / (s / 2) if len(rows) else 0.5
+    nx, ny = nx / rad, ny / rad
+    lim = k * np.sqrt(np.clip(1 - ny ** 2, 0, 1)); lit = np.clip((nx * (1 if lx > 0 else -1) - lim) * s * rad / 4 + 0.5, 0, 1)
+    a[..., :3] *= (0.04 + 0.96 * lit)[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+def rings28(img, cx, cy, rp, tilt_deg, front, a=1.0):
+    """Saturn's main rings around a disc of radius rp px; tilt_deg = opening angle (0 = edge-on hairline)"""
+    s = math.sin(math.radians(max(0.0, tilt_deg)))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    if s < 0.01:
+        if front:
+            x0, x1 = cx - rp * 2.269, cx + rp * 2.269
+            dl.line([(x0, cy), (cx - rp, cy)], fill=(244, 230, 200, int(230 * a)), width=2); dl.line([(cx + rp, cy), (x1, cy)], fill=(244, 230, 200, int(230 * a)), width=2)
+            dl.line([(cx - rp, cy), (cx + rp, cy)], fill=(40, 34, 26, int(160 * a)), width=2)
+        img.alpha_composite(lay); return
+    for nm, r0, r1, col, op in RINGS11:
+        n = 8
+        for j in range(n):
+            rr = rp * lerp(r0, r1, (j + 0.5) / n); w_ = max(2, int(rp * (r1 - r0) / n * 1.15) + 1)
+            box = [cx - rr, cy - rr * s, cx + rr, cy + rr * s]
+            dl.arc(box, 0 if front else 180, 180 if front else 360, fill=col + (int(255 * op * a),), width=w_)
+    img.alpha_composite(lay)
+
+def draw_cand28(img, name, cx, cy, r, k=-1.0, tilt=14.0, a=1.0, rings=True):
+    kind = CAND28[name][5]
+    if not rings and kind == "saturn": paste_c(img, gas28(r, kind), cx, cy, a); return
+    spr = gas28(r, kind)
+    if k > -0.99: spr = phase28(spr, k)
+    if kind == "saturn": rings28(img, cx, cy, r, tilt, False, a)
+    paste_c(img, spr, cx, cy, a)
+    if kind == "saturn": rings28(img, cx, cy, r, tilt, True, a)
+
+def sc_candcard(img, v, t, dur):
+    """chapter card of the audition: spotlight on the candidate (left) + scorecard (right): SKY WIDTH / BRIGHTNESS / TIDAL PULL as log bars
+    × the Moon (1 -> 100,000) and MONTH in days (linear 0-30); 7 pips at the bottom. v.n (0 = empty stage), v.name; mode hook | card | twist"""
+    mode = v.get("mode", "card"); n = v.get("n", 0); a = ease(t / 0.5); d = ImageDraw.Draw(img)
+    sx, sy = 520, 560
+    # spotlight cone + stage floor
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.polygon([(sx - 40, 0), (sx + 40, 0), (sx + 330, 880), (sx - 330, 880)], fill=SPOT28 + (int(26 * a),))
+    dl.ellipse([sx - 360, 840, sx + 360, 930], fill=SPOT28 + (int(40 * a),))
+    for x in range(0, W, 120): dl.line([(x, 930), (W / 2 + (x - W / 2) * 1.6, H)], fill=STAGE28 + (int(50 * a),), width=2)
+    dl.rectangle([0, 930, W, 936], fill=STAGE28 + (int(160 * a),))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)))
+    if mode == "hook":
+        q = ease((t - 0.2) / 0.6)
+        paste_c(img, moon8(70), sx, sy - 40, 1 - q)
+        d = ImageDraw.Draw(img); _dashcircle25(d, sx, sy - 40, 70, SPOT28, 3, 8)
+        draw_cand28(img, "Jupiter", W * 0.72, 470, int(260 * q) + 2, a=q)
+        alpha_text(img, (W / 2, 1000), "SWAP THE MOON", F(110, "Black"), WHITE, ease((t - 0.4) / 0.5))
+        alpha_text(img, (W / 2, 1060), "same distance · 384,400 km", F(36, "SemiBold"), SPOT28, ease((t - 0.8) / 0.5))
+        return
+    if mode == "twist":
+        # every planet drawn the same size, its biggest moon to scale beside it
+        pairs = [("EARTH", "Earth", 0.272, "our Moon: 27%"), ("JUPITER", "Jupiter", 0.0368, "Ganymede: 3.7%")]
+        for i, (lab, nm, ratio, note) in enumerate(pairs):
+            x = W * (0.28 + 0.44 * i); q = ease((t - 0.3 - i * 0.8) / 0.6)
+            if nm == "Earth": paste_c(img, earth24(190), x, 470, q)
+            else: paste_c(img, jup18(190), x, 470, q)
+            mr = max(3, 190 * ratio); paste_c(img, moon8(int(mr)), x + 190 + 40 + mr, 470, q)
+            alpha_text(img, (x, 210), lab, F(56, "Black"), WHITE, q)
+            alpha_text(img, (x + 40, 730), note, F(46, "ExtraBold"), SCORE28 if i == 0 else DIM, q)
+        alpha_text(img, (W / 2, 860), "planets drawn the same size · moons to scale with them", F(34, "SemiBold"), SPOT28, ease((t - 1.6) / 0.5))
+        alpha_text(img, (W / 2, 990), "NO PLANET HAS A BIGGER MOON FOR ITS SIZE", F(52, "Black"), SCORE28, ease((t - 2.2) / 0.5))
+        return
+    name = v.get("name")
+    if n == 0 or not name:
+        d = ImageDraw.Draw(img); _dashcircle25(d, sx, sy - 40, 120, SPOT28, 3, 8)
+        alpha_text(img, (sx, sy - 40), "?", F(130, "Black"), SPOT28, a)
+        alpha_text(img, (sx, sy + 140), "the Moon's spot · 384,400 km", F(34, "Bold"), SPOT28, a)
+    else:
+        st = stats28(name); r = int(min(150 if name == "Saturn" else 240, max(46, 26 * math.sqrt(CAND28[name][1] / 3474.8) * 2.4)))
+        draw_cand28(img, name, sx, sy - 40, r, tilt=16, a=a)
+        alpha_text(img, (sx, 860), name.upper(), F(70, "Black"), WHITE, a)
+    # scorecard
+    x0, x1 = 1000, W - 100
+    _panel27(img, x0 - 40, 150, x1 + 40, 900, col=(12, 10, 26), outline=STAGE28)
+    alpha_text(img, ((x0 + x1) / 2, 200), "CANDIDATE %d OF 7" % n if n else "THE AUDITION", F(40, "Black"), STAGE28, a, shadow=False)
+    rows = [("WIDTH IN OUR SKY", "wide", "× the Moon"), ("BRIGHTNESS AT FULL", "bright", "× a full Moon"), ("TIDAL PULL", "tide", "× the Moon's"), ("ONE MONTH", "month", "days (Moon: 27.3)")]
+    st = stats28(name) if (n and name) else None
+    for i, (lab, key, unit) in enumerate(rows):
+        y = 290 + i * 150; q = ease((t - 0.5 - i * 0.45) / 0.6)
+        d = ImageDraw.Draw(img)
+        d.text((x0, y), lab, font=F(28, "Bold"), fill=mix((12, 10, 26), SPOT28, a), anchor="lm")
+        bx0, bx1, by = x0, x1, y + 52
+        d.rounded_rectangle([bx0, by - 12, bx1, by + 12], 12, fill=(40, 36, 60))
+        if key == "month":
+            mx = bx0 + (bx1 - bx0) * 27.3 / 30
+        else:
+            mx = bx0 + (bx1 - bx0) * 0.0  # 1× = left edge of a log axis 1 -> 100,000
+        d.line([(mx, by - 22), (mx, by + 22)], fill=(200, 200, 210), width=3)
+        if st is None: continue
+        val = st[key]
+        frac = (val / 30) if key == "month" else min(1.0, math.log10(max(1.0, val)) / 5)
+        xe = bx0 + (bx1 - bx0) * frac * q
+        d.rounded_rectangle([bx0, by - 12, max(bx0 + 14, xe), by + 12], 12, fill=SCORE28 if key != "month" else (120, 190, 255))
+        txt = (f"{val:.1f}" if val < 10 else f"{val:.0f}") + " days" if key == "month" else _fmtx28(val)
+        d.text((x1, y), txt, font=F(40, "Black"), fill=mix((12, 10, 26), WHITE, q), anchor="rm")
+        d.text((x1, by + 36), unit, font=F(20, "SemiBold"), fill=mix((12, 10, 26), DIM, q), anchor="rm")
+    d = ImageDraw.Draw(img)
+    d.text((x0, 880), "bars: log scale, 1× to 100,000×", font=F(20, "SemiBold"), fill=DIM, anchor="lm")
+    # pips
+    for k, nm in enumerate(ORDER28):
+        x = 150 + k * 250; y = 1000; cur = nm == name
+        done = (k + 1) < n
+        col = STAGE28 if cur else (SPOT28 if done else (70, 66, 90))
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=col)
+        d.text((x + 18, y), nm.upper(), font=F(22, "Bold"), fill=col, anchor="lm")
+
+_city28 = {}
+def city28():
+    """dusk harbour skyline layer (cached): buildings with lit windows, a crane, a pier, water below y=820"""
+    if "c" in _city28: return _city28["c"]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(28)
+    hy = 820; x = -10
+    while x < W + 10:
+        w = rng.randint(40, 110); h = rng.randint(30, 210) if not (700 < x < 1220) else rng.randint(12, 60)
+        col = (14 + rng.randint(0, 8), 14 + rng.randint(0, 8), 28 + rng.randint(0, 10))
+        d.rectangle([x, hy - h, x + w, hy], fill=col + (255,))
+        for wy in range(hy - h + 8, hy - 6, 14):
+            for wx in range(x + 6, x + w - 6, 12):
+                if rng.random() < 0.28: d.rectangle([wx, wy, wx + 5, wy + 6], fill=(255, 214, 140, rng.randint(120, 230)))
+        x += w + rng.randint(0, 8)
+    # crane
+    d.line([(1580, hy), (1580, hy - 300)], fill=(20, 20, 34, 255), width=8); d.line([(1450, hy - 290), (1760, hy - 290)], fill=(20, 20, 34, 255), width=6)
+    d.line([(1700, hy - 290), (1700, hy - 200)], fill=(20, 20, 34, 255), width=2); d.ellipse([1576, hy - 306, 1584, hy - 298], fill=(255, 60, 60, 255))
+    _city28["c"] = lay; return lay
+
+def sc_skyswap(img, v, t, dur):
+    """dusk harbour; the candidate hangs over the water at its TRUE angular size (30 px per degree; the Moon = 15.5 px, dashed outline
+    for comparison) with a 10° 'fist at arm's length' bracket. v.name, v.k (phase, -1 full), v.rise (rises from the horizon), v.tilt (Saturn's
+    ring opening, 0 = edge-on); mode sky (default) | hook (headline) | eclipse (daytime: the Sun slides behind the planet, sky darkens, timer) |
+    lineup (all seven side by side at true size + the Moon)"""
+    mode = v.get("mode", "sky"); PXD = 30.0; hy = 820; a = ease(t / 0.4)
+    name = v.get("name", "Jupiter")
+    st = stats28(name) if name in CAND28 else None
+    # sky gradient: brightness of the candidate lifts the night (log), eclipse mode is daytime
+    if mode == "eclipse":
+        ph = (t / max(1.0, dur)); sunx = lerp(1450, 470, ph); hide = max(0.0, 1 - abs(sunx - 960) / 330)
+        top = mix((70, 120, 200), (6, 8, 20), min(1, hide * 1.4)); bot = mix((170, 200, 235), (40, 30, 50), min(1, hide * 1.4))
+    else:
+        lift = 0.0 if not st or mode == "lineup" else min(1.0, math.log10(max(1, st["bright"] * max(0.0, -v.get("k", -1.0)))) / 4.2)
+        top = mix((6, 8, 26), (40, 56, 96), lift); bot = mix((52, 34, 70), (120, 110, 140), lift)
+    key = (top, bot)
+    if _city28.get("skykey") != key:
+        g = np.linspace(0, 1, hy)[:, None, None]
+        arr = np.array(top, np.float32)[None, None, :] * (1 - g) + np.array(bot, np.float32)[None, None, :] * g
+        arr = np.broadcast_to(arr, (hy, W, 3))
+        _city28["sky"] = Image.fromarray(arr.astype(np.uint8)).convert("RGBA"); _city28["skykey"] = key
+    img.paste(_city28["sky"], (0, 0))
+    if mode != "eclipse":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); rng = random.Random(3)
+        for _ in range(160): x_, y_ = rng.uniform(0, W), rng.uniform(0, hy - 100); dl.point((x_, y_), fill=(255, 255, 255, int(rng.uniform(60, 200) * (1 - (top[0] / 60)))))
+        img.alpha_composite(lay)
+    # water
+    d = ImageDraw.Draw(img); d.rectangle([0, hy, W, H], fill=mix(bot, (4, 6, 14), 0.75))
+    cx, cy = 960, 470
+    if mode == "lineup":
+        names = ORDER28; x = 40
+        for i, nm in enumerate(["Moon"] + names):
+            s_ = stats28(nm); rr = s_["ang"] / 2 * PXD * 0.86; q = ease((t - 0.3 - i * 0.35) / 0.5)
+            xc = x + rr; yc = 520
+            draw_cand28(img, nm, xc, yc, max(3, int(rr)), tilt=0.0, a=q, rings=False)
+            lab = "MOON" if nm == "Moon" else nm.upper()
+            ly = yc + max(rr, 30) + 40 if rr > 40 else (yc - 60 - 40 * (i % 2) if i % 2 == 0 else yc + 60 + 40 * (i // 2 % 2))
+            if rr <= 40: ImageDraw.Draw(img).line([(xc, yc + (rr + 4 if ly > yc else -rr - 4)), (xc, ly + (-16 if ly > yc else 16))], fill=(150, 150, 170), width=2)
+            alpha_text(img, (xc, ly), lab, F(28 if rr > 40 else 24, "Black"), SPOT28 if nm == "Moon" else WHITE, q)
+            x += 2 * rr + (14 if rr > 40 else 34)
+        alpha_text(img, (W / 2, 160), "ALL SEVEN, TRUE SIZE IN OUR SKY", F(56, "Black"), WHITE, a)
+        alpha_text(img, (W / 2, 225), "Saturn's rings left out (they'd span 42°)", F(30, "SemiBold"), SPOT28, a)
+    else:
+        rr = st["ang"] / 2 * PXD
+        if v.get("rise"): cy = lerp(hy + rr * 0.6, 430, easeio(t / max(1.0, dur * 0.7)))
+        if mode == "eclipse":
+            if sunx < 960 - 340 or sunx > 960 + 340 or True:
+                paste_c(img, sun_sprite(9), sunx, 300 + 0 * hide)
+            # dark planet in front, thin bright limb when the Sun is right behind
+            spr = gas28(int(rr), "jupiter"); spr = phase28(spr, 0.98)
+            paste_c(img, spr, cx, 300 + rr * 0 if False else cx * 0 + 300, 1.0)
+            if hide > 0.2:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([cx - rr - 4, 300 - rr - 4, cx + rr + 4, 300 + rr + 4], outline=(255, 210, 150, int(200 * hide)), width=6)
+                img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(4)))
+            cy = 300
+            mins = int(131 * max(0, min(1, (ph - 0.33) / 0.34)))
+            alpha_text(img, (W / 2, 110), f"TOTAL ECLIPSE  {mins // 60}:{mins % 60:02d}", F(54, "Black"), WHITE, a)
+            alpha_text(img, (W / 2, 165), "about 2 hours 11 minutes, once every 37 hours (own estimate)", F(28, "SemiBold"), SPOT28, a)
+        else:
+            # reflection column on the water
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            ref = min(1.0, 0.15 + math.log10(max(1, st["bright"])) / 4.5)
+            for y_ in range(hy + 6, H, 7):
+                wv = math.sin(y_ * 0.21 + t * 3) * 8; ww = rr * (0.6 + 0.4 * (y_ - hy) / (H - hy))
+                dl.line([(cx - ww + wv, y_), (cx + ww + wv, y_)], fill=CAND28[name][4] + (int(90 * ref),), width=2)
+            img.alpha_composite(lay)
+            draw_cand28(img, name, cx, cy, int(rr), k=v.get("k", -1.0), tilt=v.get("tilt", 14.0), a=a)
+            if "RED SPOT" in v.get("label", ""):
+                q = ease((t - 0.8) / 0.5); sx_, sy_ = cx - 0.2 * rr, cy + 0.37 * rr; dq = ImageDraw.Draw(img)
+                dq.ellipse([sx_ - 70, sy_ - 50, sx_ + 70, sy_ + 50], outline=SCORE28 if q > 0 else (0, 0, 0, 0), width=4)
+                if q > 0:
+                    for j in range(6): paste_c(img, moon8(8), sx_ - 40 + j * 16, sy_ - 74, q)
+        img.alpha_composite(city28())
+        d = ImageDraw.Draw(img)
+        # the Moon for comparison: dashed outline + small real Moon, top-left of the planet
+        mr = 0.518 / 2 * PXD; mx_, my_ = cx - rr - 120 if rr < 500 else 260, max(130, cy - rr * 0.6) if mode != "eclipse" else 560
+        if name != "Moon":
+            paste_c(img, moon8(max(3, int(mr))), mx_, my_, a)
+            alpha_text(img, (mx_, my_ + 34), "our Moon", F(24, "Bold"), SPOT28, a)
+        # 10° bracket
+        bx = 1640; by0 = 300; by1 = by0 + 10 * PXD
+        d.line([(bx, by0), (bx, by1)], fill=SPOT28, width=3); d.line([(bx - 12, by0), (bx + 12, by0)], fill=SPOT28, width=3); d.line([(bx - 12, by1), (bx + 12, by1)], fill=SPOT28, width=3)
+        d.text((bx + 22, (by0 + by1) / 2 - 16), "10°", font=F(30, "Black"), fill=SPOT28, anchor="lm")
+        d.text((bx + 22, (by0 + by1) / 2 + 18), "≈ a fist at", font=F(20, "Bold"), fill=SPOT28, anchor="lm")
+        d.text((bx + 22, (by0 + by1) / 2 + 42), "arm's length", font=F(20, "Bold"), fill=SPOT28, anchor="lm")
+        if mode != "eclipse":
+            lab = v.get("label") or f"{name.upper()} · {st['ang']:.1f}° wide · {_fmtx28(st['wide'])} the Moon"
+            _panel27(img, W / 2 - 520, 905, W / 2 + 520, 1000, col=(8, 8, 20), a=190)
+            alpha_text(img, (W / 2, 952), lab, F(40, "Black"), WHITE, a, shadow=False)
+        if mode == "hook":
+            alpha_text(img, (W / 2, 120), v.get("big", "41 MOONS WIDE"), F(110, "Black"), SPOT28, ease((t - 0.2) / 0.4))
+    if v.get("note"): alpha_text(img, (W / 2, 1040), v["note"], F(28, "SemiBold"), DIM, ease((t - 0.8) / 0.5), shadow=False)
+
+def sc_balance28(img, v, t, dur):
+    """who circles whom: top-down, Earth and v.name at 384,400 km (same scale for sizes and distance, 760 px apart), both circling the
+    balance point (barycentre) with dashed paths; inset magnifier on the body nearest the point; readout + verdict stamp"""
+    name = v.get("name", "Moon"); st = stats28(name); a = ease(t / 0.4)
+    k = 760 / D28; B = (760, 560); ang = 0.35 + t * 0.32
+    dE = st["bary"] * k; dP = (D28 - st["bary"]) * k
+    ex, ey = B[0] - dE * math.cos(ang), B[1] - dE * math.sin(ang)
+    px, py = B[0] + dP * math.cos(ang), B[1] + dP * math.sin(ang)
+    d = ImageDraw.Draw(img)
+    for rad, col in ((dE, (110, 160, 255)), (dP, CAND28[name][4])):
+        if rad > 6: _dashcircle25(d, B[0], B[1], rad, col, 2, 5)
+    d.line([(ex, ey), (px, py)], fill=(70, 70, 100), width=1)
+    rE = max(3, 6371 * k); rP = max(3, st["r"] * k)
+    paste_c(img, earth24(int(rE)) if rE >= 4 else earth24(4), ex, ey, a)
+    draw_cand28(img, name, px, py, int(rP), tilt=10, a=a)
+    d = ImageDraw.Draw(img)
+    d.line([(B[0] - 14, B[1]), (B[0] + 14, B[1])], fill=SCORE28, width=4); d.line([(B[0], B[1] - 14), (B[0], B[1] + 14)], fill=SCORE28, width=4)
+    alpha_text(img, (B[0], B[1] + 40 if dE > 50 or name in ("Moon", "Mercury", "Mars") else B[1] - 60), "balance point", F(26, "Black"), SCORE28, a)
+    d.text((ex, ey + rE + 22), "Earth", font=F(24, "Bold"), fill=(150, 190, 255), anchor="mm")
+    # inset: zoom on the body the balance point is closest to
+    host_is_earth = st["bary"] < D28 / 2
+    hx, hy_ = (ex, ey) if host_is_earth else (px, py); hr = 6371 if host_is_earth else st["r"]
+    off = st["bary"] if host_is_earth else D28 - st["bary"]
+    ix, iy, ir = 1560, 400, 230
+    _panel27(img, ix - ir - 20, iy - ir - 60, ix + ir + 20, iy + ir + 20, col=(8, 8, 22), outline=SCORE28)
+    zk = ir * 0.42 / hr if off < hr * 1.8 else ir * 0.85 / max(off, hr)
+    zk = min(zk, ir * 0.42 / hr)
+    if off * zk > ir * 0.9: zk = ir * 0.85 / off
+    hrp = max(10, hr * zk)
+    if host_is_earth: paste_c(img, earth24(int(hrp)), ix, iy, a)
+    else: draw_cand28(img, name, ix, iy, int(hrp), tilt=10, a=a)
+    bxp = ix + off * zk * (-math.cos(ang) if not host_is_earth else math.cos(ang)) * (1 if not host_is_earth else 1)
+    byp = iy + off * zk * (-math.sin(ang) if not host_is_earth else math.sin(ang))
+    dd = ImageDraw.Draw(img)
+    dd.line([(ix, iy), (bxp, byp)], fill=SCORE28, width=2)
+    dd.ellipse([bxp - 9, byp - 9, bxp + 9, byp + 9], outline=SCORE28, width=4)
+    dd.text((ix, iy - ir - 30), f"ZOOM ON {'EARTH' if host_is_earth else name.upper()}", font=F(26, "Black"), fill=SCORE28, anchor="mm")
+    # readout
+    _panel27(img, 1290, 700, W - 60, 1010, col=(8, 8, 22))
+    dd = ImageDraw.Draw(img)
+    inside = off < hr
+    hostn = "Earth" if host_is_earth else name
+    dd.text((1320, 740), "BALANCE POINT", font=F(26, "Bold"), fill=DIM, anchor="lm")
+    dd.text((1320, 790), f"{off:,.0f} km from {hostn}'s centre", font=F(32, "Black"), fill=WHITE, anchor="lm")
+    dd.text((1320, 838), f"{hostn}'s radius: {hr:,.0f} km", font=F(26, "SemiBold"), fill=DIM, anchor="lm")
+    dd.text((1320, 890), "ONE MONTH", font=F(26, "Bold"), fill=DIM, anchor="lm")
+    dd.text((1320, 940), (f"{st['month']:.1f} days" if st["month"] > 3 else f"{st['month'] * 24:.0f} hours"), font=F(40, "Black"), fill=(120, 190, 255), anchor="lm")
+    verdict = v.get("stamp") or ("INSIDE EARTH" if inside and host_is_earth else ("OUTSIDE EARTH" if host_is_earth and off < 60000 else ("DOUBLE PLANET" if host_is_earth else f"INSIDE {name.upper()}")))
+    _stamp19(img, verdict, SCORE28 if (host_is_earth and inside) else STAGE28, 640, 980, ease((t - 1.4) / 0.6), ang=-5)
+    alpha_text(img, (W / 2 - 200, 110), v.get("title", "WHO CIRCLES WHOM?"), F(56, "Black"), WHITE, a)
+    alpha_text(img, (W / 2 - 200, 165), "sizes and distance to the same scale · top view", F(26, "SemiBold"), DIM, a)
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 

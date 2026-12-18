@@ -4,6 +4,7 @@ Roteiro: TITLE, THEME {accent, accent2, tint}, BIG {num, top, sub} (número gran
 - O 1º beat é o gancho (≤ 2 s falado); o último termina com uma pergunta e emenda no 1º (loop): o frame final repete a composição do frame 0.
 - Sem fade no início; legenda grande queimada (3 palavras por bloco); narração Kokoro af_heart.
 Visuais (vis.type):
+  "pyramids": o Sol converte 4,26 milhões de t/s em luz = 1 Grande Pirâmide a cada 1,39 s; vis.mode = hook/tail | emc | clock | day | earths (scale51).
   "drift": a Lua se afasta 3,8 cm/ano; laser no espelho da Apollo 11, unha x Lua, régua 2,18 m desde 1969, razão 1 em 176 milhões (scale48).
   "ownwidth": a Terra anda a própria largura a cada 7 min 8 s (29,78 km/s); cronômetro acelerado; vis.mode = hook (Terra + 4 fantasmas
              a uma largura de distância) | clock (desliza 12.742 km, 0 -> 7:08) | moon (régua de 30 Terras até a Lua, 3 h 35 min) | sun
@@ -4900,6 +4901,101 @@ def comabloom_vis(img, v, th, t, dur, bp):
         text(img, (W / 2, 1330), "drawn by code · walker not to scale", 26, (200, 205, 225), w="Bold", stroke=3)
         return
 
+# ---- scale51: "pyramids" — the Sun turns 4.26 million tonnes of mass into light every second (L = 3.828e26 W / c²), one Great Pyramid
+# (~5.9 million t, estimate) every 1.39 s; 62,000 a day; ~100 Earths in 4.6 billion years at today's rate = 0.03% of the Sun.
+# modes: hook / tail (Sun above a desert pyramid that dissolves upward into light, cycle = 1.385 s real time) | emc (core cutaway + E = mc²
+# + live tonnes counter) | clock (stopwatch + 3×4 pyramid grid vanishing at real pace) | day (24-hour dial + pyramid-dot counter to
+# 62,372) | earths (10×10 Earth grid being pulled into the Sun + mass bar 333,000 Earths with a 0.03% sliver in a magnifier).
+PY_SUN = (540, 700); PY_T = 1.3852
+def _pyr51(img, cx, by, w, frac=1.0, a=1.0, col=(214, 178, 112)):
+    """pyramid of base w px on ground line by; frac = remaining height fraction (dissolves from the top)"""
+    if frac <= 0.01 or a <= 0: return
+    h = w * 0.64; top = by - h * frac; half = w / 2
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    wt = half * (1 - frac)  # width at the cut
+    d.polygon([(cx - half, by), (cx, by), (cx, top), (cx - wt, top)], fill=col + (int(255 * a),))
+    d.polygon([(cx, by), (cx + half, by), (cx + wt, top), (cx, top)], fill=tuple(int(c * 0.68) for c in col) + (int(255 * a),))
+    for k in range(1, 9):  # courses of stone
+        y = by - h * k / 9
+        if y < top: break
+        x = half * (1 - k / 9); d.line([(cx - x, y), (cx + x, y)], fill=(120, 96, 60, int(120 * a)), width=1)
+    img.alpha_composite(lay)
+def _desert51(img, y0=1180, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rectangle([0, y0, W, 1560], fill=(92, 66, 40, int(255 * a)))
+    d.polygon([(0, y0 + 20), (300, y0 - 10), (700, y0 + 15), (W, y0 - 5), (W, y0 + 60), (0, y0 + 60)], fill=(120, 88, 52, int(255 * a)))
+    img.alpha_composite(lay)
+def _sunbig51(img, c, r, t, a=1.0):
+    R.paste_c(img, R.radial(int(r * 2.6), [(0, (255, 250, 220, 255)), (0.36, (255, 215, 110, 255)), (0.385, (250, 160, 50, 255)), (0.4, (255, 150, 40, 120)), (1, (255, 120, 30, 0))]), *c, a)
+def _stream51(img, src, dst, t, a=1.0, n=60, col=(255, 225, 150)):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(51)
+    for i in range(n):
+        ph = (t * 0.7 + rng.random()) % 1.0; sx = src[0] + rng.uniform(-60, 60); x = lerp(sx, dst[0] + rng.uniform(-40, 40), ph); y = lerp(src[1], dst[1], ph)
+        rr = 3 + 3 * (1 - ph); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (int(220 * a * (1 - ph * 0.6)),))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.5)))
+def _hook51(img, th, t):
+    _sunbig51(img, PY_SUN, 250, t)
+    _desert51(img)
+    frac = 1 - (t % PY_T) / PY_T
+    _stream51(img, (540, 1120), (540, 950), t, a=0.9)
+    _pyr51(img, 540, 1250, 300, frac)
+    text(img, (540, 1300), "≈ 1 Great Pyramid every 1.4 seconds", 40, (255, 255, 255), w="Black", stroke=4)
+    text(img, (540, 1352), "Sun and pyramid not to scale · drawn by code", 24, (220, 210, 190), w="Bold", stroke=3)
+def pyramids_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _hook51(img, th, t); return
+    if mode == "emc":
+        c = (540, 820); _sunbig51(img, c, 330, t)
+        R.paste_c(img, R.radial(300, [(0, (255, 255, 255, 255)), (0.5, (255, 250, 210, 200)), (1, (255, 230, 150, 0))]), *c, 0.7 + 0.3 * math.sin(t * 9) ** 2)
+        d = ImageDraw.Draw(img); d.ellipse([c[0] - 100, c[1] - 100, c[0] + 100, c[1] + 100], outline=(255, 255, 255), width=3)
+        text(img, (c[0] + 180, c[1] - 150), "the core: fusion", 32, (255, 255, 255), w="Black", stroke=4, anchor="lm")
+        text(img, (540, 1250), "E = mc²", 96, acc2, w="Black", stroke=5)
+        n = t * 4.259
+        text(img, (540, 1370), f"{n:,.2f} million tonnes gone", 46, (255, 255, 255), w="Black", stroke=4)
+        text(img, (540, 1430), f"in {t:4.1f} s", 36, (220, 220, 235), w="ExtraBold", stroke=3)
+        return
+    if mode == "clock":
+        # 4×3 grid of pyramids; one vanishes every 1.385 s of real time, stopwatch on top
+        gone = t / PY_T; d = ImageDraw.Draw(img)
+        cx, cy, r = 540, 560, 120
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255), width=8); d.rectangle([cx - 18, cy - r - 30, cx + 18, cy - r - 8], fill=(255, 255, 255))
+        ang = -math.pi / 2 + 2 * math.pi * (t % 60) / 60 * 6
+        d.line([(cx, cy), (cx + (r - 20) * math.cos(ang), cy + (r - 20) * math.sin(ang))], fill=acc, width=6)
+        text(img, (cx, cy + r + 50), f"{t:4.1f} s", 52, (255, 255, 255), w="Black", stroke=4)
+        for i in range(12):
+            x = 210 + (i % 4) * 220; y = 1000 + (i // 4) * 150
+            f = 1.0 - max(0.0, min(1.0, gone - i))
+            _pyr51(img, x, y, 150, f, a=1.0 if f > 0.01 else 0)
+            if f < 0.99 and f > 0.01: _stream51(img, (x, y - 40), (x, y - 160), t, a=0.6, n=12)
+        text(img, (540, 1440), f"pyramids gone: {int(gone):d}", 50, acc, w="Black", stroke=4)
+        return
+    if mode == "day":
+        q = easeio(bp / 0.9); n = int(62372 * q); d = ImageDraw.Draw(img)
+        cx, cy, r = 540, 760, 260
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(90, 100, 140), width=6)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).pieslice([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * q, fill=acc2 + (120,)); img.alpha_composite(lay)
+        for h in range(0, 24, 3):
+            an = -math.pi / 2 + 2 * math.pi * h / 24; d.text((cx + (r + 34) * math.cos(an), cy + (r + 34) * math.sin(an)), f"{h:02d}h", font=F(26, "Bold"), fill=(200, 205, 225), anchor="mm")
+        _pyr51(img, cx, cy + 60, 180, 1.0 - (t % PY_T) / PY_T)
+        text(img, (540, 1180), f"{n:,} pyramids", 84, acc, w="Black", stroke=5)
+        text(img, (540, 1270), f"in {24 * q:4.1f} hours", 40, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "earths":
+        q = easeio(bp / 0.85); c = (540, 640); _sunbig51(img, c, 170, t)
+        e = R.earth24(16)
+        for i in range(100):
+            gx, gy = 240 + (i % 10) * 66, 930 + (i // 10) * 40
+            p = max(0.0, min(1.0, q * 1.3 - i / 130))
+            x, y = lerp(gx, c[0], p), lerp(gy, c[1], p)
+            if p < 0.98: R.paste_c(img, e, x, y, 1 - p * 0.8)
+        text(img, (540, 870), f"lost so far: ~{int(103 * q):d} Earths of mass", 42, (255, 255, 255), w="Black", stroke=4)
+        # bar: the Sun = 333,000 Earths; 100 Earths = 0.03%
+        y = 1400; d = ImageDraw.Draw(img); x0, x1 = 90, W - 90
+        d.rectangle([x0, y - 22, x1, y + 22], fill=(255, 190, 80)); d.rectangle([x1 - 3, y - 22, x1, y + 22], fill=(40, 40, 60))
+        text(img, (540, y - 60), "the Sun's mass: 333,000 Earths", 34, acc2, w="Black", stroke=3)
+        text(img, (x1, y + 60), "↑ 0.03% lost (a sliver 0.3 px wide)", 30, (255, 255, 255), w="ExtraBold", stroke=3, anchor="rm")
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -4974,10 +5070,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
