@@ -4331,7 +4331,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T20:52:04.433959-03:00"
+  "comment_retry_after": "2026-12-19T03:05:09.312499-03:00"
  },
  "cosmic-rank36-short": {
   "attempts": 1,
@@ -4973,7 +4973,7 @@
   "pinned_comment": "Would you rather have Jupiter or Saturn in our sky? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
   "related_attempts": 1,
   "related_done": "2026-12-18T17:02:22.295167-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-205731-erro-comment-cosmic-ep28-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-210850-erro-comment-cosmic-ep28-short.png)"
  }
 }
