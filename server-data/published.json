@@ -5016,8 +5016,8 @@
   "pinned_comment": "How much would you weigh on Neptune? Drop your number below. Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 1,
   "related_done": "2026-12-19T06:54:58.891839-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-170113-erro-comment-cosmic-scale52-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-170313-erro-comment-cosmic-scale52-short.png)"
  },
  "cosmic-scale53-short": {
   "attempts": 1,
