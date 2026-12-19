@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "created_at": "2026-12-19T06:14:03-03:00",
+  "items": [
+    {
+      "key": "cosmic-rank43-short",
+      "kind": "short",
+      "video": "ranking.mp4",
+      "title": "Top 5 Shiniest Moons (#1 Is Brighter Than Pure White) #shorts",
+      "description": "Five moons of Saturn reflect sunlight better than almost anything in the Solar System. The #1 beats a perfectly white disc: 138%. Our Moon? 12%.\n\nFull video: \"What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago\" on the channel.\n\nSources:\n- Verbiscer, French, Showalter & Helfenstein (2007), Science 315, 815: \"Enceladus: Cosmic Graffiti Artist Caught in the Act\" — Hubble geometric albedos at true opposition: Enceladus 1.375, Tethys 1.229, Dione 0.998, Mimas 0.962, Rhea 0.949; the E-ring moons are coated with ice grains from Enceladus\n- NASA NSSDC Moon fact sheet: geometric albedo of our Moon 0.12\n- Geometric albedo compares an object with a perfectly white, flat disc of the same size seen face-on with the Sun behind the viewer; fresh frost scatters light back toward the Sun so strongly that values above 100% are possible\n- Own calculations: Rhea 0.949 ÷ 0.12 ≈ 8 times our Moon; Enceladus ≈ 11.5 times\n- Moons and light beams are drawn by code at one common exposure (illustrative)\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+      "tags": [
+        "shiniest moons",
+        "enceladus",
+        "saturn moons",
+        "albedo",
+        "top 5 space",
+        "space facts",
+        "astronomy",
+        "cosmic scale",
+        "shorts"
+      ],
+      "publish_at": "2026-12-19T13:00:00-03:00",
+      "related_key": "cosmic-ep11-long",
+      "pinned_comment": "Our Moon reflects only 12% of sunlight. Which moon would you want to see up close? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true
+    },
+    {
+      "key": "cosmic-scale52-short",
+      "kind": "short",
+      "video": "scale.mp4",
+      "title": "57 Earths Fit Inside Neptune. You'd Weigh Only 14% More #shorts",
+      "description": "Neptune holds 57.7 Earths by volume, but weighs only 17 Earths, and its cloud tops sit 3.9 times farther from the center. Result: gravity just 1.14 times ours.\n\nFull video: \"What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More\" on the channel.\n\nSources:\n- NASA NSSDC Neptune fact sheet (ratio to Earth): volume 57.74, mass 17.15, volumetric mean radius 24,622 km (3.88 Earth radii), gravity 11.15 m/s² (1.14) at the 1-bar level\n- ESA Neptune fact sheet: gravity at the equator, 1-bar level, 11.15 m/s² (1.14 × Earth)\n- NASA Science, Neptune: most of its mass is a hot, dense fluid of icy materials (water, methane, ammonia) above a small rocky core\n- Own calculations: 17.15 ÷ 3.88² = 1.14; a 70 kg person would read about 79.6 kg; 57.7 Earths by volume (the Earths in the animation are drawn smaller so the pile fits)\n- Neptune, Earths and the scale are drawn by code\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+      "tags": [
+        "neptune",
+        "neptune vs earth",
+        "planet size comparison",
+        "gravity on neptune",
+        "space scale",
+        "space facts",
+        "cosmic scale",
+        "shorts"
+      ],
+      "publish_at": "2026-12-19T17:00:00-03:00",
+      "related_key": "cosmic-ep24-long",
+      "pinned_comment": "How much would you weigh on Neptune? Drop your number below. Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true
+    },
+    {
+      "key": "cosmic-scale53-short",
+      "kind": "short",
+      "video": "scale2.mp4",
+      "title": "107 Suns Fit Between Earth and the Sun #shorts",
+      "description": "The Sun is 109 Earths wide, yet you could line up 107 Suns between us and it. Light needs 8 min 19 s to cross the gap: 4.6 seconds per Sun.\n\nFull video: \"The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)\" on the channel.\n\nSources:\n- IAU 2012 Resolution B2: 1 astronomical unit = 149,597,870.7 km (Earth's average distance from the Sun)\n- NASA NSSDC Sun fact sheet: volumetric mean radius 695,700 km (diameter 1,391,400 km); NASA: the Sun is about 109 Earths wide\n- Own calculations: 149,597,871 ÷ 1,391,400 = 107.5 Sun-widths (centre to centre); light at 299,792 km/s crosses one Sun-width in 4.64 s and 1 au in 499 s (8 min 19 s); the Sun spans 0.53° of sky, so about 675 Suns make a full circle\n- Sun, Earth and sky are drawn by code; the column is to scale (the Earth would be 0.1 px)\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+      "tags": [
+        "sun size",
+        "distance to the sun",
+        "astronomical unit",
+        "speed of light",
+        "space scale",
+        "space facts",
+        "cosmic scale",
+        "shorts"
+      ],
+      "publish_at": "2026-12-19T19:00:00-03:00",
+      "related_key": "cosmic-ep12-long",
+      "pinned_comment": "Did you expect only 107 Suns? What should we line up next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
+      "if_late": "public_now",
+      "made_for_kids": false,
+      "altered_content": true
+    }
+  ]
+}

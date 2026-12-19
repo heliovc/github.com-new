@@ -315,6 +315,12 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   Earth, and for Uranus / Neptune it falls inside the planet. EP28 promised EP29: what if Earth were hollow?
   ranking.py: vis "eyepiece" (rank42, biggest planets in our sky by maximum apparent diameter, one magnification, the Moon's limb at the
   eyepiece edge). scale_short.py: vis "pyramids" (scale51, the Sun turns 4.26 million t/s into light = 1 Great Pyramid every 1.39 s).
+2026-12-19 (Saturday, Shorts only): ranking.py vis "albedo" (rank43, shiniest moons by Hubble geometric albedo; icy sphere brightness ∝
+  albedo at one exposure, sunbeam in / reflected beam out, bar 0–140% with the 100% "perfect white disc" line). scale_short.py vis "neptune"
+  (scale52: glass Neptune with a relaxed 3D pile of 57 Earths, bars volume/mass/gravity on one scale, 17.15 ÷ 3.88² = 1.14 g, bathroom scale)
+  and "sunrow" (scale53: 107 Sun beads to scale in a column + magnifier, light clock 8:19, ring of 675 Suns around the sky). Learned: NSSDC
+  is not reachable from the cloud session -> confirm numbers via web search snippets (ESA mirrors the Neptune values); two scale Shorts on
+  the same day -> second file is scale2.mp4.
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np

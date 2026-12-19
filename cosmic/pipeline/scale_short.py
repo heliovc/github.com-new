@@ -181,6 +181,13 @@ Aprendizados (17/12): Sol com glow ao lado de outro objeto "do mesmo tamanho" pa
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
+  "neptune": 57 Terras cabem em Netuno (NASA: volume 57,74, massa 17,15, gravidade 1,14 g no nível de 1 bar); vis.mode = hook (globo de
+             vidro azul com pilha 3D de 57 Terras ordenadas por profundidade) | fill (Terras caem uma a uma, contador até 57,7 + Terra em escala)
+             | bars (volume 57,7× / massa 17,1× / gravidade 1,14× na MESMA escala linear) | why (Terra e Netuno em escala, bonequinhos, raio
+             3,88; 17,15 ÷ 3,88² = 1,14) | weigh (balança de banheiro sobre as nuvens, 70 -> 79,6 kg) | tail (= hook, loop) (scale52).
+  "sunrow": 107 Sóis lado a lado entre a Terra e o Sol (1 UA ÷ 1.391.400 km = 107,5), coluna EM ESCALA (Sol 10,4 px, Terra 0,1 px marcada);
+             vis.mode = hook (coluna + lupa 30×) | row (contas caem, contador) | earth (1 Sol com 109 Terras no diâmetro) | light (fóton desce,
+             relógio até 8:19, 4,6 s por Sol) | sky (horizonte + anel de 675 Sóis em volta de um bonequinho) | tail (= hook, loop) (scale53).
 """
 import sys, os, math, json, subprocess, importlib.util, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -4996,6 +5003,188 @@ def pyramids_vis(img, v, th, t, dur, bp):
         text(img, (x1, y + 60), "↑ 0.03% lost (a sliver 0.3 px wide)", 30, (255, 255, 255), w="ExtraBold", stroke=3, anchor="rm")
         return
 
+# ---- scale52: "neptune" — 57 Earths fit inside Neptune (NASA NSSDC volume ratio 57.74), yet it weighs only 17.15 Earths and gravity at
+# the 1-bar cloud tops is 11.15 m/s² = 1.14 g, because the cloud tops sit 3.88 Earth radii from the centre (17.15 / 3.88² = 1.14).
+# modes: hook / tail (glass Neptune with a 3D pile of 57 Earths inside, depth-sorted; "by volume") | fill (Earths drop into the glass one
+# by one, counter to 57.7) | bars (three bars on ONE linear scale: volume 57.7×, mass 17.1×, gravity 1.14× = a sliver) | why (Earth and
+# Neptune to scale with a person on each surface, distance-to-centre arrows, 17.15 ÷ 3.88² = 1.14) | weigh (bathroom scale, display
+# counts 70.0 -> 79.6 kg).
+NP_C = (540, 820); NP_R = 330
+_np_pile = {}
+def _np_positions(n=57, R0=1.0, rb=0.205, seed=52):
+    """n points in a unit sphere relaxed by soft repulsion (deterministic); returns (x, y, z) arrays sorted back-to-front"""
+    if n in _np_pile: return _np_pile[n]
+    rng = np.random.default_rng(seed); p = rng.normal(size=(n, 3)); p /= np.linalg.norm(p, axis=1)[:, None]; p *= rng.random(n)[:, None] ** (1 / 3) * (R0 - rb)
+    for _ in range(300):
+        dlt = p[:, None, :] - p[None, :, :]; dist = np.linalg.norm(dlt, axis=2) + np.eye(n)
+        push = np.clip(2 * rb - dist, 0, None)[..., None] * dlt / dist[..., None]
+        p += 0.25 * push.sum(axis=1)
+        nr = np.linalg.norm(p, axis=1); over = nr > R0 - rb; p[over] *= ((R0 - rb) / nr[over])[:, None]
+    p = p[np.argsort(p[:, 2])]; _np_pile[n] = p; return p
+def _np_glass(img, c, r, a=1.0, back=True):
+    """Neptune as a blue glass globe: back half = tinted disc, front = rim light + highlight"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    if back:
+        R.paste_c(img, R.radial(int(r * 2.9), [(0, (80, 140, 255, 90)), (0.66, (60, 110, 255, 40)), (1, (40, 80, 255, 0))]), *c, a)
+        d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=(40, 80, 190, int(120 * a)))
+        for k in range(-4, 5):  # faint bands
+            y = c[1] + k * r * 0.2; hw = math.sqrt(max(0, r * r - (y - c[1]) ** 2))
+            d.line([(c[0] - hw, y), (c[0] + hw, y)], fill=(120, 170, 255, int(40 * a)), width=6)
+    else:
+        d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], outline=(150, 200, 255, int(230 * a)), width=6)
+        d.arc([c[0] - r * 0.85, c[1] - r * 0.85, c[0] + r * 0.85, c[1] + r * 0.85], 200, 250, fill=(255, 255, 255, int(110 * a)), width=8)
+    img.alpha_composite(lay)
+def _np_pile_draw(img, c, r, nshow, t, a=1.0, drop=None):
+    p = _np_positions(); rb = 0.205; er = int(r * rb)
+    e = R.earth24(er)
+    for i, (x, y, z) in enumerate(p):
+        if i >= int(nshow): continue
+        sx, sy = c[0] + x * r + 0.05 * z * r * math.sin(t * 0.6), c[1] + y * r
+        if drop is not None and i == int(nshow) - 1 and drop < 1: sy = lerp(c[1] - r - 260, sy, easeio(drop))
+        sh = 0.55 + 0.45 * (z / (1 - rb) + 1) / 2  # depth shading: back ones darker
+        spr = e if sh > 0.97 else Image.fromarray((np.asarray(e, np.float32) * np.array([sh, sh, sh, 1.0])).astype(np.uint8), "RGBA")
+        R.paste_c(img, spr, sx, sy, a)
+def _np_hook(img, th, t, a=1.0):
+    _np_glass(img, NP_C, NP_R, a); _np_pile_draw(img, NP_C, NP_R, 57, t, a); _np_glass(img, NP_C, NP_R, a, back=False)
+    text(img, (540, 1205), "NEPTUNE = 57.7 EARTHS BY VOLUME", 44, (255, 255, 255), w="Black", stroke=4, a=a)
+    text(img, (540, 1262), "Earths shown smaller so the pile fits · drawn by code", 24, (200, 210, 235), w="Bold", stroke=3, a=a)
+def _np_person(d, x, y, h, col=(255, 255, 255), up=-1):
+    """stick figure standing on (x, y), head away from the centre (up = -1: head toward -y)"""
+    hd = h * 0.16; d.ellipse([x - hd, y + up * h - hd, x + hd, y + up * h + hd], fill=col)
+    d.line([(x, y + up * (h - hd)), (x, y + up * h * 0.45)], fill=col, width=max(2, int(h * 0.07)))
+    d.line([(x, y + up * h * 0.45), (x - h * 0.18, y)], fill=col, width=max(2, int(h * 0.07))); d.line([(x, y + up * h * 0.45), (x + h * 0.18, y)], fill=col, width=max(2, int(h * 0.07)))
+    d.line([(x - h * 0.22, y + up * h * 0.75), (x + h * 0.22, y + up * h * 0.75)], fill=col, width=max(2, int(h * 0.06)))
+def neptune_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _np_hook(img, th, t); return
+    if mode == "fill":
+        n = min(57.74, 1 + 56.74 * easeio(bp / 0.85)); k = int(n)
+        _np_glass(img, NP_C, NP_R); _np_pile_draw(img, NP_C, NP_R, max(1, k), t, drop=(n - k) if k < 57 else None); _np_glass(img, NP_C, NP_R, back=False)
+        # one Earth TO SCALE beside the counter: radius ratio 3.883
+        er = NP_R / 3.883; R.paste_c(img, R.earth24(int(er)), 170, 1290)
+        text(img, (170, 1395), "Earth, to scale", 28, (200, 215, 255), w="Black", stroke=3)
+        text(img, (650, 1250), f"{n:4.1f}", 120, acc, w="Black", stroke=5)
+        text(img, (650, 1345), "Earths of volume", 40, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (650, 1400), "3.9× wider → 3.9³ ≈ 58× the room", 30, acc2, w="Bold", stroke=3)
+        return
+    if mode == "bars":
+        rows = [("VOLUME", 57.74, "57.7×", (110, 170, 255)), ("MASS", 17.15, "17.1×", (170, 140, 255)), ("GRAVITY", 1.14, "1.14×", acc)]
+        x0, x1 = 90, W - 90; k = (x1 - x0) / 60.0
+        R.paste_c(img, R.gas28(150, "neptune"), 540, 600)
+        for i, (lab, val, s, col) in enumerate(rows):
+            q = easeio((bp - i * 0.22) / 0.4); y = 900 + i * 190; d = ImageDraw.Draw(img)
+            d.text((x0, y - 50), lab, font=F(40, "Black"), fill=(255, 255, 255), anchor="lm")
+            d.rounded_rectangle([x0, y - 22, x1, y + 22], 10, fill=(40, 44, 70))
+            w_ = max(4, val * k * q); d.rounded_rectangle([x0, y - 22, x0 + w_, y + 22], 10, fill=col)
+            d.text((x1, y - 50), s if q > 0.05 else "", font=F(44, "Black"), fill=col, anchor="rm")
+        text(img, (540, 1480), "Neptune ÷ Earth · one scale for all three", 30, (200, 205, 225), w="Bold", stroke=3)
+        return
+    if mode == "why":
+        d = ImageDraw.Draw(img); s = 34.0 / 6371 * 1.0  # px per km: Earth r = 34 px... keep Neptune r = 132 px (3.88×)
+        ec, nc = (175, 960), (680, 960); er, nr = 68, 264
+        R.paste_c(img, R.earth24(er), *ec); R.paste_c(img, R.gas28(nr, "neptune"), *nc)
+        q = easeio(bp / 0.6); d = ImageDraw.Draw(img)
+        _np_person(d, ec[0], ec[1] - er, 46); _np_person(d, nc[0], nc[1] - nr, 46)
+        for (c, r_, lab) in ((ec, er, "1"), (nc, nr, "3.88")):
+            d.line([(c[0], c[1]), (c[0], c[1] - r_ * q)], fill=acc, width=5); d.ellipse([c[0] - 6, c[1] - 6, c[0] + 6, c[1] + 6], fill=acc)
+            d.text((c[0] + 14, c[1] - r_ * 0.5), lab, font=F(44, "Black"), fill=acc, anchor="lm")
+        text(img, (ec[0], ec[1] + er + 50), "EARTH", 36, (150, 200, 255), w="Black", stroke=3); text(img, (nc[0], nc[1] + nr + 50), "NEPTUNE", 36, (150, 200, 255), w="Black", stroke=3)
+        text(img, (540, 560), "distance to the centre, in Earth radii", 32, (220, 225, 240), w="Bold", stroke=3)
+        q2 = ease((bp - 0.45) / 0.3)
+        text(img, (540, 1340), "17.15 ÷ 3.88²", 76, (255, 255, 255), w="Black", stroke=5, a=q2)
+        text(img, (540, 1435), "= 1.14 g", 76, acc, w="Black", stroke=5, a=ease((bp - 0.6) / 0.3))
+        return
+    if mode == "weigh":
+        d = ImageDraw.Draw(img); q = easeio((bp - 0.15) / 0.6); kg = 70.0 + 9.6 * q
+        # floor of cloud tops
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for k in range(14): dl.ellipse([-200 + k * 110, 1180 + (k % 3) * 12, 60 + k * 110, 1300 + (k % 3) * 12], fill=(90, 140, 230, 150))
+        dl.rectangle([0, 1250, W, 1500], fill=(60, 100, 200, 170)); img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(6)))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([330, 1120, 750, 1200], 24, fill=(235, 238, 245), outline=(120, 130, 150), width=4)
+        d.rounded_rectangle([470, 1135, 610, 1185], 10, fill=(20, 30, 30))
+        d.text((540, 1160), f"{kg:4.1f}", font=F(40, "Black"), fill=(120, 255, 170), anchor="mm")
+        _np_person(d, 540, 1125, 330, (255, 255, 255))
+        text(img, (540, 520), "on Neptune's cloud tops (the 1-bar level)", 32, (220, 225, 240), w="Bold", stroke=3)
+        text(img, (540, 1380), "70 kg on Earth → %.0f kg here" % kg, 50, acc, w="Black", stroke=4)
+        text(img, (540, 1440), "+14% · no solid ground to stand on", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+
+# ---- scale53: "sunrow" — 107 Suns fit side by side between Earth and the Sun (1 AU 149,597,871 km ÷ the Sun's diameter 1,391,400 km = 107.5).
+# Light crosses one Sun-width in 4.64 s, the whole gap in 499 s (8 min 19 s). The Sun spans ~0.53° of sky, so 2π × 107.5 ≈ 675 Suns ring a
+# full circle around you. Everything in the column is TO SCALE (1 AU = 1,120 px: Sun 10.4 px, Earth 0.1 px drawn as a marked dot).
+# modes: hook / tail (column of 107 Sun beads + magnifier) | row (beads drop in from the Sun downwards, counter) | earth (one bead blown
+# up: 109 Earths across its face) | light (photon runs down the column, clock 0 -> 8:19, Sun counter) | sky (night horizon, ring of 675
+# Suns around a stick figure, counter).
+SR_X, SR_Y0, SR_Y1 = 400, 380, 1500
+SR_N = 107.5
+def _sr_y(k): return lerp(SR_Y0, SR_Y1, k / SR_N)
+def _sr_col(img, n, t, a=1.0):
+    d = ImageDraw.Draw(img); bead = (SR_Y1 - SR_Y0) / SR_N
+    d.line([(SR_X, SR_Y0), (SR_X, SR_Y1)], fill=(70, 70, 100), width=2)
+    glow = R.radial(int(bead * 3.2), [(0, (255, 240, 200, 255)), (0.3, (255, 200, 90, 255)), (0.33, (255, 160, 50, 140)), (1, (255, 120, 30, 0))])
+    for k in range(int(n)):
+        R.paste_c(img, glow, SR_X, SR_Y0 + bead * (k + 0.5), a)
+    d = ImageDraw.Draw(img)
+    d.text((SR_X - 40, SR_Y0 + 4), "THE SUN", font=F(34, "Black"), fill=(255, 210, 120), anchor="rm")
+    # Earth: 0.1 px -> marked dot + ring
+    d.ellipse([SR_X - 3, SR_Y1 + 6, SR_X + 3, SR_Y1 + 12], fill=(120, 180, 255)); K.dashed_circle(d, SR_X, SR_Y1 + 9, 22, (120, 180, 255), 3)
+    d.text((SR_X - 40, SR_Y1 + 9), "EARTH (0.1 px)", font=F(34, "Black"), fill=(140, 190, 255), anchor="rm")
+def _sr_lens(img, t, a=1.0, ky=30):
+    """magnifier: 4 beads around index ky blown up 30×"""
+    cx, cy, r = 790, 950, 210; bead = (SR_Y1 - SR_Y0) / SR_N; yb = SR_Y0 + bead * (ky + 0.5)
+    d = ImageDraw.Draw(img); d.line([(SR_X + 12, yb), (cx - r * 0.95, cy - r * 0.3)], fill=(200, 205, 225), width=3)
+    d.ellipse([SR_X - 14, yb - 3 * bead, SR_X + 14, yb + 3 * bead], outline=(200, 205, 225), width=3)
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+    lay = Image.new("RGBA", img.size, (6, 6, 18, 255)); sb = 2 * r / 4.2
+    for k in range(-2, 3): R.paste_c(lay, R.sun_sprite(int(sb / 2)), cx, cy + k * sb)
+    img.paste(lay, (0, 0), Image.fromarray((np.asarray(m) * a).astype(np.uint8)))
+    d = ImageDraw.Draw(img); d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(230, 235, 250), width=6)
+    text(img, (cx, cy + r + 40), "zoom: Suns touching", 30, (230, 235, 250), w="Black", stroke=3, a=a)
+def sunrow_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"):
+        _sr_col(img, 108, t); _sr_lens(img, t)
+        py = lerp(SR_Y0, SR_Y1, (t * 0.35) % 1.0); R.paste_c(img, R.radial(50, [(0, (255, 255, 255, 255)), (0.4, acc2 + (180,)), (1, acc2 + (0,))]), SR_X, py)
+        text(img, (790, 1290), "all to scale · drawn by code", 26, (200, 205, 225), w="Bold", stroke=3)
+        return
+    if mode == "row":
+        n = min(SR_N, SR_N * easeio(bp / 0.85) + 1); _sr_col(img, n, t)
+        text(img, (780, 820), f"{min(107.5, n):5.1f}", 130, acc, w="Black", stroke=5)
+        text(img, (780, 920), "Suns, side by side", 42, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (780, 990), "149.6 million km ÷ 1.39 million km", 28, acc2, w="Bold", stroke=3)
+        return
+    if mode == "earth":
+        c = (540, 820); r = 420; R.paste_c(img, R.sun_sprite(r), *c)
+        q = easeio(bp / 0.7); n = int(109 * q); er = r / 109.2; d = ImageDraw.Draw(img)
+        for i in range(n):
+            x = c[0] - r + er * (2 * i + 1); d.ellipse([x - er, c[1] - er, x + er, c[1] + er], fill=(40, 110, 255), outline=(220, 235, 255))
+        d.line([(c[0] - r, c[1] + 26), (c[0] + r, c[1] + 26)], fill=(255, 255, 255), width=3)
+        text(img, (540, 1340), f"{n} Earths across ONE Sun", 52, (255, 255, 255), w="Black", stroke=5)
+        text(img, (540, 1430), "and the gap holds 107 of these", 46, acc, w="Black", stroke=4, a=ease((bp - 0.55) / 0.3))
+        return
+    if mode == "light":
+        _sr_col(img, 108, t); q = min(1.0, bp / 0.9); sec = 499.0 * q; py = lerp(SR_Y0, SR_Y1, q)
+        R.paste_c(img, R.radial(90, [(0, (255, 255, 255, 255)), (0.35, acc2 + (220,)), (1, acc2 + (0,))]), SR_X, py)
+        text(img, (770, 760), f"{int(sec // 60)}:{int(sec % 60):02d}", 140, acc2, w="Black", stroke=5)
+        text(img, (770, 870), "light travel time", 40, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (770, 960), f"Suns crossed: {min(107, int(sec / 4.64))}", 44, acc, w="Black", stroke=4)
+        text(img, (770, 1030), "4.6 s per Sun · sped up", 30, (210, 215, 235), w="Bold", stroke=3)
+        return
+    if mode == "sky":
+        d = ImageDraw.Draw(img); c = (540, 1080); r = 430; q = easeio(bp / 0.85); n = int(675 * q)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(n):
+            an = -math.pi / 2 + 2 * math.pi * i / 675.5; x, y = c[0] + r * math.cos(an), c[1] + r * math.sin(an)
+            dl.ellipse([x - 2.1, y - 2.1, x + 2.1, y + 2.1], fill=(255, 205, 100, 255))
+        img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.6))); img.alpha_composite(lay)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, c[1] + 2, W, c[1] + 6], fill=(60, 80, 70)); _np_person(d, c[0], c[1], 90)
+        text(img, (540, 1230), f"{n} Suns", 110, acc, w="Black", stroke=5)
+        text(img, (540, 1325), "one full circle around you (each 0.53° wide)", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+        text(img, (540, 1380), "half of them below your feet", 28, (200, 205, 225), w="Bold", stroke=3)
+        return
+
 
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
@@ -5070,10 +5259,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)

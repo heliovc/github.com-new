@@ -102,6 +102,8 @@ vis.type == "rings" / THEME.hook/outro == "rings": maiores sistemas de anéis (a
   por código em escala própria (vis.r0/r1/rp em km, vis.gaps, vis.kind = main | dust | many, vis.tilt2 = inclinação extra do anel de Febe,
   vis.unseen = corpo "?") + órbita da Lua tracejada NA MESMA ESCALA quando cabe + régua log 50 mil -> 200 milhões de km com Lua,
   Sol->Mercúrio e Sol->Terra; gancho = anéis escuros com "?"; outro = os 5 alcances empilhados (rank34).
+vis.type == "albedo" / THEME.hook/outro == "albedo": luas mais brilhantes (albedo geométrico, Hubble/Verbiscer 2007); lua gelada com brilho ∝ albedo
+  (mesma exposição), feixe de sol entrando e feixe refletido de largura ∝ albedo, nossa Lua (12%) pequena ao lado + barra linear 0–140% com a linha de 100% (rank43).
 vis.type == "eyepiece" / THEME.hook/outro == "eyepiece": maiores planetas NO NOSSO CÉU (diâmetro aparente máximo, NASA); planeta numa ocular
   de telescópio com a MESMA ampliação (Vênus 66″ = 400 px) na fase em que parece maior + borda da Lua cheia na mesma escala + barra 0–70″ (rank42).
 vis.type == "basin" / THEME.hook/outro == "basin": maiores bacias de impacto do Sistema Solar; o mundo (vis.world = mercury | moon | mars) numa
@@ -3101,6 +3103,102 @@ def eyepiece_outro(img, sc, th, t, dur):
     text(img, (W / 2, 1260), "YOU PUT HERE?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
     text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
 
+# ---- rank43: "albedo" — the shiniest moons (geometric albedo at opposition, Hubble, Verbiscer et al. 2007): Enceladus 1.375, Tethys
+# 1.229, Dione 0.998, Mimas 0.962, Rhea 0.949; our Moon 0.12 (NASA). Geometric albedo compares a world with a perfectly white FLAT disc of
+# the same size seen face-on; above 100% = it throws light back toward the Sun better than that disc (strong backscatter of fresh frost).
+# The moon is an icy sphere whose brightness follows its albedo (one common exposure), a sunbeam comes in from the upper left and a
+# reflected beam leaves toward the viewer with a width ∝ albedo; below, a LINEAR bar 0–140% with our Moon (12%) and the 100% line.
+AL_C = (540, 760); AL_R = 220; AL_X0, AL_X1 = 110, W - 110; AL_Y = 1200
+def al_x(p): return lerp(AL_X0, AL_X1, p / 140.0)
+_al_cache = {}
+def al_moon(r, alb, kind="plain"):
+    key = (int(r), round(alb, 3), kind)
+    if key in _al_cache: return _al_cache[key]
+    g = min(255, 40 + 190 * alb / 1.0)  # one exposure: 100% -> 223, above -> clips toward pure white
+    col = (int(min(255, g * 0.97)), int(min(255, g)), int(min(255, g * 1.03 + 6)))
+    spr = R.planet_sprite(int(r), col, light=(-0.25, -0.2)).copy(); d = ImageDraw.Draw(spr); c = spr.width / 2
+    if kind == "mimas":   # the giant crater (Herschel, ~1/3 of its width)
+        cx, cy, rr = c + r * 0.25, c - r * 0.05, r * 0.33
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=tuple(int(v * 0.6) for v in col) + (255,), width=max(2, int(r * 0.04)))
+        d.ellipse([cx - rr * 0.15, cy - rr * 0.15, cx + rr * 0.15, cy + rr * 0.15], fill=tuple(int(v * 0.75) for v in col) + (255,))
+    if kind == "enceladus":  # tiger stripes near the south pole
+        for k in range(4):
+            y = c + r * (0.55 + k * 0.08); d.arc([c - r * 0.5, y - r * 0.2, c + r * 0.5, y + r * 0.2], 200, 340, fill=(150, 190, 220, 255), width=max(2, int(r * 0.025)))
+    if kind == "moon":
+        rng = random.Random(4)
+        for _ in range(9):
+            x, y, rr = c + rng.uniform(-0.6, 0.5) * r, c + rng.uniform(-0.6, 0.4) * r, rng.uniform(0.1, 0.25) * r
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(30, 30, 34, 160))
+    if kind == "tethys":   # Ithaca Chasma, a long canyon
+        d.arc([c - r * 0.9, c - r * 0.7, c + r * 0.6, c + r * 1.1], 230, 320, fill=tuple(int(v * 0.7) for v in col) + (255,), width=max(2, int(r * 0.04)))
+    if kind == "dione":    # the wispy cliffs
+        for k in range(3): d.line([(c + r * 0.2, c - r * (0.5 - k * 0.25)), (c + r * 0.75, c - r * (0.3 - k * 0.25))], fill=(255, 255, 255, 200), width=max(2, int(r * 0.03)))
+    _al_cache[key] = spr; return spr
+def al_glow(img, cx, cy, r, alb, a=1.0):
+    if alb > 0.9: R.paste_c(img, R.radial(int(r * 3.4), [(0, (255, 255, 255, 0)), (0.28, (230, 245, 255, int(140 * min(1, (alb - 0.9) / 0.5)))), (1, (200, 230, 255, 0))]), cx, cy, a)
+def al_beams(img, alb, t, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); cx, cy = AL_C
+    sx, sy = 60, 430; w_in = 70
+    d.polygon([(sx, sy - w_in / 2), (sx, sy + w_in / 2), (cx - AL_R * 0.6, cy - AL_R * 0.2), (cx - AL_R * 0.3, cy - AL_R * 0.75)], fill=(255, 235, 170, int(70 * a)))
+    w_out = 14 + 70 * alb  # reflected beam toward the viewer (down-right), width ∝ albedo
+    ex, ey = W - 40, 1030
+    d.polygon([(cx + AL_R * 0.55, cy + AL_R * 0.45), (cx + AL_R * 0.2, cy + AL_R * 0.8), (ex - w_out, ey), (ex, ey - w_out)], fill=(230, 245, 255, int(90 * a * min(1.0, alb))))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(5)))
+    text(img, (150, 395), "sunlight in", 26, (255, 225, 160), w="Black", stroke=3, a=a)
+    text(img, (W - 150, 1060), "bounced back", 26, (220, 240, 255), w="Black", stroke=3, a=a)
+def al_bar(img, th, items, cur=None, prog=1.0, a=1.0, y=AL_Y):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 95, W - 40, y + 85], 26, fill=(0, 0, 0, int(190 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    d.rectangle([AL_X0, y - 9, AL_X1, y + 9], fill=(60, 66, 90))
+    for p in (0, 50, 100):
+        x = al_x(p); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 42), f"{p}%", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    x100 = al_x(100)
+    for yy in range(int(y - 80), int(y + 30), 12): d.line([(x100, yy), (x100, yy + 6)], fill=(255, 255, 255), width=3)
+    d.text((x100 + 10, y - 72), "perfect white disc", font=F(22, "ExtraBold"), fill=(255, 255, 255), anchor="lm")
+    xm = al_x(12); d.polygon([(xm, y - 12), (xm - 9, y - 30), (xm + 9, y - 30)], fill=(170, 170, 180)); d.text((xm, y - 36), "our Moon 12%", font=F(22, "ExtraBold"), fill=(190, 190, 200), anchor="mb")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = al_x(o["num"]); d.polygon([(x, y + 12), (x - 8, y + 28), (x + 8, y + 28)], fill=(235, 235, 245))
+    if cur is not None:
+        x = al_x(cur["num"] * prog); d.rectangle([AL_X0, y - 9, x, y + 9], fill=tuple(th["accent"]))
+        d.polygon([(x, y - 12), (x - 14, y - 38), (x + 14, y - 38)], fill=tuple(th["accent"]))
+def albedo_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); alb = it["num"] / 100.0; q = ease((t - 0.2) / 0.8)
+    al_beams(img, alb, t, a * q)
+    al_glow(img, *AL_C, AL_R, alb, a * q)
+    R.paste_c(img, al_moon(AL_R, alb, v.get("kind", "plain")).rotate(math.sin(t * 0.5) * 3, resample=Image.BICUBIC), *AL_C, a)
+    # our Moon at the same exposure, small, for comparison
+    R.paste_c(img, al_moon(70, 0.12, "moon"), 150, 1000, a)
+    text(img, (150, 1090), "our Moon, same light", 22, (200, 200, 210), w="Bold", stroke=3, a=a)
+    text(img, (W / 2, 450), v.get("note", ""), 32, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.0) / 0.5))
+    al_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.5) / 1.4), a=a)
+def albedo_hook(img, sc, th, t):
+    al_beams(img, 1.375, t)
+    al_glow(img, *AL_C, AL_R, 1.375 + 0.1 * math.sin(t * 4))
+    R.paste_c(img, al_moon(AL_R, 1.375, "plain"), *AL_C)
+    text(img, AL_C, "?", 200, (40, 60, 90), stroke=0)
+    R.paste_c(img, al_moon(70, 0.12, "moon"), 150, 1000)
+    text(img, (150, 1090), "our Moon, same light", 22, (200, 200, 210), w="Bold", stroke=3)
+    text(img, (W / 2, 220), sc.get("big", ""), 140, tuple(th["accent"]), stroke=3)
+    text(img, (W / 2, 335), sc["top"].upper(), 48, (255, 255, 255))
+    text(img, (W / 2, 1360), sc["sub"], 38, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+    al_bar(img, th, [], cur=None)
+def albedo_outro(img, sc, th, t, dur):
+    a = ease(t / 0.5)
+    its = sorted(ALL_ITEMS, key=lambda o: -o["rank"]) ; xs = [140, 300, 460, 620, 780, 940]
+    rows = [("Moon", 12.0, "moon")] + [(o["short"], o["num"], o["vis"].get("kind", "plain")) for o in its]
+    for k2, (nm, p, kind) in enumerate(rows):
+        q = ease((t - 0.2 - k2 * 0.12) / 0.5); x = xs[k2]
+        al_glow(img, x, 720, 70, p / 100.0, q * a)
+        R.paste_c(img, al_moon(70, p / 100.0, kind), x, 720, q * a)
+        text(img, (x, 820), nm, 26, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+        text(img, (x, 860), f"{p:.0f}%", 30, tuple(th["accent"]) if k2 else (190, 190, 200), w="Black", stroke=3, a=q * a)
+    text(img, (W / 2, 480), th.get("outro_note", ""), 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+    text(img, (W / 2, 560), "all six at the same exposure · drawn by code", 24, (200, 205, 225), w="Bold", a=a, stroke=3)
+    text(img, (W / 2, 1180), "WHICH MOON SHOULD", 66, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+    text(img, (W / 2, 1260), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+    text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -3138,6 +3236,8 @@ def seg_hook(img, sc, th, t, dur):
         basin_hook(img, sc, th, t); return
     if th.get("hook") == "eyepiece":
         eyepiece_hook(img, sc, th, t); return
+    if th.get("hook") == "albedo":
+        albedo_hook(img, sc, th, t); return
     if th.get("hook") == "touchdown":
         # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
@@ -3656,6 +3756,8 @@ def seg_item(img, it, th, t, dur):
         basin_vis(img, it, th, t, dur)
     if v["type"] == "eyepiece":
         eyepiece_vis(img, it, th, t, dur)
+    if v["type"] == "albedo":
+        albedo_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3698,6 +3800,8 @@ def seg_outro(img, sc, th, t, dur):
         basin_outro(img, sc, th, t, dur); return
     if th.get("outro") == "eyepiece":
         eyepiece_outro(img, sc, th, t, dur); return
+    if th.get("outro") == "albedo":
+        albedo_outro(img, sc, th, t, dur); return
     if th.get("outro") == "touchdown":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)
