@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T12:46:49.554516-03:00"
+  "comment_retry_after": "2026-12-19T18:53:27.750211-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-19T13:52:07.436813-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T12:48:07.043907-03:00"
+  "comment_retry_after": "2026-12-19T18:54:43.138770-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4288,7 +4288,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T12:49:22.464639-03:00",
+  "thumb_retry_after": "2026-12-19T18:56:04.598484-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-19T17:21:48.004694-03:00"
@@ -4996,8 +4996,8 @@
   "pinned_comment": "Our Moon reflects only 12% of sunlight. Which moon would you want to see up close? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
   "related_attempts": 1,
   "related_done": "2026-12-19T06:52:48.417266-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-124357-erro-comment-cosmic-rank43-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-125852-erro-comment-cosmic-rank43-short.png)"
  },
  "cosmic-scale52-short": {
   "attempts": 1,
