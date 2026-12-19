@@ -4996,8 +4996,8 @@
   "pinned_comment": "Our Moon reflects only 12% of sunlight. Which moon would you want to see up close? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
   "related_attempts": 1,
   "related_done": "2026-12-19T06:52:48.417266-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-125852-erro-comment-cosmic-rank43-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-130233-erro-comment-cosmic-rank43-short.png)"
  },
  "cosmic-scale52-short": {
   "attempts": 1,
