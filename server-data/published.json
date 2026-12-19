@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T22:11:52.345376-03:00",
+  "thumb_retry_after": "2026-12-19T04:22:09.224512-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T22:13:12.602510-03:00",
+  "thumb_retry_after": "2026-12-19T04:23:23.224144-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T22:14:42.750605-03:00",
+  "thumb_retry_after": "2026-12-19T04:24:35.390982-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2026-12-19T00:56:27.733989-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-18T22:16:42.336614-03:00"
+  "comment_retry_after": "2026-12-19T04:26:14.842604-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
@@ -4492,7 +4492,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d22a-sauva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-18T22:18:09.173583-03:00",
+  "thumb_retry_after": "2026-12-19T04:27:32.493782-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-19T02:53:51.534164-03:00"
