@@ -5035,7 +5035,9 @@
   "related_key": "cosmic-ep12-long",
   "pinned_comment": "Did you expect only 107 Suns? What should we line up next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
-  "related_done": "2026-12-19T06:57:11.714457-03:00"
+  "related_done": "2026-12-19T06:57:11.714457-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261219-184337-erro-comment-cosmic-scale53-short.png)"
  },
  "c5-d27a-vespa": {
   "attempts": 1,
