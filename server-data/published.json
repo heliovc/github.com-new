@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T07:04:22.641904-03:00"
+  "comment_retry_after": "2026-12-19T13:13:14.170139-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T07:05:27.744748-03:00",
+  "thumb_retry_after": "2026-12-19T13:14:15.451875-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-19T10:35:20.911046-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T07:06:34.484636-03:00",
+  "thumb_retry_after": "2026-12-19T13:15:28.539440-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-19T07:43:07.335110-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-19T09:42:46.878299-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T07:07:40.230842-03:00"
+  "comment_retry_after": "2026-12-19T13:16:50.202482-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5048,5 +5048,20 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-19T13:06:57.540861-03:00"
+ },
+ "c5-longo-20261220": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/SGCTWdKEy_0",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-20T11:45:00-03:00",
+  "at": "2026-12-19T07:11:42.005585-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um bicho? 12 animais mostram como a sua casa e a cidade funcionam",
+  "kind": "long",
+  "publish_at": "2026-12-20T11:45:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?"
  }
 }
