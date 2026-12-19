@@ -1,7 +1,9 @@
 {
- "last_run": "2026-12-19T05:51:42.351515-03:00",
- "pending": 0,
- "post_tasks": 1,
+ "last_run": "2026-12-19T07:07:03.564730-03:00",
+ "pending": 1,
+ "post_tasks": 0,
  "errors": [],
- "published_now": []
+ "published_now": [
+  "c5-d27a-vespa: https://youtube.com/shorts/wZMBHcWq3YM"
+ ]
 }

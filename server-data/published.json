@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T07:02:01.563967-03:00",
+  "thumb_retry_after": "2026-12-19T13:04:33.821805-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T07:02:58.213187-03:00",
+  "thumb_retry_after": "2026-12-19T13:05:46.120495-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T06:21:46.701277-03:00"
+  "comment_retry_after": "2026-12-19T12:46:49.554516-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-19T07:41:55.543494-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-19T06:22:53.573206-03:00"
+  "comment_retry_after": "2026-12-19T12:48:07.043907-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4288,7 +4288,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-19T06:24:01.105326-03:00",
+  "thumb_retry_after": "2026-12-19T12:49:22.464639-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-19T11:11:29.635491-03:00"
@@ -4975,5 +4975,78 @@
   "related_done": "2026-12-18T17:02:22.295167-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-211248-erro-comment-cosmic-ep28-short.png)"
+ },
+ "cosmic-rank43-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/y6POFMecR5E",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-19T12:30:00-03:00",
+  "at": "2026-12-19T06:36:15.399617-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Shiniest Moons (#1 Is Brighter Than Pure White) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-19T12:30:00-03:00",
+  "related_key": "cosmic-ep11-long",
+  "pinned_comment": "Our Moon reflects only 12% of sunlight. Which moon would you want to see up close? Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
+  "related_attempts": 1,
+  "related_done": "2026-12-19T06:52:48.417266-03:00"
+ },
+ "cosmic-scale52-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/LNf9FFHguVw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-19T16:30:00-03:00",
+  "at": "2026-12-19T06:39:51.817267-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "57 Earths Fit Inside Neptune. You'd Weigh Only 14% More #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-19T16:30:00-03:00",
+  "related_key": "cosmic-ep24-long",
+  "pinned_comment": "How much would you weigh on Neptune? Drop your number below. Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
+  "related_attempts": 1,
+  "related_done": "2026-12-19T06:54:58.891839-03:00"
+ },
+ "cosmic-scale53-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/TTSnoEf6yuw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-19T18:30:00-03:00",
+  "at": "2026-12-19T06:43:47.350219-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "107 Suns Fit Between Earth and the Sun #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-19T18:30:00-03:00",
+  "related_key": "cosmic-ep12-long",
+  "pinned_comment": "Did you expect only 107 Suns? What should we line up next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
+  "related_attempts": 1,
+  "related_done": "2026-12-19T06:57:11.714457-03:00"
+ },
+ "c5-d27a-vespa": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/wZMBHcWq3YM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-20T12:45:00-03:00",
+  "at": "2026-12-19T07:03:21.793672-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse uma vespa que fabrica papel? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-20T12:45:00-03:00",
+  "pinned_comment": "Que outro bicho engenheiro a gente visita no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-19T13:06:57.540861-03:00"
  }
 }
