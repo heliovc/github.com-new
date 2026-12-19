@@ -4973,7 +4973,7 @@
   "pinned_comment": "Would you rather have Jupiter or Saturn in our sky? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
   "related_attempts": 1,
   "related_done": "2026-12-18T17:02:22.295167-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-210850-erro-comment-cosmic-ep28-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261218-211248-erro-comment-cosmic-ep28-short.png)"
  }
 }
