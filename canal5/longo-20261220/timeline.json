@@ -1,0 +1,177 @@
+{
+ "total": 553.6046666666666,
+ "segments": [
+  {
+   "kind": "intro",
+   "t0": 0.0,
+   "dur": 15.9284375,
+   "dir": null
+  },
+  {
+   "kind": "bridge",
+   "t0": 15.9284375,
+   "dur": 5.870458333333334,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 21.798895833333333,
+   "dur": 33.99,
+   "dir": "d22a-sauva"
+  },
+  {
+   "kind": "bridge",
+   "t0": 55.788895833333335,
+   "dur": 6.498270833333334,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 62.28716666666667,
+   "dur": 48.46,
+   "dir": "d01a-formiga"
+  },
+  {
+   "kind": "bridge",
+   "t0": 110.74716666666667,
+   "dur": 5.659270833333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 116.40643750000001,
+   "dur": 34.76,
+   "dir": "d06b-sabia"
+  },
+  {
+   "kind": "bridge",
+   "t0": 151.1664375,
+   "dur": 6.7771875,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 157.943625,
+   "dur": 37.0,
+   "dir": "d24a-sagui"
+  },
+  {
+   "kind": "bridge",
+   "t0": 194.943625,
+   "dur": 6.1009166666666665,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 201.04454166666667,
+   "dur": 33.17,
+   "dir": "d20a-urubu"
+  },
+  {
+   "kind": "bridge",
+   "t0": 234.21454166666666,
+   "dur": 6.672375,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 240.88691666666665,
+   "dur": 35.7,
+   "dir": "d21a-gato"
+  },
+  {
+   "kind": "bridge",
+   "t0": 276.58691666666664,
+   "dur": 6.130375,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 282.71729166666665,
+   "dur": 32.54,
+   "dir": "d26a-perereca"
+  },
+  {
+   "kind": "bridge",
+   "t0": 315.2572916666667,
+   "dur": 5.848729166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 321.10602083333333,
+   "dur": 44.25,
+   "dir": "d02b-barata"
+  },
+  {
+   "kind": "bridge",
+   "t0": 365.35602083333333,
+   "dur": 6.853270833333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 372.2092916666667,
+   "dur": 33.8,
+   "dir": "d23a-aedes"
+  },
+  {
+   "kind": "bridge",
+   "t0": 406.0092916666667,
+   "dur": 5.989125,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 411.9984166666667,
+   "dur": 38.36,
+   "dir": "d25a-abelha"
+  },
+  {
+   "kind": "bridge",
+   "t0": 450.3584166666667,
+   "dur": 5.758020833333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 456.1164375,
+   "dur": 34.26,
+   "dir": "x02-cupim-rainha"
+  },
+  {
+   "kind": "bridge",
+   "t0": 490.3764375,
+   "dur": 7.090208333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 497.46664583333336,
+   "dur": 35.42,
+   "dir": "d03a-krill"
+  },
+  {
+   "kind": "outro",
+   "t0": 532.8866458333333,
+   "dur": 20.718020833333334,
+   "dir": null
+  }
+ ],
+ "chapters": [
+  "00:00 Abertura",
+  "00:15 1. Saúva e a horta de fungo",
+  "00:55 2. Formiga caindo do 30º andar",
+  "01:50 3. Sabiá no fio de alta tensão",
+  "02:31 4. Sagui no fio da internet",
+  "03:14 5. Urubu no aterro",
+  "03:54 6. Gato na caixa-d'água",
+  "04:36 7. Perereca no vaso sanitário",
+  "05:15 8. Barata no ralo",
+  "06:05 9. Mosquito no ar-condicionado",
+  "06:46 10. Abelha na colmeia",
+  "07:30 11. Rainha dos cupins",
+  "08:10 12. Krill na boca da baleia-azul",
+  "08:52 Ranking da semana"
+ ]
+}

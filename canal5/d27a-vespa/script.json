@@ -1,0 +1,101 @@
+{
+ "key": "c5-d27a-vespa",
+ "title": "E se você fosse uma vespa que fabrica papel?",
+ "animal": "vespa-de-papel / marimbondo (Polistes)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "casa",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "scene_module": "vespa",
+ "accent": [255, 205, 40],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 2 cm · BEIRAL: 3 m",
+ "music": {"bpm": 104, "root": 52, "prog": [0, 4, 3, 5], "seed": 337, "inst": "marimba", "density": 0.6},
+ "say_map": {},
+ "beats": [
+  {"scene": "hook", "text": "Eu tenho 2 centímetros. E fabrico *papel* no seu telhado."},
+  {"scene": "situ", "text": "Sou uma vespa, um *marimbondo*. Moro embaixo do beiral da casa."},
+  {"scene": "scrape", "text": "Primeiro, eu raspo madeira velha com a *mandíbula*."},
+  {"scene": "chew", "text": "Mastigo com saliva, e as fibras viram uma *pasta*."},
+  {"scene": "build", "text": "Espalho em tiras finas na borda. Quando seca, vira *papel* de verdade."},
+  {"scene": "vision", "text": "E eu reconheço *cada vizinha* pela cara. Cada rosto é único."},
+  {"scene": "history", "text": "Em *1719*, um cientista francês, Réaumur, estudou o meu ninho."},
+  {"scene": "wood", "text": "E escreveu: dá pra fazer papel de *madeira*, como a vespa."},
+  {"scene": "loop", "text": "Hoje, quase todo papel vem de madeira. Seu caderno *copiou* a minha casa.", "payoff": true, "pause_before": 0.3}
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [{"text": "eu fabrico *PAPEL*", "at": "papel"}],
+   "sfx": [{"type": "hum", "at": 0, "d": 1.8, "f0": 210, "gain": -20}, {"type": "pop", "at": "papel", "gain": -13}]
+  },
+  "situ": {
+   "labels": [{"text": "embaixo do *BEIRAL*", "at": "beiral"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "hum", "at": "vespa", "d": 1.4, "f0": 240, "gain": -21}, {"type": "pop", "at": "beiral", "gain": -12}]
+  },
+  "scrape": {
+   "labels": [{"text": "raspo *MADEIRA*", "at": "madeira"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "hiss", "at": "raspo", "d": 1.6, "gain": -17}, {"type": "tic", "at": "mandíbula", "gain": -12}]
+  },
+  "chew": {
+   "labels": [{"text": "fibra + saliva = *PASTA*", "at": "pasta"}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "drip", "at": "saliva", "gain": -13}, {"type": "pop", "at": "pasta", "gain": -12}]
+  },
+  "build": {
+   "labels": [{"text": "secou: *PAPEL*", "at": "papel"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "steps", "at": "espalho", "d": 1.2, "gain": -19}, {"type": "blip_up", "at": "papel", "gain": -12}]
+  },
+  "vision": {
+   "labels": [{"text": "VISÃO DO BICHO · *rostos*", "style": "vision", "at": 0}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "hum", "at": "reconheço", "d": 1.4, "f0": 640, "gain": -20}, {"type": "blip_up", "at": "único", "gain": -12}]
+  },
+  "history": {
+   "labels": [{"text": "*1719* · Réaumur", "at": "1719"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "thud", "at": "1719", "gain": -14}, {"type": "tic", "at": "ninho", "gain": -13}]
+  },
+  "wood": {
+   "labels": [{"text": "papel de *MADEIRA*", "at": "madeira"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "rise", "at": "escreveu", "d": 1.2, "f0": 200, "f1": 640, "gain": -19}, {"type": "pop", "at": "madeira", "gain": -12}]
+  },
+  "loop": {
+   "labels": [{"text": "seu caderno *COPIOU*", "at": "copiou"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "hiss", "at": "caderno", "d": 0.8, "gain": -20}, {"type": "pop", "at": "casa", "gain": -13}]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [540, 1150],
+  "zoom": 1.0,
+  "at": [540, 1170],
+  "title": ["*UMA VESPA*", "QUE FAZ PAPEL?"],
+  "hook": "COPIADA EM 1719",
+  "hook_y": 1740,
+  "sprite_s": 760,
+  "sprite_rot": -6,
+  "you": [760, 1000],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma vespa que fabrica papel? #shorts",
+  "description": "As vespas-de-papel (marimbondos do gênero Polistes, com uns 2 cm) fazem o ninho de papel de verdade. Elas raspam madeira velha, de cercas, troncos e caibros, com a mandíbula, mastigam as fibras com saliva até virar uma pasta e espalham em tiras finas na borda dos favos; quando seca, é papel. O ninho fica pendurado por um talo, quase sempre embaixo de um beiral. Em 1719, o cientista francês René-Antoine de Réaumur observou que as vespas tiram as fibras da madeira comum e sugeriu que os humanos fizessem papel do mesmo jeito; o papel de madeira só virou indústria mais de 100 anos depois, e hoje quase todo papel vem dela. Viu um ninho no seu beiral? Não mexa nem jogue água: marimbondo pica para defender a casa. Mantenha distância e, se for preciso tirar, chame um profissional. Que outro bicho engenheiro a gente visita no próximo?\n\nVisão do Bicho: a vespa-de-papel Polistes fuscatus reconhece as companheiras pelo desenho do rosto e aprende rostos mais rápido do que outras imagens (Sheehan & Tibbetts 2011, Science). Cada rosto, com as manchas amarelas, é diferente.\n\nFontes: Réaumur, memória de 1719 à Academia Real de Ciências de Paris sobre as vespas e o papel de madeira; Sheehan & Tibbetts 2011, Specialized Face Learning Is Associated with Individual Recognition in Paper Wasps (Science 334: 1272–1275); Tibbetts 2002 (Proc. R. Soc. B), rostos variáveis em Polistes; Espace pour la vie (Montreal), ninho de fibra vegetal com saliva. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #vespa #marimbondo #comofunciona #papel",
+  "tags": ["vespa", "marimbondo", "papel", "ninho de vespa", "como funciona", "e se você fosse", "shorts"],
+  "publish_at": "2026-12-20T12:00:00-03:00",
+  "pinned_comment": "Que outro bicho engenheiro a gente visita no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Réaumur (1719), memória à Academia Real de Ciências de Paris: as vespas americanas fazem papel muito fino com as fibras da madeira comum; ele sugere fazer papel de madeira. Resumo: https://en.wikipedia.org/wiki/Ren%C3%A9_Antoine_Ferchault_de_R%C3%A9aumur · https://engines.egr.uh.edu/episode/1052 · https://museumofprinting.org/print-connections-by-richard-romano/the-sting/",
+  "Sheehan & Tibbetts (2011), Specialized Face Learning Is Associated with Individual Recognition in Paper Wasps, Science 334: 1272–1275 — Polistes fuscatus aprende rostos de vespa mais rápido e melhor do que outras imagens. https://news.umich.edu/?p=20103",
+  "Tibbetts (2002), Visual signals of individual identity in the wasp Polistes fuscatus, Proc. R. Soc. B 269: 1423–1428 — rostos variáveis usados para reconhecer cada companheira.",
+  "Espace pour la vie (Montreal) — vespas sociais: ninho de pasta de fibra vegetal misturada com saliva. https://espacepourlavie.ca/en/insects-arthropods/social-wasps-and-hornets"
+ ]
+}

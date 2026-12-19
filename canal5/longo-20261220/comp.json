@@ -1,0 +1,182 @@
+{
+ "key": "c5-longo-20261220",
+ "format": "compilation",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "music": {
+  "bpm": 100,
+  "root": 55,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 349,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "intro": {
+  "headline": "12 BICHOS",
+  "text": [
+   "Uma formiga cai do *30º andar* e sai andando.",
+   "Uma rainha bota *20 mil* ovos por dia.",
+   "E uma baleia come *16 toneladas* de um bicho só.",
+   "Hoje você vai ser *12* bichos diferentes.",
+   "E cada um mostra como uma coisa funciona *por dentro*."
+  ]
+ },
+ "items": [
+  {
+   "dir": "d22a-sauva",
+   "name": "SAÚVA",
+   "chapter": "Saúva e a horta de fungo",
+   "bridge": [
+    "Começando no meio da mata, embaixo de uma trilha de folhas.",
+    "Você é uma *saúva*."
+   ]
+  },
+  {
+   "dir": "d01a-formiga",
+   "name": "FORMIGA",
+   "chapter": "Formiga caindo do 30º andar",
+   "bridge": [
+    "Da formiga da mata para uma formiga da cidade.",
+    "Ela acabou de escorregar do *30º andar*."
+   ]
+  },
+  {
+   "dir": "d06b-sabia",
+   "name": "SABIÁ",
+   "chapter": "Sabiá no fio de alta tensão",
+   "bridge": [
+    "Lá do alto do prédio dá pra ver os fios da rua.",
+    "Num deles pousa um *sabiá*."
+   ]
+  },
+  {
+   "dir": "d24a-sagui",
+   "name": "SAGUI",
+   "chapter": "Sagui no fio da internet",
+   "bridge": [
+    "Nem todo fio da rua leva eletricidade.",
+    "Neste passa *luz*. E quem atravessa é um sagui."
+   ]
+  },
+  {
+   "dir": "d20a-urubu",
+   "name": "URUBU",
+   "chapter": "Urubu no aterro",
+   "bridge": [
+    "Tudo que a cidade joga fora vai parar num lugar.",
+    "Você é um *urubu* sobrevoando o aterro."
+   ]
+  },
+  {
+   "dir": "d21a-gato",
+   "name": "GATO",
+   "chapter": "Gato na caixa-d'água",
+   "bridge": [
+    "Do cheiro do lixo para o telhado de uma casa.",
+    "Você é um *gato* dormindo em cima da caixa-d'água."
+   ]
+  },
+  {
+   "dir": "d26a-perereca",
+   "name": "PERERECA",
+   "chapter": "Perereca no vaso sanitário",
+   "bridge": [
+    "A água da caixa desce pelos canos até o banheiro.",
+    "E dentro do vaso mora uma *perereca*."
+   ]
+  },
+  {
+   "dir": "d02b-barata",
+   "name": "BARATA",
+   "chapter": "Barata no ralo",
+   "bridge": [
+    "Do vaso para o ralo, ali do lado.",
+    "Você é uma *barata*, e o cano tem um segredo."
+   ]
+  },
+  {
+   "dir": "d23a-aedes",
+   "name": "MOSQUITO",
+   "chapter": "Mosquito no ar-condicionado",
+   "bridge": [
+    "Saindo do banheiro, o quarto está quente.",
+    "Você é o mosquito da *dengue*, pousado no ar-condicionado."
+   ]
+  },
+  {
+   "dir": "d25a-abelha",
+   "name": "ABELHA",
+   "chapter": "Abelha na colmeia",
+   "bridge": [
+    "Nem todo inseto quer morar na sua casa.",
+    "Esta aqui constrói a própria, com a *barriga*."
+   ]
+  },
+  {
+   "dir": "x02-cupim-rainha",
+   "name": "RAINHA DOS CUPINS",
+   "chapter": "Rainha dos cupins",
+   "bridge": [
+    "A colmeia tem rainha. O cupinzeiro também.",
+    "Você é a *rainha* dos cupins."
+   ]
+  },
+  {
+   "dir": "d03a-krill",
+   "name": "KRILL",
+   "chapter": "Krill na boca da baleia-azul",
+   "bridge": [
+    "Da savana para o mar gelado do fim do mundo.",
+    "Você é um *krill*, e uma baleia de 30 metros vem vindo."
+   ]
+  }
+ ],
+ "outro": {
+  "ranking": [
+   {
+    "dir": "d01a-formiga",
+    "at": "terceiro"
+   },
+   {
+    "dir": "x02-cupim-rainha",
+    "at": "segundo"
+   },
+   {
+    "dir": "d03a-krill",
+    "at": "primeiro"
+   }
+  ],
+  "text": [
+   "E o bicho mais extremo da semana?",
+   "Em terceiro, a formiga, que cai do *30º andar* e sai andando.",
+   "Em segundo, a rainha dos cupins, com *20 mil* ovos por dia.",
+   "E em primeiro, o krill: uma baleia come até *16 toneladas* dele num dia.",
+   "Qual desses você queria ser?",
+   "Escreve aqui embaixo qual bicho vem na *próxima* semana."
+  ]
+ },
+ "publish": {
+  "title": "E se você fosse um bicho? 12 animais mostram como a sua casa e a cidade funcionam",
+  "description": "Doze bichos, doze segredos por dentro: a saúva que planta fungo, a formiga que cai do 30º andar e sai andando, o sabiá no fio de alta tensão, o sagui no fio da internet, o urubu no aterro, o gato na caixa-d'água, a perereca no vaso, a barata no ralo, o mosquito da dengue no ar-condicionado, a abelha que fabrica cera, a rainha dos cupins e o krill na boca da baleia-azul.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n{CAPITULOS}\n\nFontes (de cada episódio):\n- Saúva e a horta de fungo: Moll, K. et al. 2019, Large ants do not carry their fair share: maximal load-carrying performance of leaf-cutter ants (Atta cephalotes), J. Exp. Biol. 222; Moreira, A. A. et al., arquitetura de ninhos de Atta sexdens (SciELO / Biota Neotropica); Herz, H. et al. 2008, Delayed rejection in a leaf-cutting ant after foraging on plants unsuitable for the symbiotic fungus, Behav. Ecol. 19:575.\n- Formiga caindo do 30º andar: University of Illinois Physics Van Q&A; Universe Today; FAI Skydiving Commission (~200 km/h, posição estável):.\n- Sabiá no fio de alta tensão: Harvard Natural Sciences Lecture Demonstrations, \"Bird on a high-voltage transmission line\"; Physics Van, Univ. of Illinois, \"Birds on High Voltage Lines\"; Ödeen & Håstad (2013), BMC Evol. Biol. 13: 36.\n- Sagui no fio da internet: Corning, Optical Fiber Glossary of Terms; USP e-Disciplinas, Fibras Ópticas (2023); Visão de cores do sagui (Callithrix jacchus): gene do pigmento M/L no cromossomo X, 3 alelos; todos os machos dicromatas, fêmeas heterozigotas tricromatas.\n- Urubu no aterro: EPA, Landfill Methane Outreach Program, \"Basic Information about Landfill Gas\"; EPA, AP-42, seção 2.4 (Municipal Solid Waste Landfills); Smith & Paselk (1986), \"Olfactory sensitivity of the Turkey Vulture (Cathartes aura) to three carrion-associated odorants\", The Auk 103: 586–592.\n- Gato na caixa-d'água: Olhar Digital, \"Como funciona a boia da caixa d'água\" (citando o SAMAE de Urussanga); ABNT NBR 5626 (Instalação predial de água fria); VIN (Veterinary Information Network) / Slatter's Fundamentals of Veterinary Ophthalmology.\n- Perereca no vaso sanitário: Lettvin, Maturana, McCulloch & Pitts (1959), What the frog's eye tells the frog's brain, Proc. IRE 47: 1940–1951; Bacias sanitárias de ação sifônica com ~6 L por descarga (ABNT NBR 15097-1 / NBR 16727-1; estudo de bacias em Ambiente Construído/UFRGS); ABNT NBR 8160.\n- Barata no ralo: ABNT NBR 8160:1999; Escola Politécnica da USP; Sensilas olfativas da antena de Periplaneta americana.\n- Mosquito no ar-condicionado: Chandel, A., DeBeaubien, N. A. et al. 2024, Thermal infrared directs host-seeking behaviour in Aedes aegypti mosquitoes, Nature; Agência Gov / Ministério da Saúde (2024); Danfoss, How a refrigerator works; Penn State EGEE 102, Refrigerators.\n- Abelha na colmeia: Hales, T. C. 1999, The Honeycomb Conjecture, Discrete Comput. Geom. 25 (arXiv math/9906042); Bees for Development Journal 120 (2016); Verbete Beeswax (Wikipedia, com referências): Whitcomb 1946, 6,66–8,80 kg de mel por kg de cera; 1 kg de cera guarda ~22 kg de mel; 8 glândulas de cera (4 pares) nas operárias.\n- Rainha dos cupins: Séité et al. (2022), Communications Biology 5: 29; Kaib / Universidade de Freiburg; Revoada de cupins alados (aleluias/siriris) depois da chuva, atraídos pela luz; os alados têm olhos compostos e os operários são cegos (Embrapa e literatura geral de biologia de cupins, já usada no longo de 09/12); Contas: rainha ~10 cm ÷ operário ~5 mm = 20×; 86.400 s ÷ 20.000 ≈ 4,3 s.\n- Krill na boca da baleia-azul: Goldbogen et al. (2011), J. Exp. Biol. 214: 131-146; Savoca et al. (2021), Nature 599: 85-90; Eletrorretinografia de crustáceos antárticos, incluindo krill.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+  "tags": [
+   "e se você fosse",
+   "animais",
+   "como funciona",
+   "curiosidades",
+   "ciência",
+   "bichos",
+   "compilação"
+  ],
+  "publish_at": "2026-12-20T11:00:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ }
+}
