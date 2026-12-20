@@ -5096,8 +5096,8 @@
   "pinned_comment": "Did you know Saturn isn't round? Which planet surprised you most? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 1,
   "related_done": "2026-12-20T06:52:46.698200-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-133823-erro-comment-cosmic-rank44-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-134211-erro-comment-cosmic-rank44-short.png)"
  },
  "cosmic-scale55-short": {
   "attempts": 1,
