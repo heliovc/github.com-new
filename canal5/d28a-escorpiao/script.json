@@ -1,0 +1,96 @@
+{
+ "key": "c5-d28a-escorpiao",
+ "title": "E se você fosse um escorpião no ralo?",
+ "animal": "escorpião-amarelo (Tityus serrulatus)",
+ "grupo": "aracnídeo",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "cidade",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "scene_module": "escorpiao",
+ "accent": [255, 205, 40],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 6 cm · CANO: 10 cm",
+ "music": {"bpm": 118, "root": 47, "prog": [0, 5, 2, 4], "seed": 353, "inst": "pluck", "density": 0.65},
+ "say_map": {},
+ "beats": [
+  {"scene": "hook", "text": "Eu tenho 6 centímetros. E moro no cano do seu *ralo*."},
+  {"scene": "situ", "text": "Sou um escorpião-amarelo. Pra mim, a cidade é um *bufê*."},
+  {"scene": "sewer", "text": "No esgoto e na galeria de chuva, sobra *barata*. E é quentinho."},
+  {"scene": "vision", "text": "Eu quase não enxergo. Acho a barata *provando o chão* com dois pentes na barriga."},
+  {"scene": "clone", "text": "E eu nem preciso de macho. Meus filhotes nascem *sem pai*."},
+  {"scene": "litter", "text": "Uns *20* de cada vez, duas vezes por ano. Todas fêmeas, cópias de mim."},
+  {"scene": "uv", "text": "E eu tenho um segredo: na luz *ultravioleta*, eu brilho."},
+  {"scene": "loop", "text": "Os agentes de saúde me acham assim, de noite. Quer saber onde eu *moro*?", "payoff": true, "pause_before": 0.3}
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [{"text": "no seu *RALO*", "at": "ralo"}],
+   "sfx": [{"type": "steps", "at": 0, "d": 1.6, "rate": 14, "gain": -20}, {"type": "metal", "at": "ralo", "gain": -14}]
+  },
+  "situ": {
+   "labels": [{"text": "a cidade = *BUFÊ*", "at": "bufê"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "tic", "at": "escorpião", "gain": -13}, {"type": "pop", "at": "bufê", "gain": -12}]
+  },
+  "sewer": {
+   "labels": [{"text": "sobra *BARATA*", "at": "barata"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "drip", "at": "esgoto", "gain": -13}, {"type": "steps", "at": "barata", "d": 1.0, "rate": 18, "gain": -18}]
+  },
+  "vision": {
+   "labels": [{"text": "VISÃO DO BICHO · *gosto do chão*", "style": "vision", "at": 0}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "hum", "at": "provando", "d": 1.4, "f0": 520, "gain": -20}, {"type": "blip_up", "at": "pentes", "gain": -12}]
+  },
+  "clone": {
+   "labels": [{"text": "filhotes *SEM PAI*", "at": "sem"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "thud", "at": "macho", "gain": -14}, {"type": "pop", "at": "pai", "gain": -12}]
+  },
+  "litter": {
+   "labels": [{"text": "*20* por vez · 2× por ano", "at": "20"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "pop", "at": "20", "gain": -12}, {"type": "blip_up", "at": "cópias", "gain": -12}]
+  },
+  "uv": {
+   "labels": [{"text": "luz *ULTRAVIOLETA*", "at": "ultravioleta"}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "rise", "at": "segredo", "d": 1.0, "f0": 220, "f1": 880, "gain": -19}, {"type": "sizzle", "at": "brilho", "d": 0.8, "gain": -20}]
+  },
+  "loop": {
+   "labels": [{"text": "onde eu *MORO*?", "at": "moro"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "hum", "at": "agentes", "d": 1.2, "f0": 300, "gain": -22}, {"type": "metal", "at": "moro", "gain": -15}]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [540, 1150],
+  "zoom": 1.0,
+  "at": [540, 1180],
+  "title": ["*UM ESCORPIÃO*", "NO SEU RALO?"],
+  "hook": "FILHOTES SEM PAI",
+  "hook_y": 1740,
+  "sprite_s": 760,
+  "sprite_rot": 0,
+  "you": [540, 1060],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse um escorpião no ralo? #shorts",
+  "description": "O escorpião-amarelo (Tityus serrulatus, uns 6 a 7 cm) é o mais perigoso do Brasil e adora a cidade: em galerias de esgoto, de água de chuva e caixas subterrâneas sobra barata, a comida preferida dele, e o lugar é abrigado e quente. Quase todas as populações são só de fêmeas e se reproduzem por partenogênese: os filhotes nascem sem pai, cópias da mãe, uns 20 a 25 por vez, cerca de duas vezes por ano. Por isso, um único escorpião levado num entulho pode virar uma colônia. Ele enxerga pouco: embaixo do corpo tem dois pentes cheios de pininhos que sentem o gosto e a textura do chão. E a casca brilha em verde-azulado na luz ultravioleta (luz negra), por causa de substâncias na camada de fora; é assim que as equipes de zoonoses procuram escorpiões à noite. Cuidados: tela ou tampa nos ralos, quintal sem entulho e sem lixo, sacudir sapatos e roupas. O Ministério da Saúde não recomenda veneno contra escorpião. Se alguém for picado, principalmente criança, procure atendimento na hora (o soro é de graça no SUS). Que bicho da cidade a gente visita no próximo?\n\nVisão do Bicho: os pentes (péctens) são órgãos de quimiorrecepção de contato; cada pininho tem cerca de 10 neurônios de gosto e também sente o toque (Gaffin & Brownell 1997; Knowlton & Gaffin 2010).\n\nFontes: Instituto Butantan, biologia do escorpião-amarelo (partenogênese, cerca de 2 ninhadas por ano com 20 a 25 filhotes); Journal of Arachnology 49(2), reprodução assexuada em Tityus serrulatus; Unicamp/FCM e Secretaria de Saúde de São Paulo, medidas de prevenção (galerias, baratas, ralos); Stachel, Stockwell & Van Vranken 1999 (Chemistry & Biology), as moléculas que brilham no ultravioleta. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #escorpiao #escorpiaoamarelo #curiosidades #comofunciona",
+  "tags": ["escorpião", "escorpião amarelo", "ralo", "como funciona", "e se você fosse", "shorts"],
+  "publish_at": "2026-12-21T12:00:00-03:00",
+  "pinned_comment": "Você já encontrou um escorpião em casa? Onde ele estava?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Instituto Butantan, livreto/biologia dos escorpiões: Tityus serrulatus se reproduz por partenogênese; cerca de 2 partos por ano com 20 a 25 filhotes; se instala e prolifera rápido quando transportado. https://midiasstoragesec.blob.core.windows.net/001/2019/10/biologia-dos-escorpioes-1.pdf · https://repositorio.butantan.gov.br/handle/butantan/3791",
+  "Journal of Arachnology 49(2) (2021), Asexual reproduction in a sexual population of the Brazilian yellow scorpion — a maioria das populações é partenogenética. https://bioone.org/journals/the-journal-of-arachnology/volume-49/issue-2/JoA-S-20-001/----Custom-HTML----Asexual/10.1636/JoA-S-20-001.full",
+  "Unicamp/FCM, medidas de prevenção: atraído pelas baratas de câmaras subterrâneas e galerias de águas pluviais. https://portal.fcm.unicamp.br/wp-content/uploads/sites/58/2025/04/medidas_prev_acidentes_escorpioes.pdf · Secretaria de Saúde de SP: https://saude.sp.gov.br/resources/cve-centro-de-vigilancia-epidemiologica/areas-de-vigilancia/doencas-de-transmissao-por-vetores-e-zoonoses/escorpioes-material-de-apoio/folheto2025_escorpiao.pdf",
+  "Péctens como órgãos de gosto de contato: Gaffin & Brownell (1997), J. Comp. Physiol. A, https://doi.org/10.1007/s003590050115 ; revisão PMC8537158 (cerca de 10 neurônios químicos por pino + 1 mecânico).",
+  "Fluorescência no UV: beta-carbolina e 7-hidroxi-4-metilcumarina na cutícula (Stachel et al. 1999); função ainda debatida (Gaffin et al. 2012). https://research.amnh.org/users/lorenzo/PDF/Volschenk.2005.JOA.UV.pdf"
+ ]
+}
