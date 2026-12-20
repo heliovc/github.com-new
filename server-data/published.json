@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T01:31:54.709683-03:00"
+  "comment_retry_after": "2026-12-20T07:41:49.599184-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-20T01:33:07.888491-03:00",
+  "thumb_retry_after": "2026-12-20T07:42:49.249894-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-20T05:06:15.039500-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-20T01:34:06.690215-03:00",
+  "thumb_retry_after": "2026-12-20T07:43:47.675169-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-20T02:13:14.336507-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-20T04:12:39.358575-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T01:35:19.565490-03:00"
+  "comment_retry_after": "2026-12-20T07:44:48.270000-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
