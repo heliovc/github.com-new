@@ -5136,8 +5136,8 @@
   "pinned_comment": "What should we shrink next to fit in your kitchen? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
   "related_done": "2026-12-20T06:57:42.145024-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-192340-erro-comment-cosmic-scale54-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-193215-erro-comment-cosmic-scale54-short.png)"
  },
  "c5-d28a-escorpiao": {
   "attempts": 1,
@@ -5156,6 +5156,6 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d28a-escorpiao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-20T19:26:58.446498-03:00"
+  "thumb_retry_after": "2026-12-21T01:34:50.514160-03:00"
  }
 }
