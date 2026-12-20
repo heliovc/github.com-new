@@ -77,6 +77,9 @@ vis.type == "touchdown" / THEME.hook/outro == "touchdown": menores mundos já to
 vis.type == "golfball" / THEME.hook/outro == "golfball": coisas mais densas; uma bolinha de golfe (40,7 cm³) do material cai numa balança de
   plataforma, o visor sobe (log) até a massa + "pesa tanto quanto" desenhado por código (vis.eq = sugar | bottle | bowling | cars | pyramids,
   vis.eqn, vis.eqlab) + barra log de densidade 1 -> 10^15 g/cm³ com a água; vis.rho, vis.col, vis.glow; outro = as 5 bolinhas com as massas (rank38).
+vis.type == "squash" / THEME.hook/outro == "squash": planetas mais achatados (elipticidade NASA); cada planeta na MESMA largura (raio 300 px)
+  e no formato REAL (polar = 300·(1−f)) sobre um círculo tracejado perfeito, superfície girando; lupa no polo norte com zoom até o vão ter
+  ~30 px; barra linear 0–10% com a Terra 0,34%; vis.kind = saturn | jupiter | uranus | neptune | mars, vis.spin_h, vis.gap_km (rank44).
 vis.type == "dwarfs" / THEME.hook/outro == "dwarfs": cada planeta anão oficial EM ESCALA (0,15 px/km) dentro do contorno tracejado da nossa
   Lua (vis.kind = ceres | makemake | haumea (ovo girando + anel) | eris | pluto (coração), vis.km, vis.col) + faixa em raiz quadrada da
   distância média ao Sol (vis.au) com "a luz do Sol leva N h"; gancho = mundo escuro "?" do tamanho de Plutão dentro da Lua; outro = os 5 em
@@ -3199,6 +3202,140 @@ def albedo_outro(img, sc, th, t, dur):
     text(img, (W / 2, 1260), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
     text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
 
+# ---- rank44: "squash" — the most flattened planets (NASA NSSDC fact sheets, ellipticity = (equatorial − polar radius) / equatorial):
+# Saturn 9.80% (60,268 vs 54,364 km), Jupiter 6.49%, Uranus 2.29%, Neptune 1.71%, Mars 0.59% — Earth 0.34% is 6th. Each planet is drawn
+# at the SAME equatorial width (radius 300 px) and its TRUE shape (polar radius 300·(1 − f)), never exaggerated, over a dashed perfect
+# circle; the planet's own surface turns (features slide along longitude). A magnifier on the north pole zooms until the gap is ~30 px
+# (label "×N zoom"); below, a LINEAR bar 0–10% with Earth's 0.34% marked. Spin period label (NASA): faster spin + lower density = more bulge.
+SQ_C = (540, 830); SQ_R = 280; SQ_BY = 1250
+def sq_x(p): return lerp(110, W - 110, p / 10.0)
+_sq_cache = {}
+SQ_STYLE = {"saturn": [(232, 206, 150), (205, 170, 110), (240, 222, 175)], "jupiter": [(222, 190, 150), (170, 110, 75), (238, 225, 200)],
+            "uranus": [(170, 225, 230), (150, 210, 220), (185, 235, 238)], "neptune": [(70, 110, 220), (50, 85, 190), (95, 140, 235)],
+            "mars": [(196, 100, 60), (150, 70, 45), (215, 130, 85)], "earth": [(60, 110, 200), (60, 130, 75), (240, 245, 250)],
+            "dark": [(40, 46, 70), (32, 36, 58), (52, 58, 86)]}
+def sq_disc(a, b, kind):
+    """ellipse with semi-axes a (horizontal) b (vertical): latitude bands + limb shading; cached"""
+    key = (int(a), round(b, 2), kind)
+    if key in _sq_cache: return _sq_cache[key]
+    size = int(2 * a + 8); yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    nx, ny = (xx - size / 2) / a, (yy - size / 2) / b; rr = nx ** 2 + ny ** 2; inside = rr <= 1
+    c0, c1, c2 = [np.array(c, np.float32) for c in SQ_STYLE[kind]]
+    lat = ny
+    if kind in ("saturn", "jupiter"):
+        w = 0.5 + 0.5 * np.sin(lat * (19 if kind == "jupiter" else 26) + np.sin(lat * 7) * 1.3)
+        w2 = np.clip(np.sin(lat * 9 + 1.0), 0, 1) ** 3
+        rgb = c0 * (1 - w[..., None]) + c1 * w[..., None]; rgb = rgb * (1 - w2[..., None] * 0.5) + c2 * w2[..., None] * 0.5
+    elif kind in ("uranus", "neptune"):
+        w = 0.5 + 0.5 * np.sin(lat * 6); rgb = c0 * (1 - w[..., None] * 0.4) + c1 * w[..., None] * 0.4
+    else:
+        rng = np.random.default_rng(44); n = Image.fromarray((rng.random((18, 18)) * 255).astype(np.uint8)).resize((size, size), Image.BICUBIC)
+        nz = np.asarray(n, np.float32)[..., None] / 255; rgb = c0 * (1 - nz * 0.6) + c1 * nz * 0.6
+        if kind == "mars": rgb = np.where((np.abs(ny) > 0.9)[..., None], np.array((245, 240, 235), np.float32), rgb)
+    nzz = np.sqrt(np.clip(1 - rr, 0, 1)); shade = 0.25 + 0.75 * np.clip(nzz * 0.8 + (-nx * 0.35 - ny * 0.15), 0, 1)
+    rgb = rgb * shade[..., None]
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.where(inside, 255, 0)]).astype(np.uint8), "RGBA")
+    _sq_cache[key] = img; return img
+def sq_planet(img, cx, cy, a, f, kind, t, al=1.0, spin_h=10.0):
+    b = a * (1 - f); spr = sq_disc(a, b, kind); R.paste_c(img, spr, cx, cy, al)
+    # surface features turning with the planet (one visible turn every ~6 s × spin_h/10)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    feats = {"jupiter": [(0.38, (190, 90, 60), 0.16, 0.09)], "neptune": [(-0.3, (25, 40, 110), 0.12, 0.07)],
+             "saturn": [(0.75, (250, 240, 215), 0.08, 0.04)], "mars": [(0.1, (110, 50, 35), 0.22, 0.10), (-0.35, (120, 60, 40), 0.14, 0.08)],
+             "earth": [(0.2, (60, 140, 70), 0.25, 0.18)], "uranus": [], "dark": []}.get(kind, [])
+    for k, (lat, col, sw, sh) in enumerate(feats):
+        lon = t * 2 * math.pi / (6.0 * spin_h / 10.0) + k * 2.2
+        for rep in range(2):
+            L = lon + rep * math.pi
+            if math.cos(L) < 0.15: continue
+            x = cx + a * math.sqrt(max(0, 1 - lat * lat)) * math.sin(L); y = cy - b * lat; wv = a * sw * math.cos(L)
+            d.ellipse([x - wv, y - b * sh, x + wv, y + b * sh], fill=col + (int(200 * al * min(1, (math.cos(L) - 0.15) * 4)),))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)))
+    if kind == "saturn":  # thin rings, nearly edge-on, front half over the planet
+        d = ImageDraw.Draw(img)
+        for rr_, w_, c_ in ((2.2, 10, (215, 190, 140)), (1.85, 16, (235, 215, 170)), (1.5, 8, (180, 160, 120))):
+            box = [cx - a * rr_, cy - a * rr_ * 0.07, cx + a * rr_, cy + a * rr_ * 0.07]
+            d.arc(box, 0, 180, fill=mix((5, 7, 15), c_, al), width=w_)
+def sq_lens(img, f, kind, th, a=1.0, cx=905, cy=525, lr=112):
+    """magnifier on the north pole: dashed circle top vs planet top, zoomed so the gap is ~30 px"""
+    gap = SQ_R * f; Z = max(1.0, min(60.0, 30.0 / max(gap, 1e-6))); Zr = round(Z)
+    if Z < 1.6: return
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([cx - lr, cy - lr, cx + lr, cy + lr], fill=255)
+    lay = Image.new("RGBA", img.size, (6, 8, 18, 255)); d = ImageDraw.Draw(lay)
+    col = SQ_STYLE[kind][0]; top = cy - 15; bt = top + gap * Z  # circle top at `top`, planet top at `bt`
+    pts = []
+    for u in range(-lr, lr + 1, 4):
+        x = u / Z; pts.append((cx + u, bt + Z * (SQ_R * (1 - f)) * (x * x) / (2 * SQ_R * SQ_R)))
+    d.polygon(pts + [(cx + lr, cy + lr), (cx - lr, cy + lr)], fill=col + (255,))
+    for u in range(-lr, lr, 14):
+        y0 = top + Z * ((u / Z) ** 2) / (2 * SQ_R); y1 = top + Z * (((u + 7) / Z) ** 2) / (2 * SQ_R)
+        d.line([(cx + u, y0), (cx + u + 7, y1)], fill=(255, 255, 255), width=4)
+    d.line([(cx, top + 3), (cx, bt - 3)], fill=tuple(th["accent"]), width=4)
+    img.paste(lay, (0, 0), Image.fromarray((np.asarray(m) * a).astype(np.uint8)))
+    d = ImageDraw.Draw(img); d.ellipse([cx - lr, cy - lr, cx + lr, cy + lr], outline=mix((5, 7, 15), (230, 235, 250), a), width=5)
+    d.line([(SQ_C[0] + 14, SQ_C[1] - SQ_R * (1 - f) - 6), (cx - lr * 0.8, cy + lr * 0.55)], fill=mix((5, 7, 15), (200, 205, 225), a), width=3)
+    text(img, (cx, cy + lr + 32), f"north pole ×{Zr} zoom", 26, (230, 235, 250), w="Black", stroke=3, a=a)
+def sq_bar(img, th, items, cur=None, prog=1.0, a=1.0, y=SQ_BY):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 80, W - 40, y + 70], 26, fill=(0, 0, 0, int(185 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img); x0, x1 = sq_x(0), sq_x(10)
+    d.rectangle([x0, y - 9, x1, y + 9], fill=(60, 66, 90))
+    for p in (0, 2, 4, 6, 8, 10):
+        x = sq_x(p); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 40), f"{p}%", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    xe = sq_x(0.335); d.polygon([(xe, y - 12), (xe - 9, y - 30), (xe + 9, y - 30)], fill=(120, 180, 255))
+    d.text((xe - 10, y - 36), "Earth 0.34%", font=F(22, "ExtraBold"), fill=(140, 190, 255), anchor="lb")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = sq_x(o["num"]); d.polygon([(x, y + 12), (x - 8, y + 28), (x + 8, y + 28)], fill=(235, 235, 245))
+    if cur is not None:
+        x = sq_x(cur["num"] * prog); d.rectangle([x0, y - 9, x, y + 9], fill=tuple(th["accent"]))
+        d.polygon([(x, y - 12), (x - 14, y - 38), (x + 14, y - 38)], fill=tuple(th["accent"]))
+def squash_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); f = it["num"] / 100.0
+    # the planet relaxes from a perfect sphere into its true shape
+    q = easeio((t - 0.3) / 1.2); fq = f * q
+    d = ImageDraw.Draw(img)
+    sq_planet(img, *SQ_C, SQ_R, fq, v["kind"], t, a, v.get("spin_h", 10.0))
+    d = ImageDraw.Draw(img); dashed_circle(d, *SQ_C, SQ_R, mix((5, 7, 15), (255, 255, 255), a * 0.9), 3)
+    gp = SQ_R * fq
+    if gp > 6:
+        for s in (-1, 1):
+            y0 = SQ_C[1] + s * SQ_R; y1 = SQ_C[1] + s * (SQ_R - gp)
+            d.line([(SQ_C[0], y0), (SQ_C[0], y1)], fill=tuple(th["accent"]), width=5)
+    sq_lens(img, f, v["kind"], th, a * ease((t - 1.2) / 0.5))
+    text(img, (455, 445), v.get("note", ""), 32, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.0) / 0.5))
+    text(img, (190, 520), f"1 day = {v.get('spin_h', 0):g} h", 30, (235, 235, 245), w="ExtraBold", stroke=3, a=a)
+    text(img, (190, 560), "dashed = perfect circle", 22, (200, 205, 225), w="Bold", stroke=3, a=a)
+    text(img, (W / 2, 1140), f"pole to pole: {v['gap_km']:,} km shorter · true shape", 28, (255, 255, 255), w="ExtraBold", stroke=3, a=ease((t - 1.0) / 0.5))
+    sq_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.5) / 1.4), a=a)
+def squash_hook(img, sc, th, t):
+    # dark mystery planet breathing between a sphere and Saturn's real 9.8%
+    f = 0.098 * (0.5 + 0.5 * math.sin(t * 3.2 - math.pi / 2)) if t > 0.6 else 0.098
+    sq_planet(img, *SQ_C, SQ_R, f, "dark", t)
+    d = ImageDraw.Draw(img); dashed_circle(d, *SQ_C, SQ_R, (255, 255, 255), 3)
+    gp = SQ_R * f
+    for s in (-1, 1): d.line([(SQ_C[0], SQ_C[1] + s * SQ_R), (SQ_C[0], SQ_C[1] + s * (SQ_R - gp))], fill=tuple(th["accent"]), width=5)
+    text(img, SQ_C, "?", 200, (90, 100, 140), stroke=0)
+    text(img, (W / 2, 220), sc.get("big", ""), 132, tuple(th["accent"]), stroke=3)
+    text(img, (W / 2, 335), sc["top"].upper(), 44, (255, 255, 255))
+    text(img, (W / 2, 1140), sc["sub"], 36, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+    sq_bar(img, th, [], cur=None)
+def squash_outro(img, sc, th, t, dur):
+    a = ease(t / 0.5)
+    its = sorted(ALL_ITEMS, key=lambda o: -o["rank"]); xs = [140, 300, 460, 620, 780, 940]
+    rows = [("Earth", 0.335, "earth", 23.9)] + [(o["short"], o["num"], o["vis"]["kind"], o["vis"].get("spin_h", 10)) for o in its]
+    for k2, (nm, p, kind, sh) in enumerate(rows):
+        q = ease((t - 0.2 - k2 * 0.12) / 0.5); x = xs[k2]
+        if q <= 0: continue
+        sq_planet(img, x, 720, 68, p / 100.0, kind, t, q * a, sh)
+        dashed_circle(ImageDraw.Draw(img), x, 720, 68, mix((5, 7, 15), (255, 255, 255), q * a * 0.7), 2)
+        text(img, (x, 820), nm, 26, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+        text(img, (x, 860), f"{p:.1f}%", 30, tuple(th["accent"]) if k2 else (140, 190, 255), w="Black", stroke=3, a=q * a)
+    text(img, (W / 2, 480), th.get("outro_note", ""), 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+    text(img, (W / 2, 560), "true shapes, same width · drawn by code", 24, (200, 205, 225), w="Bold", a=a, stroke=3)
+    text(img, (W / 2, 1180), "WHICH PLANET SHOULD", 66, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+    text(img, (W / 2, 1260), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+    text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -3238,6 +3375,8 @@ def seg_hook(img, sc, th, t, dur):
         eyepiece_hook(img, sc, th, t); return
     if th.get("hook") == "albedo":
         albedo_hook(img, sc, th, t); return
+    if th.get("hook") == "squash":
+        squash_hook(img, sc, th, t); return
     if th.get("hook") == "touchdown":
         # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
@@ -3758,6 +3897,8 @@ def seg_item(img, it, th, t, dur):
         eyepiece_vis(img, it, th, t, dur)
     if v["type"] == "albedo":
         albedo_vis(img, it, th, t, dur)
+    if v["type"] == "squash":
+        squash_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3802,6 +3943,8 @@ def seg_outro(img, sc, th, t, dur):
         eyepiece_outro(img, sc, th, t, dur); return
     if th.get("outro") == "albedo":
         albedo_outro(img, sc, th, t, dur); return
+    if th.get("outro") == "squash":
+        squash_outro(img, sc, th, t, dur); return
     if th.get("outro") == "touchdown":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)
