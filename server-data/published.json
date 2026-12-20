@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T13:22:22.924995-03:00"
+  "comment_retry_after": "2026-12-20T19:32:29.240157-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-20T14:32:12.714849-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T13:23:53.239827-03:00"
+  "comment_retry_after": "2026-12-20T19:33:44.246204-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -4288,7 +4288,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-20T13:25:14.613941-03:00",
+  "thumb_retry_after": "2026-12-20T19:35:00.909613-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-20T18:02:29.321135-03:00"
@@ -5096,8 +5096,8 @@
   "pinned_comment": "Did you know Saturn isn't round? Which planet surprised you most? Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 1,
   "related_done": "2026-12-20T06:52:46.698200-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-132409-erro-comment-cosmic-rank44-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-133823-erro-comment-cosmic-rank44-short.png)"
  },
  "cosmic-scale55-short": {
   "attempts": 1,
