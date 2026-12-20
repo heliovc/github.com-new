@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T17:12:19.441730-03:00"
+  "comment_retry_after": "2026-12-20T23:22:32.259544-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -5115,7 +5115,9 @@
   "related_key": "cosmic-ep15-long",
   "pinned_comment": "Where do YOU think the solar system ends: Pluto, the heliopause, or the Oort Cloud? Full video: Voyager 1 Is Now 1 Light-Day Away. A Message Takes 24 Hours",
   "related_attempts": 2,
-  "related_done": "2026-12-20T07:08:12.691113-03:00"
+  "related_done": "2026-12-20T07:08:12.691113-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261220-172547-erro-comment-cosmic-scale55-short.png)"
  },
  "cosmic-scale54-short": {
   "attempts": 1,
