@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-20T02:12:02.540970-03:00",
+  "thumb_retry_after": "2026-12-20T08:22:11.845235-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-20T07:13:22.502370-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-20T07:43:47.675169-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T02:13:14.336507-03:00"
+  "comment_retry_after": "2026-12-20T08:23:22.779676-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-20T02:14:33.514738-03:00"
+  "comment_retry_after": "2026-12-20T08:24:37.792886-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
