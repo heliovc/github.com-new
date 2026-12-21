@@ -3883,8 +3883,8 @@
   "pinned_comment": "Qual máquina antiga você quer ver por dentro no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261221-123515-erro-thumb-c5-d15b-coruja.png)",
-  "thumb_retry_after": "2026-12-21T12:23:20.590009-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-21T18:45:10.646578-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-21T14:05:59.728717-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T12:32:31.065470-03:00"
+  "comment_retry_after": "2026-12-21T18:47:12.090639-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T12:33:46.727762-03:00",
+  "thumb_retry_after": "2026-12-21T18:48:37.833652-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-21T16:32:06.504496-03:00"
@@ -5178,8 +5178,8 @@
   "pinned_comment": "Did you know Earth is closest to the Sun in January? Which orbit surprised you most? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
   "related_attempts": 1,
   "related_done": "2026-12-21T07:08:01.150198-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-124104-erro-comment-cosmic-rank45-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-125258-erro-comment-cosmic-rank45-short.png)"
  },
  "cosmic-ep29-long": {
   "attempts": 1,
