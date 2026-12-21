@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T18:33:42.649216-03:00",
+  "thumb_retry_after": "2026-12-22T00:43:48.566755-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T18:37:13.506886-03:00"
+  "comment_retry_after": "2026-12-22T00:45:35.231798-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5215,8 +5215,8 @@
   "pinned_comment": "Would you stand on an asteroid you could sink into? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
   "related_attempts": 1,
   "related_done": "2026-12-21T16:27:16.577653-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-183225-erro-comment-cosmic-scale56-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-184844-erro-comment-cosmic-scale56-short.png)"
  },
  "cosmic-ep29-short": {
   "attempts": 1,
