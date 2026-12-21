@@ -1,0 +1,106 @@
+{
+ "key": "c5-d29a-cigarra",
+ "title": "E se você fosse uma cigarra cantando?",
+ "animal": "cigarra (Quesada gigas e parentes)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {"engine": "edge", "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+0%"},
+ "scene_module": "cigarra",
+ "accent": [255, 205, 40],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 5 cm · SOM: 106 dB",
+ "music": {"bpm": 110, "root": 55, "prog": [0, 4, 5, 3], "seed": 367, "inst": "marimba", "density": 0.7},
+ "say_map": {},
+ "beats": [
+  {"scene": "hook", "text": "Eu tenho 5 centímetros. E grito tão alto quanto um *show*."},
+  {"scene": "myth", "text": "Dizem que eu canto até *estourar*. Mentira. Mas o barulho é real."},
+  {"scene": "tymbal", "text": "Dos lados da barriga, eu tenho duas placas com *costelas*."},
+  {"scene": "click", "text": "Um músculo puxa, e elas estalam como o fundo de uma *lata*."},
+  {"scene": "rate", "text": "São uns *300 estalos* por segundo."},
+  {"scene": "box", "text": "E minha barriga é quase oca: uma *caixa de som*."},
+  {"scene": "db", "text": "A meio metro, as campeãs passam de *106 decibéis*."},
+  {"scene": "vision", "text": "E o som sai pelos meus ouvidos. Eles ficam na *barriga*."},
+  {"scene": "shell", "text": "E aquela casca vazia no tronco? É minha *roupa velha*."},
+  {"scene": "loop", "text": "Passei anos embaixo da terra. Troquei de pele, e comecei a *cantar*.", "payoff": true, "pause_before": 0.3}
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [{"text": "alto como um *SHOW*", "at": "show"}],
+   "sfx": [{"type": "hum", "at": 0, "d": 1.8, "f0": 2400, "gain": -27}, {"type": "kick", "at": "show", "gain": -12}]
+  },
+  "myth": {
+   "labels": [{"text": "estoura? *MENTIRA*", "at": "mentira"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "rise", "at": "canto", "d": 0.8, "f0": 300, "f1": 900, "gain": -19}, {"type": "pop", "at": "estourar", "gain": -11}, {"type": "thud", "at": "mentira", "gain": -13}]
+  },
+  "tymbal": {
+   "labels": [{"text": "placas com *COSTELAS*", "at": "costelas"}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "blip_up", "at": "placas", "gain": -13}]
+  },
+  "click": {
+   "labels": [{"text": "estala como *LATA*", "at": "lata"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "metal", "at": "estalam", "gain": -15}, {"type": "tic", "at": "lata", "gain": -11}]
+  },
+  "rate": {
+   "labels": [{"text": "*300* por segundo", "at": "300"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "steps", "at": "300", "d": 1.2, "rate": 30, "gain": -17}]
+  },
+  "box": {
+   "labels": [{"text": "*CAIXA DE SOM*", "at": "caixa"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "hum", "at": "oca", "d": 1.2, "f0": 180, "gain": -20}, {"type": "kick", "at": "som", "gain": -12}]
+  },
+  "db": {
+   "labels": [{"text": "*106 dB* a 50 cm", "at": "106"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "rise", "at": "metro", "d": 1.1, "f0": 220, "f1": 1200, "gain": -19}, {"type": "kick", "at": "106", "gain": -11}]
+  },
+  "vision": {
+   "labels": [{"text": "VISÃO DO BICHO · *ouvido na barriga*", "style": "vision", "at": 0}],
+   "sfx_cut": "glitch",
+   "sfx": [{"type": "hum", "at": "ouvidos", "d": 1.4, "f0": 1800, "gain": -26}, {"type": "blip_up", "at": "barriga", "gain": -12}]
+  },
+  "shell": {
+   "labels": [{"text": "*ROUPA VELHA*", "at": "roupa"}],
+   "sfx_cut": "whoosh",
+   "sfx": [{"type": "tic", "at": "casca", "gain": -12}, {"type": "pop", "at": "roupa", "gain": -12}]
+  },
+  "loop": {
+   "labels": [{"text": "anos *EMBAIXO DA TERRA*", "at": "terra"}],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [{"type": "thud", "at": "terra", "gain": -15}, {"type": "rise", "at": "pele", "d": 1.0, "f0": 260, "f1": 1100, "gain": -19}]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [540, 1150],
+  "zoom": 1.0,
+  "at": [540, 1170],
+  "title": ["*UMA CIGARRA*", "ESTOURA?"],
+  "hook": "106 DECIBÉIS",
+  "hook_y": 1740,
+  "sprite_s": 900,
+  "sprite_rot": 0,
+  "you": [895, 1085],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma cigarra cantando? #shorts",
+  "description": "Só o macho da cigarra canta, e o som não vem da boca nem das asas. Dos lados da base da barriga ele tem dois timbais: placas finas com nervuras (costelas). Um músculo puxa a placa, as costelas dobram de uma vez e fazem um estalo, como o fundo de uma lata apertada; são algumas centenas de estalos por segundo (uns 300 a 400, varia com a espécie). A barriga é quase toda ocupada por um saco de ar, que funciona como caixa de ressonância e aumenta o som, que sai pelos próprios tímpanos (os ouvidos da cigarra ficam na barriga). A cigarra mais barulhenta já medida, a africana Brevisana brevis, chegou a 106,7 decibéis a meio metro. E não: cigarra não estoura de tanto cantar. A casca vazia presa no tronco é a pele velha (exúvia) da ninfa, que passou anos embaixo da terra sugando seiva das raízes, subiu na árvore e trocou de pele para virar adulta. Qual barulho da natureza a gente desmonta no próximo?\n\nVisão do Bicho: os ouvidos (órgãos timpânicos) ficam na barriga, junto dos timbais; o canto é irradiado em boa parte pelos tímpanos (Bennet-Clark & Young).\n\nFontes: UFMG Ciência no Ar, \"Mitos sobre cigarras\" e \"O canto da cigarra\" (timbal, caixa de ressonância, exúvia, ninfas embaixo da terra); University of Florida Book of Insect Records, cap. 24 \"Loudest\" (Brevisana brevis, 106,7 dB a 50 cm); Bennet-Clark & Young, Journal of Experimental Biology (timbal, saco de ar como ressonador, som pelos tímpanos). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #cigarra #inseto #curiosidades #comofunciona",
+  "tags": ["cigarra", "canto da cigarra", "cigarra estoura", "como funciona", "e se você fosse", "shorts"],
+  "publish_at": "2026-12-22T12:00:00-03:00",
+  "pinned_comment": "Onde você mora tem muita cigarra cantando agora no verão?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "UFMG Ciência no Ar, Mitos sobre cigarras (não estoura; a casca é a exúvia da muda). https://www.ufmg.br/ciencianoar/?p=4672 · O canto da cigarra (timbal, corpo do macho como caixa de ressonância). https://www.ufmg.br/ciencianoar/conteudo/o-canto-da-cigarra/",
+  "University of Florida Book of Insect Records, cap. 24 Loudest (Petti): Brevisana brevis, 106,7 dB a 50 cm. https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_24.shtml",
+  "Bennet-Clark & Young, J. Exp. Biol. 173:123 (1992) e 198:1001 (1995): timbal com nervuras que dobram, saco de ar abdominal como ressonador de Helmholtz, som irradiado pelos tímpanos; 300–400 estalos/s (Physics Today; Discover Wildlife). https://cob.silverchair.com/jeb/article/173/1/123/737/A-MODEL-OF-THE-MECHANISM-OF-SOUND-PRODUCTION-IN · https://physicstoday.aip.org/news/how-cicadas-make-so-much-noise"
+ ]
+}
