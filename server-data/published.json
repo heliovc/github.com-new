@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-21T07:54:48.653420-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T06:22:25.248688-03:00"
+  "comment_retry_after": "2026-12-21T12:32:31.065470-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T06:23:38.179182-03:00",
+  "thumb_retry_after": "2026-12-21T12:33:46.727762-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-21T10:22:32.372832-03:00"
@@ -4900,7 +4900,7 @@
   "thumb_retry_after": "2026-12-21T09:11:56.073368-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T06:51:46.943814-03:00"
+  "comment_retry_after": "2026-12-21T13:02:53.021757-03:00"
  },
  "cosmic-rank42-short": {
   "attempts": 1,
@@ -5157,5 +5157,70 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-21T07:41:37.829833-03:00"
+ },
+ "cosmic-rank45-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/lmNbASItvV8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-21T12:15:00-03:00",
+  "at": "2026-12-21T06:46:25.589497-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Top 5 Most Oval Planet Orbits (#1 Gets 2.3× More Sunlight Up Close) #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-21T12:15:00-03:00",
+  "related_key": "cosmic-ep23-long",
+  "pinned_comment": "Did you know Earth is closest to the Sun in January? Which orbit surprised you most? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
+  "related_attempts": 1,
+  "related_done": "2026-12-21T07:08:01.150198-03:00"
+ },
+ "cosmic-ep29-long": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/7nbomyPKig8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-21T16:15:00-03:00",
+  "at": "2026-12-21T06:50:55.751561-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "What If Earth Were Hollow? You'd Weigh 250 Grams",
+  "kind": "long",
+  "publish_at": "2026-12-21T16:15:00-03:00",
+  "pinned_comment": "If the hollow Earth were real, would you take the 106-day drift across the middle? Yes or no?"
+ },
+ "cosmic-scale56-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/zU7moCgL64I",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-21T18:15:00-03:00",
+  "at": "2026-12-21T06:54:47.676354-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "This Asteroid Is Taller Than the Empire State Building. It's Half Empty #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-21T18:15:00-03:00",
+  "related_key": "cosmic-ep29-long",
+  "pinned_comment": "Would you stand on an asteroid you could sink into? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams"
+ },
+ "cosmic-ep29-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/DiK4BSndprY",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-21T20:15:00-03:00",
+  "at": "2026-12-21T06:59:20.474756-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "On a Hollow Earth, You'd Weigh 250 Grams. Inside, Zero #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-21T20:15:00-03:00",
+  "related_key": "cosmic-ep29-long",
+  "pinned_comment": "Where would you rather live: on the shell at 250 grams, or floating inside? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams"
  }
 }
