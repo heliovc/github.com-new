@@ -5214,7 +5214,9 @@
   "related_key": "cosmic-ep29-long",
   "pinned_comment": "Would you stand on an asteroid you could sink into? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
   "related_attempts": 1,
-  "related_done": "2026-12-21T16:27:16.577653-03:00"
+  "related_done": "2026-12-21T16:27:16.577653-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-182453-erro-comment-cosmic-scale56-short.png)"
  },
  "cosmic-ep29-short": {
   "attempts": 1,
