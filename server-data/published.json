@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T20:31:47.641363-03:00",
+  "thumb_retry_after": "2026-12-22T02:43:30.378823-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -3314,7 +3314,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T20:33:07.902755-03:00",
+  "thumb_retry_after": "2026-12-22T02:44:58.670073-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
   "comment_retry_after": "2026-12-04T07:32:37.132990-03:00"
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T20:34:22.315325-03:00",
+  "thumb_retry_after": "2026-12-22T02:46:18.707583-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-22T01:34:28.789193-03:00"
@@ -5235,8 +5235,8 @@
   "pinned_comment": "Where would you rather live: on the shell at 250 grams, or floating inside? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
   "related_attempts": 1,
   "related_done": "2026-12-21T16:29:47.743637-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-203722-erro-comment-cosmic-ep29-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-204949-erro-comment-cosmic-ep29-short.png)"
  },
  "c5-d29a-cigarra": {
   "attempts": 1,
