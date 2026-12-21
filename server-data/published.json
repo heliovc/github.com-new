@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T15:21:59.809809-03:00",
+  "thumb_retry_after": "2026-12-21T21:32:19.168934-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-21T20:13:42.898747-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-21T20:44:35.715802-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T15:23:28.017380-03:00"
+  "comment_retry_after": "2026-12-21T21:33:43.596842-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T15:25:10.428684-03:00"
+  "comment_retry_after": "2026-12-21T21:35:25.960255-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -4897,7 +4897,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d26a-perereca.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-21T15:26:31.288348-03:00",
+  "thumb_retry_after": "2026-12-21T21:36:53.807546-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-21T19:14:51.511144-03:00"
