@@ -5177,7 +5177,9 @@
   "related_key": "cosmic-ep23-long",
   "pinned_comment": "Did you know Earth is closest to the Sun in January? Which orbit surprised you most? Full video: The Closest Planet to Earth Isn't Venus. It's Mercury",
   "related_attempts": 1,
-  "related_done": "2026-12-21T07:08:01.150198-03:00"
+  "related_done": "2026-12-21T07:08:01.150198-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261221-122342-erro-comment-cosmic-rank45-short.png)"
  },
  "cosmic-ep29-long": {
   "attempts": 1,
