@@ -77,6 +77,8 @@ vis.type == "touchdown" / THEME.hook/outro == "touchdown": menores mundos já to
 vis.type == "golfball" / THEME.hook/outro == "golfball": coisas mais densas; uma bolinha de golfe (40,7 cm³) do material cai numa balança de
   plataforma, o visor sobe (log) até a massa + "pesa tanto quanto" desenhado por código (vis.eq = sugar | bottle | bowling | cars | pyramids,
   vis.eqn, vis.eqlab) + barra log de densidade 1 -> 10^15 g/cm³ com a água; vis.rho, vis.col, vis.glow; outro = as 5 bolinhas com as massas (rank38).
+vis.type == "oval" / THEME.hook/outro == "oval": órbitas mais ovais (excentricidade NASA), cada órbita no MESMO tamanho (semieixo 400 px) na forma real
+  sobre um círculo tracejado, Sol no foco, planeta pela equação de Kepler; mais perto / mais longe + variação de luz solar; barra 0–0,22 (rank45).
 vis.type == "squash" / THEME.hook/outro == "squash": planetas mais achatados (elipticidade NASA); cada planeta na MESMA largura (raio 300 px)
   e no formato REAL (polar = 300·(1−f)) sobre um círculo tracejado perfeito, superfície girando; lupa no polo norte com zoom até o vão ter
   ~30 px; barra linear 0–10% com a Terra 0,34%; vis.kind = saturn | jupiter | uranus | neptune | mars, vis.spin_h, vis.gap_km (rank44).
@@ -3336,6 +3338,79 @@ def squash_outro(img, sc, th, t, dur):
     text(img, (W / 2, 1260), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
     text(img, (W / 2, 1345), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
 
+# ---- rank45: "oval" — the most oval (eccentric) planet orbits (NASA NSSDC: Mercury 0.2056, Mars 0.0935, Saturn 0.0565, Jupiter 0.0489,
+# Uranus 0.0457; Earth 0.0167). Each orbit is drawn at the SAME size (semi-major axis 400 px) in its TRUE shape over a dashed perfect circle,
+# the Sun at the focus; the planet moves with Kepler's equation (fast near the Sun, slow far away); nearest / farthest distance and the
+# sunlight swing ((1 + e) / (1 − e))². Bar: linear eccentricity 0–0.22 with Earth marked.
+OV_C = (540, 770); OV_A = 370; OV_BY = 1250
+def ov_x(e): return lerp(110, W - 110, e / 0.22)
+def ov_kepler(M, e):
+    E = M
+    for _ in range(8): E = E - (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
+    return E
+def ov_orbit(img, cx, cy, a, e, col, t, period_s=6.0, al=1.0, pr=18, pcol=(235, 235, 245), sun_r=26, show_lines=False, acc=(255, 255, 255)):
+    b = a * math.sqrt(1 - e * e); fx = cx + a * e
+    d = ImageDraw.Draw(img)
+    dashed_circle(d, cx, cy, a, mix((5, 7, 15), (150, 160, 190), al * 0.8), 2)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+    d2.ellipse([cx - a, cy - b, cx + a, cy + b], outline=tuple(col) + (int(255 * al),), width=5)
+    img.alpha_composite(lay)
+    R.paste_c(img, R.sun_sprite(sun_r), fx, cy, al)
+    E = ov_kepler(2 * math.pi * (t / period_s) % (2 * math.pi), e)
+    px, py = cx + a * math.cos(E), cy - b * math.sin(E)
+    if show_lines:
+        d = ImageDraw.Draw(img)
+        d.line([(fx, cy), (cx + a, cy)], fill=mix((5, 7, 15), (120, 255, 170), al), width=5)
+        d.line([(fx, cy), (cx - a, cy)], fill=mix((5, 7, 15), acc, al), width=5)
+        d.line([(fx, cy), (px, py)], fill=mix((5, 7, 15), (255, 255, 255), al * 0.5), width=2)
+    d = ImageDraw.Draw(img); d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=mix((5, 7, 15), pcol, al))
+def ov_bar(img, th, items, cur=None, prog=1.0, a=1.0, y=OV_BY):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([40, y - 80, W - 40, y + 70], 26, fill=(0, 0, 0, int(185 * a))); img.alpha_composite(lay)
+    d = ImageDraw.Draw(img); x0, x1 = ov_x(0), ov_x(0.22)
+    d.rectangle([x0, y - 9, x1, y + 9], fill=(60, 66, 90))
+    for p in (0, 0.05, 0.10, 0.15, 0.20):
+        x = ov_x(p); d.line([(x, y + 10), (x, y + 22)], fill=(200, 205, 225), width=3); d.text((x, y + 40), f"{p:.2f}", font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+    xe = ov_x(0.0167); d.polygon([(xe, y - 12), (xe - 9, y - 30), (xe + 9, y - 30)], fill=(120, 180, 255))
+    d.text((xe - 10, y - 36), "Earth 0.017", font=F(22, "ExtraBold"), fill=(140, 190, 255), anchor="lb")
+    for o in items:
+        if cur is not None and o["rank"] <= cur["rank"]: continue
+        x = ov_x(o["num"]); d.polygon([(x, y + 12), (x - 8, y + 28), (x + 8, y + 28)], fill=(235, 235, 245))
+    if cur is not None:
+        x = ov_x(cur["num"] * prog); d.rectangle([x0, y - 9, x, y + 9], fill=tuple(th["accent"]))
+        d.polygon([(x, y - 12), (x - 14, y - 38), (x + 14, y - 38)], fill=tuple(th["accent"]))
+def oval_vis(img, it, th, t, dur):
+    v = it["vis"]; a = ease(t / 0.35); e = it["num"] * easeio((t - 0.3) / 1.2)
+    ov_orbit(img, *OV_C, OV_A, e, tuple(v["col"]), t, v.get("period_s", 5.0), a, pcol=tuple(v["col"]), show_lines=True, acc=tuple(th["accent"]))
+    text(img, (OV_C[0] + OV_A - 10, OV_C[1] + 60), "NEAREST", 26, (120, 255, 170), w="Black", stroke=3, a=a, anchor="rm")
+    text(img, (OV_C[0] + OV_A - 10, OV_C[1] + 95), v["near"], 30, (255, 255, 255), w="ExtraBold", stroke=3, a=a, anchor="rm")
+    text(img, (OV_C[0] - OV_A + 10, OV_C[1] + 60), "FARTHEST", 26, tuple(th["accent"]), w="Black", stroke=3, a=a, anchor="lm")
+    text(img, (OV_C[0] - OV_A + 10, OV_C[1] + 95), v["far"], 30, (255, 255, 255), w="ExtraBold", stroke=3, a=a, anchor="lm")
+    text(img, (W / 2, 1148), v.get("note", ""), 34, tuple(th["accent2"]), w="Black", stroke=3, a=ease((t - 1.0) / 0.5))
+    text(img, (W / 2, 1085), "true shape · dashed = perfect circle · sizes not to scale", 24, (200, 205, 225), w="Bold", stroke=3, a=a)
+    ov_bar(img, th, ALL_ITEMS, cur=it, prog=easeio((t - 0.5) / 1.4), a=a)
+def oval_hook(img, sc, th, t):
+    e = 0.2056
+    ov_orbit(img, *OV_C, OV_A, e, (90, 100, 140), t * 1.4, 4.0, 1.0, pcol=(120, 130, 170))
+    text(img, (OV_C[0] - 120, OV_C[1]), "?", 160, (90, 100, 140), stroke=0)
+    text(img, (W / 2, 220), sc.get("big", ""), 150, tuple(th["accent"]), stroke=3)
+    text(img, (W / 2, 345), sc["top"].upper(), 44, (255, 255, 255))
+    text(img, (W / 2, 1130), sc["sub"], 38, tuple(th["accent2"]), w="ExtraBold", stroke=3)
+    ov_bar(img, th, [], cur=None)
+def oval_outro(img, sc, th, t, dur):
+    a = ease(t / 0.5)
+    rows = [("Earth", 0.0167, (120, 180, 255))] + [(o["short"], o["num"], tuple(o["vis"]["col"])) for o in sorted(ALL_ITEMS, key=lambda o: -o["rank"])]
+    for k2, (nm, e, col) in enumerate(rows):
+        q = ease((t - 0.2 - k2 * 0.12) / 0.5)
+        if q <= 0: continue
+        x = 200 + (k2 % 3) * 340; y = 690 + (k2 // 3) * 330
+        ov_orbit(img, x, y, 120, e, col, t + k2, 3.0, q * a, pr=9, pcol=col, sun_r=9)
+        text(img, (x, y + 150), nm, 28, (235, 235, 245), w="ExtraBold", stroke=3, a=q * a)
+        text(img, (x, y + 185), f"{e:.3f}", 28, col, w="Black", stroke=3, a=q * a)
+    text(img, (W / 2, 480), th.get("outro_note", ""), 34, tuple(th["accent2"]), w="ExtraBold", a=ease((t - 0.4) / 0.5), stroke=3)
+    text(img, (W / 2, 1300), "WHICH ORBIT SHOULD", 66, (255, 255, 255), a=ease((t - 0.3) / 0.5))
+    text(img, (W / 2, 1380), "WE MEASURE NEXT?", 66, tuple(th["accent"]), a=ease((t - 0.5) / 0.5))
+    text(img, (W / 2, 1465), "SUBSCRIBE to Cosmic Scale", 44, (255, 255, 255), w="ExtraBold", a=ease((t - 0.8) / 0.5))
+
 def caption_chunks(say, t0, dur):
     words = say.split(); groups, g = [], []
     for w in words:
@@ -3377,6 +3452,8 @@ def seg_hook(img, sc, th, t, dur):
         albedo_hook(img, sc, th, t); return
     if th.get("hook") == "squash":
         squash_hook(img, sc, th, t); return
+    if th.get("hook") == "oval":
+        oval_hook(img, sc, th, t); return
     if th.get("hook") == "touchdown":
         # frame 0: big number + dark silhouette of #1 beside the Burj Khalifa at one scale, spacecraft blinking above
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1100], 30, fill=(8, 12, 26, 205)); img.alpha_composite(lay)
@@ -3899,6 +3976,8 @@ def seg_item(img, it, th, t, dur):
         albedo_vis(img, it, th, t, dur)
     if v["type"] == "squash":
         squash_vis(img, it, th, t, dur)
+    if v["type"] == "oval":
+        oval_vis(img, it, th, t, dur)
     # number
     p = easeio((t - 0.5) / 1.6)
     num = it["num"]
@@ -3945,6 +4024,8 @@ def seg_outro(img, sc, th, t, dur):
         albedo_outro(img, sc, th, t, dur); return
     if th.get("outro") == "squash":
         squash_outro(img, sc, th, t, dur); return
+    if th.get("outro") == "oval":
+        oval_outro(img, sc, th, t, dur); return
     if th.get("outro") == "touchdown":
         its = sorted(ALL_ITEMS, key=lambda o: -o["rank"])
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 410, W - 60, 1060], 30, fill=(8, 12, 26, int(205 * a))); img.alpha_composite(lay)

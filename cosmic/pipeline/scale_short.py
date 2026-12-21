@@ -190,6 +190,8 @@ Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "sunrow": 107 Sóis lado a lado entre a Terra e o Sol (1 UA ÷ 1.391.400 km = 107,5), coluna EM ESCALA (Sol 10,4 px, Terra 0,1 px marcada);
              vis.mode = hook (coluna + lupa 30×) | row (contas caem, contador) | earth (1 Sol com 109 Terras no diâmetro) | light (fóton desce,
              relógio até 8:19, 4,6 s por Sol) | sky (horizonte + anel de 675 Sóis em volta de um bonequinho) | tail (= hook, loop) (scale53).
+  "bennu": o asteroide Bennu (~500 m) ao lado do Empire State (443 m) na MESMA escala; vis.mode = hook/tail/side | mass (73 mi t) |
+             cut (corte com vãos brilhando, 40–50% vazio) | touch (sonda toca e afunda) | odds (24/09/2182, grade 1 em 2.700) (scale56).
   "cupsys": a Via Láctea encolhida até a largura dos EUA (100.000 a.l. -> 4.500 km): o Sistema Solar até Netuno = 4,3 cm, cabe numa xícara
              de café (vista de cima, crema em numpy, órbitas em escala); vis.mode = hook | map (contorno dos EUA + galáxia da mesma largura) |
              zoom (log da galáxia até a xícara, recorte antes de redimensionar) | cell (hemácia 7,5 µm x Sol 6,6 µm, Terra 0,06 µm) | voyager
@@ -5510,10 +5512,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -5530,6 +5532,114 @@ def frame(m, durs, gt, chunks, arr):
     chrome(img, th, gt, total)
     K.draw_caption(img, chunks, gt, y=1590)
     return img
+
+# ---- scale56: "bennu" — asteroid Bennu (~500 m wide, OSIRIS-REx) beside the Empire State Building (443 m to the antenna tip) at ONE scale
+# (1.3 px per metre) on a night skyline; mass = 7.33e10 kg from bulk density 1,190 kg/m³ × volume 6.16e7 m³ (own calc, ~73 million t);
+# cut = cutaway with glowing gaps, macroporosity ~40–50%; touch = spacecraft touches the top and the surface sprays like a ball pit;
+# odds = 24 Sep 2182 calendar card + a 1-in-2,700 dot grid (NASA 2023 estimate). The boulder sprite is render._bennu29 (EP29).
+BN_K = 1.3; BN_GY = 1380; BN_X = 680
+def _bn_city(img, a=1.0):
+    if "city" not in _bn_c:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rng = random.Random(56)
+        x = 0
+        while x < W:
+            w = rng.randint(40, 90); h = rng.randint(60, 220)
+            d.rectangle([x, BN_GY - h, x + w, BN_GY], fill=(22, 26, 44, 255))
+            for wy in range(BN_GY - h + 10, BN_GY - 8, 18):
+                for wx in range(x + 6, x + w - 8, 14):
+                    if rng.random() < 0.35: d.rectangle([wx, wy, wx + 5, wy + 8], fill=(255, 214, 140, 200))
+            x += w + rng.randint(2, 10)
+        d.rectangle([0, BN_GY, W, H], fill=(10, 12, 22, 255))
+        _bn_c["city"] = lay
+    R.paste_c(img, _bn_c["city"], W / 2, H / 2, a)
+_bn_c = {}
+def _bn_esb(img, x, a=1.0, col=(200, 210, 235)):
+    """Empire State Building silhouette, 443 m to the tip (roof 381 m), stepped setbacks"""
+    k = BN_K; d = ImageDraw.Draw(img); c = mix((5, 7, 15), col, a)
+    steps = [(0, 26, 129), (26, 85, 90), (85, 320, 57), (320, 373, 40), (373, 381, 26), (381, 408, 14), (408, 443, 3)]
+    for y0, y1, w in steps:
+        d.rectangle([x - w * k / 2, BN_GY - y1 * k, x + w * k / 2, BN_GY - y0 * k], fill=c)
+    for yy in range(int(BN_GY - 315 * k), BN_GY - 40, 9):
+        d.line([(x - 22 * k, yy), (x + 22 * k, yy)], fill=mix((5, 7, 15), (255, 220, 150), a * 0.35), width=1)
+def _bn_rock(img, cx, cy, diam_px, cut=False, a=1.0, glow=0.0):
+    full, cutimg = R._bennu29(); s = diam_px / 800.0
+    src = cutimg if cut else full
+    key = (int(diam_px), cut)
+    if key not in _bn_c:
+        _bn_c[key] = src.resize((int(900 * s), int(900 * s)), Image.LANCZOS)
+    spr = _bn_c[key]
+    if not cut:
+        bg = Image.new("RGBA", spr.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bg); hw = spr.width / 2
+        db.polygon([(hw - 380 * s, hw), (hw, hw - 340 * s), (hw + 380 * s, hw), (hw, hw + 340 * s)], fill=(58, 54, 50, 255))
+        bg = bg.filter(ImageFilter.GaussianBlur(10 * s)); bg.alpha_composite(spr); spr = bg
+    if glow > 0:
+        bg = Image.new("RGBA", spr.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bg); hw = spr.width / 2
+        db.polygon([(hw - 400 * s, hw), (hw, hw - 360 * s), (hw + 400 * s, hw), (hw, hw + 360 * s)], fill=(255, 170, 80, int(170 * glow)))
+        bg = bg.filter(ImageFilter.GaussianBlur(6)); bg.alpha_composite(spr); spr = bg
+    R.paste_c(img, spr, cx, cy, a)
+def _bn_scene(img, th, t, a=1.0, brackets=True):
+    _bn_city(img, a); _bn_esb(img, 190, a)
+    dpx = 565 * BN_K; cy = BN_GY - 360 / 400 * dpx / 2 - 6
+    _bn_rock(img, BN_X, cy, dpx, a=a)
+    if brackets:
+        d = ImageDraw.Draw(img); acc = tuple(th["accent"]); acc2 = tuple(th["accent2"])
+        for x, top, lab, col in [(60, BN_GY - 443 * BN_K, "443 m", acc2), (1064, BN_GY - 360 / 400 * dpx - 6, "~500 m", acc)]:
+            d.line([(x, top), (x, BN_GY)], fill=col, width=4)
+            for yy in (top, BN_GY): d.line([(x - 14, yy), (x + 14, yy)], fill=col, width=4)
+        text(img, (130, BN_GY - 443 * BN_K - 40), "EMPIRE STATE", 30, acc2, w="Black", stroke=4, a=a)
+        text(img, (130, BN_GY - 443 * BN_K - 5), "443 m", 30, acc2, w="Black", stroke=4, a=a)
+        text(img, (BN_X, BN_GY - 360 / 400 * dpx - 70), "ASTEROID BENNU", 36, acc, w="Black", stroke=4, a=a)
+        text(img, (BN_X, BN_GY - 360 / 400 * dpx - 30), "~500 m tall & wide", 32, acc, w="Black", stroke=4, a=a)
+    text(img, (W / 2, BN_GY + 60), "same scale · drawn by code", 26, (200, 205, 225), w="Bold", stroke=3, a=a)
+def bennu_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail", "side"):
+        _bn_scene(img, th, t); return
+    if mode == "mass":
+        _bn_scene(img, th, t, brackets=False)
+        n = 73_300_000 * easeio(bp / 0.7)
+        text(img, (W / 2, 470), f"{n:,.0f} t", 84, acc, stroke=4)
+        text(img, (W / 2, 555), "own calc: 1,190 kg/m³ × 61.6 million m³", 30, (220, 225, 240), w="Bold", stroke=3)
+        return
+    if mode == "cut":
+        _bn_city(img); _bn_esb(img, 190, 0.35)
+        dpx = 565 * BN_K; cy = BN_GY - 360 / 400 * dpx / 2 - 6
+        _bn_rock(img, BN_X, cy, dpx, cut=True, glow=ease(bp / 0.4))
+        text(img, (W / 2, 470), "40–50% EMPTY", 84, acc, stroke=4, a=ease(bp / 0.3))
+        text(img, (W / 2, 555), "gaps between the boulders (OSIRIS-REx)", 30, (220, 225, 240), w="Bold", stroke=3)
+        return
+    if mode == "touch":
+        _bn_scene(img, th, t, brackets=False)
+        dpx = 565 * BN_K; top = BN_GY - 360 / 400 * dpx - 6
+        q = easeio(bp / 0.5); sx, sy = BN_X, lerp(360, top - 150, q)
+        d = ImageDraw.Draw(img)
+        d.rectangle([sx - 40, sy - 40, sx + 40, sy + 40], fill=(225, 225, 235)); d.rectangle([sx - 170, sy - 18, sx - 48, sy + 18], fill=(70, 110, 200))
+        d.rectangle([sx + 48, sy - 18, sx + 170, sy + 18], fill=(70, 110, 200)); d.line([(sx, sy + 40), (sx, sy + 150 * q)], fill=(220, 220, 230), width=8)
+        if bp > 0.5:
+            rng = random.Random(7); pp = (bp - 0.5) / 0.5
+            for _ in range(70):
+                ang = rng.uniform(-2.6, -0.5); sp = rng.uniform(60, 260); r = rng.choice([4, 6, 9])
+                x = BN_X + math.cos(ang) * sp * pp * 1.5; y = top + math.sin(ang) * sp * pp * 1.5 + 200 * pp * pp
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(150, 140, 125))
+        text(img, (W / 2, 470), "IT SANK IN", 84, acc, stroke=4, a=ease((bp - 0.5) / 0.2))
+        text(img, (W / 2, 555), "like stepping into a ball pit", 34, (230, 235, 245), w="Bold", stroke=3, a=ease((bp - 0.6) / 0.2))
+        return
+    if mode == "odds":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([90, 400, 990, 1450], 34, fill=(8, 12, 26, 220)); img.alpha_composite(lay)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([340, 450, 740, 700], 24, fill=(235, 235, 240)); d.rectangle([340, 450, 740, 530], fill=(220, 70, 70))
+        d.text((540, 490), "SEP 2182", font=F(52, "Black"), fill=(255, 255, 255), anchor="mm"); d.text((540, 615), "24", font=F(120, "Black"), fill=(30, 30, 40), anchor="mm")
+        cols, rows = 60, 45; x0, y0, s = 150, 760, 13
+        shown = int(cols * rows * min(1, bp / 0.6))
+        for i in range(shown):
+            x, y = x0 + (i % cols) * s, y0 + (i // cols) * s
+            red = (i == 1717)
+            d.ellipse([x, y, x + 8, y + 8], fill=(255, 80, 70) if red and bp > 0.6 else (110, 120, 150))
+        if bp > 0.6:
+            i = 1717; x, y = x0 + (i % cols) * s + 4, y0 + (i // cols) * s + 4
+            R_ = 22 + 6 * math.sin(t * 6); d.ellipse([x - R_, y - R_, x + R_, y + R_], outline=(255, 80, 70), width=4)
+        text(img, (W / 2, 1400), "1 in 2,700 · NASA estimate (2023)", 34, acc, w="Black", stroke=3, a=ease((bp - 0.6) / 0.2))
+        return
 
 def tts(beats, outdir, voice):
     from kokoro_onnx import Kokoro

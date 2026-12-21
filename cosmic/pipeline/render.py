@@ -321,6 +321,23 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   and "sunrow" (scale53: 107 Sun beads to scale in a column + magnifier, light clock 8:19, ring of 675 Suns around the sky). Learned: NSSDC
   is not reachable from the cloud session -> confirm numbers via web search snippets (ESA mirrors the Neptune values); two scale Shorts on
   the same day -> second file is scale2.mp4.
+2026-12-21 (Monday) EP29 added scenes: blueprint29 (chapter card on blueprint-blue grid paper: chalk cross-section of the hollow shell with
+  hatching, thickness dimension line + 6,371 km radius, v.halley = nested shells + core, v.inspect = real layers, v.arrows = self-squeeze
+  arrows; title block "SPEC n OF 7" split BUILD IT 1-4 / INSPECT THE REAL EARTH 5-7, ticks for done specs, stamp centred on the drawing),
+  shellpull29 (shell theorem: outside = person on top + pull toward a glowing centre dot | inside = floating person, WEIGHT: 0, v.cones =
+  near / far cones with equal opposite arrows, NET PULL = 0 | walk = upside-down person crossed out + hanging apple), shellslider29 (shell
+  thickness slides t0 -> t1 km on a log path; readouts from calc29.shell: % gravity, what 70 kg weighs, log stress bar 1 MPa-1,000 GPa
+  with the granite band; mode hook = big 250 g | iron), drift29 (drift = 106-day wall-to-wall drift with day counter | tunnel = real
+  layers + cosine fall, 38:11 clock, Klotz 2015), ramprace29 (solid vs hollow ball race with a = g sin(θ)/(1+k) | scores / earth = moment-
+  of-inertia number line), quakerays29 (plumb = Schiehallion plumb lines | real = S rays stopped at the liquid core + no-S band beyond 103°
+  | lehmann = P rays + inner-core reflection | hollow = waves circling inside a thin shell), rubble29 (Bennu from code-drawn boulders:
+  outside | cut = glowing gaps + density bars). Helpers _grid29, _rockring29 (cached textured ring), _layers29, _bennu29 (also used by
+  scale_short "bennu"). Palette blueprint blue / chalk / safety orange / iron rust. Structure NEW: "the blueprint" (build it in 4 specs,
+  then inspect the real Earth with 3 historic tests). Own numbers in calc29.py (hemisphere-pull mean membrane stress: granite shell holds
+  up to ~15.4 km = 0.36% g; iron shell with Earth's mass 2,109 km, ~128 GPa). Learned: 1,429 words + 38 scenes = 8.4 min; render ~14 min
+  with two Shorts rendering alongside; never write a triple double-quote inside a header note. EP29 promised EP30: what if Earth were a
+  cube? ranking.py: vis "oval" (rank45, most eccentric orbits, Kepler motion, Sun at the focus). scale_short.py: vis "bennu" (scale56,
+  Bennu beside the Empire State Building at one scale).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -8790,6 +8807,510 @@ def sc_balance28(img, v, t, dur):
     _stamp19(img, verdict, SCORE28 if (host_is_earth and inside) else STAGE28, 640, 980, ease((t - 1.4) / 0.6), ang=-5)
     alpha_text(img, (W / 2 - 200, 110), v.get("title", "WHO CIRCLES WHOM?"), F(56, "Black"), WHITE, a)
     alpha_text(img, (W / 2 - 200, 165), "sizes and distance to the same scale · top view", F(26, "SemiBold"), DIM, a)
+
+# ---------------- EP29: the blueprint (hollow Earth) ----------------
+import calc29 as C29
+BP29, CHALK29, ORANGE29, RUST29, OK29, BAD29 = (18, 52, 112), (226, 238, 255), (255, 170, 80), (196, 98, 52), (110, 230, 140), (255, 90, 80)
+SPECS29 = ["THE SHELL", "THE WEIGHT", "THE INSIDE", "THE STRENGTH", "WEIGH A MOUNTAIN", "THE SPIN TEST", "THE ECHO"]
+_c29 = {}
+
+def _grid29():
+    if "grid" not in _c29:
+        g = Image.new("RGBA", (W, H), BP29 + (255,)); d = ImageDraw.Draw(g)
+        for x in range(0, W, 40): d.line([(x, 0), (x, H)], fill=(40, 80, 145, 255) if x % 200 else (60, 105, 170, 255), width=1)
+        for y in range(0, H, 40): d.line([(0, y), (W, y)], fill=(40, 80, 145, 255) if y % 200 else (60, 105, 170, 255), width=1)
+        vg = radial(2400, [(0, (0, 0, 0, 0)), (0.55, (0, 0, 0, 0)), (1, (0, 8, 30, 150))]).resize((W, H))
+        g.alpha_composite(vg); _c29["grid"] = g
+    return _c29["grid"]
+
+def _arrow29(d, p0, p1, col, w=5, head=16):
+    d.line([p0, p1], fill=col, width=w)
+    ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    for s in (-1, 1):
+        d.line([p1, (p1[0] - head * math.cos(ang + s * 0.45), p1[1] - head * math.sin(ang + s * 0.45))], fill=col, width=w)
+
+def _rockring29(R, thick, col=(150, 118, 92), seed=29):
+    """cross-section of a shell: textured rock ring, outer radius R px, thickness thick px (cached)"""
+    key = ("ring", int(R), int(thick), col)
+    if key in _c29: return _c29[key]
+    s = int(2 * R + 8); yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); rr = np.hypot(xx - s / 2, yy - s / 2)
+    rng = np.random.default_rng(seed); n = Image.fromarray((rng.random((s // 6 + 1, s // 6 + 1)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+    tex = np.asarray(n, np.float32) / 255 - 0.5
+    rgb = np.array(col, np.float32)[None, None, :] * (1 + 0.35 * tex[..., None])
+    rim = np.clip(1 - (R - rr) / 6, 0, 1)[..., None]; rgb = rgb * (1 - 0.3 * rim) + 255 * 0.3 * rim
+    a = ((rr <= R) & (rr >= R - max(2, thick))).astype(np.float32) * 255
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a]).astype(np.uint8), "RGBA")
+    if len(_c29) > 40: [_c29.pop(k) for k in list(_c29) if isinstance(k, tuple)][:5]
+    _c29[key] = img
+    return img
+
+def _layers29(img, cx, cy, R, a=1.0, inner=True, dashed=False):
+    """real Earth layers: mantle / liquid outer core 3,480 km / inner core 1,221 km"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for rf, col in [(1.0, (150, 90, 60)), (3480 / 6371, (240, 140, 50)), (1221 / 6371, (255, 225, 120))]:
+        if rf < 0.3 and not inner: continue
+        r = R * rf
+        if dashed:
+            for k in range(0, 360, 8): d.arc([cx - r, cy - r, cx + r, cy + r], k, k + 4, fill=col + (int(220 * a),), width=3)
+        else: d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (int(255 * a),))
+    img.alpha_composite(lay)
+
+def sc_blueprint29(img, v, t, dur):
+    """chapter card: blueprint sheet with the hollow-Earth cross-section drawn in chalk lines; spec list at right, v.n active (0 = intro,
+    8 = all done); v.t_km shell thickness (drawn at least 4 px), v.halley = nested shells + core, v.inspect = real layers dashed,
+    v.arrows = inward squeeze arrows, v.line = bottom note, v.stamp = PASS / FAIL / other"""
+    img.alpha_composite(_grid29()); n = v.get("n", 0); a = ease(t / 0.5)
+    cx, cy, R = 600, 560, 390
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    p = ease(t / 1.2); ch = CHALK29 + (int(255 * a),)
+    d.arc([cx - R, cy - R, cx + R, cy + R], -90, -90 + 360 * p, fill=ch, width=5)
+    tk = v.get("t_km")
+    if tk and not v.get("inspect"):
+        ri = R * (1 - tk / 6371); ri = min(ri, R - 4)
+        for yy in range(int(cy - R), int(cy + R), 9):
+            dy = yy - cy
+            if abs(dy) >= R: continue
+            xo = math.sqrt(R * R - dy * dy); xi = math.sqrt(max(0, ri * ri - dy * dy)) if abs(dy) < ri else 0
+            for s in (-1, 1):
+                d.line([(cx + s * xi, yy), (cx + s * xo, yy)], fill=CHALK29 + (int(70 * a * p),), width=1)
+        d.arc([cx - ri, cy - ri, cx + ri, cy + ri], -90, -90 + 360 * p, fill=ch, width=3)
+        if v.get("halley"):
+            for k, rf in enumerate([0.62, 0.42]):
+                q = ease((t - 0.8 - k * 0.6) / 0.6); r = R * rf
+                if q > 0:
+                    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=ORANGE29 + (int(255 * q),), width=4)
+                    d.ellipse([cx - r + 40, cy - r + 40, cx + r - 40, cy + r - 40], outline=ORANGE29 + (int(150 * q),), width=2)
+            q = ease((t - 2.0) / 0.6)
+            if q > 0: d.ellipse([cx - 60, cy - 60, cx + 60, cy + 60], fill=ORANGE29 + (int(200 * q),))
+        # thickness dimension
+        y = cy; d.line([(cx + ri, y), (cx + R, y)], fill=ORANGE29 + (int(255 * a),), width=3)
+        for xx in (cx + ri, cx + R): d.line([(xx, y - 14), (xx, y + 14)], fill=ORANGE29 + (int(255 * a),), width=3)
+        lab = f"{tk:,.0f} km" if tk >= 100 else f"{tk:.1f} km"
+        d.text((cx + R - 10, y - 30), lab, font=F(30, "Bold"), fill=ORANGE29 + (int(255 * a),), anchor="rs")
+        d.line([(cx, cy), (cx, cy - R)], fill=CHALK29 + (int(150 * a),), width=2)
+        d.text((cx + 12, cy - R / 2), "6,371 km", font=F(26, "SemiBold"), fill=CHALK29 + (int(200 * a),), anchor="lm")
+        if v.get("arrows"):
+            q = ease((t - 0.8) / 0.8); L = 40 + 14 * math.sin(t * 4)
+            for k in range(12):
+                ang = k * math.pi / 6; ox, oy = math.cos(ang), math.sin(ang)
+                p0 = (cx + ox * (R + 70), cy + oy * (R + 70)); p1 = (cx + ox * (R + 70 - L * q), cy + oy * (R + 70 - L * q))
+                if q > 0: _arrow29(d, p0, p1, BAD29 + (int(255 * q),), w=5)
+    if v.get("inspect") or n == 8:
+        img.alpha_composite(lay); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        _layers29(img, cx, cy, R * 0.995, a * 0.9)
+        if tk and tk < 100:
+            d.line([(cx, cy - R), (cx, cy - R + 14)], fill=ORANGE29 + (int(255 * a),), width=6)
+            d.text((cx + 20, cy - R + 26), "deepest hole (to scale: 0.8 px)", font=F(24, "SemiBold"), fill=ORANGE29 + (int(255 * a),), anchor="lm")
+        for rf, lab in [(3480 / 6371, "liquid outer core"), (1221 / 6371, "solid inner core")]:
+            d.text((cx, cy - R * rf + 26), lab, font=F(22, "Bold"), fill=(30, 20, 10, int(230 * a)), anchor="mm")
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    # title block at right
+    x0 = 1110; _panel27(img, x0, 150, 1830, 900, col=(10, 30, 70), a=int(200 * a), outline=CHALK29)
+    d = ImageDraw.Draw(img)
+    kick = "THE BLUEPRINT" if n in (0, 8) else f"SPEC {n} OF 7"
+    alpha_text(img, (x0 + 40, 205), kick, F(40, "Black"), ORANGE29, a, anchor="lm")
+    for i, s in enumerate(SPECS29):
+        y = 290 + i * 72 + (30 if i >= 4 else 0)
+        if i == 0: alpha_text(img, (x0 + 40, 262), "BUILD IT", F(20, "Bold"), DIM, a, anchor="lm", shadow=False)
+        if i == 4: alpha_text(img, (x0 + 40, 262 + 4 * 72 + 30), "INSPECT THE REAL EARTH", F(20, "Bold"), DIM, a, anchor="lm", shadow=False)
+        act = (i + 1 == n); done = (i + 1 < n) or n == 8
+        col = ORANGE29 if act else (CHALK29 if not done else (150, 170, 200))
+        q = ease((t - 0.2 - i * 0.08) / 0.4) * a
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        if act: d2.rounded_rectangle([x0 + 24, y - 30, 1806, y + 30], 12, fill=(255, 170, 80, int(50 * q)), outline=ORANGE29 + (int(255 * q),), width=3)
+        d2.text((x0 + 50, y), f"{i + 1}", font=F(34, "Black"), fill=col + (int(255 * q),), anchor="lm")
+        d2.text((x0 + 100, y), s, font=F(36, "Bold" if act else "SemiBold"), fill=col + (int(255 * q),), anchor="lm")
+        if done: d2.line([(x0 + 660, y - 10), (x0 + 672, y + 6), (x0 + 694, y - 18)], fill=(150, 170, 200, int(255 * q)), width=4)
+        img.alpha_composite(lay)
+    if v.get("line"):
+        alpha_text(img, (cx, 1010), v["line"], F(36, "Bold"), CHALK29, ease((t - 0.6) / 0.5))
+    st = v.get("stamp")
+    if st:
+        col = OK29 if st.startswith("PASS") else (BAD29 if st == "FAIL" else ORANGE29)
+        _stamp19(img, st, col, cx, cy, ease((t - 1.6) / 0.6), ang=-6)
+
+def sc_shellpull29(img, v, t, dur):
+    """shell theorem. mode outside: person on top, pull toward the centre as if all mass were a dot | inside: floating person, weight 0;
+    v.cones = two opposite cones near/far patch with equal arrows | walk: upside-down city person crossed out + apple hanging"""
+    mode = v.get("mode", "inside"); cx, cy, R, th = 960, 590, 410, 46; a = ease(t / 0.5)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([cx - R + th, cy - R + th, cx + R - th, cy + R - th], fill=(6, 8, 16, int(235 * a)))
+    img.alpha_composite(lay); paste_c(img, _rockring29(R, th), cx, cy, a)
+    ri = R - th; d = ImageDraw.Draw(img)
+    if mode == "outside":
+        _person24(d, cx, cy - R, 45, WHITE)
+        q = ease((t - 0.8) / 0.8)
+        paste_c(img, radial(120, [(0, (255, 220, 150, 255)), (0.3, (255, 170, 80, 200)), (1, (255, 170, 80, 0))]), cx, cy, q)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        for k in range(10):
+            ang = -math.pi / 2 + (k - 4.5) * 0.18
+            p0 = (cx + math.cos(ang) * (R + 120), cy + math.sin(ang) * (R + 120)); p1 = (cx + math.cos(ang) * (R + 40), cy + math.sin(ang) * (R + 40))
+            _arrow29(d2, p0, p1, ORANGE29 + (int(200 * q),), w=4)
+        img.alpha_composite(lay)
+        alpha_text(img, (cx, cy + 70), "acts like all its mass\nwere a dot here", F(34, "Bold"), ORANGE29, q)
+        alpha_text(img, (cx, 55), "OUTSIDE A SHELL", F(52, "Black"), WHITE, a)
+        caption(img, "the hole doesn't matter · only the amount of rock (Newton's shell theorem)", ease((t - 1.6) / 0.5))
+        return
+    if mode == "walk":
+        q = ease((t - 0.3) / 0.6)
+        x = cx; y = cy - ri
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        _person24(d2, 0, 0, 1, WHITE) if False else None
+        p_img = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); _person24(ImageDraw.Draw(p_img), 100, 190, 70, WHITE)
+        p_img = p_img.rotate(180); paste_c(img, p_img, x, y + 100, q)
+        d = ImageDraw.Draw(img); x2 = ease((t - 1.0) / 0.4)
+        if x2 > 0:
+            d.line([(x - 80, y + 20), (x + 80, y + 180)], fill=BAD29, width=12); d.line([(x + 80, y + 20), (x - 80, y + 180)], fill=BAD29, width=12)
+        ay = cy + 40 + 8 * math.sin(t * 1.3)
+        d.ellipse([cx - 26, ay - 26, cx + 26, ay + 26], fill=(220, 50, 50)); d.line([(cx, ay - 26), (cx + 4, ay - 44)], fill=(90, 60, 30), width=5)
+        d.ellipse([cx + 4, ay - 50, cx + 30, ay - 36], fill=(80, 170, 70))
+        alpha_text(img, (cx, ay + 70), "a dropped apple just hangs", F(30, "SemiBold"), WHITE, ease((t - 1.4) / 0.5))
+        alpha_text(img, (cx, 80), "NO UP. NO DOWN.", F(56, "Black"), WHITE, a)
+        return
+    px = cx + v.get("pos", 0.0) * ri + 30 * math.sin(t * 0.4); py = cy + 12 * math.sin(t * 0.9)
+    if v.get("cones"):
+        q = ease((t - 0.8) / 0.8); half = 0.22
+        # near wall direction = toward the closer side along x
+        dirn = -1 if px < cx else 1
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        for sgn, col in [(dirn, CYAN), (-dirn, ORANGE29)]:
+            base = 0 if sgn > 0 else math.pi
+            pts = [(px, py)]
+            for k in range(21):
+                ang = base - half + 2 * half * k / 20; ux, uy = math.cos(ang), math.sin(ang)
+                # intersect ray with circle radius ri
+                bx, by = px - cx, py - cy; b = bx * ux + by * uy; c = bx * bx + by * by - ri * ri
+                s = -b + math.sqrt(b * b - c); pts.append((px + ux * s, py + uy * s))
+            d2.polygon(pts, fill=col + (int(60 * q),))
+            # highlighted wall patch
+            d2.line(pts[1:], fill=col + (int(255 * q),), width=10)
+        L = 120
+        _arrow29(d2, (px, py), (px + dirn * L * q, py), CYAN + (int(255 * q),), w=8, head=22)
+        _arrow29(d2, (px, py), (px - dirn * L * q, py), ORANGE29 + (int(255 * q),), w=8, head=22)
+        img.alpha_composite(lay)
+        nx = cx + dirn * (ri + 0) ; fx = cx - dirn * ri
+        alpha_text(img, (cx + dirn * 650, 300), "NEAR WALL", F(36, "Black"), CYAN, q)
+        alpha_text(img, (cx + dirn * 650, 345), "close, but a small patch", F(28, "SemiBold"), WHITE, q)
+        alpha_text(img, (cx - dirn * 650, 300), "FAR WALL", F(36, "Black"), ORANGE29, q)
+        alpha_text(img, (cx - dirn * 650, 345), "weak, but a huge patch", F(28, "SemiBold"), WHITE, q)
+        alpha_text(img, (cx, cy + 200), "NET PULL = 0", F(64, "Black"), OK29, ease((t - 2.4) / 0.6))
+    p_img = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); _person24(ImageDraw.Draw(p_img), 100, 170, 70, WHITE)
+    p_img = p_img.rotate(20 * math.sin(t * 0.5) + t * 6, resample=Image.BICUBIC); paste_c(img, p_img, px, py)
+    if not v.get("cones"):
+        alpha_text(img, (cx, cy + 190), "WEIGHT: 0", F(80, "Black"), OK29, ease((t - 0.8) / 0.6))
+        alpha_text(img, (cx, 80), "INSIDE A HOLLOW EARTH", F(52, "Black"), WHITE, a)
+
+def _fmtw29(kg):
+    return f"{kg:,.1f} kg" if kg >= 1 else f"{kg * 1000:,.0f} g"
+
+def sc_shellslider29(img, v, t, dur):
+    """shell thickness slides v.t0 -> v.t1 km (log); left: cross-section ring (thickness to scale, at least 3 px) + magnified wedge;
+    right readouts by v.show: g = % of Earth's gravity, weight = what 70 kg weighs, stress = log bar 1 MPa -> 1,000 GPa with the granite
+    band 100-250 MPa (calc29). mode hook = big '≈ 250 g' | iron = iron shell with Earth's full mass"""
+    mode = v.get("mode", ""); a = ease(t / 0.5)
+    p = easeio((t - 0.6) / max(1.0, dur * 0.65 - 0.6))
+    tk = math.exp(lerp(math.log(v.get("t0", 800)), math.log(v.get("t1", 800)), p))
+    rho = C29.rho_iron if mode == "iron" else C29.rho_rock
+    m, g, s = C29.shell(tk * 1e3, rho); gp = g / C29.g0; w = 70 * gp
+    if mode == "iron": gp, w = 1.0, 70.0
+    cx, cy, R = 520, 590, 360
+    col = RUST29 if mode == "iron" else (150, 118, 92)
+    th = max(3, R * tk / 6371)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([cx - R + th, cy - R + th, cx + R - th, cy + R - th], fill=(6, 8, 16, int(235 * a)))
+    img.alpha_composite(lay)
+    paste_c(img, _rockring29(R, round(th), col), cx, cy, a)
+    d = ImageDraw.Draw(img)
+    if mode == "hook":
+        alpha_text(img, (1330, 380), "≈ 250 g", F(200, "Black"), ORANGE29, a)
+        alpha_text(img, (1330, 520), "what a 70 kg person would weigh", F(40, "SemiBold"), WHITE, ease((t - 0.4) / 0.5))
+        alpha_text(img, (1330, 575), "on a hollow Earth that can hold itself up", F(40, "SemiBold"), WHITE, ease((t - 0.6) / 0.5))
+        alpha_text(img, (cx, cy), "15 km\ngranite shell", F(40, "Bold"), DIM, ease((t - 0.8) / 0.5))
+        _person24(d, cx, cy - R - 2, 40, WHITE)
+        caption(img, "own estimate from Newton's gravity + granite's strength", ease((t - 1.4) / 0.5), y=H - 90)
+        return
+    _person24(d, cx, cy - R - 2, 40, WHITE)
+    lab = "IRON SHELL · Earth's full mass" if mode == "iron" else "GRANITE SHELL"
+    alpha_text(img, (cx, 85), lab, F(44, "Black"), WHITE, a)
+    alpha_text(img, (cx, cy), f"{tk:,.0f} km" if tk >= 100 else f"{tk:.1f} km", F(70, "Black"), ORANGE29 if mode != "iron" else RUST29, a)
+    alpha_text(img, (cx, cy + 60), "thick", F(32, "SemiBold"), DIM, a)
+    x0 = 1020; y = 250; show = v.get("show", ["g", "weight"])
+    for key in show:
+        _panel27(img, x0, y - 70, 1840, y + 150, col=(10, 16, 34), a=int(215 * a)); d = ImageDraw.Draw(img)
+        if key == "g":
+            alpha_text(img, (x0 + 40, y - 30), "SURFACE GRAVITY", F(30, "Bold"), DIM, a, anchor="lm", shadow=False)
+            alpha_text(img, (x0 + 40, y + 50), f"{gp * 100:.2f}% of Earth's" if gp < 0.1 else f"{gp * 100:.0f}% of Earth's", F(64, "Black"), CYAN, a, anchor="lm")
+            bw = 760 * min(1, gp); d.rounded_rectangle([x0 + 40, y + 105, x0 + 800, y + 125], 8, fill=(40, 50, 80))
+            d.rounded_rectangle([x0 + 40, y + 105, x0 + 40 + max(6, bw), y + 125], 8, fill=CYAN)
+        elif key == "weight":
+            alpha_text(img, (x0 + 40, y - 30), "A 70 KG PERSON WEIGHS", F(30, "Bold"), DIM, a, anchor="lm", shadow=False)
+            d.rounded_rectangle([x0 + 40, y + 10, x0 + 520, y + 120], 14, fill=(20, 40, 30), outline=(90, 200, 120), width=3)
+            alpha_text(img, (x0 + 280, y + 66), _fmtw29(w), F(66, "Black"), OK29, a, shadow=False)
+            if w < 1: alpha_text(img, (x0 + 690, y + 66), "≈ a cup of coffee", F(34, "SemiBold"), WHITE, ease((t - dur * 0.6) / 0.5))
+        elif key == "stress":
+            alpha_text(img, (x0 + 40, y - 30), "SELF-SQUEEZE ON THE ROCK", F(30, "Bold"), DIM, a, anchor="lm", shadow=False)
+            lo, hi = math.log10(1e6), math.log10(1e12); bx0, bx1 = x0 + 40, 1800
+            X = lambda pa: bx0 + (math.log10(pa) - lo) / (hi - lo) * (bx1 - bx0)
+            d.rounded_rectangle([bx0, y + 70, bx1, y + 100], 10, fill=(40, 50, 80))
+            d.rectangle([X(100e6), y + 62, X(250e6), y + 108], fill=(90, 200, 120))
+            d.text(((X(100e6) + X(250e6)) / 2, y + 135), "granite", font=F(24, "Bold"), fill=(90, 200, 120), anchor="mm")
+            for pa, lb in [(1e6, "1 MPa"), (1e9, "1 GPa"), (1e12, "1,000 GPa")]:
+                d.text((X(pa), y + 135), lb, font=F(22, "SemiBold"), fill=DIM, anchor="mm" if pa not in (1e6, 1e12) else ("lm" if pa == 1e6 else "rm"))
+            mx = X(min(1e12, s)); ok = s <= 250e6
+            d.polygon([(mx, y + 60), (mx - 16, y + 34), (mx + 16, y + 34)], fill=OK29 if ok else BAD29)
+            txt = f"{s / 1e6:,.0f} MPa" if s < 1e9 else f"{s / 1e9:,.0f} GPa"
+            alpha_text(img, (x0 + 40, y + 20), txt, F(54, "Black"), OK29 if ok else BAD29, a, anchor="lm")
+            alpha_text(img, (x0 + 430, y + 20), "HOLDS" if ok else f"{s / 150e6:,.0f}× too much", F(40, "Black"), OK29 if ok else BAD29, a, anchor="lm")
+        y += 270
+    caption(img, "own estimate: Newton's gravity, granite 2.7 g/cm³, mean squeeze (no buckling)" if mode != "iron" else "own estimate: iron 7.87 g/cm³ holding all of Earth's mass", ease((t - 1.0) / 0.5), y=H - 70)
+
+def sc_drift29(img, v, t, dur):
+    """mode drift: inside the cavity, a person drifts wall to wall at 5 km/h, day counter to ~106 | tunnel: real Earth layers + straight
+    tunnel through the centre, a capsule falls and slows (cosine), clock to 38 min 11 s (Klotz 2015)"""
+    mode = v.get("mode", "drift"); a = ease(t / 0.5); d = ImageDraw.Draw(img)
+    if mode == "drift":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        RR = 1800; ccx, ccy = 960, 560
+        d2.ellipse([ccx - RR, ccy - RR * 0.0 - 900, ccx + RR, ccy + 900], outline=None)
+        img.alpha_composite(lay)
+        for sx in (-1, 1):
+            xw = 960 + sx * 820
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+            d2.ellipse([xw - 2400 if sx > 0 else xw - 2400 * 0, 0, xw + 2400 * 0 if sx > 0 else xw + 2400, 0], fill=None)
+            pts = [(xw + sx * (1 - math.cos(yy / 900)) * -900 * 0.0 + sx * 0.0012 * (yy - 560) ** 2 * 0.15, yy) for yy in range(80, 1041, 20)]
+            poly = pts + ([(W, 1040), (W, 80)] if sx > 0 else [(0, 1040), (0, 80)])
+            d2.polygon(poly, fill=(120, 95, 75, int(255 * a)))
+            d2.line(pts, fill=(200, 170, 140, int(255 * a)), width=4)
+            img.alpha_composite(lay)
+        p = min(1, max(0, (t - 0.8) / max(1, dur - 1.8)))
+        x = lerp(160 + 40, 1760 - 40, p); y = 560 + 6 * math.sin(t)
+        d = ImageDraw.Draw(img)
+        for k in range(1, 12):
+            xx = x - k * 30
+            if xx > 200: d.ellipse([xx - 3, y - 3, xx + 3, y + 3], fill=(120, 140, 180))
+        p_img = Image.new("RGBA", (160, 160), (0, 0, 0, 0)); _person24(ImageDraw.Draw(p_img), 80, 140, 50, WHITE)
+        p_img = p_img.rotate(-90, resample=Image.BICUBIC); paste_c(img, p_img, x, y)
+        days = 105.9 * p
+        alpha_text(img, (960, 200), f"DAY {days:,.0f}", F(110, "Black"), ORANGE29, a)
+        alpha_text(img, (960, 300), "drifting at walking speed (5 km/h) · no gravity, no speeding up", F(34, "SemiBold"), WHITE, a)
+        d = ImageDraw.Draw(img); d.line([(200, 900), (1720, 900)], fill=DIM, width=3)
+        for xx in (200, 1720): d.line([(xx, 885), (xx, 915)], fill=DIM, width=3)
+        alpha_text(img, (960, 940), "about 11,100 km of empty dark (15 km shell)", F(32, "SemiBold"), DIM, a)
+        return
+    cx, cy, R = 600, 560, 420
+    _layers29(img, cx, cy, R, a)
+    d = ImageDraw.Draw(img); d.rectangle([cx - 7, cy - R, cx + 7, cy + R], fill=(10, 10, 16))
+    p = min(1, max(0, (t - 0.6) / max(1, dur - 1.6)))
+    y = cy - R * math.cos(math.pi * p)
+    d.ellipse([cx - 18, y - 18, cx + 18, y + 18], fill=WHITE, outline=CYAN, width=4)
+    sec = int(38 * 60 + 11) * p
+    alpha_text(img, (1380, 380), f"{int(sec // 60):02d}:{int(sec % 60):02d}", F(170, "Black"), CYAN, a)
+    alpha_text(img, (1380, 490), "minutes to fall right through the real Earth", F(34, "SemiBold"), WHITE, a)
+    _panel27(img, 1040, 600, 1720, 820, a=int(210 * a)); d = ImageDraw.Draw(img)
+    alpha_text(img, (1380, 660), "REAL EARTH TUNNEL: ~38 min", F(38, "Black"), CYAN, a)
+    alpha_text(img, (1380, 740), "HOLLOW EARTH DRIFT: ~106 days", F(38, "Black"), ORANGE29, ease((t - 1.0) / 0.5))
+    caption(img, "Klotz 2015 (Am. J. Phys.), using Earth's measured layers (PREM)", ease((t - 1.4) / 0.5), y=H - 90)
+
+def sc_ramprace29(img, v, t, dur):
+    """mode race: a solid and a hollow ball of the same size roll down twin ramps (a = g sinθ / (1 + k)), spokes show the spin, finish
+    times | scores / earth: number line 0 -> 1 of the moment-of-inertia factor with hollow 0.667, uniform 0.4 and (earth) Earth 0.331"""
+    mode = v.get("mode", "race"); a = ease(t / 0.5); d = ImageDraw.Draw(img)
+    if mode == "race":
+        T = max(2.0, dur * 0.55)
+        for i, (lab, k, col) in enumerate([("SOLID BALL", 0.4, ORANGE29), ("HOLLOW BALL", 2 / 3, CYAN)]):
+            y0 = 260 + i * 360; x0, x1, y1 = 160, 1560, y0 + 300
+            d.line([(x0, y0), (x1, y1)], fill=(150, 160, 190), width=8)
+            d.line([(x1, y1), (1800, y1)], fill=(150, 160, 190), width=8)
+            ang = math.atan2(y1 - y0, x1 - x0); Lr = math.hypot(x1 - x0, y1 - y0)
+            # solid finishes at T; hollow scaled by sqrt((1+k)/(1.4))
+            tf = T * math.sqrt((1 + k) / 1.4); tt = max(0, t - 0.6)
+            s = Lr * min(1, (tt / tf) ** 2); r = 46
+            bx = x0 + s * math.cos(ang) - r * math.sin(ang); by = y0 + s * math.sin(ang) - r * math.cos(ang) - 4
+            if k < 0.5: d.ellipse([bx - r, by - r, bx + r, by + r], fill=col)
+            else: d.ellipse([bx - r, by - r, bx + r, by + r], outline=col, width=10)
+            rot = s / r
+            for q in range(3):
+                aa = rot + q * 2 * math.pi / 3
+                d.line([(bx, by), (bx + r * 0.85 * math.cos(aa), by + r * 0.85 * math.sin(aa))], fill=(20, 20, 30) if k < 0.5 else col, width=5)
+            d.text((x0, y0 - 60), lab, font=F(40, "Black"), fill=col, anchor="lm")
+            done = tt >= tf
+            tm = min(tt, tf) / T * 1.0
+            d.text((1800, y1 - 120), (f"FINISH  ×{tf / T:.2f}" if done else f"{tm:.2f}"), font=F(40, "Black"), fill=OK29 if done else WHITE, anchor="rm")
+        alpha_text(img, (960, 1000), "same size, same ramp · time relative to the solid ball", F(32, "SemiBold"), DIM, a)
+        return
+    x0, x1, y = 200, 1720, 620
+    X = lambda k: x0 + k * (x1 - x0)
+    d.line([(x0, y), (x1, y)], fill=(150, 160, 190), width=6)
+    for k in [0, 0.2, 0.4, 0.6, 0.8, 1.0]:
+        d.line([(X(k), y - 14), (X(k), y + 14)], fill=(150, 160, 190), width=4); d.text((X(k), y + 44), f"{k:.1f}", font=F(28, "SemiBold"), fill=DIM, anchor="mm")
+    alpha_text(img, (960, 130), "HOW MUCH MASS SITS NEAR THE CENTRE?", F(52, "Black"), WHITE, a)
+    alpha_text(img, (960, 195), "moment-of-inertia factor · lower = more mass in the middle", F(32, "SemiBold"), DIM, a)
+    items = [(2 / 3, "HOLLOW SHELL", "0.67", CYAN, 0.4, "ring"), (0.4, "EVEN DENSITY", "0.40", ORANGE29, 1.0, "solid")]
+    if mode == "earth": items.append((0.3308, "EARTH", "0.33", OK29, 1.8, "earth"))
+    for k, lab, num, col, t0, kind in items:
+        q = ease((t - t0) / 0.6)
+        if q <= 0: continue
+        xx = X(k); yy = y - 170 if kind != "earth" else y + 190
+        if kind == "ring": ImageDraw.Draw(img).ellipse([xx - 60, yy - 60, xx + 60, yy + 60], outline=col, width=14)
+        elif kind == "solid": ImageDraw.Draw(img).ellipse([xx - 60, yy - 60, xx + 60, yy + 60], fill=col)
+        else: _layers29(img, xx, yy, 70, q)
+        d = ImageDraw.Draw(img)
+        d.line([(xx, y + (-100 if kind != "earth" else 110)), (xx, y + (-16 if kind != "earth" else 16))], fill=col, width=4)
+        ty = (yy - (150 if kind == "solid" else 95)) if kind != "earth" else yy + 110
+        alpha_text(img, (xx, ty), f"{lab} {num}", F(38, "Black"), col, q)
+    if mode == "earth":
+        alpha_text(img, (1450, y + 190), "heavier in the middle", F(40, "Black"), OK29, ease((t - 2.6) / 0.6))
+        caption(img, "Earth ≈ 0.331 from its axis wobble and satellite orbits (NASA fact sheet 0.3308)", ease((t - 2.0) / 0.5), y=H - 70)
+
+def _ray29(cx, cy, R, deg, depth):
+    """quadratic ray from the top of the circle to angular distance deg; apex radius = depth × R"""
+    a0, a1 = -math.pi / 2, -math.pi / 2 + math.radians(deg)
+    p0 = (cx + R * math.cos(a0), cy + R * math.sin(a0)); p2 = (cx + R * math.cos(a1), cy + R * math.sin(a1))
+    am = (a0 + a1) / 2; ap = depth * R
+    cm = (2 * ap - R * math.cos(math.radians(deg) / 2))
+    c1 = (cx + cm * math.cos(am), cy + cm * math.sin(am))
+    return [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * c1[0] + u * u * p2[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * c1[1] + u * u * p2[1]) for u in np.linspace(0, 1, 60)]
+
+def sc_quakerays29(img, v, t, dur):
+    """mode plumb: Schiehallion: mountain + two plumb lines tilted toward it (exaggerated) vs star direction | real: cross-section with
+    mantle / liquid outer core / inner core, S-wave rays drawn in time, stopped at the core, no-S band beyond ~103° | lehmann: P rays
+    through the core + a reflection off the inner core | hollow: thin shell, waves run around inside the shell, centre silent"""
+    mode = v.get("mode", "real"); a = ease(t / 0.5)
+    if mode == "plumb":
+        d = ImageDraw.Draw(img); gy = 860
+        g = np.linspace(0, 1, H)[:, None, None]
+        pts = [(260, gy)] + [(260 + i * 14, gy - 420 * math.exp(-((i * 14 - 700) / 330) ** 2) - 12 * math.sin(i * 1.7)) for i in range(101)] + [(1660, gy)]
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        d2.polygon(pts, fill=(70, 90, 80, int(255 * a))); d2.rectangle([0, gy, W, H], fill=(40, 55, 45, int(255 * a)))
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        alpha_text(img, (960, gy - 470), "SCHIEHALLION", F(40, "Black"), WHITE, a)
+        q = ease((t - 1.0) / 1.2)
+        for sx, x in [(1, 420), (-1, 1500)]:
+            top = (x, 330); tilt = sx * 0.12 * q
+            bob = (x + 360 * math.sin(tilt), 330 + 360 * math.cos(tilt))
+            d.line([(x, 330), (x, 720)], fill=(150, 160, 190), width=2)
+            d.line([top, bob], fill=WHITE, width=4); d.ellipse([bob[0] - 16, bob[1] - 16, bob[0] + 16, bob[1] + 16], fill=ORANGE29)
+            d.line([(x, 300), (x, 130)], fill=GOLD, width=2); d.text((x, 110), "✶ star", font=F(28, "Bold"), fill=GOLD, anchor="mm")
+        alpha_text(img, (960, 990), "the mountain tugs each plumb line toward itself (tilt hugely exaggerated)", F(32, "SemiBold"), WHITE, ease((t - 1.6) / 0.5))
+        return
+    cx, cy, R = 760, 570, 430
+    if mode == "hollow":
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        d2.ellipse([cx - R + 18, cy - R + 18, cx + R - 18, cy + R - 18], fill=(6, 8, 16, int(240 * a))); img.alpha_composite(lay)
+        paste_c(img, _rockring29(R, 18), cx, cy, a)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        ph = (t * 0.35) % 1.0
+        for sgn in (-1, 1):
+            for k in range(3):
+                pp = (ph + k * 0.33) % 1.0; ang = -90 + sgn * 180 * pp
+                aa = math.radians(ang); x = cx + (R - 9) * math.cos(aa); y = cy + (R - 9) * math.sin(aa)
+                d2.ellipse([x - 14, y - 14, x + 14, y + 14], fill=GOLD + (int(255 * (1 - pp * 0.6)),))
+        img.alpha_composite(lay)
+        alpha_text(img, (cx, cy), "?", F(160, "Black"), DIM, a)
+        alpha_text(img, (1520, 420), "HOLLOW EARTH", F(48, "Black"), ORANGE29, a)
+        alpha_text(img, (1520, 490), "waves stay in the shell", F(34, "SemiBold"), WHITE, a)
+        alpha_text(img, (1520, 540), "no core echoes", F(34, "SemiBold"), WHITE, ease((t - 1.0) / 0.5))
+        alpha_text(img, (1520, 590), "silence from the centre", F(34, "SemiBold"), WHITE, ease((t - 1.6) / 0.5))
+        caption(img, "illustration", ease((t - 1.0) / 0.5), y=H - 70)
+        return
+    _layers29(img, cx, cy, R, a)
+    d = ImageDraw.Draw(img); rc = R * 3480 / 6371
+    qx, qy = cx, cy - R
+    d.regular_polygon((qx, qy, 26), 5, fill=RED); d.text((qx, qy - 50), "QUAKE", font=F(30, "Black"), fill=RED, anchor="mm")
+    p = ease((t - 0.5) / max(1.0, dur * 0.5))
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+    if mode == "real":
+        for i, deg in enumerate(range(20, 181, 12)):
+            depth = math.cos(math.radians(min(deg, 178)) / 2) * 0.88
+            pts = _ray29(cx, cy, R, deg, depth)
+            pts = pts[: max(2, int(len(pts) * p))]
+            cut = []
+            for x, y in pts:
+                if math.hypot(x - cx, y - cy) < rc: break
+                cut.append((x, y))
+            if len(cut) > 1: d2.line(cut, fill=(120, 200, 255, 230), width=4)
+            if len(cut) < len(pts) and len(cut) > 1:
+                x, y = cut[-1]; d2.line([(x - 12, y - 12), (x + 12, y + 12)], fill=RED + (255,), width=5); d2.line([(x - 12, y + 12), (x + 12, y - 12)], fill=RED + (255,), width=5)
+        q = ease((t - dur * 0.55) / 0.8)
+        for sgn in (-1, 1):
+            st, en = (-90 + 103, 270) if sgn > 0 else (-90 - (360 - 103 - 103) * 0 - 257 + 0, -90 - 103)
+        d2.arc([cx - R - 22, cy - R - 22, cx + R + 22, cy + R + 22], -90 + 103, 270 - 103, fill=RED + (int(230 * q),), width=16)
+        img.alpha_composite(lay)
+        alpha_text(img, (1560, 700), "NO SHEAR WAVES", F(40, "Black"), RED, q)
+        alpha_text(img, (1560, 750), "beyond ~103° from the quake", F(32, "SemiBold"), RED, q)
+        alpha_text(img, (1560, 300), "SHEAR WAVES", F(44, "Black"), (120, 200, 255), a)
+        alpha_text(img, (1560, 360), "can't cross a liquid", F(32, "SemiBold"), WHITE, a)
+        alpha_text(img, (1560, 520), "→ the outer core", F(36, "Bold"), ORANGE29, ease((t - 1.6) / 0.5))
+        alpha_text(img, (1560, 570), "is liquid", F(36, "Bold"), ORANGE29, ease((t - 1.6) / 0.5))
+        caption(img, "illustration of ray paths · IRIS / USGS", ease((t - 1.0) / 0.5), y=H - 50)
+        return
+    # lehmann
+    ri = R * 1221 / 6371
+    for deg in (150, 160, 170, 180):
+        pts = _ray29(cx, cy, R, deg, 0.12 + (180 - deg) / 300)
+        pts = pts[: max(2, int(len(pts) * p))]; d2.line(pts, fill=GOLD + (220,), width=4)
+    # reflection off inner core
+    q = ease((t - 1.5) / 1.0); hit = (cx + 0.0, cy - ri)
+    for sx in (-1, 1):
+        p0 = (qx, qy); p1 = (cx + sx * ri * 0.5, cy - ri * 0.87); p2 = (cx + sx * R * math.sin(math.radians(40)), cy - R * math.cos(math.radians(40)))
+        seg = [p0, (lerp(p0[0], p1[0], min(1, q * 2)), lerp(p0[1], p1[1], min(1, q * 2)))]
+        d2.line(seg, fill=(255, 255, 255, 230), width=4)
+        if q > 0.5: d2.line([p1, (lerp(p1[0], p2[0], (q - 0.5) * 2), lerp(p1[1], p2[1], (q - 0.5) * 2))], fill=(255, 255, 255, 230), width=4)
+    img.alpha_composite(lay)
+    alpha_text(img, (1560, 330), "1914 · GUTENBERG", F(40, "Black"), ORANGE29, a)
+    alpha_text(img, (1560, 380), "core edge ~2,900 km down", F(32, "SemiBold"), WHITE, a)
+    alpha_text(img, (1560, 520), "1936 · LEHMANN", F(40, "Black"), (255, 225, 120), ease((t - 1.5) / 0.5))
+    alpha_text(img, (1560, 570), "faint echoes → a solid inner core", F(32, "SemiBold"), WHITE, ease((t - 1.5) / 0.5))
+    caption(img, "illustration of ray paths", ease((t - 1.0) / 0.5), y=H - 50)
+
+def _bennu29():
+    if "bennu" in _c29: return _c29["bennu"]
+    rng = random.Random(29); s = 900; cx = cy = s / 2
+    full = Image.new("RGBA", (s, s), (0, 0, 0, 0)); cut = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    df, dc = ImageDraw.Draw(full), ImageDraw.Draw(cut)
+    def inside(x, y):  # spinning-top outline: diamond with rounded corners
+        dx, dy = abs(x - cx) / 400, abs(y - cy) / 360
+        return dx + dy * 0.9 < 1.0 and math.hypot(x - cx, (y - cy) * 1.1) < 410
+    boulders = []
+    for _ in range(4000):
+        x, y = rng.uniform(40, s - 40), rng.uniform(40, s - 40); r = rng.choice([10, 14, 18, 24, 32, 44])
+        if not inside(x, y): continue
+        if any(math.hypot(x - bx, y - by) < (r + br) * 0.86 for bx, by, br in boulders): continue
+        boulders.append((x, y, r))
+    for x, y, r in sorted(boulders, key=lambda b: b[1]):
+        c = int(rng.uniform(70, 125)); col = (c, int(c * 0.93), int(c * 0.86), 255)
+        pts = [(x + r * (0.8 + 0.3 * rng.random()) * math.cos(k * 0.785), y + r * (0.8 + 0.3 * rng.random()) * math.sin(k * 0.785)) for k in range(8)]
+        df.polygon(pts, fill=col); dc.polygon(pts, fill=col, outline=(30, 26, 22, 255))
+    _c29["bennu"] = (full.filter(ImageFilter.GaussianBlur(0.6)), cut)
+    return _c29["bennu"]
+
+def sc_rubble29(img, v, t, dur):
+    """Bennu as a pile of code-drawn boulders. mode outside: spinning-top shape + size tag | cut: cutaway with glowing gaps between the
+    boulders + density bars (Bennu 1.19 vs water 1.00) + EMPTY SPACE 40-50%"""
+    mode = v.get("mode", "outside"); a = ease(t / 0.5); full, cut = _bennu29()
+    cx, cy = 640, 560
+    if mode == "outside":
+        spr = full.rotate(t * 4, resample=Image.BICUBIC); paste_c(img, spr, cx, cy, a)
+        alpha_text(img, (1440, 420), "ASTEROID BENNU", F(56, "Black"), WHITE, a)
+        alpha_text(img, (1440, 490), "about 490 m wide", F(36, "SemiBold"), DIM, a)
+        alpha_text(img, (1440, 600), "a pile of boulders", F(40, "Bold"), ORANGE29, ease((t - 1.0) / 0.5))
+        caption(img, "drawn by code · shape simplified", ease((t - 1.0) / 0.5), y=H - 70)
+        return
+    q = ease((t - 0.6) / 1.0)
+    bg = Image.new("RGBA", cut.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bg)
+    db.polygon([(450 - 400, 450), (450, 450 - 360), (450 + 400, 450), (450, 450 + 360)], fill=(255, 170, 80, int(150 * q)))
+    bg = bg.filter(ImageFilter.GaussianBlur(6)); bg.alpha_composite(cut)
+    paste_c(img, bg, cx, cy, a)
+    alpha_text(img, (1440, 300), "EMPTY SPACE", F(48, "Black"), ORANGE29, q)
+    alpha_text(img, (1440, 390), "~40–50%", F(120, "Black"), ORANGE29, q)
+    d = ImageDraw.Draw(img); bx = 1200
+    for i, (lab, val, col) in enumerate([("BENNU (whole)", 1.19, (180, 170, 160)), ("WATER", 1.00, CYAN)]):
+        y = 600 + i * 120; qq = ease((t - 1.2 - i * 0.3) / 0.6)
+        d.text((bx, y - 30), lab, font=F(30, "Bold"), fill=mix(SPACE, WHITE, qq), anchor="lm")
+        d.rounded_rectangle([bx, y, bx + 500 * val / 1.3 * qq + 4, y + 40], 10, fill=col)
+        d.text((bx + 500 * val / 1.3 * qq + 20, y + 20), f"{val:.2f} g/cm³", font=F(30, "Black"), fill=mix(SPACE, WHITE, qq), anchor="lm")
+    caption(img, "OSIRIS-REx: bulk density 1,190 kg/m³ · macroporosity ~40–50%", ease((t - 1.6) / 0.5), y=H - 70)
+
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 
