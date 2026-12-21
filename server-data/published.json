@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-21T03:45:10.841806-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T01:02:25.559367-03:00"
+  "comment_retry_after": "2026-12-21T07:12:31.810953-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-21T02:06:13.216799-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T01:03:43.140081-03:00"
+  "comment_retry_after": "2026-12-21T07:13:45.851927-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
