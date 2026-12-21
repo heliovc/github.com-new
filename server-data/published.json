@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-21T09:55:10.750546-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T07:12:31.810953-03:00"
+  "comment_retry_after": "2026-12-21T13:16:13.965397-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-21T08:14:22.844698-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T07:13:45.851927-03:00"
+  "comment_retry_after": "2026-12-21T13:17:32.372524-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5222,5 +5222,24 @@
   "publish_at": "2026-12-21T20:15:00-03:00",
   "related_key": "cosmic-ep29-long",
   "pinned_comment": "Where would you rather live: on the shell at 250 grams, or floating inside? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams"
+ },
+ "c5-d29a-cigarra": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/DHO5GLsHeSc",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-22T12:30:00-03:00",
+  "at": "2026-12-21T07:14:26.572641-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse uma cigarra cantando? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-22T12:30:00-03:00",
+  "pinned_comment": "Onde você mora tem muita cigarra cantando agora no verão?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-21T13:18:42.941607-03:00"
  }
 }
