@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-21T18:48:37.833652-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T16:32:06.504496-03:00"
+  "comment_retry_after": "2026-12-21T22:43:41.555014-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-21T18:07:41.591332-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T16:33:43.679862-03:00"
+  "comment_retry_after": "2026-12-21T22:45:35.700938-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4796,7 +4796,7 @@
   "thumb_retry_after": "2026-12-21T17:13:45.195802-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-21T16:35:16.515994-03:00"
+  "comment_retry_after": "2026-12-21T22:47:31.055598-03:00"
  },
  "c5-d25a-abelha": {
   "attempts": 1,
