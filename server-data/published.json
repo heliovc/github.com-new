@@ -4287,8 +4287,8 @@
   "pinned_comment": "Qual bicho com superpoder você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261221-141517-erro-thumb-c5-d19a-camaleao.png)",
-  "thumb_retry_after": "2026-12-21T14:05:59.728717-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-21T20:21:39.942169-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-21T18:47:12.090639-03:00"
