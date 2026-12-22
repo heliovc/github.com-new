@@ -1,0 +1,1345 @@
+{
+ "key": "c5-longo-20261223",
+ "format": "long",
+ "title": "E se você fosse uma saúva? (longo original)",
+ "animal": "saúva (Atta sexdens e parentes)",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "sauva_longo",
+ "accent": [
+  255,
+  196,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE… UMA SAÚVA",
+ "hud": "VOCÊ: 6 mm · FORMIGUEIRO: 7 m",
+ "music": {
+  "bpm": 96,
+  "root": 48,
+  "prog": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "seed": 389,
+  "inst": "marimba",
+  "density": 0.42
+ },
+ "music_db": -22.0,
+ "tail": 1.5,
+ "say_map": {},
+ "chapters": [
+  {
+   "scene": null,
+   "title": "Abertura"
+  },
+  {
+   "scene": "ch1",
+   "title": "1. Quem sou eu: milhões de irmãs de tamanhos diferentes"
+  },
+  {
+   "scene": "ch2",
+   "title": "2. A trilha de cheiro e o corte com mandíbula de zinco"
+  },
+  {
+   "scene": "ch3",
+   "title": "3. A horta de fungo (a folha é adubo)"
+  },
+  {
+   "scene": "ch4",
+   "title": "4. Antibiótico e lixo em quarentena"
+  },
+  {
+   "scene": "ch5",
+   "title": "5. A cidade embaixo da terra: 7 m e 40 toneladas"
+  },
+  {
+   "scene": "ch6",
+   "title": "6. A revoada das içás"
+  }
+ ],
+ "thumb": {
+  "words": [
+   "40 TONELADAS",
+   "*DE TERRA*"
+  ],
+  "at": [
+   520,
+   500
+  ],
+  "sprite_s": 440,
+  "sprite_rot": -4,
+  "text_side": "right",
+  "size": 170
+ },
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu carrego uma folha oito vezes mais pesada que o meu *corpo*."
+  },
+  {
+   "scene": "hook",
+   "text": "E eu nem vou comer essa *folha*."
+  },
+  {
+   "scene": "hook2",
+   "text": "Embaixo dos seus pés, a minha família cavou uma cidade de uns 7 metros de *fundo*."
+  },
+  {
+   "scene": "hook2",
+   "text": "E tirou de lá umas 40 toneladas de *terra*."
+  },
+  {
+   "scene": "title",
+   "text": "Hoje você vai passar um dia inteiro na pele de uma *saúva*."
+  },
+  {
+   "scene": "title",
+   "text": "Vou te mostrar como funciona um formigueiro por *dentro*."
+  },
+  {
+   "scene": "title2",
+   "text": "A trilha, o corte, a horta, o remédio e a *cidade*."
+  },
+  {
+   "scene": "title2",
+   "text": "E no final, como tudo isso começa com uma bolinha menor que um grão de *arroz*."
+  },
+  {
+   "scene": "ch1",
+   "text": "Parte um: quem sou *eu*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "who",
+   "text": "Eu sou uma saúva, uma formiga-cortadeira. No Brasil, tem saúva em quase todo *canto*."
+  },
+  {
+   "scene": "who",
+   "text": "Eu tenho uns 6 milímetros, e moro com *milhões* de irmãs."
+  },
+  {
+   "scene": "who",
+   "text": "Saúva é palavra tupi. A gente já cortava folha aqui muito antes de existir o *Brasil*."
+  },
+  {
+   "scene": "castes",
+   "text": "Somos todas filhas da mesma mãe, a *rainha*."
+  },
+  {
+   "scene": "castes",
+   "text": "Mas a gente não nasce igual. Tem irmã minúscula, e tem irmã *gigante*."
+  },
+  {
+   "scene": "sizes",
+   "text": "A cabeça das maiores é umas 8 vezes mais larga que a das *menores*."
+  },
+  {
+   "scene": "sizes",
+   "text": "É como se, na sua família, um irmão fosse do tamanho de um *ônibus*."
+  },
+  {
+   "scene": "jobs",
+   "text": "Cada tamanho tem um *trabalho*. As minúsculas cuidam da horta e dos bebês."
+  },
+  {
+   "scene": "jobs",
+   "text": "As médias, como eu, cortam e *carregam*. As gigantes são os soldados."
+  },
+  {
+   "scene": "jobs",
+   "text": "Os soldados têm a cabeça enorme e mandíbulas que cortam até a pele de *gente*."
+  },
+  {
+   "scene": "blur",
+   "text": "E sabe como eu vejo isso tudo? *Mal*."
+  },
+  {
+   "scene": "blur",
+   "text": "Os meus olhos são pequenos, com poucas lentes. O mundo é um *borrão*."
+  },
+  {
+   "scene": "blur",
+   "text": "Embaixo da terra, olho nem serve. Eu vivo de *cheiro*."
+  },
+  {
+   "scene": "ch2",
+   "text": "Parte dois: a *trilha*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "road",
+   "text": "Toda manhã, milhares de nós saem pela mesma estrada, limpinha, sem uma *folha*."
+  },
+  {
+   "scene": "road",
+   "text": "A gente mesma limpa essa estrada. Ela pode passar de cem *metros*."
+  },
+  {
+   "scene": "road",
+   "text": "E nela tem movimento o dia inteiro, gente indo e gente *voltando*."
+  },
+  {
+   "scene": "scent",
+   "text": "Pra você, é só um caminho no chão. Pra mim, ele *brilha*."
+  },
+  {
+   "scene": "scent",
+   "text": "Quem acha uma planta boa volta pra casa encostando o ferrão no *chão*."
+  },
+  {
+   "scene": "scent",
+   "text": "Ele deixa um cheiro que diz: siga por *aqui*."
+  },
+  {
+   "scene": "scent",
+   "text": "E uma quantidade minúscula desse cheiro já basta pra gente *seguir*."
+  },
+  {
+   "scene": "cut",
+   "text": "Chegando na planta, eu subo, escolho uma folha e *corto*."
+  },
+  {
+   "scene": "cut",
+   "text": "Uma perna fica parada, como a ponta de um compasso. A cabeça gira em volta, e sai uma *meia-lua*."
+  },
+  {
+   "scene": "buzz",
+   "text": "Enquanto corto, eu vibro o corpo. Esse zumbido deixa a folha mais *firme*."
+  },
+  {
+   "scene": "buzz",
+   "text": "Aí a mandíbula corta melhor, como uma serra *elétrica*."
+  },
+  {
+   "scene": "zinc",
+   "text": "E a ponta da minha mandíbula tem *zinco*."
+  },
+  {
+   "scene": "zinc",
+   "text": "É metal dentro do corpo, deixando o fio mais *duro*."
+  },
+  {
+   "scene": "worn",
+   "text": "Mas toda faca *gasta*. Com o tempo, o fio fica cego."
+  },
+  {
+   "scene": "worn",
+   "text": "Uma formiga com a mandíbula gasta corta na metade da *velocidade*."
+  },
+  {
+   "scene": "worn",
+   "text": "Então as mais velhas param de cortar e viram *carregadoras*."
+  },
+  {
+   "scene": "carry",
+   "text": "E carregar é comigo: até umas 8 vezes o meu *peso*."
+  },
+  {
+   "scene": "carry",
+   "text": "Pra você, seria subir uma ladeira com uns 500 quilos nas *costas*."
+  },
+  {
+   "scene": "hitch",
+   "text": "Agora olha quem pega carona em cima da *folha*."
+  },
+  {
+   "scene": "hitch",
+   "text": "É uma irmã minúscula. E ela não está *passeando*."
+  },
+  {
+   "scene": "fly",
+   "text": "Tem uma mosquinha que bota ovo na cabeça das *carregadoras*. A larva come a formiga por dentro."
+  },
+  {
+   "scene": "fly",
+   "text": "A carona fica de guarda, e espanta a mosca com as *pernas*."
+  },
+  {
+   "scene": "tease1",
+   "text": "E agora, o grande segredo: pra onde vai essa *folha*?"
+  },
+  {
+   "scene": "ch3",
+   "text": "Parte três: a *horta*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "down",
+   "text": "A folha desce pelos túneis até salas embaixo da *terra*."
+  },
+  {
+   "scene": "down",
+   "text": "E lá dentro tem uma coisa que parece uma esponja *branca*."
+  },
+  {
+   "scene": "garden",
+   "text": "É um fungo. A gente planta esse fungo, como você planta *alface*."
+  },
+  {
+   "scene": "garden",
+   "text": "Cada sala tem a sua horta, mais ou menos do tamanho de uma bola de *futebol*."
+  },
+  {
+   "scene": "garden",
+   "text": "A folha não é a nossa comida. É *adubo*."
+  },
+  {
+   "scene": "mulch",
+   "text": "Primeiro, as menores picam a folha e mastigam até virar uma *pasta*."
+  },
+  {
+   "scene": "mulch",
+   "text": "Depois espalham um pouco de cocô por *cima*."
+  },
+  {
+   "scene": "mulch",
+   "text": "Parece nojento. Mas esse cocô leva enzimas que ajudam o fungo a *crescer*."
+  },
+  {
+   "scene": "gong",
+   "text": "Em troca, o fungo faz umas bolinhas cheias de açúcar e *gordura*."
+  },
+  {
+   "scene": "gong",
+   "text": "É isso que alimenta as larvas da *colônia*."
+  },
+  {
+   "scene": "gong",
+   "text": "E nós, adultas, também bebemos a seiva da folha enquanto *cortamos*."
+  },
+  {
+   "scene": "ancient",
+   "text": "As formigas plantam fungo há uns 50 milhões de *anos*."
+  },
+  {
+   "scene": "ancient",
+   "text": "A gente já era agricultora muito antes de existir *gente*."
+  },
+  {
+   "scene": "ancient",
+   "text": "E o nosso fungo nem é encontrado vivendo solto, fora do *formigueiro*."
+  },
+  {
+   "scene": "warn",
+   "text": "E agora, a parte mais incrível: quem escolhe o cardápio é o *fungo*."
+  },
+  {
+   "scene": "warn",
+   "text": "Se a gente traz uma folha que faz mal pra ele, ele dá um sinal *químico*."
+  },
+  {
+   "scene": "stop",
+   "text": "Em umas 10 horas, a colônia inteira para de cortar aquela *planta*."
+  },
+  {
+   "scene": "stop",
+   "text": "A folha pode até parecer boa pra gente. Se o fungo não gosta, *acabou*."
+  },
+  {
+   "scene": "stop",
+   "text": "Ninguém dá ordem. É a horta que *avisa*."
+  },
+  {
+   "scene": "tease2",
+   "text": "Mas toda horta tem *praga*. E a nossa é perigosa."
+  },
+  {
+   "scene": "ch4",
+   "text": "Parte quatro: remédio e *lixo*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "mold",
+   "text": "Existe um fungo inimigo que invade a horta e devora o nosso *fungo*."
+  },
+  {
+   "scene": "mold",
+   "text": "O nome dele é Escovopsis, e ele só ataca horta de *formiga*."
+  },
+  {
+   "scene": "mold",
+   "text": "Se ninguém faz nada, ele destrói a horta *inteira*."
+  },
+  {
+   "scene": "bact",
+   "text": "A nossa defesa vem grudada no corpo: um pozinho *branco*."
+  },
+  {
+   "scene": "bact",
+   "text": "São bactérias, que a gente carrega na *casca*."
+  },
+  {
+   "scene": "bact",
+   "text": "Elas fabricam um antibiótico que segura o fungo *inimigo*."
+  },
+  {
+   "scene": "bact",
+   "text": "Cada formiga recém-nascida ganha essas bactérias das irmãs mais *velhas*."
+  },
+  {
+   "scene": "fleming",
+   "text": "Vocês descobriram o primeiro antibiótico em *1928*."
+  },
+  {
+   "scene": "fleming",
+   "text": "A gente usa remédio de bactéria há milhões de *anos*."
+  },
+  {
+   "scene": "trash",
+   "text": "E o lixo? Restos de folha e fungo velho vão pra salas só de *lixo*."
+  },
+  {
+   "scene": "trash",
+   "text": "Quem trabalha lá são formigas mais *velhas*."
+  },
+  {
+   "scene": "trash",
+   "text": "E elas não voltam mais pra perto da *horta*."
+  },
+  {
+   "scene": "trash",
+   "text": "Em ninhos de saúva, as salas de lixo costumam ficar lá no *fundo*."
+  },
+  {
+   "scene": "smell",
+   "text": "Como a gente sabe quem mexeu no lixo? Pelo *cheiro*."
+  },
+  {
+   "scene": "smell",
+   "text": "Se uma lixeira tenta chegar na horta, as outras atacam e *expulsam*."
+  },
+  {
+   "scene": "smell",
+   "text": "É quarentena, sem ninguém precisar *mandar*."
+  },
+  {
+   "scene": "tease3",
+   "text": "Agora, vamos descer. Quero te mostrar o tamanho da minha *cidade*."
+  },
+  {
+   "scene": "ch5",
+   "text": "Parte cinco: a *cidade*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "rooms",
+   "text": "Um formigueiro de saúva adulto tem milhares de *salas*."
+  },
+  {
+   "scene": "rooms",
+   "text": "Num estudo, contaram de mil a quase 8 mil salas por *ninho*."
+  },
+  {
+   "scene": "rooms",
+   "text": "E todas essas salas são ligadas por túneis, como as ruas de uma *cidade*."
+  },
+  {
+   "scene": "rooms",
+   "text": "E as mais fundas ficam a uns 7 metros, a altura de um prédio de 2 *andares*."
+  },
+  {
+   "scene": "cement",
+   "text": "Pra ver tudo isso, cientistas fizeram uma coisa *maluca*."
+  },
+  {
+   "scene": "cement",
+   "text": "Encheram um formigueiro abandonado com *cimento*, e depois cavaram em volta."
+  },
+  {
+   "scene": "cement",
+   "text": "Foram toneladas de cimento pra encher um único *formigueiro*."
+  },
+  {
+   "scene": "cement",
+   "text": "Apareceu uma cidade de túneis e salas, como raízes de *pedra*."
+  },
+  {
+   "scene": "earth",
+   "text": "Num ninho grande, a gente tira umas 40 toneladas de terra, grão por *grão*."
+  },
+  {
+   "scene": "earth",
+   "text": "Cada grão sai na boca de uma formiga e vai parar no monte, lá em *cima*."
+  },
+  {
+   "scene": "earth",
+   "text": "Isso pesa como uns 8 *elefantes*."
+  },
+  {
+   "scene": "wind",
+   "text": "Lá embaixo, o fungo respira, e a gente também. O ar fica *pesado*."
+  },
+  {
+   "scene": "wind",
+   "text": "Por isso o monte tem túneis no meio e túneis nas *bordas*."
+  },
+  {
+   "scene": "wind",
+   "text": "O vento que passa por cima puxa o ar velho pelo *meio*. E o ar novo entra pelos lados."
+  },
+  {
+   "scene": "co2",
+   "text": "E eu sinto esse ar com as *antenas*."
+  },
+  {
+   "scene": "co2",
+   "text": "Elas percebem o gás carbônico, o ar que sai da respiração da *colônia*."
+  },
+  {
+   "scene": "co2",
+   "text": "Pra mim, cada sala tem um ar diferente. E isso ajuda a escolher onde fica a *horta*."
+  },
+  {
+   "scene": "tease4",
+   "text": "E essa cidade inteira começou com uma única formiga. *Voando*."
+  },
+  {
+   "scene": "ch6",
+   "text": "Parte seis: a *revoada*.",
+   "pause_before": 0.6
+  },
+  {
+   "scene": "flight",
+   "text": "Depois das primeiras chuvas da primavera, o formigueiro abre as *portas*."
+  },
+  {
+   "scene": "flight",
+   "text": "Saem milhares de formigas com asas: as *içás*, futuras rainhas, e os machos."
+  },
+  {
+   "scene": "flight",
+   "text": "O céu fica cheio de içás, e os passarinhos fazem a *festa*."
+  },
+  {
+   "scene": "flight",
+   "text": "No Brasil, isso costuma acontecer entre setembro e *dezembro*."
+  },
+  {
+   "scene": "qeyes",
+   "text": "Elas têm olhos bem maiores que os meus, feitos pra *voar*."
+  },
+  {
+   "scene": "qeyes",
+   "text": "Lá no alto, cada içá encontra vários machos, numa única *revoada*."
+  },
+  {
+   "scene": "sperm",
+   "text": "E guarda o que recebe numa bolsinha dentro do *corpo*."
+  },
+  {
+   "scene": "sperm",
+   "text": "Numa saúva parente, contaram até 465 milhões de espermatozoides *guardados*."
+  },
+  {
+   "scene": "sperm",
+   "text": "É o estoque pra vida *inteira*. Ela nunca mais namora."
+  },
+  {
+   "scene": "land",
+   "text": "Aí ela pousa, arranca as próprias *asas*, e cava um buraco."
+  },
+  {
+   "scene": "land",
+   "text": "Lá embaixo, ela tira da boca uma *bolinha*."
+  },
+  {
+   "scene": "pellet",
+   "text": "É um pedacinho do fungo da casa da *mãe*, trazido numa bolsa da boca."
+  },
+  {
+   "scene": "pellet",
+   "text": "Ela planta essa bolinha, e cuida da horta *sozinha*."
+  },
+  {
+   "scene": "pellet",
+   "text": "Sem sair pra comer, ela vive das próprias reservas até nascerem as primeiras *filhas*."
+  },
+  {
+   "scene": "pellet",
+   "text": "As primeiras filhas são miudinhas, mas já sabem cuidar da *horta*."
+  },
+  {
+   "scene": "odds",
+   "text": "Mas quase todas as içás *morrem*: viram comida de passarinho, de sapo e até de gente."
+  },
+  {
+   "scene": "odds",
+   "text": "Em alguns lugares do Brasil, içá torrada é até comida *tradicional*."
+  },
+  {
+   "scene": "odds",
+   "text": "Pouquíssimas sobrevivem ao primeiro *ano*."
+  },
+  {
+   "scene": "qlong",
+   "text": "Só que a rainha que sobrevive pode viver uns 10 a 15 *anos*."
+  },
+  {
+   "scene": "qlong",
+   "text": "Botando ovos sem parar, e virando mãe de milhões de *filhas*."
+  },
+  {
+   "scene": "rank",
+   "text": "Então, recapitulando a vida na minha *pele*:"
+  },
+  {
+   "scene": "rank",
+   "text": "Uma estrada de cheiro, uma mandíbula de *zinco*, e uma carona que é guarda-costas."
+  },
+  {
+   "scene": "rank2",
+   "text": "Uma horta que escolhe o *cardápio*, bactérias que fazem remédio, e uma cidade de 40 toneladas."
+  },
+  {
+   "scene": "payoff",
+   "text": "E tudo isso começou com uma bolinha de fungo menor que um grão de *arroz*,"
+  },
+  {
+   "scene": "payoff",
+   "text": "trazida na boca de uma *rainha*."
+  },
+  {
+   "scene": "end",
+   "text": "Qual dessas você queria ter? Escreve aqui nos *comentários*."
+  },
+  {
+   "scene": "end",
+   "text": "E me diz qual bicho você quer ser no próximo *episódio*.",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "fn": "hook",
+   "v": 0,
+   "labels": [
+    {
+     "text": "*8 VEZES* o meu peso",
+     "at": "oito"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.5,
+     "rate": 9,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "folha",
+     "gain": -12
+    }
+   ]
+  },
+  "hook2": {
+   "fn": "hook",
+   "v": 1,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*40 TONELADAS* de terra",
+     "at": "toneladas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "fundo",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "toneladas",
+     "gain": -10
+    }
+   ]
+  },
+  "title": {
+   "fn": "title",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "title2": {
+   "fn": "title",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "ch1": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "1",
+   "title": "QUEM SOU EU"
+  },
+  "who": {
+   "fn": "castes",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "*MILHÕES* de irmãs",
+     "at": "milhões"
+    }
+   ]
+  },
+  "castes": {
+   "fn": "castes",
+   "v": 1,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "todas filhas da *RAINHA*",
+     "at": "rainha"
+    }
+   ]
+  },
+  "sizes": {
+   "fn": "sizes",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "cabeça *8×* mais larga",
+     "at": "8"
+    }
+   ]
+  },
+  "jobs": {
+   "fn": "jobs",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "cada tamanho, um *TRABALHO*",
+     "at": "trabalho"
+    }
+   ]
+  },
+  "blur": {
+   "fn": "blur",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olhos fracos, vida de cheiro*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "ch2": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "2",
+   "title": "A TRILHA E O CORTE"
+  },
+  "road": {
+   "fn": "trail",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "mais de *100 METROS*",
+     "at": "cem"
+    }
+   ]
+  },
+  "scent": {
+   "fn": "scent",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *a estrada de cheiro*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "cut": {
+   "fn": "cut",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "corte em *MEIA-LUA*",
+     "at": "meia"
+    }
+   ]
+  },
+  "buzz": {
+   "fn": "cut",
+   "v": 1,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "a folha fica *FIRME*",
+     "at": "firme"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "vibro",
+     "d": 2.5,
+     "f0": 900,
+     "gain": -24
+    }
+   ]
+  },
+  "zinc": {
+   "fn": "zinc",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "ponta de *ZINCO*",
+     "at": "zinco"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "metal",
+     "at": "zinco",
+     "gain": -14
+    }
+   ]
+  },
+  "worn": {
+   "fn": "worn",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "metade da *VELOCIDADE*",
+     "at": "velocidade"
+    }
+   ]
+  },
+  "carry": {
+   "fn": "carry",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "até *8×* o peso",
+     "at": "8"
+    }
+   ]
+  },
+  "hitch": {
+   "fn": "hitch",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "a *CARONA* é guarda-costas",
+     "at": "carona"
+    }
+   ]
+  },
+  "fly": {
+   "fn": "hitch",
+   "v": 1,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "mosca que bota ovo na *CABEÇA*",
+     "at": "cabeça"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "mosca",
+     "d": 2.0,
+     "f0": 300,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "espanta",
+     "gain": -11
+    }
+   ]
+  },
+  "tease1": {
+   "fn": "tease",
+   "v": 0,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "pra onde vai a *FOLHA*?",
+     "at": "folha"
+    }
+   ]
+  },
+  "ch3": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "3",
+   "title": "A HORTA"
+  },
+  "down": {
+   "fn": "nest",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "uma esponja *BRANCA*",
+     "at": "branca"
+    }
+   ]
+  },
+  "garden": {
+   "fn": "garden",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "a folha é *ADUBO*",
+     "at": "adubo"
+    }
+   ]
+  },
+  "mulch": {
+   "fn": "garden",
+   "v": 1,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "cocô com *ENZIMAS*",
+     "at": "enzimas"
+    }
+   ]
+  },
+  "gong": {
+   "fn": "garden",
+   "v": 2,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "bolinhas de *AÇÚCAR*",
+     "at": "açúcar"
+    }
+   ]
+  },
+  "ancient": {
+   "fn": "ancient",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "uns *50 MILHÕES* de anos",
+     "at": "milhões"
+    }
+   ]
+  },
+  "warn": {
+   "fn": "warn",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o fungo escolhe o cardápio*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "stop": {
+   "fn": "warn",
+   "v": 1,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "em umas *10 HORAS*",
+     "at": "10"
+    }
+   ]
+  },
+  "tease2": {
+   "fn": "tease",
+   "v": 1,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "toda horta tem *PRAGA*",
+     "at": "praga"
+    }
+   ]
+  },
+  "ch4": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "4",
+   "title": "REMÉDIO E LIXO"
+  },
+  "mold": {
+   "fn": "mold",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "um fungo *INIMIGO*",
+     "at": "inimigo"
+    }
+   ]
+  },
+  "bact": {
+   "fn": "bact",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "bactérias que fazem *ANTIBIÓTICO*",
+     "at": "antibiótico"
+    }
+   ]
+  },
+  "fleming": {
+   "fn": "ancient",
+   "v": 1,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "você: *1928*",
+     "at": "1928"
+    }
+   ]
+  },
+  "trash": {
+   "fn": "trash",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "salas só de *LIXO*",
+     "at": "lixo"
+    }
+   ]
+  },
+  "smell": {
+   "fn": "trash",
+   "v": 1,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o cheiro do lixo*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "tease3": {
+   "fn": "tease",
+   "v": 2,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "o tamanho da *CIDADE*",
+     "at": "cidade"
+    }
+   ]
+  },
+  "ch5": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "5",
+   "title": "A CIDADE EMBAIXO DA TERRA"
+  },
+  "rooms": {
+   "fn": "nest",
+   "v": 1,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "até *7.864* salas",
+     "at": "8"
+    }
+   ]
+  },
+  "cement": {
+   "fn": "cement",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "um formigueiro de *CIMENTO*",
+     "at": "cimento"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "at": "cimento",
+     "d": 1.5,
+     "gain": -18
+    }
+   ]
+  },
+  "earth": {
+   "fn": "earth",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "*40 t* = 8 elefantes",
+     "at": "elefantes"
+    }
+   ]
+  },
+  "wind": {
+   "fn": "wind",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "o *VENTO* troca o ar",
+     "at": "vento"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": "vento",
+     "d": 2.5,
+     "gain": -20
+    }
+   ]
+  },
+  "co2": {
+   "fn": "co2",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *as antenas sentem o ar*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "tease4": {
+   "fn": "tease",
+   "v": 3,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "começou *VOANDO*",
+     "at": "voando"
+    }
+   ]
+  },
+  "ch6": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "6",
+   "title": "A REVOADA"
+  },
+  "flight": {
+   "fn": "flight",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "as *IÇÁS*",
+     "at": "içás"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "asas",
+     "d": 2.5,
+     "f0": 220,
+     "gain": -22
+    }
+   ]
+  },
+  "qeyes": {
+   "fn": "flight",
+   "v": 1,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olhos de quem voa*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
+  },
+  "sperm": {
+   "fn": "sperm",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "até *465 MILHÕES*",
+     "at": "465"
+    }
+   ]
+  },
+  "land": {
+   "fn": "land",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "arranca as próprias *ASAS*",
+     "at": "asas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "asas",
+     "gain": -11
+    }
+   ]
+  },
+  "pellet": {
+   "fn": "pellet",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "a horta da *MÃE*",
+     "at": "mãe"
+    }
+   ]
+  },
+  "odds": {
+   "fn": "odds",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "quase todas *MORREM*",
+     "at": "morrem"
+    }
+   ]
+  },
+  "qlong": {
+   "fn": "qlong",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "labels": [
+    {
+     "text": "*10 a 15* anos",
+     "at": "15"
+    }
+   ]
+  },
+  "rank": {
+   "fn": "rank",
+   "v": 0,
+   "sfx_cut": "whoosh_lo"
+  },
+  "rank2": {
+   "fn": "rank",
+   "v": 1
+  },
+  "payoff": {
+   "fn": "payoff",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "menor que um grão de *ARROZ*",
+     "at": "arroz"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "começou",
+     "d": 2.0,
+     "f0": 200,
+     "f1": 900,
+     "gain": -19
+    }
+   ]
+  },
+  "end": {
+   "fn": "end",
+   "v": 0,
+   "sfx_cut": "pop"
+  }
+ },
+ "publish": {
+  "title": "E se você fosse uma saúva? Como funciona um formigueiro por dentro",
+  "description": "Passe um dia na pele de uma saúva, a formiga-cortadeira: a estrada de cheiro, o corte em meia-lua com mandíbula de zinco, a carona que é guarda-costas, a horta de fungo adubada com folha, as bactérias que fazem antibiótico, o lixo em quarentena, a cidade de até 7 metros de fundo com 40 toneladas de terra cavada e a revoada das içás. E como tudo isso começa com uma bolinha de fungo menor que um grão de arroz.\n\nQual dessas você queria ter? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n{CAPITULOS}\n\nFontes:\n- Moll et al. (2019), Journal of Experimental Biology 222 — carga máxima de cortadeiras de ~8,8 vezes a massa do corpo (Atta cephalotes).\n- Moreira et al. (2004), Brazilian Journal of Biology — arquitetura de ninhos de Atta sexdens: de 1.149 a 7.864 câmaras, até ~7 m de profundidade; câmaras de lixo.\n- Autuori, citado em Pielström & Roces — um ninho de Atta sexdens com ~40 toneladas de terra escavada; Forti e equipe (UNESP) — moldes de ninhos abandonados com cimento.\n- Wilson (1980), Behavioral Ecology and Sociobiology 7 — castas físicas e divisão de trabalho em Atta (largura da cabeça de ~0,6 a mais de 5 mm).\n- Tumlinson et al. (1971), Nature 234 — feromônio de trilha de Atta texana, ativo em quantidades mínimas; Moser & Blum (1963) — feito na glândula do veneno e depositado pelo ferrão.\n- Tautz, Roces & Hölldobler (1995), Science 267 — a vibração (estridulação) enrijece a folha e facilita o corte.\n- Schofield, Nesson & Richardson (2002), Naturwissenschaften 89 — zinco nas pontas das mandíbulas; Schofield et al. (2011), Behavioral Ecology and Sociobiology 65 — mandíbulas gastas cortam na metade da velocidade, e as formigas passam a carregar.\n- Feener & Moss (1990), Behavioral Ecology and Sociobiology 26 — as minúsculas que vão de carona na folha defendem contra moscas forídeas.\n- Schultz & Brady (2008), PNAS 105 — agricultura de fungo pelas formigas começou há ~50–60 milhões de anos.\n- Schiøtt et al. (2010), BMC Biology 8 — enzimas do fungo passam pelo intestino e voltam no líquido fecal usado como adubo.\n- Herz et al. (2008), Behavioral Ecology 19 — rejeição atrasada (~10 h) de plantas ruins para o fungo.\n- Currie et al. (1999), Nature 398 — bactérias (Pseudonocardia) na cutícula produzem antibióticos contra o parasita Escovopsis.\n- Marsh et al. (2014), PLoS ONE — operárias recém-nascidas recebem as bactérias das irmãs.\n- Hart & Ratnieks (2001), Behavioral Ecology and Sociobiology 49 — operárias do lixo isoladas e atacadas se se aproximam da horta.\n- Kleineidam, Ernst & Roces (2001), Naturwissenschaften 88 — ventilação dos ninhos de Atta vollenweideri pelo vento; Kleineidam & Tautz (1996), Naturwissenschaften 83 — antenas sensíveis ao gás carbônico; Römer et al. (2017), PLoS ONE — preferências de CO2 na escolha do lugar do fungo.\n- Baer et al. (2006), Nature 441 — rainhas de Atta colombica guardam até ~465 milhões de espermatozoides; Animal Diversity Web (Atta sexdens) — rainhas vivem 10–15 anos.\n- Revoada, bolinha de fungo na bolsa da boca (bolsa infrabucal) e fundação sozinha: revisão sobre Leucoagaricus gongylophorus (PMC5992151) e Embrapa.\n\nNada aqui incentiva mexer em formigueiro: saúvas mordem forte, e controle de formigueiro deve seguir orientação técnica.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #sauva #formiga #comofunciona #ciencia",
+  "tags": [
+   "saúva",
+   "formiga-cortadeira",
+   "formigueiro por dentro",
+   "como funciona um formigueiro",
+   "içá",
+   "fungo",
+   "e se você fosse",
+   "na pele de"
+  ],
+  "publish_at": "2026-12-23T11:00:00-03:00",
+  "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "ver descrição do publish (16 referências)"
+ ]
+}
