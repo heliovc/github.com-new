@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T06:52:09.563558-03:00",
+  "thumb_retry_after": "2026-12-22T12:56:21.794128-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T06:53:44.332502-03:00"
+  "comment_retry_after": "2026-12-22T12:58:02.311160-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5256,5 +5256,24 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-22T07:44:21.283592-03:00"
+ },
+ "c5-d30a-besouro": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/ma_9Pn0yMdw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-23T11:30:00-03:00",
+  "at": "2026-12-22T06:54:49.467297-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um besouro-bombardeiro? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-23T11:30:00-03:00",
+  "pinned_comment": "Você já viu um besouro desses por aí? Onde?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-22T12:59:19.985415-03:00"
  }
 }
