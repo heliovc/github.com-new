@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-22T10:35:03.275817-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T07:41:51.264247-03:00"
+  "comment_retry_after": "2026-12-22T13:52:00.778828-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-22T08:53:49.120214-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T07:43:14.447791-03:00"
+  "comment_retry_after": "2026-12-22T13:53:35.840520-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T07:44:21.283592-03:00"
+  "thumb_retry_after": "2026-12-22T13:54:57.212485-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
