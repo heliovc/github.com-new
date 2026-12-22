@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-22T22:53:40.331643-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T20:04:18.542207-03:00"
+  "comment_retry_after": "2026-12-23T02:14:15.407490-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-22T21:43:14.607796-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T20:06:20.624619-03:00"
+  "comment_retry_after": "2026-12-23T02:16:11.223443-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T20:07:53.289914-03:00",
+  "thumb_retry_after": "2026-12-23T02:17:31.688299-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T01:02:15.992850-03:00"
@@ -5331,7 +5331,7 @@
   "pinned_comment": "If the Sun is a basketball in your city, which city gets the next star? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
   "related_done": "2026-12-22T08:36:51.561355-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261222-200831-erro-comment-cosmic-scale58-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261222-202124-erro-comment-cosmic-scale58-short.png)"
  }
 }
