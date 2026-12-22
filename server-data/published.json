@@ -2484,7 +2484,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d04a-peixe.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T08:51:29.979275-03:00",
+  "thumb_retry_after": "2026-12-22T15:22:24.748056-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-032204-erro-comment-c5-d04a-peixe.png)",
   "comment_retry_after": "2026-11-28T02:51:25.212833-03:00"
@@ -3312,8 +3312,8 @@
   "publish_at": "2026-12-03T19:15:00-03:00",
   "pinned_comment": "Que construção de bicho você quer ver por dentro?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d10b-cupim.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 3,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-092356-erro-thumb-c5-d10b-cupim.png)",
   "thumb_retry_after": "2026-12-22T08:52:43.173823-03:00",
   "comment_attempts": 3,
   "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=eKzhwDwuFSE\", waiting until \"domcontentloaded\"\n (20261204-081314-erro-comment-c5-d10b-cupim.png)",
@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T09:02:36.382608-03:00"
+  "comment_retry_after": "2026-12-22T15:25:42.543507-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T09:03:52.157136-03:00",
+  "thumb_retry_after": "2026-12-22T15:27:29.748505-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-22T12:35:49.541153-03:00"
@@ -4189,7 +4189,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261210-072439-erro-related-c5-x01-krill-encolhe.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T09:05:10.295920-03:00",
+  "thumb_retry_after": "2026-12-22T15:28:56.652275-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-22T09:53:45.261780-03:00"
@@ -4286,8 +4286,8 @@
   "publish_at": "2026-12-12T12:30:00-03:00",
   "pinned_comment": "Qual bicho com superpoder você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d19a-camaleao.jpg",
-  "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-084613-erro-thumb-c5-d19a-camaleao.png)",
+  "thumb_attempts": 3,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-093023-erro-thumb-c5-d19a-camaleao.png)",
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-22T11:42:12.110168-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T09:06:45.683334-03:00"
+  "comment_retry_after": "2026-12-22T15:32:04.901846-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5054,8 +5054,8 @@
   "publish_at": "2026-12-20T12:45:00-03:00",
   "pinned_comment": "Que outro bicho engenheiro a gente visita no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-093350-erro-thumb-c5-d27a-vespa.png)",
   "thumb_retry_after": "2026-12-22T08:53:49.120214-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
