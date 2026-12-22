@@ -5330,6 +5330,8 @@
   "related_key": "cosmic-ep20-long",
   "pinned_comment": "If the Sun is a basketball in your city, which city gets the next star? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
-  "related_done": "2026-12-22T08:36:51.561355-03:00"
+  "related_done": "2026-12-22T08:36:51.561355-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261222-195432-erro-comment-cosmic-scale58-short.png)"
  }
 }
