@@ -5055,8 +5055,8 @@
   "pinned_comment": "Que outro bicho engenheiro a gente visita no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-093350-erro-thumb-c5-d27a-vespa.png)",
-  "thumb_retry_after": "2026-12-22T08:53:49.120214-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-22T15:35:32.747577-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-22T13:53:35.840520-03:00"
