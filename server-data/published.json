@@ -5290,5 +5290,41 @@
   "kind": "long",
   "publish_at": "2026-12-23T10:30:00-03:00",
   "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?"
+ },
+ "cosmic-scale57-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/hgt0ounR7SA",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-22T13:45:00-03:00",
+  "at": "2026-12-22T08:27:16.700810-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink Earth to a Pool Ball. The Moon Is 1.7 Meters Away #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-22T13:45:00-03:00",
+  "related_key": "cosmic-ep28-long",
+  "pinned_comment": "Guess before you check: how far would the Moon be if Earth were a basketball? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
+  "related_attempts": 1,
+  "related_done": "2026-12-22T08:34:18.984834-03:00"
+ },
+ "cosmic-scale58-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/KfYIR-4bDNE",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-22T19:45:00-03:00",
+  "at": "2026-12-22T08:31:46.802018-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink the Sun to a Basketball. The Nearest Star Is 7,000 km Away #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-22T19:45:00-03:00",
+  "related_key": "cosmic-ep20-long",
+  "pinned_comment": "If the Sun is a basketball in your city, which city gets the next star? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
+  "related_attempts": 1,
+  "related_done": "2026-12-22T08:36:51.561355-03:00"
  }
 }
