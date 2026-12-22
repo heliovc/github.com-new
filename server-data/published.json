@@ -3964,8 +3964,8 @@
   "publish_at": "2026-12-09T12:30:00-03:00",
   "pinned_comment": "Qual bicho que brilha no escuro você quer ser no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-043211-erro-thumb-c5-d16a-vagalume.png)",
   "thumb_retry_after": "2026-12-22T04:22:19.235411-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
@@ -4654,7 +4654,7 @@
   "thumb_retry_after": "2026-12-22T05:42:26.287487-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-22T04:23:40.872488-03:00"
+  "comment_retry_after": "2026-12-22T10:33:51.105226-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-22T04:25:00.067322-03:00",
+  "thumb_retry_after": "2026-12-22T10:35:03.275817-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-22T07:41:51.264247-03:00"
