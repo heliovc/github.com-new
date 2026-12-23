@@ -1,0 +1,319 @@
+{
+ "key": "c5-d31a-louva",
+ "title": "E se você fosse um louva-a-deus?",
+ "animal": "louva-a-deus (Sphodromantis lineola e parentes)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "visão do bicho",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "louva",
+ "accent": [
+  70,
+  150,
+  255
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 8 cm · TELA: 10 m",
+ "music": {
+  "bpm": 104,
+  "root": 52,
+  "prog": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "seed": 401,
+  "inst": "marimba",
+  "density": 0.7
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 8 centímetros. E já fui ao *cinema* de óculos 3D."
+  },
+  {
+   "scene": "wait",
+   "text": "Fico parado no galho, igual um graveto, esperando uma *mosca*."
+  },
+  {
+   "scene": "eyes",
+   "text": "Meus dois olhos veem a mosca de ângulos um pouco *diferentes*."
+  },
+  {
+   "scene": "vision",
+   "text": "Meu cérebro compara as duas imagens e calcula a *distância*."
+  },
+  {
+   "scene": "legs",
+   "text": "Minhas patas da frente ficam dobradas, cheias de *espinhos*."
+  },
+  {
+   "scene": "strike",
+   "text": "Mosca no alcance? Disparo em menos de *1 décimo de segundo*."
+  },
+  {
+   "scene": "glasses",
+   "text": "Em 2016, cientistas colaram óculos minúsculos em mim, com *cera*."
+  },
+  {
+   "scene": "cinema",
+   "text": "Na tela, passou uma mosca em 3D. E eu dei o *bote* no ar."
+  },
+  {
+   "scene": "loop",
+   "text": "Sou o único inseto conhecido que enxerga em *3D*. Tanto que…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*ÓCULOS 3D*",
+     "at": "cinema"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 1.8,
+     "f0": 90,
+     "gain": -22
+    },
+    {
+     "type": "pop",
+     "at": "cinema",
+     "gain": -12
+    }
+   ]
+  },
+  "wait": {
+   "labels": [
+    {
+     "text": "parado como *GRAVETO*",
+     "at": "graveto"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "d": 2.5,
+     "gain": -24
+    },
+    {
+     "type": "hum",
+     "at": "mosca",
+     "d": 1.4,
+     "f0": 190,
+     "gain": -20
+    }
+   ]
+  },
+  "eyes": {
+   "labels": [
+    {
+     "text": "2 OLHOS · *2 ÂNGULOS*",
+     "at": "diferentes"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "olhos",
+     "gain": -13
+    },
+    {
+     "type": "blip_up",
+     "at": "diferentes",
+     "gain": -13
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *em 3D*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "compara",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1300,
+     "gain": -18
+    },
+    {
+     "type": "tic",
+     "at": "distância",
+     "gain": -11
+    }
+   ]
+  },
+  "legs": {
+   "labels": [
+    {
+     "text": "*ESPINHOS*",
+     "at": "espinhos"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "metal",
+     "at": "espinhos",
+     "gain": -15
+    }
+   ]
+  },
+  "strike": {
+   "labels": [
+    {
+     "text": "*< 0,1 s*",
+     "at": "décimo"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "Disparo",
+     "d": 0.3,
+     "gain": -9
+    },
+    {
+     "type": "kick",
+     "at": "décimo",
+     "gain": -11
+    }
+   ]
+  },
+  "glasses": {
+   "labels": [
+    {
+     "text": "óculos de *CERA*",
+     "at": "cera"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "óculos",
+     "gain": -12
+    },
+    {
+     "type": "drip",
+     "at": "cera",
+     "gain": -12
+    }
+   ]
+  },
+  "cinema": {
+   "labels": [
+    {
+     "text": "*CINEMA* DE INSETO",
+     "at": "tela"
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "mosca",
+     "d": 1.2,
+     "f0": 190,
+     "gain": -20
+    },
+    {
+     "type": "whoosh",
+     "at": "bote",
+     "d": 0.3,
+     "gain": -9
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "ÚNICO INSETO *EM 3D*",
+     "at": "inseto"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "3D",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1100,
+     "gain": -19
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1230
+  ],
+  "title": [
+   "*UM LOUVA-A-DEUS*",
+   "DE ÓCULOS 3D?"
+  ],
+  "hook": "ÚNICO INSETO EM 3D",
+  "hook_y": 1740,
+  "sprite_s": 760,
+  "sprite_rot": 0,
+  "you": [
+   640,
+   1020
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um louva-a-deus? #shorts",
+  "description": "O louva-a-deus é o único inseto em que a visão em 3D (estereopsia) já foi comprovada. Seus dois olhos ficam bem separados na cabeça triangular e veem a presa de ângulos um pouco diferentes; o cérebro compara as duas imagens e calcula a distância, e ele só dá o bote quando a presa está ao alcance das patas da frente, dobradas como canivete e cheias de espinhos. O bote é rapidíssimo: em um estudo com louva-a-deus filmados em alta velocidade, ele levou de 60 a 290 milésimos de segundo, conforme a velocidade da presa. Em 2016, pesquisadores da Universidade de Newcastle colaram, com cera de abelha, óculos minúsculos de lentes azul e verde em louva-a-deus e montaram um \"cinema de inseto\": quando a mosca aparecia na tela em 3D, como se flutuasse na frente dela, o louva-a-deus atacava o ar. Em 2018, a mesma equipe mostrou que o 3D dele funciona diferente do nosso: ele compara o que muda e se mexe nas duas imagens. Que outro bicho você acha que vê em 3D?\n\nVisão do Bicho: visão estéreo. Cada olho vê a mosca de um ângulo, e a diferença vira distância.\n\nFontes: Nityananda et al., Scientific Reports (2016) — cinema de inseto e óculos 3D; Nityananda et al., Current Biology (2018) — um 3D diferente do humano; Rossoni & Niven, Biology Letters (2020) — duração do bote. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #louvaadeus #inseto #curiosidades #ciencia",
+  "tags": [
+   "louva-a-deus",
+   "louva a deus",
+   "visão 3D",
+   "óculos 3D",
+   "inseto",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-24T12:00:00-03:00",
+  "pinned_comment": "Você já viu um louva-a-deus virar a cabeça para olhar para você?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Nityananda et al. (2016), Scientific Reports 6: 18718, \"Insect stereopsis demonstrated using a 3D insect cinema\" — óculos de lentes azul e verde presos com cera de abelha; o louva-a-deus ataca a presa virtual em 3D. https://www.ncl.ac.uk/press/articles/archive/2016/01/3dglassesformantises",
+  "Nityananda et al. (2018), Current Biology 28: 588 — estéreo do louva-a-deus baseado em mudança no tempo, diferente do humano; único inseto com visão 3D comprovada (descoberta de Rossel, anos 1980). https://www.ncl.ac.uk/press/articles/archive/2018/02/newformof3dvisiondiscoveredinprayingmantis/",
+  "Rossoni & Niven (2020), Biology Letters 16: 20200098 — bote de 60 a 290 ms conforme a velocidade da presa (Polyspilota aeruginosa). https://sussex.ac.uk/broadcast/read/52024"
+ ]
+}
