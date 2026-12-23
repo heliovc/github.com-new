@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:51:38.293295-03:00",
+  "thumb_retry_after": "2026-12-23T20:04:14.628311-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T13:52:46.127646-03:00"
+  "comment_retry_after": "2026-12-23T20:05:55.506099-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:53:59.751040-03:00",
+  "thumb_retry_after": "2026-12-23T20:07:27.843185-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T17:52:23.385407-03:00"
