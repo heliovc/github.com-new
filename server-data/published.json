@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-23T11:13:04.434282-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T08:21:50.704998-03:00"
+  "comment_retry_after": "2026-12-23T14:31:55.743169-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -4900,7 +4900,7 @@
   "thumb_retry_after": "2026-12-23T10:41:51.208786-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T08:11:43.275748-03:00"
+  "comment_retry_after": "2026-12-23T14:33:15.873870-03:00"
  },
  "cosmic-rank42-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-23T10:03:41.749119-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T08:23:06.081748-03:00"
+  "comment_retry_after": "2026-12-23T14:34:52.603501-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T08:24:23.176294-03:00",
+  "thumb_retry_after": "2026-12-23T14:36:40.388211-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T13:21:50.519126-03:00"
@@ -5352,5 +5352,30 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-23T12:59:08.396382-03:00"
+ },
+ "cosmic-scale59-short": {
+  "attempts": 1,
+  "status": "error",
+  "error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n",
+  "screenshot": "20261223-082212-erro-cosmic-scale59-short.png",
+  "at": "2026-12-23T08:22:15.287827-03:00"
+ },
+ "cosmic-scale60-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/wl99ZYiTlQ8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-23T19:15:00-03:00",
+  "at": "2026-12-23T08:28:36.509130-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink the Milky Way to a Dinner Plate. Earth's Orbit Is Smaller Than an Atom #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-23T19:15:00-03:00",
+  "related_key": "cosmic-ep21-long",
+  "pinned_comment": "If the Milky Way is a dinner plate, how big is the whole observable universe? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
+  "related_attempts": 1,
+  "related_done": "2026-12-23T08:41:25.704813-03:00"
  }
 }
