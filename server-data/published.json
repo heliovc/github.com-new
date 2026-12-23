@@ -3048,7 +3048,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d08a-beijaflor.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:11:54.631663-03:00",
+  "thumb_retry_after": "2026-12-23T19:22:20.784492-03:00",
   "comment_attempts": 3,
   "comment_error": "comentário postado mas não ficou fixado (20261128-120145-erro-comment-c5-d08a-beijaflor.png)"
  },
@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:13:20.474722-03:00",
+  "thumb_retry_after": "2026-12-23T19:23:38.312510-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:14:41.142389-03:00",
+  "thumb_retry_after": "2026-12-23T19:25:01.740029-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2026-12-23T16:06:35.178961-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T13:16:19.265657-03:00"
+  "comment_retry_after": "2026-12-23T19:26:36.006795-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
@@ -4492,7 +4492,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d22a-sauva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T13:17:37.390494-03:00",
+  "thumb_retry_after": "2026-12-23T19:28:08.788553-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T17:53:53.928699-03:00"
@@ -5376,7 +5376,9 @@
   "related_key": "cosmic-ep11-long",
   "pinned_comment": "Would Jupiter's rings fit too, or only Saturn's? Guess first. Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
   "related_attempts": 1,
-  "related_done": "2026-12-23T08:48:17.525892-03:00"
+  "related_done": "2026-12-23T08:48:17.525892-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=K18_vMo_sSw\", waiting until \"domcontentloaded\"\n (20261223-133058-erro-comment-cosmic-scale59-short.png)"
  },
  "cosmic-scale60-short": {
   "attempts": 1,
