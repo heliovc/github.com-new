@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-23T08:05:00-03:00",
+ "items": [
+  {
+   "key": "cosmic-scale59-short",
+   "kind": "short",
+   "video": "scale1.mp4",
+   "title": "Saturn Fits Inside the Sun's Core. Rings and All #shorts",
+   "description": "The Sun's core — the inner quarter where hydrogen fuses into helium — is about 347,900 km across. Saturn is 120,536 km wide, so 2.9 Saturns fit side by side. Add the main rings (273,550 km edge to edge) and they still fit, with about 37,000 km to spare on each side. Laid next to Earth, those rings would reach 71% of the way to the Moon.\n\nFull video: \"What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago\" on the channel.\n\nSources:\n- NASA Sun fact sheet: mean radius 695,700 km; NASA Marshall solar physics: the core extends to about 20–25% of the solar radius\n- NASA Saturn fact sheet: equatorial diameter 120,536 km\n- PDS Rings Node (NASA), Saturn's rings: A ring outer edge 136,775 km from Saturn's centre\n- NASA Moon fact sheet: mean Earth–Moon distance 384,400 km\n- Own calculations: core 0.25 × 695,700 km × 2 = 347,850 km (2.9 Saturns); rings 273,550 km wide, 37,150 km spare per side; at 20% the core is 278,280 km wide, still 2,365 km spare per side; 273,550 / 384,400 = 71%\n- The Sun's core, Saturn and its rings are drawn by code, to scale with each other (Earth and Moon dots enlarged)\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "saturn",
+    "sun's core",
+    "saturn rings",
+    "inside the sun",
+    "scale of the universe",
+    "planet size comparison",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-23T13:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep11-long",
+   "pinned_comment": "Would Jupiter's rings fit too, or only Saturn's? Guess first. Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago"
+  },
+  {
+   "key": "cosmic-scale60-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "Shrink the Milky Way to a Dinner Plate. Earth's Orbit Is Smaller Than an Atom #shorts",
+   "description": "Shrink the Milky Way to a 26 cm dinner plate. Everything out to Neptune becomes 2.5 nanometres — about 23 hydrogen atoms in a row. Earth's whole orbit is 82 picometres, smaller than one hydrogen atom, and the Sun is about 280 times smaller than that atom. The nearest star sits 11 micrometres away, and Andromeda is another plate 6.5 metres down the table.\n\nFull video: \"How Many Earths Fit Inside the Universe? A Number With 60 Digits\" on the channel.\n\nSources:\n- NASA: the Milky Way is about 100,000 light-years across; the Sun is about 26,000 light-years from its centre; the Andromeda galaxy is about 2.5 million light-years away\n- IAU: 1 astronomical unit = 149,597,870.7 km; NASA planetary fact sheets: Neptune orbits at 30.07 AU; the Sun is about 1,391,400 km wide\n- Proxima Centauri: 4.2465 light-years away (Gaia parallax)\n- CODATA: Bohr radius 52.9 picometres, so a hydrogen atom is about 0.106 nm across; a human hair is roughly 70 micrometres thick; dinner plate 26 cm\n- Own calculations at 26 cm per 100,000 light-years: Earth's orbit 82 pm; Sun 0.38 pm (about 1/280 of a hydrogen atom); Neptune's orbit 2.47 nm (about 23 hydrogen atoms); Proxima 11 µm; Andromeda 6.5 m\n- Plate, galaxy, atoms and hair are drawn by code; atoms shown as fuzzy clouds (illustration)\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "milky way",
+    "milky way size",
+    "scale of the universe",
+    "size of the solar system",
+    "atom scale",
+    "andromeda",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-23T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep21-long",
+   "pinned_comment": "If the Milky Way is a dinner plate, how big is the whole observable universe? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits"
+  }
+ ]
+}

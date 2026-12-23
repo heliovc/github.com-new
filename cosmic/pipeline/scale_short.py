@@ -208,6 +208,18 @@ Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
              (limbo noturno da Terra com luzes de NY e Roma, arco do grande círculo, avião) | shrink (Sol encolhe com costuras) | court (quadra
              da NBA vista de cima, linha 0 -> 25,7 m até a Terra de 2,2 mm + lupa) | road (estrada em escala log com postes: Júpiter, Saturno,
              Urano, Netuno, Voyager 1 a 4,4 km) | star (avião cruza o arco, contador até 6.900 km, Proxima de 3,7 cm acende) (scale58).
+  "ringcore": Saturno COM os anéis dentro do núcleo do Sol (0,25 R = 347.850 km; anéis até a borda do anel A, 136.775 km, PDS); núcleo
+             = plasma de filamentos (ruído "ridged" numpy, 3 campos em crossfade de 3 s); anéis do perfil radial real (C/B/Cassini/A/Encke),
+             metade de trás + globo achatado com faixas + metade da frente; vis.mode = hook/tail | sun (Sol com escurecimento de borda,
+             janela abre no núcleo, zoom log 4,4×) | row (2,9 Saturnos) | rings (anéis crescem para fora, barras 347.900 x 273.550 km,
+             folgas laterais acesas, tracejado de 20% R) | moon (anéis deitados entre a Terra e a Lua: 71%) (scale59).
+  "plateatom": a Via Láctea encolhida num prato de jantar de 26 cm (prato azul vitrificado + galáxia girando); vis.mode = hook/tail (prato +
+             lupa: átomo com a órbita da Terra dentro) | plate (prato + barras 26 cm / 100.000 a.l.) | zoom (potências de dez: quadros de
+             10 cm -> 10 nm em passos 1-3, alvo "the Sun", termina nas órbitas até Netuno sobre 23 átomos de hidrogênio) | atom (1 átomo
+             de 106 pm, órbita da Terra 82 pm, lupa no Sol 0,38 pm) | star (fio de cabelo de 70 µm, Sol e Proxima a 11 µm) | andromeda
+             (mesa vista de cima, régua 0–6,5 m, dois pratos) (scale60).
+Aprendizados (23/12): zoom que enche a tela de cor clara (Sol) = gradiente escuro em cima E embaixo para título e @handle;
+  zoom de potências de dez com só passos de 10× deixa 1 quadro na tela -> passos 1-3 + alvo fixo no centro.
 Aprendizados (22/12): objeto de 1–15 px na cena em escala = sempre lupa/callout com o mesmo objeto ampliado + rótulo do tamanho real;
   sprite grande que encolhe (zoom) = renderizar 1 vez grande e redimensionar (cache por raio), nunca gerar o fbm a cada tamanho.
 """
@@ -5851,10 +5863,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -5978,6 +5990,331 @@ def bennu_vis(img, v, th, t, dur, bp):
             i = 1717; x, y = x0 + (i % cols) * s + 4, y0 + (i // cols) * s + 4
             R_ = 22 + 6 * math.sin(t * 6); d.ellipse([x - R_, y - R_, x + R_, y + R_], outline=(255, 80, 70), width=4)
         text(img, (W / 2, 1400), "1 in 2,700 · NASA estimate (2023)", 34, acc, w="Black", stroke=3, a=ease((bp - 0.6) / 0.2))
+        return
+
+# ---- scale59: "ringcore" — Saturn WITH its rings inside the Sun's core, one scale (core = 0.25 R_sun, MSFC: 20–25%).
+# Sun radius 695,700 km (NASA) -> core 347,850 km wide; Saturn equatorial 120,536 km (polar 108,728), main rings out to the A ring's
+# outer edge 136,775 km (PDS Rings Node) -> 273,550 km wide = 37,150 km spare each side; at 0.20 R_sun (278,280 km) still 2,365 km spare.
+# Rings drawn from the radial profile (C 74,658–92,000 / B 92,000–117,580 / Cassini 117,580–122,170 / A 122,170–136,775, Encke 133,589).
+RC_C = (W / 2, 900); RC_R = 440.0; RC_CORE_KM = 173925.0
+RC_PROFILE = [(74658, 92000, (150, 135, 118), 80), (92000, 117580, (232, 214, 176), 235), (117580, 122170, (95, 85, 72), 30),
+              (122170, 136775, (208, 192, 160), 190)]
+_rc = {}
+def _rc_plasma(k):
+    key = ("p", k)
+    if key in _rc: return _rc[key]
+    s = int(2 * RC_R) + 4; h = s / 2; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); r = np.hypot(xx - h, yy - h) / RC_R
+    rng = np.random.default_rng(590 + k); nz = np.zeros((s, s), np.float32)
+    for o in range(5):
+        n = 6 * 2 ** o; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+        nz += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.7 ** o)
+    ridge = 1 - np.abs(nz) * 2.2  # bright filaments
+    base = np.clip(1.0 - 0.35 * r ** 2, 0, 1)
+    I = np.clip(base * (0.78 + 0.32 * ridge), 0, 1.15)
+    hot, warm, edge = np.array((255, 255, 248), np.float32), np.array((255, 222, 140), np.float32), np.array((255, 150, 70), np.float32)
+    u = np.clip(r, 0, 1)[..., None]
+    rgb = np.where(u < 0.6, hot * (1 - u / 0.6) + warm * (u / 0.6), warm * (1 - (u - 0.6) / 0.4) + edge * ((u - 0.6) / 0.4))
+    rgb = rgb * np.clip(I, 0, 1)[..., None] + 40 * np.clip(I - 1, 0, 0.2)[..., None]
+    al = np.clip((RC_R - np.hypot(xx - h, yy - h) + 1), 0, 1) * 255
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    _rc[key] = im; return im
+def _rc_core(img, c, rpx, t, a=1.0):
+    """seething core disc: 3 plasma fields cross-faded in a 3 s loop"""
+    ph = (t / 1.2) % 3; i = int(ph); f = ph - i
+    im = Image.blend(_rc_plasma(i), _rc_plasma((i + 1) % 3), easeio(f))
+    if abs(rpx - RC_R) > 0.5: im = im.resize((max(2, int(2 * rpx)), max(2, int(2 * rpx))), Image.LANCZOS)
+    R.paste_c(img, im, c[0], c[1], a)
+def _rc_saturn(kpx, rmax=136775.0, rings=1.0, tilt=0.30, rot=-14):
+    """Saturn + rings sprite (px per km = kpx); back half of the rings, oblate globe, front half"""
+    key = (round(kpx * 1e7), int(rmax / 500), round(rings, 2))
+    if key in _rc: return _rc[key]
+    if len(_rc) > 90:
+        for k_ in [k_ for k_ in _rc if k_[0] != "p"][:60]: _rc.pop(k_)
+    Rout = 136775 * kpx; S = int(2 * Rout + 16); h = S / 2
+    back = Image.new("RGBA", (S, S), (0, 0, 0, 0)); front = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    db, df = ImageDraw.Draw(back), ImageDraw.Draw(front)
+    if rings > 0:
+        step = max(0.6, 1.0 / max(kpx * 1000, 0.001) * 0) or 1.0
+        rk = 74658.0
+        while rk < min(rmax, 136775):
+            rp = rk * kpx
+            col, al = (0, 0, 0), 0
+            for (r0, r1, c_, a_) in RC_PROFILE:
+                if r0 <= rk < r1: col, al = c_, a_
+            if abs(rk - 133589) < 700: al = 20
+            al = int(al * rings * (0.85 + 0.15 * math.sin(rk / 900.0)))
+            if al > 0:
+                bb = [h - rp, h - rp * tilt, h + rp, h + rp * tilt]
+                db.arc(bb, 180, 360, fill=col + (al,), width=2); df.arc(bb, 0, 180, fill=col + (al,), width=2)
+            rk += max(1.0 / kpx, 120.0)
+    gr = max(2, int(60268 * kpx))
+    glob = R.planet_sprite(gr, (226, 196, 140), light=(-0.3, -0.45))
+    glob = glob.resize((glob.width, max(2, int(glob.height * 0.902))), Image.LANCZOS)
+    gl = Image.new("RGBA", (S, S), (0, 0, 0, 0)); gl.alpha_composite(glob, (int(h - glob.width / 2), int(h - glob.height / 2)))
+    if gr > 20:  # bands, clipped to the globe
+        bl = Image.new("RGBA", (S, S), (0, 0, 0, 0)); dbl = ImageDraw.Draw(bl)
+        for j, (yy, cc) in enumerate(((-0.45, (190, 150, 100)), (-0.15, (240, 215, 165)), (0.12, (200, 160, 110)), (0.4, (215, 185, 130)))):
+            y = h + yy * gr * 0.9; dbl.rectangle([0, y - gr * 0.06, S, y + gr * 0.06], fill=cc + (90,))
+        bl = bl.filter(ImageFilter.GaussianBlur(max(1, gr / 25)))
+        bl.putalpha(Image.fromarray(np.minimum(np.asarray(bl.getchannel("A")), np.asarray(gl.getchannel("A")))))
+        gl.alpha_composite(bl)
+    out = back; out.alpha_composite(gl); out.alpha_composite(front)
+    out = out.rotate(rot, resample=Image.BICUBIC)
+    _rc[key] = out; return out
+def _rc_sun(img, c, Rs, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for k in range(28):
+        u = k / 28; r = Rs * (1 - u); col = mix((205, 70, 30), (255, 214, 120), u ** 0.6)
+        d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=col + (int(255 * a),))
+    img.alpha_composite(lay)
+def _rc_bar(img, x0, x1, y, col, lab, a=1.0, up=True):
+    d = ImageDraw.Draw(img); cc = mix((5, 7, 15), col, a)
+    d.line([(x0, y), (x1, y)], fill=cc, width=5)
+    for x in (x0, x1): d.line([(x, y - 16), (x, y + 16)], fill=cc, width=5)
+    text(img, ((x0 + x1) / 2, y + (-34 if up else 36)), lab, 34, col, w="Black", stroke=4, a=a)
+def _rc_hook(img, th, t):
+    k = RC_R / RC_CORE_KM
+    _rc_core(img, RC_C, RC_R, t)
+    d = ImageDraw.Draw(img); K.dashed_circle(d, *RC_C, RC_R + 3, (255, 110, 60), 4)
+    R.paste_c(img, _rc_saturn(k), *RC_C)
+    text(img, (RC_C[0], RC_C[1] + RC_R + 50), "the Sun's core", 42, (255, 200, 140), w="Black", stroke=4)
+    text(img, (RC_C[0], RC_C[1] - RC_R - 46), "Saturn, rings and all", 42, tuple(th["accent2"]), w="Black", stroke=4)
+def ringcore_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    k = RC_R / RC_CORE_KM
+    if mode in ("hook", "tail"): _rc_hook(img, th, t); return
+    if mode == "sun":
+        z = math.exp(lerp(0, math.log(4.4), easeio((bp - 0.55) / 0.42)))
+        Rs = 100 * z * 4; rc = Rs * 0.25; kk = rc / RC_CORE_KM
+        _rc_sun(img, RC_C, Rs)
+        op = ease((bp - 0.05) / 0.25)
+        if op > 0:
+            _rc_core(img, RC_C, max(2, rc * op), t)
+            d = ImageDraw.Draw(img); K.dashed_circle(d, *RC_C, rc * op + 2, (120, 30, 10), 3)
+        qs = ease((bp - 0.3) / 0.2)
+        if qs > 0: R.paste_c(img, _rc_saturn(kk), *RC_C, qs)
+        if z > 1.15:
+            sh = Image.new("RGBA", (W, 340), (0, 0, 0, 0)); a_ = np.zeros((340, W), np.uint8) + (np.linspace(210, 0, 340) * min(1, (z - 1.15) / 0.6)).astype(np.uint8)[:, None]
+            sh.putalpha(Image.fromarray(a_)); img.alpha_composite(sh)
+            img.alpha_composite(sh.transpose(Image.FLIP_TOP_BOTTOM).resize((W, 520)), (0, H - 520))
+        if z < 1.3:
+            text(img, (RC_C[0], RC_C[1] + Rs + 50), "the Sun: 1,391,400 km wide", 38, (255, 220, 170), w="Black", stroke=4, a=1 - (z - 1) / 0.3)
+            text(img, (RC_C[0], RC_C[1] - 150), "inner 25% = the core", 34, (110, 30, 10), w="Black", a=op * (1 - (z - 1) / 0.3))
+        else:
+            text(img, (RC_C[0], RC_C[1] + rc + 50), "347,900 km across", 44, (255, 235, 200), w="Black", stroke=5, a=min(1, (z - 1.3) / 1))
+        return
+    if mode == "row":
+        _rc_core(img, RC_C, RC_R, t); d = ImageDraw.Draw(img); K.dashed_circle(d, *RC_C, RC_R + 3, (255, 110, 60), 4)
+        gr = 60268 * k; n = 347850 / 120536; shown = min(n, 0.25 + bp * 3.3); x0 = RC_C[0] - RC_R
+        glob = R.planet_sprite(int(gr), (226, 196, 140), light=(-0.3, -0.45)); glob = glob.resize((glob.width, int(glob.height * 0.902)), Image.LANCZOS)
+        for j in range(3):
+            fr = max(0.0, min(1.0, shown - j))
+            if fr <= 0: continue
+            cx = x0 + gr + 2 * gr * j; sp = glob.copy()
+            if j == 2:
+                cut = int(sp.width / 2 - gr + 2 * gr * (n - 2)); mk = Image.new("L", sp.size, 0); ImageDraw.Draw(mk).rectangle([0, 0, cut, sp.height], fill=255)
+                sp.putalpha(Image.fromarray(np.minimum(np.asarray(sp.getchannel("A")), np.asarray(mk))))
+            R.paste_c(img, sp, cx, RC_C[1], min(1, fr * 3))
+        text(img, (RC_C[0], RC_C[1] + RC_R + 60), f"{min(shown, n):.1f} Saturns across", 56, acc, w="Black", stroke=5)
+        text(img, (RC_C[0], RC_C[1] - RC_R - 46), "Saturn: 120,536 km wide", 40, (255, 255, 255), w="ExtraBold", stroke=4)
+        return
+    if mode == "rings":
+        _rc_core(img, RC_C, RC_R, t); d = ImageDraw.Draw(img); K.dashed_circle(d, *RC_C, RC_R + 3, (255, 110, 60), 4)
+        rmax = lerp(74658, 136775, easeio(bp / 0.5))
+        R.paste_c(img, _rc_saturn(k, rmax=rmax, rot=0), *RC_C)
+        q = ease((bp - 0.45) / 0.15)
+        if q > 0:
+            ro = 136775 * k; y = RC_C[1] + 150
+            _rc_bar(img, RC_C[0] - RC_R, RC_C[0] + RC_R, RC_C[1] + RC_R + 60, (255, 230, 190), "core: 347,900 km", q, up=False)
+            _rc_bar(img, RC_C[0] - ro, RC_C[0] + ro, RC_C[1] - 150, acc2, "rings: 273,550 km", q)
+            for sx in (-1, 1):
+                xa, xb = sorted([RC_C[0] + sx * ro, RC_C[0] + sx * RC_R])
+                ImageDraw.Draw(img).rectangle([xa, RC_C[1] - 8, xb, RC_C[1] + 8], fill=mix((5, 7, 15), acc, q))
+            text(img, (RC_C[0], RC_C[1] + 120), "37,000 km spare each side", 40, acc, w="Black", stroke=5, a=q)
+        q2 = ease((bp - 0.78) / 0.15)
+        if q2 > 0:
+            K.dashed_circle(ImageDraw.Draw(img), *RC_C, RC_R * 0.8, mix((5, 7, 15), (255, 255, 255), q2), 4)
+            text(img, (RC_C[0], RC_C[1] - RC_R * 0.8 - 30), "smallest estimate (20%): still fits", 32, (255, 255, 255), w="Black", stroke=4, a=q2)
+        return
+    if mode == "moon":
+        y = 960; xe, xm = 110, 970; kk = (xm - xe) / 384400.0; d = ImageDraw.Draw(img)
+        for xx in range(xe, xm, 18): d.line([(xx, y + 120), (xx + 9, y + 120)], fill=(150, 160, 200), width=3)
+        text(img, ((xe + xm) / 2, y + 160), "Earth to the Moon: 384,400 km", 34, (200, 210, 240), w="Black", stroke=3)
+        R.paste_c(img, R.earth_sprite(max(3, int(6371 * kk * 3))), xe, y + 120)
+        R.paste_c(img, R.planet_sprite(max(3, int(1737 * kk * 3)), (200, 200, 205)), xm, y + 120)
+        text(img, (xe, y + 200), "Earth", 30, (150, 200, 255), w="Black", stroke=3); text(img, (xm, y + 200), "Moon", 30, (220, 220, 230), w="Black", stroke=3)
+        q = easeio(bp / 0.6); ro = 136775 * kk
+        R.paste_c(img, _rc_saturn(kk, tilt=0.22, rot=0), xe + ro, y - 60, q)
+        ww = 2 * ro * q
+        d = ImageDraw.Draw(img); d.line([(xe, y + 60), (xe + ww, y + 60)], fill=acc2, width=8)
+        text(img, (xe + ww / 2 if ww > 200 else xe + 100, y + 20), f"{71 * q:.0f}% of the way", 52, acc2, w="Black", stroke=5)
+        text(img, (540, 600), "Saturn's rings, laid next to us", 40, (255, 255, 255), w="ExtraBold", stroke=4, a=ease(bp / 0.2))
+        text(img, (540, 1300), "(Earth & Moon dots enlarged 3×)", 26, (170, 175, 200), w="Bold", stroke=3)
+        return
+
+# ---- scale60: "plateatom" — the Milky Way (100,000 ly, NASA) shrunk to a 26 cm dinner plate: k = 0.26 m / 9.4607e20 m = 2.75e-22.
+# Own calc: Earth's orbit (2 AU = 2.992e11 m) -> 82 pm, smaller than one hydrogen atom (~0.106 nm = 2 Bohr radii); the Sun
+# (1.3914e9 m) -> 0.38 pm (1/280 of that atom); Neptune's orbit (60.14 AU) -> 2.47 nm = ~23 hydrogen atoms in a row;
+# Proxima (4.2465 ly) -> 11 µm (a hair is ~70 µm); Andromeda (2.5 million ly, NASA) -> 6.5 m. Sun ~26,000 ly from the centre -> 0.52 R.
+PA_C = (W / 2, 880); PA_R = 400.0
+_pa = {}
+def _pa_plate(R_=PA_R):
+    key = ("plate", int(R_))
+    if key in _pa: return _pa[key]
+    s = int(2 * R_ * 1.12) + 10; h = s / 2; Ro = R_ * 1.12
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); rr = np.hypot(xx - h, yy - h) / Ro
+    ang = np.arctan2(yy - h, xx - h)
+    base = np.array((26, 34, 70), np.float32); rim = np.array((44, 58, 112), np.float32)
+    u = np.clip((rr - 0.72) / 0.28, 0, 1)[..., None]
+    rgb = base * (1 - u) + rim * u
+    hl = np.exp(-((rr - 0.86) / 0.05) ** 2) * (0.5 + 0.5 * np.cos(ang + 2.3)) ** 3  # glaze highlight on the rim
+    rgb = rgb + 150 * hl[..., None]
+    well = np.exp(-((rr - 0.72) / 0.012) ** 2) * 40; rgb = rgb + well[..., None]
+    gold = np.exp(-((rr - 0.97) / 0.006) ** 2) * 1.0; rgb = rgb * (1 - gold[..., None]) + np.array((225, 190, 120), np.float32) * gold[..., None]
+    al = np.clip((1 - rr) * Ro + 1, 0, 1) * 255
+    im = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    _pa[key] = im; return im
+def _pa_gal(R_):
+    key = ("gal", int(R_))
+    if key not in _pa:
+        if len([k_ for k_ in _pa if k_[0] == "gal"]) > 40: [_pa.pop(k_) for k_ in [k_ for k_ in _pa if k_[0] == "gal"][:30]]
+        g = _galface(); _pa[key] = g.resize((max(2, int(g.width * R_ / DC_R)),) * 2, Image.LANCZOS)
+    return _pa[key]
+def _pa_scene(img, c, R_, t, a=1.0, here=True):
+    R.paste_c(img, _pa_plate(R_) if int(R_) == int(PA_R) else _pa_plate(PA_R).resize((int(2 * R_ * 1.12) + 10,) * 2, Image.LANCZOS), c[0], c[1], a)
+    g = _pa_gal(R_ * 0.92).rotate(-t * 4, resample=Image.BICUBIC)
+    R.paste_c(img, g, c[0], c[1], a * 0.95)
+    sx, sy = c[0] + 0.52 * R_ * 0.92 * math.cos(-2.2), c[1] + 0.52 * R_ * 0.92 * math.sin(-2.2)
+    if here:
+        d = ImageDraw.Draw(img); K.dashed_circle(d, sx, sy, max(8, R_ * 0.05), mix((5, 7, 15), (255, 255, 255), a), 3)
+    return sx, sy
+def _pa_atom(img, c, r, a=1.0, col=(120, 200, 255)):
+    R.paste_c(img, R.radial(int(2.6 * r), [(0, col + (int(200 * a),)), (0.3, col + (int(120 * a),)), (0.62, col + (int(30 * a),)), (0.77, col + (0,)), (1, col + (0,))]), c[0], c[1])
+    if r > 30:
+        d = ImageDraw.Draw(img); d.ellipse([c[0] - 3, c[1] - 3, c[0] + 3, c[1] + 3], fill=(255, 240, 240))
+def _pa_hook(img, th, t):
+    sx, sy = _pa_scene(img, PA_C, PA_R, t)
+    lc, lr = (790, 1300), 150
+    def inner(im, x, y):
+        _pa_atom(im, (x, y), 110)
+        d = ImageDraw.Draw(im); K.dashed_circle(d, x, y, 85, (255, 230, 120), 3)
+        a_ = t * 1.3; d.ellipse([x + 85 * math.cos(a_) - 6, y + 85 * math.sin(a_) - 6, x + 85 * math.cos(a_) + 6, y + 85 * math.sin(a_) + 6], fill=(110, 180, 255))
+    _mm_lens(img, lc, lr, (sx, sy), inner, "", (255, 255, 255))
+    text(img, (lc[0], lc[1] + lr + 36), "Earth's orbit < 1 atom", 32, (255, 230, 120), w="Black", stroke=3)
+    text(img, (300, 1330), "the Milky Way", 40, (255, 255, 255), w="Black", stroke=4)
+    text(img, (300, 1385), "= a dinner plate", 40, tuple(th["accent"]), w="Black", stroke=4)
+def plateatom_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _pa_hook(img, th, t); return
+    if mode == "plate":
+        q = ease(bp / 0.4); _pa_scene(img, PA_C, PA_R * (0.7 + 0.3 * q), t, a=0.3 + 0.7 * q, here=False)
+        q2 = ease((bp - 0.35) / 0.2); d = ImageDraw.Draw(img); y = PA_C[1] + PA_R * 1.12 + 50
+        if q2 > 0:
+            _rc_bar(img, PA_C[0] - PA_R * 1.12, PA_C[0] + PA_R * 1.12, y, acc, "26 cm", q2, up=False)
+            _rc_bar(img, PA_C[0] - PA_R * 0.92, PA_C[0] + PA_R * 0.92, PA_C[1] - PA_R * 1.12 - 30, (255, 255, 255), "100,000 light-years", q2)
+        return
+    if mode == "zoom":
+        # powers-of-ten: field of view shrinks from the plate (0.9 m) to 2.9 nm around the Sun, then the atom row
+        L0, L1 = math.log10(0.9), math.log10(2.9e-9)
+        q = easeio(bp / 0.62); Lc = lerp(L0, L1, q); fov = 10 ** Lc  # metres across 900 px
+        if Lc > math.log10(0.3):
+            sc = 0.9 / fov; sx0, sy0 = PA_C[0] + 0.52 * PA_R * 0.92 * math.cos(-2.2), PA_C[1] + 0.52 * PA_R * 0.92 * math.sin(-2.2)
+            c = (PA_C[0] + (PA_C[0] - sx0) * (sc - 1), PA_C[1] + (PA_C[1] - sy0) * (sc - 1))
+            _pa_scene(img, c, PA_R * sc, t, a=1 - (Lc - L0) / (math.log10(0.3) - L0) * 0.0, here=False)
+        d = ImageDraw.Draw(img)
+        units = [(1e-1, "10 cm"), (3e-2, "3 cm"), (1e-2, "1 cm"), (3e-3, "3 mm"), (1e-3, "1 mm"), (3e-4, "0.3 mm"), (1e-4, "0.1 mm"), (3e-5, "30 µm"),
+                 (1e-5, "10 µm"), (3e-6, "3 µm"), (1e-6, "1 µm"), (3e-7, "300 nm"), (1e-7, "100 nm"), (3e-8, "30 nm"), (1e-8, "10 nm")]
+        if 0.05 < q < 0.97:
+            K.dashed_circle(d, *PA_C, 46, (255, 220, 140), 3)
+            text(img, (PA_C[0], PA_C[1] + 80), "the Sun", 34, (255, 220, 140), w="Black", stroke=3, a=1 - ease((bp - 0.55) / 0.08))
+        for (m, lab) in units:
+            side = 900 * m / fov
+            if 40 < side < 1900:
+                al = min(1, (side - 40) / 120) * min(1, (1900 - side) / 600)
+                col = mix((5, 7, 15), acc2, al); x0, y0 = PA_C[0] - side / 2, PA_C[1] - side / 2
+                d.rectangle([x0, y0, x0 + side, y0 + side], outline=col, width=3)
+                text(img, (x0 + 10, y0 + 22), lab, 28, acc2, w="Black", stroke=3, anchor="lm", a=al)
+        R.paste_c(img, R.radial(60, [(0, (255, 240, 200, 255)), (0.3, (255, 210, 120, 160)), (1, (255, 200, 100, 0))]), *PA_C, 1 - ease((bp - 0.55) / 0.1))
+        if q < 1:
+            s = f"{fov * 100:.0f} cm" if fov >= 0.01 else (f"{fov * 1000:.1f} mm" if fov >= 1e-3 else (f"{fov * 1e6:,.0f} µm" if fov >= 1e-6 else f"{fov * 1e9:,.0f} nm"))
+            text(img, (540, 1450), "view width: " + s, 44, (255, 255, 255), w="Black", stroke=4)
+        qa = ease((bp - 0.6) / 0.25)
+        if qa > 0:
+            kp = 900 / 2.9e-9  # px per metre
+            for name, au, col in (("Neptune", 30.07, (110, 150, 245)), ("Uranus", 19.19, (150, 220, 230)), ("Saturn", 9.54, (230, 210, 150)),
+                                  ("Jupiter", 5.20, (225, 175, 130)), ("Earth", 1.0, (120, 180, 255))):
+                rpx = au * 1.495978707e11 * 2.748e-22 * kp
+                d.ellipse([PA_C[0] - rpx, PA_C[1] - rpx, PA_C[0] + rpx, PA_C[1] + rpx], outline=mix((5, 7, 15), col, qa), width=3)
+            ar = 1.06e-10 * kp / 2; n = 23
+            for j in range(n):
+                x = PA_C[0] + (j - (n - 1) / 2) * 2 * ar
+                if abs(x - PA_C[0]) <= 2.4725e-9 * kp / 2 + ar and ease((bp - 0.6 - j * 0.008) / 0.1) > 0:
+                    _pa_atom(img, (x, PA_C[1]), ar, a=qa * 0.9)
+            text(img, (540, PA_C[1] - 410), "Neptune's orbit: 2.5 nm", 42, (140, 175, 255), w="Black", stroke=4, a=qa)
+            text(img, (540, 1450), "= 23 hydrogen atoms in a row", 44, acc, w="Black", stroke=4, a=qa)
+        return
+    if mode == "atom":
+        c = (540, 900); ar = 380
+        _pa_atom(img, c, ar)
+        q = ease(bp / 0.3); er = 82.2 / 106 * ar
+        d = ImageDraw.Draw(img); K.dashed_circle(d, *c, er, mix((5, 7, 15), (255, 230, 120), q), 4)
+        a_ = t * 0.9; ex, ey = c[0] + er * math.cos(a_), c[1] + er * math.sin(a_)
+        R.paste_c(img, R.earth_sprite(9, glow=None), ex, ey, q)
+        text(img, (c[0], c[1] - er - 34), "Earth's orbit: 82 picometers", 36, (255, 230, 120), w="Black", stroke=4, a=q)
+        text(img, (70, 1400), "one hydrogen atom: ~106 pm", 38, (150, 210, 255), w="Black", stroke=4, anchor="lm")
+        q2 = ease((bp - 0.5) / 0.2)
+        if q2 > 0:
+            d.ellipse([c[0] - 1.3, c[1] - 1.3, c[0] + 1.3, c[1] + 1.3], fill=(255, 220, 120))
+            lc, lr = (860, 1230), 110
+            _mm_lens(img, lc, lr, c, lambda im, x, y: R.paste_c(im, R.radial(150, [(0, (255, 250, 220, 255)), (0.35, (255, 210, 110, 255)), (0.4, (255, 180, 80, 120)), (1, (255, 160, 60, 0))]), x, y),
+                     "THE SUN: 0.38 pm", (255, 210, 120), q2)
+            text(img, (lc[0], lc[1] - lr - 30), "280× smaller than the atom", 28, (255, 255, 255), w="Bold", stroke=3, a=q2)
+        return
+    if mode == "star":
+        kx = 10.0; y0 = 900; d = ImageDraw.Draw(img); hw = 35 * kx
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(int(2 * hw)):
+            u = i / (2 * hw); sh = 0.55 + 0.45 * math.sin(u * math.pi) ** 0.7
+            dl.line([(0, y0 - hw + i), (W, y0 - hw + i)], fill=(int(120 * sh), int(84 * sh), int(52 * sh), 255))
+        for xx in range(-60, W + 60, 58):  # cuticle scales
+            dl.arc([xx - 50, y0 - hw - 10, xx + 50, y0 + hw + 10], 300, 60, fill=(160, 118, 80, 140), width=3)
+        img.alpha_composite(lay)
+        text(img, (540, y0 - hw - 40), "a human hair: ~70 µm wide", 38, (240, 210, 170), w="Black", stroke=4)
+        q = easeio(bp / 0.5); x0 = 540 - 55; x1 = x0 + 110 * q
+        for x, col, lab in ((x0, (255, 220, 120), "Sun"), (x1, (255, 140, 110), "Proxima")):
+            R.paste_c(img, R.radial(44, [(0, (255, 255, 255, 255)), (0.25, col + (230,)), (1, col + (0,))]), x, y0)
+            text(img, (x, y0 + 56 if lab == "Sun" else y0 - 56), lab, 30, col, w="Black", stroke=3)
+        _rc_bar(img, x0, x0 + 110, y0 + hw + 60, acc, f"{11 * q:.0f} µm", ease((bp - 0.4) / 0.2), up=False)
+        text(img, (540, y0 + hw + 150), "the nearest star, on the plate", 34, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "andromeda":
+        x = 540; yt, yb = 430, 1480; kpm = (yb - yt - 80) / 6.5
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([x - 170, yt - 40, x + 170, yb + 10], 18, fill=(70, 46, 30, 255))
+        for k in range(-160, 170, 26): dl.line([(x + k, yt - 40), (x + k + 6, yb + 10)], fill=(84, 56, 36, 255), width=3)
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        yA, yM = yt + 20, yt + 20 + 6.5 * kpm
+        q = easeio(bp / 0.55)
+        for m in range(7):
+            yy = yM - m * kpm
+            if yy < yA - 4: break
+            d.line([(x + 190, yy), (x + 215, yy)], fill=(220, 220, 235), width=3); d.text((x + 230, yy), f"{m} m", font=F(26, "Bold"), fill=(200, 205, 225), anchor="lm")
+        d.line([(x + 200, yA), (x + 200, yM)], fill=(170, 175, 200), width=2)
+        pr = 0.13 * kpm
+        for yy_ in (yM, yA + 10):
+            R.paste_c(img, R.radial(int(pr * 6), [(0, (200, 210, 255, 110)), (0.4, (160, 180, 255, 40)), (1, (140, 160, 255, 0))]), x, yy_, 1.0 if yy_ == yM else ease((bp - 0.55) / 0.15))
+        _pa_scene(img, (x, yM), pr / 1.12, t, here=False)
+        d.ellipse([x - pr - 4, yM - pr - 4, x + pr + 4, yM + pr + 4], outline=(230, 235, 255), width=3)
+        text(img, (x - 210, yM), "Milky Way", 32, (255, 255, 255), w="Black", stroke=3, anchor="rm")
+        yy = lerp(yM, yA, q)
+        d.line([(x - 10, yM - pr - 10), (x - 10, yy)], fill=acc2, width=5)
+        if q > 0.12: text(img, (x - 200, (yy + yM) / 2), f"{6.5 * q:.1f} m", 56, acc2, w="Black", stroke=5, anchor="rm")
+        qa = ease((bp - 0.55) / 0.15)
+        if qa > 0:
+            g = _pa_gal(pr * 1.4); g2 = g.resize((g.width, int(g.height * 0.45)), Image.LANCZOS).rotate(28, resample=Image.BICUBIC, expand=True)
+            R.paste_c(img, _pa_plate(PA_R).resize((int(2 * pr * 1.25),) * 2, Image.LANCZOS), x, yA + 10, qa)
+            R.paste_c(img, g2, x, yA + 10, qa)
+            text(img, (x - 210, yA + 10), "Andromeda", 32, acc, w="Black", stroke=3, anchor="rm", a=qa)
         return
 
 def tts(beats, outdir, voice):
