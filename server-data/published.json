@@ -5354,11 +5354,23 @@
   "thumb_retry_after": "2026-12-23T12:59:08.396382-03:00"
  },
  "cosmic-scale59-short": {
-  "attempts": 1,
-  "status": "error",
-  "error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n",
+  "attempts": 2,
+  "status": "published",
+  "error": null,
   "screenshot": "20261223-082212-erro-cosmic-scale59-short.png",
-  "at": "2026-12-23T08:22:15.287827-03:00"
+  "at": "2026-12-23T08:45:47.633346-03:00",
+  "url": "https://youtu.be/K18_vMo_sSw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-23T13:15:00-03:00",
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Saturn Fits Inside the Sun's Core. Rings and All #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-23T13:15:00-03:00",
+  "related_key": "cosmic-ep11-long",
+  "pinned_comment": "Would Jupiter's rings fit too, or only Saturn's? Guess first. Full video: What If Earth Had Rings Like Saturn? It May Have Had One 466 Million Years Ago",
+  "related_attempts": 1,
+  "related_done": "2026-12-23T08:48:17.525892-03:00"
  },
  "cosmic-scale60-short": {
   "attempts": 1,
