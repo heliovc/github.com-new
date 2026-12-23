@@ -1,7 +1,9 @@
 {
- "last_run": "2026-12-23T06:33:45.543523-03:00",
- "pending": 0,
- "post_tasks": 2,
+ "last_run": "2026-12-23T06:59:13.751359-03:00",
+ "pending": 1,
+ "post_tasks": 1,
  "errors": [],
- "published_now": []
+ "published_now": [
+  "c5-d31a-louva: https://youtube.com/shorts/RRfxsEk-eyU"
+ ]
 }

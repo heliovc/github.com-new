@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T06:51:50.766499-03:00"
+  "comment_retry_after": "2026-12-23T12:56:19.306579-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-23T09:15:26.468293-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T06:41:47.152199-03:00"
+  "comment_retry_after": "2026-12-23T12:57:45.167364-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5333,5 +5333,24 @@
   "related_done": "2026-12-22T08:36:51.561355-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261222-202124-erro-comment-cosmic-scale58-short.png)"
+ },
+ "c5-d31a-louva": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/RRfxsEk-eyU",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-24T12:45:00-03:00",
+  "at": "2026-12-23T06:54:43.121975-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um louva-a-deus? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-24T12:45:00-03:00",
+  "pinned_comment": "Você já viu um louva-a-deus virar a cabeça para olhar para você?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-23T12:59:08.396382-03:00"
  }
 }
