@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T10:31:48.467491-03:00",
+  "thumb_retry_after": "2026-12-23T16:42:12.656724-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T15:23:37.012502-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-22T21:37:21.843009-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T10:33:05.895406-03:00"
+  "comment_retry_after": "2026-12-23T16:43:31.613314-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T10:34:38.673498-03:00"
+  "comment_retry_after": "2026-12-23T16:45:04.842510-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -5292,7 +5292,10 @@
   "title": "E se você fosse uma saúva? Como funciona um formigueiro por dentro",
   "kind": "long",
   "publish_at": "2026-12-23T10:30:00-03:00",
-  "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?"
+  "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-23T16:47:12.259147-03:00"
  },
  "cosmic-scale57-short": {
   "attempts": 1,
