@@ -3986,7 +3986,7 @@
   "pinned_comment": "Qual dessas você achou mais absurda: a obra sem planta, a fazenda de fungo, a torre que respira ou a rainha?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T09:12:19.459500-03:00"
+  "comment_retry_after": "2026-12-23T15:22:03.991494-03:00"
  },
  "cosmic-rank33-short": {
   "attempts": 1,
@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2026-12-23T10:31:48.467491-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T09:13:52.640402-03:00"
+  "comment_retry_after": "2026-12-23T15:23:37.012502-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -5156,7 +5156,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d28a-escorpiao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T09:15:26.468293-03:00",
+  "thumb_retry_after": "2026-12-23T15:25:04.732509-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-23T12:57:45.167364-03:00"
