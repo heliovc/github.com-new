@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-24T16:05:50.215586-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T13:42:24.723581-03:00"
+  "comment_retry_after": "2026-12-24T19:51:59.814341-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5438,7 +5438,9 @@
   "related_key": "cosmic-ep29-long",
   "pinned_comment": "If Earth were an egg, how thick would the atmosphere be? Guess before you look it up. Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
   "related_attempts": 1,
-  "related_done": "2026-12-24T08:31:10.434822-03:00"
+  "related_done": "2026-12-24T08:31:10.434822-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261224-135522-erro-comment-cosmic-scale61-short.png)"
  },
  "cosmic-scale62-short": {
   "attempts": 1,
