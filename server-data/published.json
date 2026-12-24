@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T19:42:27.025514-03:00"
+  "comment_retry_after": "2026-12-25T01:51:53.248584-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -5357,7 +5357,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T19:43:46.950477-03:00",
+  "thumb_retry_after": "2026-12-25T01:53:07.480744-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-25T01:02:43.913006-03:00"
@@ -5458,6 +5458,8 @@
   "related_key": "cosmic-ep16-long",
   "pinned_comment": "How many folds to reach the nearest star? Drop your guess, the answer is in the description. Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
-  "related_done": "2026-12-24T08:33:35.507486-03:00"
+  "related_done": "2026-12-24T08:33:35.507486-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261224-195627-erro-comment-cosmic-scale62-short.png)"
  }
 }
