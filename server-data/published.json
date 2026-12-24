@@ -4651,7 +4651,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T07:01:59.187612-03:00",
+  "thumb_retry_after": "2026-12-24T13:06:35.501873-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-24T11:52:45.622283-03:00"
@@ -4768,7 +4768,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d24a-sagui.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T06:52:12.037688-03:00",
+  "thumb_retry_after": "2026-12-24T13:07:45.269027-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-24T10:42:14.574552-03:00"
@@ -4793,7 +4793,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T07:03:12.174440-03:00",
+  "thumb_retry_after": "2026-12-24T13:09:04.157067-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-24T12:24:42.166598-03:00"
@@ -5399,5 +5399,24 @@
   "related_done": "2026-12-23T08:41:25.704813-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261223-195001-erro-comment-cosmic-scale60-short.png)"
+ },
+ "c5-d32a-bichodaseda": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/SpezOxI0LDg",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-25T12:30:00-03:00",
+  "at": "2026-12-24T07:04:55.275315-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um bicho-da-seda? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-25T12:30:00-03:00",
+  "pinned_comment": "Você sabia de onde vinha a seda antes deste vídeo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-24T13:10:24.922613-03:00"
  }
 }
