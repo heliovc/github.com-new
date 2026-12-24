@@ -182,6 +182,16 @@ Aprendizados (17/12): Sol com glow ao lado de outro objeto "do mesmo tamanho" pa
   halo em tela cheia por numpy custa ~50 ms/quadro só quando a escala muda (zoom) -> cache por (centro, escala).
 Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — manter régua ao lado; overlays escuros em tela cheia
   (retângulo parcial deixa borda dura); estrelas com alfa 0 desenhadas por ImageDraw abrem "buracos" na camada — pular em vez de alfa 0.
+  "eggcrust": a Terra encolhida a um ovo de 4,4 cm (22 mm = 6.371 km); casca ~0,35 mm x crosta continental 30 km = 0,10 mm, oceânica
+             5 km = 0,017 mm; casca de verdade em escala de Terra = 101 km (linha de Kármán); vis.mode = hook/tail (ovo no porta-ovo + lente
+             recortada casca x crosta) | shrink (globo encolhe, contador 12.742 km -> 4,4 cm, vira ovo) | crust (colunas 1.600 px/mm + Everest)
+             | ocean (casca, fio de cabelo 0,07 mm, coluna do fundo do mar) | space (anel creme de 101 km na Terra + lente com Kármán) (scale61).
+  "paperfold": dobrar uma folha de 0,1 mm n vezes = 0,1 mm × 2^n; "escada log" em que cada dobra é um degrau igual; marcos 10 cm (10),
+             Torre Eiffel (22), Everest (27), espaço (30), Lua (42), Sol (51), Proxima (69), Via Láctea (83), universo observável (103);
+             vis.mode = hook/tail (escada até a Lua) | double (vista lateral, metade direita vira sobre a dobradiça, régua em cm, 0 -> 10)
+             | climb (10 -> 30) | moon (30 -> 42) | far (escala encolhe, 42 -> 103, colchete vermelho no recorde de 12 dobras) (scale62).
+Aprendizados (24/12): lente com conteúdo recortado (_lensclip: camada própria + máscara circular) — as lentes antigas desenhavam
+  fora do círculo; escala log com passo constante por dobra vira uma "escada" legível (cada degrau = ×2).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "neptune": 57 Terras cabem em Netuno (NASA: volume 57,74, massa 17,15, gravidade 1,14 g no nível de 1 bar); vis.mode = hook (globo de
              vidro azul com pilha 3D de 57 Terras ordenadas por profundidade) | fill (Terras caem uma a uma, contador até 57,7 + Terra em escala)
@@ -5863,10 +5873,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -6315,6 +6325,278 @@ def plateatom_vis(img, v, th, t, dur, bp):
             R.paste_c(img, _pa_plate(PA_R).resize((int(2 * pr * 1.25),) * 2, Image.LANCZOS), x, yA + 10, qa)
             R.paste_c(img, g2, x, yA + 10, qa)
             text(img, (x - 210, yA + 10), "Andromeda", 32, acc, w="Black", stroke=3, anchor="rm", a=qa)
+        return
+
+# ---- shared: clipped magnifier (content drawn on its own layer, masked to the circle; earlier lenses drew unclipped)
+def _lensclip(img, c, lr, src, draw_fn, a=1.0, ring=(230, 235, 255)):
+    d = ImageDraw.Draw(img)
+    if src is not None:
+        ang = math.atan2(src[1] - c[1], src[0] - c[0])
+        d.line([src, (c[0] + lr * math.cos(ang), c[1] + lr * math.sin(ang))], fill=mix((5, 7, 15), (220, 225, 245), a), width=3)
+    lay = Image.new("RGBA", (2 * lr, 2 * lr), (10, 12, 26, 245)); draw_fn(lay)
+    m = Image.new("L", (2 * lr, 2 * lr), 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * lr - 1, 2 * lr - 1], fill=int(255 * a))
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m))))
+    img.alpha_composite(lay, (int(c[0] - lr), int(c[1] - lr)))
+    d = ImageDraw.Draw(img); d.ellipse([c[0] - lr, c[1] - lr, c[0] + lr, c[1] + lr], outline=mix((5, 7, 15), ring, a), width=6)
+
+# ---- scale61: "eggcrust" — Earth shrunk to a 4.4 cm hen's egg (1 mm = 10 px in the egg view; 6,371 km -> 22 mm, 0.003453 mm per km).
+# Shell ~0.35 mm (poultry science tables 0.35–0.40) vs continental crust ~30 km = 0.10 mm and ocean crust ~5 km = 0.017 mm (USGS).
+# A 0.35 mm shell scaled back up to Earth = 101 km, the edge of space (Kármán line, 100 km). Everest 8.849 km = 0.031 mm.
+# Modes: hook/tail (egg in a porcelain cup + clipped lens: shell band vs crust band, same magnification) | shrink (Earth globe shrinks
+# log-scale, counter 12,742 km -> 4.4 cm, cross-fades into the egg) | crust (two tall cut columns at 1,600 px/mm: shell 560 px vs crust
+# 166 px with a tiny Everest, ruler in mm) | ocean (shell, a human hair 0.07 mm and an ocean column: water 0.013 + crust 0.017 mm) |
+# space (Earth with a cream shell ring 101 km thick + lens: shell band vs dashed Kármán line).
+EG_C = (400, 760); EG_A, EG_B = 220, 290
+EG_KM = 22.0 / 6371.0  # mm per km at egg scale
+_eg = {}
+def _eg_egg(a=EG_A, b=EG_B):
+    key = ("egg", a, b)
+    if key in _eg: return _eg[key]
+    sw, sh = 2 * a + 8, 2 * b + 8
+    yy, xx = np.mgrid[0:sh, 0:sw].astype(np.float32)
+    v = (yy - sh / 2) / b; u = (xx - sw / 2) / a / (1 + 0.13 * v)
+    r2 = u * u + v * v; nz = np.sqrt(np.clip(1 - r2, 0, 1))
+    L = np.array([-0.45, -0.6, 0.66]); L = L / np.linalg.norm(L)
+    lam = np.clip(u * L[0] + v * L[1] + nz * L[2], 0, 1)
+    base = np.array((236, 214, 182), np.float32)
+    rgb = base * (0.32 + 0.78 * lam[..., None])
+    spec = np.clip(lam, 0, 1) ** 28 * 70; rgb = rgb + spec[..., None]
+    rng = np.random.default_rng(61); spots = np.zeros((sh, sw), np.float32)
+    for _ in range(140):
+        x, y, rr = rng.uniform(0, sw), rng.uniform(0, sh), rng.uniform(1.2, 3.2)
+        spots += np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (rr * rr)) * rng.uniform(0.05, 0.16)
+    rgb = rgb * (1 - np.clip(spots, 0, 0.3)[..., None])
+    al = np.clip((1 - np.sqrt(r2)) * min(a, b) + 0.5, 0, 1) * 255
+    im = Image.fromarray(np.dstack([rgb.clip(0, 255), al]).astype(np.uint8), "RGBA"); _eg[key] = im; return im
+def _eg_cup(img, cx, cy, a=1.0, sc=1.0):
+    A, B = EG_A * sc, EG_B * sc; yr = cy + B * 0.5
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    d.pieslice([cx - 0.95 * A, yr - 0.62 * B, cx + 0.95 * A, yr + 0.62 * B], 0, 180, fill=(70, 130, 200, al))
+    d.pieslice([cx - 0.95 * A + 26 * sc, yr - 0.62 * B + 20 * sc, cx + 0.2 * A, yr + 0.62 * B - 30 * sc], 90, 180, fill=(120, 175, 235, int(al * 0.55)))
+    d.rectangle([cx - 0.22 * A, yr + 0.55 * B, cx + 0.22 * A, yr + 0.78 * B], fill=(60, 115, 185, al))
+    d.ellipse([cx - 0.62 * A, yr + 0.72 * B, cx + 0.62 * A, yr + 0.86 * B], fill=(80, 140, 210, al))
+    d.ellipse([cx - 0.95 * A, yr - 0.07 * B, cx + 0.95 * A, yr + 0.07 * B], outline=(170, 210, 250, al), width=max(2, int(5 * sc)))
+    for k in range(5):  # little gold stripe on the cup
+        d.arc([cx - 0.95 * A, yr - 0.62 * B + 60 * sc + k, cx + 0.95 * A, yr + 0.62 * B - 60 * sc + k], 20, 160, fill=(255, 205, 120, int(al * 0.8)), width=2)
+    img.alpha_composite(lay)
+def _eg_layers(dl, x0, x1, ytop, ybot, layers):
+    """layers: [(thick_px, rgb)] from the top; the last colour fills to ybot"""
+    y = ytop
+    for k, (tk, col) in enumerate(layers):
+        y1 = ybot if k == len(layers) - 1 else y + tk
+        dl.rectangle([x0, y, x1, y1], fill=col + (255,))
+        for yy in range(int(y) + 3, int(y1), 9): dl.line([(x0, yy), (x1, yy)], fill=tuple(max(0, c - 14) for c in col) + (255,), width=1)
+        y = y1
+def _eg_lens_hook(lay):
+    lr = lay.width // 2; dl = ImageDraw.Draw(lay); yt = lr - 70
+    _eg_layers(dl, 0, lr - 6, yt, 2 * lr, [(140, (238, 218, 186)), (0, (238, 236, 222))])
+    _eg_layers(dl, lr + 6, 2 * lr, yt, 2 * lr, [(40, (150, 104, 68)), (0, (226, 118, 52))])
+    dl.line([(lr, 0), (lr, 2 * lr)], fill=(10, 12, 26, 255), width=12)
+    for x, s, col in ((lr / 2 + 10, "SHELL", (255, 225, 170)), (lr * 1.5 - 10, "CRUST", (255, 170, 110))):
+        dl.text((x, yt - 34), s, font=F(30, "Black"), fill=col + (255,), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+def _eg_hook(img, th, t):
+    R.paste_c(img, R.radial(820, [(0, (255, 210, 150, 46)), (0.6, (255, 190, 120, 14)), (1, (255, 180, 110, 0))]), EG_C[0], EG_C[1])
+    R.paste_c(img, _eg_egg(), *EG_C); _eg_cup(img, *EG_C)
+    src = (EG_C[0] + EG_A * 0.98, EG_C[1] - 40)
+    _lensclip(img, (800, 1250), 175, src, _eg_lens_hook)
+    text(img, (800, 1462), "0.35 mm  vs  0.10 mm", 40, tuple(th["accent"]), w="Black", stroke=4)
+    text(img, (300, 1290), "EARTH = EGG", 46, (255, 255, 255), w="Black", stroke=4)
+    text(img, (300, 1345), "4.4 cm wide", 38, tuple(th["accent2"]), w="ExtraBold", stroke=4)
+def _eg_fmt(mm):
+    km = mm / 1e6
+    if km >= 1: return f"{km:,.0f} km"
+    if mm >= 1000: return f"{mm / 1000:,.0f} m"
+    return f"{mm / 10:.1f} cm"
+def eggcrust_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _eg_hook(img, th, t); return
+    if mode == "shrink":
+        q = easeio(t / max(0.5, dur * 0.8)); c = (540, 880)
+        r = lerp(620, EG_A, q)
+        ea = 1 - ease((q - 0.72) / 0.28)
+        if ea > 0:
+            R.paste_c(img, R.earth_sprite(640, glow=None).resize((int(2 * r * 1.6), int(2 * r * 1.6)), Image.BILINEAR) if r < 640 else R.earth_sprite(640, glow=None), c[0], c[1], ea)
+        if ea < 1: R.paste_c(img, _eg_egg(), c[0], c[1], 1 - ea)
+        mm = 12742e6 * (44.0 / 12742e6) ** q
+        text(img, (540, 1450), _eg_fmt(mm), 88, acc, w="Black", stroke=5)
+        text(img, (540, 1370), "Earth's width", 38, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode in ("crust", "ocean"):
+        PX = 1600.0; yt, yb = 520, 1420
+        q = easeio(t / max(0.6, dur * 0.55))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        if mode == "crust":
+            cols = [(150, 470, [(0.35 * PX * q, (238, 218, 186)), (0, (240, 238, 226))], "A REAL EGG", "shell 0.35 mm", (255, 225, 170)),
+                    (610, 930, [(0.1036 * PX * q, (150, 104, 68)), (0, (226, 118, 52))], "EARTH, EGG-SIZED", "crust 0.10 mm", (255, 170, 110))]
+        else:
+            cols = [(110, 360, [(0.35 * PX, (238, 218, 186)), (0, (240, 238, 226))], "SHELL", "0.35 mm", (255, 225, 170)),
+                    (700, 970, [(0.0127 * PX * q, (60, 120, 220)), (0.0173 * PX * q, (95, 85, 90)), (0, (226, 118, 52))], "OCEAN FLOOR", "crust 0.017 mm", (150, 200, 255))]
+        for x0, x1, layers, top, lab, col in cols:
+            _eg_layers(dl, x0, x1, yt, yb, layers)
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        for x0, x1, layers, top, lab, col in cols:
+            text(img, ((x0 + x1) / 2, yt - 70), top, 36, (255, 255, 255), w="Black", stroke=4)
+            ytk = yt + sum(l[0] for l in layers[:-1])
+            text(img, ((x0 + x1) / 2, ytk + 52), lab, 40, col, w="Black", stroke=4, a=ease((q - 0.5) / 0.3))
+        # mm ruler on the far left
+        for k in range(0, 5):
+            y = yt + k * 0.1 * PX
+            d.line([(60, y), (90, y)], fill=(220, 225, 240), width=3); d.text((95, y), f"{k / 10:.1f}" if k else "0 mm", font=F(24, "Bold"), fill=(200, 205, 225), anchor="lm")
+        d.line([(75, yt), (75, yt + 0.4 * PX)], fill=(170, 175, 200), width=2)
+        if mode == "crust":
+            qe = ease((q - 0.7) / 0.3)
+            if qe > 0:
+                eh = 0.0306 * PX; ex = 860
+                d.polygon([(ex - 40, yt), (ex, yt - eh * qe), (ex + 40, yt)], fill=(150, 104, 68)); d.polygon([(ex - 9, yt - eh * qe * 0.78), (ex, yt - eh * qe), (ex + 9, yt - eh * qe * 0.78)], fill=(240, 245, 255))
+                text(img, (ex, yt + 26), "Everest", 26, (255, 255, 255), w="Bold", stroke=3, a=qe)
+            text(img, (540, 1500), "the shell is 3× thicker", 50, acc, w="Black", stroke=5, a=ease((q - 0.85) / 0.15))
+        else:
+            hr = 0.035 * PX; hx, hy = 535, yt + 330
+            R.paste_c(img, R.planet_sprite(int(hr), (120, 84, 56), light=(-0.6, -0.5)), hx, hy)
+            text(img, (hx, hy - hr - 40), "a human hair", 34, (240, 210, 170), w="Black", stroke=4)
+            text(img, (hx, hy + hr + 38), "0.07 mm", 34, (240, 210, 170), w="Black", stroke=4)
+            text(img, (540, 1500), "ocean crust = ¼ of a hair", 50, acc2, w="Black", stroke=5, a=ease((q - 0.8) / 0.2))
+        return
+    if mode == "space":
+        c = (540, 790); Re = 380; tk = 101.4 / 6371 * Re
+        R.paste_c(img, R.earth_sprite(Re, glow=None), *c)
+        q = ease(t / max(0.5, dur * 0.4))
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.ellipse([c[0] - Re - tk, c[1] - Re - tk, c[0] + Re + tk, c[1] + Re + tk], outline=(255, 232, 190, int(220 * q)), width=max(2, int(tk + 0.5)))
+        img.alpha_composite(lay)
+        ang = math.radians(-40); src = (c[0] + (Re + tk) * math.cos(ang), c[1] + (Re + tk) * math.sin(ang))
+        def inner(L):
+            lr = L.width // 2; dl2 = ImageDraw.Draw(L); yg = lr + 95; band = 167
+            for i in range(0, 2 * lr):
+                dl2.line([(0, yg + i), (2 * lr, yg + i)], fill=(60, 120, 205, 255) if i > 6 else (150, 200, 255, 255))
+            dl2.rectangle([0, yg - band * q, 2 * lr, yg], fill=(255, 232, 190, 170))
+            yk = yg - 100 / 101.4 * band
+            for x in range(0, 2 * lr, 22): dl2.line([(x, yk), (x + 12, yk)], fill=(255, 255, 255, 255), width=4)
+            dl2.text((lr, yk - 30), "edge of space: 100 km", font=F(24, "Black"), fill=(255, 255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+            dl2.text((lr, yg - band / 2 + 8), "shell: 101 km", font=F(32, "Black"), fill=(120, 70, 20, int(255 * q)), anchor="mm")
+        _lensclip(img, (790, 1360), 180, src, inner)
+        text(img, (270, 1340), "a real eggshell,", 38, (255, 255, 255), w="ExtraBold", stroke=4)
+        text(img, (270, 1395), "Earth-sized", 46, acc, w="Black", stroke=4)
+        return
+
+# ---- scale62: "paperfold" — fold a 0.1 mm sheet n times: thickness = 0.1 mm × 2^n. Log "fold ladder": every fold is one block of the
+# same height (log10 2 of a decade), so the column is a staircase of folds; landmarks: 10 cm (10), Eiffel Tower 330 m (22), Everest
+# 8,849 m (27), edge of space 100 km (30), Moon 384,400 km (42), Sun 149.6 million km (51), Proxima 4.25 ly (69), Milky Way
+# 100,000 ly (83), observable universe ~93 billion ly (103). Record: 12 folds (Britney Gallivan, Guinness).
+# Modes: hook/tail (ladder to the Moon, 84 px per decade) | double (side view: the right half flips over a hinge, stack doubles on a
+# linear cm ruler, 0 -> 10 folds, 10.24 cm) | climb (ladder grows 10 -> 30) | moon (30 -> 42, counter crosses 384,400 km) | far
+# (scale shrinks to 36 px per decade, ladder 42 -> 103, red bracket at the 12-fold record).
+PF_Y0 = 1440; PF_X0, PF_X1 = 300, 430
+PF_MARKS = [(0, 1e-4, "one sheet", "0.1 mm"), (10, 0.1, "a hand", "10 cm"), (22, 330, "Eiffel Tower", "330 m"), (27, 8849, "Everest", "8.8 km"),
+            (30, 1e5, "space", "100 km"), (42, 3.844e8, "the Moon", "384,400 km"), (51, 1.496e11, "the Sun", "150 million km"),
+            (69, 4.018e16, "nearest star", "4.2 light-years"), (83, 9.46e20, "the Milky Way", "100,000 light-years"),
+            (103, 8.8e26, "observable universe", "93 billion light-years")]
+def _pf_y(Lm, ppd): return PF_Y0 - (Lm + 4) * ppd
+def _pf_thick(n):
+    m = 1e-4 * 2 ** n
+    if m < 0.01: return f"{m * 1000:.1f} mm"
+    if m < 1: return f"{m * 100:.1f} cm"
+    if m < 1000: return f"{m:,.0f} m"
+    km = m / 1000
+    if km < 1e6: return f"{km:,.0f} km"
+    if km < 1e9: return f"{km / 1e6:,.0f} million km"
+    if m < 9.46e15 * 0.05: return f"{km / 1e9:,.1f} billion km"
+    ly = m / 9.4607e15
+    if ly >= 1e9: return f"{ly / 1e9:,.0f} billion light-years"
+    if ly >= 1e6: return f"{ly / 1e6:,.0f} million light-years"
+    return f"{ly:,.0f} light-years" if ly >= 100 else f"{ly:.1f} light-years"
+def _pf_ladder(img, th, n, ppd, marks, t, a=1.0, every=5):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); st = math.log10(2) * ppd
+    dl.line([(PF_X0 - 60, PF_Y0 + 2), (PF_X1 + 60, PF_Y0 + 2)], fill=(200, 205, 225, int(255 * a)), width=4)
+    for k in range(1, int(math.ceil(n)) + 1):
+        fr = min(1.0, n - (k - 1)); y1 = PF_Y0 - (k - 1) * st; y0 = y1 - st * fr
+        col = (246, 242, 230) if k % 2 else (222, 214, 196)
+        if k == 42: col = (255, 210, 120)
+        dl.rectangle([PF_X0, y0, PF_X1, y1], fill=col + (int(255 * a),))
+        if st > 8: dl.line([(PF_X0, y0), (PF_X1, y0)], fill=(150, 140, 120, int(255 * a)), width=1)
+    img.alpha_composite(lay); d = ImageDraw.Draw(img)
+    for k in range(every, int(n) + 1, every):
+        y = PF_Y0 - (k - 0.5) * st
+        d.text((PF_X0 - 16, y), str(k), font=F(26 if every == 5 else 24, "Bold"), fill=mix((5, 7, 15), (200, 205, 225), a), anchor="rm")
+    for (k, m, name, dist) in PF_MARKS:
+        if k not in marks: continue
+        y = _pf_y(math.log10(m), ppd); on = n >= k
+        a_m = a * min(1.0, max(0.0, (y - 310) / 40))
+        if a_m <= 0: continue
+        col = acc if on else (130, 135, 160)
+        for x in range(PF_X1 + 10, 580, 18): d.line([(x, y), (x + 10, y)], fill=mix((5, 7, 15), col, a_m), width=3)
+        text(img, (595, y - 20), name, 44 if on else 38, (255, 255, 255) if on else (170, 175, 195), w="Black", stroke=4, anchor="lm", a=a_m)
+        text(img, (595, y + 22), f"{dist} · fold {k}", 30, col, w="ExtraBold", stroke=3, anchor="lm", a=a_m)
+        if k == 42:
+            R.paste_c(img, R.planet_sprite(34, (205, 205, 212), light=(-0.7, -0.3)), 1010, y - 50, a_m)
+        if k == 51:
+            R.paste_c(img, R.sun_sprite(14), 1010, y - 40, a_m)
+def _pf_counter(img, th, n, y=1500):
+    text(img, (540, y), f"{int(n)} folds = {_pf_thick(int(n))}", 50, tuple(th["accent2"]), w="Black", stroke=5)
+def _pf_hook(img, th, t):
+    _pf_ladder(img, th, 42, 84, {0, 10, 27, 30, 42}, t)
+    text(img, (800, 990), "each step = 1 fold", 36, (220, 225, 240), w="Bold", stroke=3)
+    text(img, (800, 1040), "= twice as thick", 36, tuple(th["accent2"]), w="Black", stroke=3)
+def paperfold_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _pf_hook(img, th, t); return
+    if mode == "double":
+        kf = 10 * min(1.0, max(0.0, (t - 0.3) / max(0.6, dur * 0.82)))
+        k = int(kf); f = easeio(kf - k) if k < 10 else 0.0
+        base = 1400; pxcm = 68.0; xm0 = 600
+        d = ImageDraw.Draw(img)
+        for c_ in range(0, 13):
+            y = base - c_ * pxcm; d.line([(150, y), (180 if c_ % 5 else 195, y)], fill=(220, 225, 240), width=3)
+            if c_ % 2 == 0: d.text((140, y), f"{c_} cm" if c_ else "0", font=F(24, "Bold"), fill=(200, 205, 225), anchor="rm")
+        d.line([(165, base), (165, base - 12 * pxcm)], fill=(170, 175, 200), width=2)
+        h = max(4.0, 0.01 * pxcm * 2 ** k); w = max(26.0, 640.0 / 2 ** k)
+        xl = xm0 - w / 2
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        def slab(poly, shade=1.0):
+            dl.polygon(poly, fill=tuple(int(c * shade) for c in (246, 242, 230)) + (255,), outline=(150, 140, 120, 255))
+        if k >= 10 or f <= 0:
+            slab([(xl, base - h), (xl + w, base - h), (xl + w, base), (xl, base)])
+        elif (640.0 / 2 ** k) / 2 < h * 1.5:  # long thin stack: a swinging half looks wrong -> grow smoothly instead
+            hh = lerp(h, 2 * h, f); ww = lerp(w, max(26.0, w / 2), f); xl2 = xm0 - ww / 2
+            slab([(xl2, base - hh), (xl2 + ww, base - hh), (xl2 + ww, base), (xl2, base)])
+        else:
+            xm, yh = xl + w / 2, base - h
+            slab([(xl, base - h), (xm, base - h), (xm, base), (xl, base)])
+            th_ = math.pi * f; cs, sn = math.cos(th_), math.sin(th_)
+            pts = [(xm + dx * cs + dy * sn, yh - dx * sn + dy * cs) for dx, dy in ((0, 0), (w / 2, 0), (w / 2, h), (0, h))]
+            slab(pts, 0.9 + 0.1 * cs)
+        if h > 8 and (k >= 10 or f <= 0):
+            for j in range(1, min(2 ** k, 64)):
+                yy = base - h * j / min(2 ** k, 64); dl.line([(xl, yy), (xl + w, yy)], fill=(190, 180, 160, 255), width=1)
+        img.alpha_composite(lay)
+        n_now = min(10, k + (1 if f > 0.5 else 0))
+        text(img, (870, 760), "FOLDS", 34, (220, 225, 240), w="Bold", stroke=3)
+        text(img, (870, 840), f"{n_now}", 110, acc, w="Black", stroke=5)
+        text(img, (870, 940), "LAYERS", 34, (220, 225, 240), w="Bold", stroke=3)
+        text(img, (870, 1000), f"{2 ** n_now:,}", 60, (255, 255, 255), w="Black", stroke=4)
+        _pf_counter(img, th, n_now)
+        return
+    if mode in ("climb", "moon"):
+        n0, n1, marks = (10, 30, {10, 22, 27, 30, 42}) if mode == "climb" else (30, 42, {10, 27, 30, 42})
+        n = lerp(n0, n1, easeio((t - 0.2) / max(0.6, dur * 0.8)))
+        _pf_ladder(img, th, n, 84, marks, t)
+        _pf_counter(img, th, n)
+        if mode == "moon" and n >= 41.999:
+            text(img, (740, _pf_y(math.log10(3.844e8), 84) + 80), "PAST THE MOON", 44, acc, w="Black", stroke=5)
+        return
+    if mode == "far":
+        qz = easeio(t / max(0.5, dur * 0.18)); ppd = lerp(84, 35, qz)
+        n = lerp(42, 103, easeio((t - dur * 0.15) / max(0.6, dur * 0.6)))
+        _pf_ladder(img, th, n, ppd, {42, 51, 69, 83, 103}, t, every=10)
+        _pf_counter(img, th, n)
+        qr = ease((t - dur * 0.72) / 0.6)
+        if qr > 0:
+            st = math.log10(2) * ppd; y12 = PF_Y0 - 12 * st; d = ImageDraw.Draw(img); rc = (255, 90, 90)
+            d.line([(PF_X0 - 70, PF_Y0), (PF_X0 - 70, y12)], fill=mix((5, 7, 15), rc, qr), width=6)
+            for y in (PF_Y0, y12): d.line([(PF_X0 - 85, y), (PF_X0 - 55, y)], fill=mix((5, 7, 15), rc, qr), width=6)
+            text(img, (PF_X0 - 150, y12 - 80), "record:", 32, rc, w="Black", stroke=4, a=qr)
+            text(img, (PF_X0 - 150, y12 - 40), "12 folds", 32, rc, w="Black", stroke=4, a=qr)
         return
 
 def tts(beats, outdir, voice):

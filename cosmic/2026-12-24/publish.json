@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-24T07:59:35-03:00",
+ "items": [
+  {
+   "key": "cosmic-scale61-short",
+   "kind": "short",
+   "video": "scale1.mp4",
+   "title": "Shrink Earth to an Egg. The Crust Is Thinner Than the Shell #shorts",
+   "description": "Shrink Earth to a 4.4 cm egg. The continents sit on crust about 30 km thick: on the egg that's 0.10 mm, while a real eggshell is about 0.35 mm — more than three times thicker. Under the oceans the crust is only 5 km, about a quarter of a human hair at egg scale. Flip it around and a real eggshell, scaled up to Earth, would be 101 km thick: all the way to the edge of space.\n\nFull video: \"What If Earth Were Hollow? You'd Weigh 250 Grams\" on the channel.\n\nSources:\n- USGS, \"Inside the Earth\": oceanic crust about 5 km thick; continental crust averages about 30 km\n- NASA Earth fact sheet: mean radius 6,371 km (diameter about 12,742 km)\n- Hen's eggshell thickness about 0.35 mm (poultry science measurements, typically 0.35–0.40 mm); egg about 4.4 cm wide\n- Human hair about 0.07 mm thick; the Kármán line (edge of space) is 100 km up\n- Own calculations at 22 mm per 6,371 km: continental crust 0.10 mm (the shell is 3.4× thicker); ocean crust 0.017 mm; a 0.35 mm shell scaled up to Earth = 101 km\n- Egg, crust layers, hair and Earth are drawn by code; layer columns are to scale at 1,600 px per mm; egg cup and colours are illustrative\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "earth",
+    "earth's crust",
+    "egg",
+    "scale of the earth",
+    "inside the earth",
+    "edge of space",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-24T13:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep29-long",
+   "pinned_comment": "If Earth were an egg, how thick would the atmosphere be? Guess before you look it up. Full video: What If Earth Were Hollow? You'd Weigh 250 Grams"
+  },
+  {
+   "key": "cosmic-scale62-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "Fold a Sheet of Paper 42 Times and It Reaches the Moon #shorts",
+   "description": "Paper is about 0.1 mm thick, and every fold doubles it. 10 folds: 10 cm. 27 folds: taller than Mount Everest. 30 folds: 107 km, out into space. Fold number 42 makes the stack 439,805 km thick — past the Moon. 51 folds reaches the Sun, and 103 would be wider than the observable universe. The real record is 12 folds.\n\nFull video: \"Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger\" on the channel.\n\nSources:\n- Standard office paper is about 0.1 mm thick; after n folds the stack is 0.1 mm × 2^n\n- NASA Moon fact sheet: mean Earth–Moon distance 384,400 km; IAU: 1 AU = 149.6 million km\n- Mount Everest 8,849 m; the Kármán line (edge of space) is 100 km up\n- Proxima Centauri 4.2465 light-years (Gaia); NASA: the Milky Way is about 100,000 light-years across; the observable universe is about 93 billion light-years across\n- Guinness World Records: most times to fold a piece of paper = 12 (Britney Gallivan)\n- Own calculations: 10 folds = 10.2 cm; 27 = 13.4 km; 30 = 107 km; 41 = 219,902 km; 42 = 439,805 km; 51 = 225 million km; 69 = 6.2 light-years; 83 = 102,000 light-years; 103 = 107 billion light-years\n- The fold ladder uses a logarithmic scale: every step is one fold (twice as thick); paper and landmarks are drawn by code\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "paper folding",
+    "fold paper 42 times",
+    "exponential growth",
+    "distance to the moon",
+    "scale of the universe",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-24T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep16-long",
+   "pinned_comment": "How many folds to reach the nearest star? Drop your guess, the answer is in the description. Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger"
+  }
+ ]
+}
