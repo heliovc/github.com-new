@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T08:01:58.886678-03:00",
+  "thumb_retry_after": "2026-12-24T14:23:45.699353-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T08:03:25.024489-03:00"
+  "comment_retry_after": "2026-12-24T14:25:33.021510-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T08:04:46.967208-03:00",
+  "thumb_retry_after": "2026-12-24T14:26:53.733626-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-24T12:12:12.914884-03:00"
@@ -5418,5 +5418,41 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-24T13:10:24.922613-03:00"
+ },
+ "cosmic-scale61-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/BaQXaZRDMGY",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-24T13:45:00-03:00",
+  "at": "2026-12-24T08:16:44.926092-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink Earth to an Egg. The Crust Is Thinner Than the Shell #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-24T13:45:00-03:00",
+  "related_key": "cosmic-ep29-long",
+  "pinned_comment": "If Earth were an egg, how thick would the atmosphere be? Guess before you look it up. Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
+  "related_attempts": 1,
+  "related_done": "2026-12-24T08:31:10.434822-03:00"
+ },
+ "cosmic-scale62-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/uRqKiusP88M",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-24T19:45:00-03:00",
+  "at": "2026-12-24T08:20:46.676319-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Fold a Sheet of Paper 42 Times and It Reaches the Moon #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-24T19:45:00-03:00",
+  "related_key": "cosmic-ep16-long",
+  "pinned_comment": "How many folds to reach the nearest star? Drop your guess, the answer is in the description. Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
+  "related_attempts": 1,
+  "related_done": "2026-12-24T08:33:35.507486-03:00"
  }
 }
