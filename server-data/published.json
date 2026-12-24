@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-24T22:15:51.053257-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T19:51:59.814341-03:00"
+  "comment_retry_after": "2026-12-25T02:03:28.950968-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5459,7 +5459,7 @@
   "pinned_comment": "How many folds to reach the nearest star? Drop your guess, the answer is in the description. Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
   "related_done": "2026-12-24T08:33:35.507486-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261224-195627-erro-comment-cosmic-scale62-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261224-200726-erro-comment-cosmic-scale62-short.png)"
  }
 }
