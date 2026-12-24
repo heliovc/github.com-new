@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-24T00:42:17.294297-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-23T22:22:53.237086-03:00"
+  "comment_retry_after": "2026-12-24T04:31:53.440501-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-23T22:24:29.397533-03:00",
+  "thumb_retry_after": "2026-12-24T04:33:11.137236-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-24T02:54:57.008624-03:00"
