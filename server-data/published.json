@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T01:12:45.312728-03:00"
+  "comment_retry_after": "2026-12-24T07:21:50.450509-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-24T03:44:57.854492-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-24T01:14:19.169500-03:00"
+  "comment_retry_after": "2026-12-24T07:23:06.137914-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5357,7 +5357,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-24T01:15:44.358194-03:00"
+  "thumb_retry_after": "2026-12-24T07:24:27.820175-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
