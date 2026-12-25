@@ -5498,8 +5498,8 @@
   "pinned_comment": "If Earth is a grape, which fruit is Pluto? Best guess wins. Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
   "related_attempts": 2,
   "related_done": "2026-12-25T08:53:46.344110-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-122356-erro-comment-cosmic-scale63-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-123216-erro-comment-cosmic-scale63-short.png)"
  },
  "cosmic-scale64-short": {
   "attempts": 1,
