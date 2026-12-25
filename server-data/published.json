@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-25T03:02:35.204801-03:00",
+  "thumb_retry_after": "2026-12-25T09:11:51.582936-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-25T06:51:47.311608-03:00"
