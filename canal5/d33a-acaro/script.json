@@ -1,0 +1,337 @@
+{
+ "key": "c5-d33a-acaro",
+ "title": "E se você fosse um ácaro no travesseiro?",
+ "animal": "ácaro-da-poeira (Dermatophagoides)",
+ "grupo": "aracnídeo",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "lugar proibido",
+ "tema": "casa",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "acaro",
+ "accent": [
+  255,
+  196,
+  70
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 0,3 mm · TRAVESSEIRO: 60 cm",
+ "music": {
+  "bpm": 98,
+  "root": 53,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 433,
+  "inst": "marimba",
+  "density": 0.55
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 0,3 milímetro. E moro no seu *travesseiro*."
+  },
+  {
+   "scene": "skin",
+   "text": "Toda noite, você solta escamas de *pele*. Pra mim, é banquete."
+  },
+  {
+   "scene": "vision",
+   "text": "Não tenho olhos. Acho a comida pelo *toque* e pelo cheiro."
+  },
+  {
+   "scene": "drink",
+   "text": "E eu nunca bebo água. Puxo a *umidade* do ar."
+  },
+  {
+   "scene": "breath",
+   "text": "Seu suor e seu bafo deixam o travesseiro *úmido*."
+  },
+  {
+   "scene": "gland",
+   "text": "Duas glândulas, perto das patas da frente, sugam esse *vapor*."
+  },
+  {
+   "scene": "dry",
+   "text": "Com o ar abaixo de uns *50%* de umidade, eu seco."
+  },
+  {
+   "scene": "poop",
+   "text": "E a sua alergia? Não é de mim. É do meu *cocô*."
+  },
+  {
+   "scene": "pollen",
+   "text": "Cada bolinha é do tamanho de um *pólen*. Voa quando você sacode o lençol."
+  },
+  {
+   "scene": "loop",
+   "text": "Lençol lavado a 60 graus me derrota. Mas, até lá, eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*0,3 mm* NA SUA CAMA",
+     "at": "travesseiro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 110,
+     "gain": -24
+    },
+    {
+     "type": "pop",
+     "at": "travesseiro",
+     "gain": -12
+    }
+   ]
+  },
+  "skin": {
+   "labels": [
+    {
+     "text": "ESCAMAS DE *PELE*",
+     "at": "pele"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "solta",
+     "gain": -13
+    },
+    {
+     "type": "tic",
+     "at": "banquete",
+     "gain": -12
+    }
+   ]
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *sem olhos*",
+     "style": "vision",
+     "at": 0
+    }
+   ],
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "toque",
+     "gain": -14
+    },
+    {
+     "type": "rise",
+     "at": "cheiro",
+     "d": 0.9,
+     "f0": 300,
+     "f1": 1100,
+     "gain": -18
+    }
+   ]
+  },
+  "drink": {
+   "labels": [
+    {
+     "text": "ÁGUA *DO AR*",
+     "at": "umidade"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "água",
+     "gain": -12
+    },
+    {
+     "type": "wind",
+     "at": "umidade",
+     "d": 1.2,
+     "gain": -22
+    }
+   ]
+  },
+  "breath": {
+   "labels": [
+    {
+     "text": "TRAVESSEIRO *ÚMIDO*",
+     "at": "úmido"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "wind",
+     "at": "bafo",
+     "d": 1.4,
+     "gain": -20
+    }
+   ]
+  },
+  "gland": {
+   "labels": [
+    {
+     "text": "GLÂNDULAS *QUE BEBEM AR*",
+     "at": "vapor"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "glândulas",
+     "gain": -12
+    },
+    {
+     "type": "drip",
+     "at": "vapor",
+     "gain": -12
+    }
+   ]
+  },
+  "dry": {
+   "labels": [
+    {
+     "text": "AR SECO: *PERIGO*",
+     "at": "seco"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "abaixo",
+     "gain": -14
+    },
+    {
+     "type": "kick",
+     "at": "seco",
+     "gain": -11
+    }
+   ]
+  },
+  "poop": {
+   "labels": [
+    {
+     "text": "ALERGIA = *COCÔ*",
+     "at": "cocô"
+    }
+   ],
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "alergia",
+     "gain": -13
+    },
+    {
+     "type": "pop",
+     "at": "cocô",
+     "gain": -11
+    }
+   ]
+  },
+  "pollen": {
+   "labels": [
+    {
+     "text": "DO TAMANHO DE UM *PÓLEN*",
+     "at": "pólen"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "sacode",
+     "d": 0.4,
+     "gain": -10
+    }
+   ]
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "*60 °C* ME DERROTA",
+     "at": "graus"
+    }
+   ],
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "derrota",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1100,
+     "gain": -19
+    }
+   ]
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1150
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1270
+  ],
+  "title": [
+   "*UM ÁCARO*",
+   "NA SUA CAMA?"
+  ],
+  "hook": "0,3 mm E SEM OLHOS",
+  "hook_y": 1740,
+  "sprite_s": 680,
+  "sprite_rot": -8,
+  "you": [
+   540,
+   990
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um ácaro no travesseiro? #shorts",
+  "description": "O ácaro-da-poeira (Dermatophagoides) mede uns 0,2 a 0,3 milímetro e vive em colchões, travesseiros e lençóis. Ele come as escamas de pele que a gente solta todo dia (e um pouco de mofo). Não tem olhos: sente o mundo pelo toque e por receptores químicos. E não bebe água: puxa o vapor do ar por um par de glândulas perto das primeiras patas (glândulas supracoxais). Por isso depende de umidade: acima de uns 65–70% ele se mantém hidratado; com o ar bem seco, perde água e morre em poucos dias. O que causa a alergia não é o bicho em si, e sim proteínas do intestino dele (como a Der p 1) que saem nas bolinhas de cocô, de 10 a 40 micrômetros, do tamanho de um grão de pólen; elas sobem no ar quando a gente arruma a cama. Lavar a roupa de cama a 60 °C mata os ácaros. Você tem alergia a poeira?\n\nVisão do Bicho: um mundo sem imagem, sentido pelos pelos das patas e pelo cheiro.\n\nFontes: Arlian (1992), Experimental & Applied Acarology — balanço de água e umidade dos ácaros-da-poeira; Arlian et al. / PubMed 10096801 — ciclo de vida e fatores do ambiente; StatPearls (NCBI) — alergia a ácaro, Der p 1 e as fezes; Wikipedia — ácaro-da-poeira (tamanho, olhos, fezes); American Thoracic Society (2007, via ScienceDaily) — lavagem a 60 °C. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #acaro #alergia #curiosidades #casa",
+  "tags": [
+   "ácaro",
+   "ácaro da poeira",
+   "alergia a ácaro",
+   "travesseiro",
+   "rinite",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-26T12:00:00-03:00",
+  "pinned_comment": "Você tem alergia a poeira? Conta aqui como é.",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Arlian (1992), Exp. Appl. Acarol. 16: 15–35, \"Water balance and humidity requirements of house dust mites\" — água tirada do vapor do ar; acima de 65–70% de umidade relativa o ácaro repõe a água; glândulas supracoxais. https://link.springer.com/doi/10.1007/BF01201490",
+  "Arlian & Morgan / PubMed 10096801, \"Life cycle and reproduction of house-dust mites: environmental factors influencing mite populations\". https://pubmed.ncbi.nlm.nih.gov/10096801/",
+  "StatPearls (NCBI Bookshelf), Dust Mite Allergy — Der p 1, enzima do intestino que fica nas fezes, principal causa da alergia; dieta de escamas de pele. https://www.ncbi.nlm.nih.gov/books/NBK560718/",
+  "Wikipedia, House dust mite — 0,2–0,3 mm, sem olhos, fezes de 10–40 µm que sobem no ar ao mexer na cama; lavar a 60 °C. https://en.wikipedia.org/wiki/House_dust_mite",
+  "ScienceDaily (2007), American Thoracic Society — lavar a 60 °C matou todos os ácaros; a 40 °C, só 6,5%. https://www.sciencedaily.com/releases/2007/05/070520183542.htm"
+ ]
+}
