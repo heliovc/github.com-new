@@ -5258,7 +5258,7 @@
   "thumb_retry_after": "2026-12-25T09:56:14.861747-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T08:32:19.926507-03:00"
+  "comment_retry_after": "2026-12-25T14:49:37.453191-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
@@ -5496,8 +5496,8 @@
   "publish_at": "2026-12-25T12:15:00-03:00",
   "related_key": "cosmic-ep24-long",
   "pinned_comment": "If Earth is a grape, which fruit is Pluto? Best guess wins. Full video: What If Earth Were as Big as Jupiter? You'd Weigh 11 Times More",
-  "related_attempts": 1,
-  "related_error": "cliquei no vídeo mas o campo não mostrou o título (20261225-084403-erro-related-cosmic-scale63-short.png)"
+  "related_attempts": 2,
+  "related_done": "2026-12-25T08:53:46.344110-03:00"
  },
  "cosmic-scale64-short": {
   "attempts": 1,
