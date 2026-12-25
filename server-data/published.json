@@ -4654,7 +4654,7 @@
   "thumb_retry_after": "2026-12-25T19:52:00.579805-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T18:44:10.081100-03:00"
+  "comment_retry_after": "2026-12-26T00:53:46.050833-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-25T18:45:28.384935-03:00",
+  "thumb_retry_after": "2026-12-26T00:55:16.434990-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-25T22:11:45.628863-03:00"
@@ -5423,7 +5423,7 @@
   "thumb_retry_after": "2026-12-25T19:55:53.237896-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T18:47:08.590358-03:00"
+  "comment_retry_after": "2026-12-26T00:56:44.562746-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
