@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-25T09:11:51.582936-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T06:51:47.311608-03:00"
+  "comment_retry_after": "2026-12-25T12:56:18.774503-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-25T08:27:41.236530-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T06:53:10.099807-03:00"
+  "comment_retry_after": "2026-12-25T12:57:42.332212-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4796,7 +4796,7 @@
   "thumb_retry_after": "2026-12-25T07:34:36.813342-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T06:54:32.933195-03:00"
+  "comment_retry_after": "2026-12-25T12:58:58.326256-03:00"
  },
  "c5-d25a-abelha": {
   "attempts": 1,
@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2026-12-25T08:54:33.650395-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-25T06:42:08.136829-03:00"
+  "comment_retry_after": "2026-12-25T13:00:34.244846-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5461,5 +5461,24 @@
   "related_done": "2026-12-24T08:33:35.507486-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261224-202343-erro-comment-cosmic-scale62-short.png)"
+ },
+ "c5-d33a-acaro": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/crnMJEWFDAM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-26T11:45:00-03:00",
+  "at": "2026-12-25T06:54:47.817060-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um ácaro no travesseiro? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-26T11:45:00-03:00",
+  "pinned_comment": "Você tem alergia a poeira? Conta aqui como é.",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-25T13:01:48.325502-03:00"
  }
 }
