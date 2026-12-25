@@ -192,6 +192,18 @@ Aprendizados (06/12): quadros com glow grande parecem maiores que a escala — m
              | climb (10 -> 30) | moon (30 -> 42) | far (escala encolhe, 42 -> 103, colchete vermelho no recorde de 12 dobras) (scale62).
 Aprendizados (24/12): lente com conteúdo recortado (_lensclip: camada própria + máscara circular) — as lentes antigas desenhavam
   fora do círculo; escala log com passo constante por dobra vira uma "escada" legível (cada degrau = ×2).
+  "fruitstand": a Terra encolhida a uma uva de 2 cm; Sol 2,18 m (mais alto que uma pessoa), Júpiter melancia 21,9 cm, Saturno melão,
+             Urano/Netuno laranjas, Vênus uva, Marte mirtilo, Mercúrio ervilha, Lua grão de pimenta a 60 cm, Sol a 235 m; frutas em numpy
+             (pruína, poros, rede, listras, rugas); vis.mode = hook/tail (vista lateral 380 px/m: Sol de borda dura + pessoa + uva circulada)
+             | moon (mesa + régua 0–60 cm + 2 lentes) | stand (prateleiras 40 px/cm; vis.before/vis.add) | big (40 -> 16 px/cm, melão e
+             melancia na prateleira de baixo) | sun (hook + faixa "235 m" com andarilho) (scale63).
+  "pitch" : o Sistema Solar num campo de futebol (IFAB 105 × 68 m): órbita de Netuno nas linhas de fundo, 1 UA = 1,746 m; Sol = bolinha de
+             gude 16 mm, Terra 0,15 mm (meio grão de sal), Júpiter 1,6 mm na órbita de 9,09 m (= círculo central 9,15 m), Voyager 1 a 302 m,
+             Proxima a 469 km; campo visto de cima em metros com faixas de grama e marcações; vis.mode = hook/tail (campo + órbitas + lente
+             Terra x grão de sal) | orbits (órbitas crescendo) | speck (zoom 10 -> 240 px/m no ponto central) | circle (círculo central x
+             órbita de Júpiter) | far (zoom log para fora até a Voyager, depois faixa 0 -> 469 km) (scale64).
+Aprendizados (25/12): comparação com objeto do dia a dia funciona melhor com UMA escala por cena e o objeto humano (pessoa, mesa,
+  prateleira, campo) sempre na tela; trocar de escala só com zoom contínuo (nunca corte).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "neptune": 57 Terras cabem em Netuno (NASA: volume 57,74, massa 17,15, gravidade 1,14 g no nível de 1 bar); vis.mode = hook (globo de
              vidro azul com pilha 3D de 57 Terras ordenadas por profundidade) | fill (Terras caem uma a uma, contador até 57,7 + Terra em escala)
@@ -5873,10 +5885,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -6597,6 +6609,331 @@ def paperfold_vis(img, v, th, t, dur, bp):
             for y in (PF_Y0, y12): d.line([(PF_X0 - 85, y), (PF_X0 - 55, y)], fill=mix((5, 7, 15), rc, qr), width=6)
             text(img, (PF_X0 - 150, y12 - 80), "record:", 32, rc, w="Black", stroke=4, a=qr)
             text(img, (PF_X0 - 150, y12 - 40), "12 folds", 32, rc, w="Black", stroke=4, a=qr)
+        return
+
+# ---- scale63: "fruitstand" — Earth shrunk to a 2 cm grape (NASA diameters × 20 mm / 12,742 km): Sun 2.18 m (taller than a 1.7 m
+# person), Jupiter 21.9 cm (watermelon), Saturn 18.3 cm (melon), Uranus 8.0 / Neptune 7.7 cm (oranges), Venus 1.9 cm (grape), Mars
+# 1.06 cm (blueberry), Mercury 7.7 mm (pea), Moon 5.4 mm (peppercorn) 60 cm away, Sun 235 m away. Fruits are numpy spheres with a
+# per-kind surface (bloom, dimples, netting, stripes, wrinkles). Modes: hook/tail (side view at 380 px/m: hard-edged Sun disc + person
+# silhouette + circled grape) | moon (wooden table, ruler 0–60 cm, peppercorn slides out, two clipped lenses at 6×) | stand (wooden
+# shelves at 40 px/cm; vis.before = already there, vis.add = drop in this beat) | big (scale eases 40 -> 16 px/cm, bottom shelf, melon +
+# watermelon roll in) | sun (hook composition + "235 m" street strip with a walker and a 0 -> 235 m counter).
+FS_CM = {"Mercury": 0.766, "Venus": 1.90, "Earth": 2.0, "Moon": 0.545, "Mars": 1.064, "Uranus": 7.96, "Neptune": 7.73, "Saturn": 18.28, "Jupiter": 21.95}
+FS_FRUIT = {"Mercury": "pea", "Venus": "grape", "Earth": "grape", "Moon": "pepper", "Mars": "blueberry", "Uranus": "orange", "Neptune": "orange",
+            "Saturn": "melon", "Jupiter": "watermelon"}
+FS_LABEL = {"pea": "a pea", "grape": "a grape", "pepper": "a peppercorn", "blueberry": "a blueberry", "orange": "an orange", "melon": "a melon",
+            "watermelon": "a watermelon"}
+_fs = {}
+def _fs_fruit(kind, r):
+    r = max(2, int(r)); key = (kind, r)
+    if key in _fs: return _fs[key]
+    pad = 3; sz = 2 * r + 2 * pad
+    yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32)
+    u, v = (xx - sz / 2) / r, (yy - sz / 2) / r
+    if kind == "grape": u = u * 1.06
+    rr = u * u + v * v; nz = np.sqrt(np.clip(1 - rr, 0, 1))
+    L = np.array([-0.5, -0.62, 0.6]); L /= np.linalg.norm(L)
+    lam = np.clip(u * L[0] + v * L[1] + nz * L[2], 0, 1)
+    rng = np.random.default_rng(abs(hash(kind)) % 997)
+    def noise(n, seed):
+        g = np.random.default_rng(seed).random((n, n)).astype(np.float32)
+        return np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((sz, sz), Image.BICUBIC), np.float32) / 255
+    base = {"grape": (150, 196, 88), "blueberry": (58, 70, 132), "pea": (112, 178, 70), "pepper": (70, 50, 38), "orange": (248, 146, 34),
+            "melon": (214, 184, 118), "watermelon": (38, 104, 46)}[kind]
+    rgb = np.zeros((sz, sz, 3), np.float32) + np.array(base, np.float32)
+    lon = np.arctan2(u, nz + 1e-6); lat = np.arcsin(np.clip(v, -1, 1))
+    if kind == "watermelon":
+        st = (np.sin(lon * 9 + np.sin(lat * 6) * 0.5 + noise(6, 3) * 1.4) > 0.25).astype(np.float32)
+        rgb = rgb * (1 - st[..., None]) + np.array((128, 176, 86), np.float32) * st[..., None]
+    elif kind == "melon":
+        n1 = noise(max(8, r // 3), 5); net = np.clip(1 - np.abs(n1 - 0.5) * 9, 0, 1)
+        rgb = rgb * (1 - 0.55 * net[..., None]) + np.array((236, 222, 180), np.float32) * 0.55 * net[..., None]
+    elif kind == "orange":
+        dimp = noise(max(6, r // 2), 7); rgb = rgb * (0.9 + 0.2 * dimp[..., None])
+    elif kind == "pepper":
+        wr = noise(max(4, r // 1), 9); rgb = rgb * (0.6 + 0.7 * wr[..., None])
+    elif kind == "grape":
+        bloom = noise(5, 11); rgb = rgb * 0.92 + np.array((220, 228, 200), np.float32) * 0.08 * bloom[..., None]
+    elif kind == "blueberry":
+        rgb = rgb * 0.85 + np.array((150, 165, 200), np.float32) * 0.15 * noise(4, 13)[..., None]
+    shade = 0.28 + 0.8 * lam
+    spec = lam ** (40 if kind in ("grape", "pea", "blueberry") else 18) * (90 if kind != "pepper" else 20)
+    rgb = rgb * shade[..., None] + spec[..., None]
+    al = np.clip((1 - np.sqrt(rr)) * r + 0.5, 0, 1) * 255
+    im = Image.fromarray(np.dstack([rgb.clip(0, 255), al]).astype(np.uint8), "RGBA")
+    if kind == "blueberry" and r >= 6:  # little crown on top
+        d = ImageDraw.Draw(im); c = sz / 2
+        for k in range(5):
+            a_ = math.radians(k * 72 - 90); d.line([(c, c - r * 0.55), (c + math.cos(a_) * r * 0.22, c - r * 0.55 + math.sin(a_) * r * 0.12)], fill=(30, 34, 60, 255), width=max(1, r // 8))
+    if kind in ("watermelon", "melon", "orange") and r >= 20:  # stem nub
+        d = ImageDraw.Draw(im); c = sz / 2; d.ellipse([c - r * 0.06, pad + 1, c + r * 0.06, pad + 1 + r * 0.1], fill=(90, 70, 40, 255))
+    _fs[key] = im; return im
+def _fs_person(img, x, yb, hpx, col=(235, 238, 248), a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); c = col + (int(255 * a),); u = hpx / 1.7
+    hr = 0.11 * u; d.ellipse([x - hr, yb - hpx, x + hr, yb - hpx + 2 * hr], fill=c)
+    d.rounded_rectangle([x - 0.2 * u, yb - hpx + 2.25 * hr, x + 0.2 * u, yb - 0.82 * u], int(0.08 * u), fill=c)
+    d.rounded_rectangle([x - 0.17 * u, yb - 0.86 * u, x - 0.025 * u, yb], int(0.05 * u), fill=c)
+    d.rounded_rectangle([x + 0.025 * u, yb - 0.86 * u, x + 0.17 * u, yb], int(0.05 * u), fill=c)
+    d.rounded_rectangle([x - 0.29 * u, yb - hpx + 2.4 * hr, x - 0.2 * u, yb - 0.75 * u], int(0.04 * u), fill=c)
+    d.rounded_rectangle([x + 0.2 * u, yb - hpx + 2.4 * hr, x + 0.29 * u, yb - 0.75 * u], int(0.04 * u), fill=c)
+    img.alpha_composite(lay)
+def _fs_sundisc(img, cx, cy, r, a=1.0):
+    key = ("sun", int(r))
+    if key not in _fs:
+        sz = 2 * int(r) + 4; yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32); dd = np.sqrt((xx - sz / 2) ** 2 + (yy - sz / 2) ** 2) / r
+        limb = np.clip(1 - dd, 0, 1) ** 0.35
+        rgb = np.dstack([255 * (0.85 + 0.15 * limb), 140 + 105 * limb, 40 + 150 * limb ** 2])
+        gran = np.random.default_rng(63).random((sz // 6 + 1, sz // 6 + 1)).astype(np.float32)
+        gr = np.asarray(Image.fromarray((gran * 255).astype(np.uint8)).resize((sz, sz), Image.BICUBIC), np.float32) / 255
+        rgb = rgb * (0.94 + 0.08 * gr[..., None])
+        al = np.clip((1 - dd) * r + 0.5, 0, 1) * 255
+        _fs[key] = Image.fromarray(np.dstack([rgb.clip(0, 255), al]).astype(np.uint8), "RGBA")
+    R.paste_c(img, _fs[key], cx, cy, a)
+FS_GROUND = 1420; FS_PXM = 340.0
+def _fs_side(img, th, t, labels=True, a=1.0):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); d = ImageDraw.Draw(img)
+    rs = 2.184 / 2 * FS_PXM; sx = 30 + rs
+    _fs_sundisc(img, sx, FS_GROUND - rs, rs, a)
+    d.line([(0, FS_GROUND), (W, FS_GROUND)], fill=(200, 205, 225), width=4)
+    _fs_person(img, 880, FS_GROUND, 1.7 * FS_PXM, a=a)
+    gx = 1000; gr = 0.01 * FS_PXM
+    R.paste_c(img, _fs_fruit("grape", 5), gx, FS_GROUND - gr - 1, a)
+    if labels:
+        pul = 0.5 + 0.5 * math.sin(t * 5)
+        K.dashed_circle(d, gx, FS_GROUND - 5, 26 + 4 * pul, acc2, 4)
+        text(img, (955, FS_GROUND + 60), "EARTH", 40, acc2, w="Black", stroke=4, a=a)
+        text(img, (955, FS_GROUND + 104), "a 2 cm grape", 30, (255, 255, 255), w="ExtraBold", stroke=3, a=a)
+        # height bracket for the Sun and the person
+        for x, h, lab in ((sx - rs - 0 + 30, 2.184, ""), ):
+            pass
+        text(img, (sx, FS_GROUND - rs), "THE SUN", 64, (90, 40, 10), w="Black", a=a)
+        text(img, (sx, FS_GROUND - rs + 70), "2.18 m tall", 44, (120, 60, 15), w="Black", a=a)
+        text(img, (880, FS_GROUND - 1.7 * FS_PXM - 50), "YOU · 1.7 m", 36, (255, 255, 255), w="Black", stroke=4, a=a)
+def fruitstand_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _fs_side(img, th, t); return
+    if mode == "moon":
+        k = 13.5; x0 = 110; ty = 1180
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rectangle([40, ty, W - 40, ty + 40], fill=(132, 86, 52, 255))
+        for i in range(0, 14): dl.line([(40, ty + 4 + i * 3), (W - 40, ty + 6 + i * 3 + (i % 3))], fill=(112, 72, 44, 255), width=1)
+        dl.rectangle([40, ty + 40, W - 40, ty + 56], fill=(92, 58, 36, 255))
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        q = easeio((t - 0.3) / max(0.6, dur * 0.6)); xm = x0 + 60.3 * k * q
+        for c_ in range(0, 61, 5):
+            x = x0 + c_ * k; d.line([(x, ty + 70), (x, ty + (100 if c_ % 10 == 0 else 86))], fill=(220, 225, 240), width=3)
+            if c_ % 10 == 0: d.text((x, ty + 122), f"{c_}", font=F(26, "Bold"), fill=(200, 205, 225), anchor="mm")
+        d.line([(x0, ty + 70), (x0 + 60 * k, ty + 70)], fill=(200, 205, 225), width=2)
+        d.text((x0 + 60 * k + 40, ty + 122), "cm", font=F(26, "Bold"), fill=(200, 205, 225), anchor="mm")
+        R.paste_c(img, _fs_fruit("grape", 1.0 * k), x0, ty - 1.0 * k)
+        R.paste_c(img, _fs_fruit("pepper", 0.27 * k), xm, ty - 0.27 * k)
+        def lens_g(L):
+            lr = L.width // 2; R.paste_c(L, _fs_fruit("grape", 6 * k * 1.0), lr, lr)
+        def lens_p(L):
+            lr = L.width // 2; R.paste_c(L, _fs_fruit("pepper", 6 * k * 0.2725), lr, lr)
+        _lensclip(img, (250, 800), 120, (x0, ty - 14), lens_g)
+        text(img, (250, 975), "EARTH · grape", 36, acc2, w="Black", stroke=4)
+        _lensclip(img, (800, 800), 120, (xm, ty - 4), lens_p, a=ease(q * 3))
+        text(img, (800, 975), "MOON · peppercorn", 36, acc, w="Black", stroke=4, a=ease(q * 3))
+        text(img, (540, 1400), f"{60.3 * q:.0f} cm apart", 64, (255, 255, 255), w="Black", stroke=5)
+        return
+    if mode in ("stand", "big"):
+        before, add = v.get("before", []), v.get("add", [])
+        if mode == "big":
+            qz = easeio(t / max(0.6, dur * 0.45)); k = lerp(32, 16, qz)
+        else: qz = 0.0; k = 32.0
+        top = [n for n in ("Mercury", "Mars", "Venus", "Earth", "Moon", "Uranus", "Neptune") if n in before or n in add]
+        bot = [n for n in ("Saturn", "Jupiter") if n in before or n in add]
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        shelves = [lerp(980, 760, qz)] + ([1310] if mode == "big" else [])
+        for sy in shelves:
+            dl.rectangle([30, sy, W - 30, sy + 26], fill=(150, 100, 60, 255)); dl.rectangle([30, sy + 26, W - 30, sy + 40], fill=(100, 64, 40, 255))
+            dl.rectangle([50, sy + 40, 70, sy + 120], fill=(100, 64, 40, 255)); dl.rectangle([W - 70, sy + 40, W - 50, sy + 120], fill=(100, 64, 40, 255))
+        img.alpha_composite(lay)
+        for row, sy in ((top, shelves[0]), (bot, shelves[-1] if mode == "big" else None)):
+            if not row or sy is None: continue
+            gp = lambda n: (lerp(50, 22, qz) if FS_CM[n] < 3 else 30) if row is top else 70
+            ws = [FS_CM[n] * k for n in row]; tot = sum(ws) + sum(gp(n) for n in row[:-1]); x = W / 2 - tot / 2
+            for i, n in enumerate(row):
+                r = FS_CM[n] / 2 * k; cx = x + r; x += 2 * r + gp(n)
+                st = 0.0
+                if n in add:
+                    idx = add.index(n); st = (dur * 0.12 if mode == "stand" else dur * 0.42) + idx * (dur * 0.5 / max(1, len(add)))
+                qa = ease((t - st) / 0.45) if n in add else 1.0
+                if qa <= 0: continue
+                cy = sy - r - (1 - qa) * 260
+                R.paste_c(img, _fs_fruit(FS_FRUIT[n], r), cx, cy, min(1.0, qa * 2))
+                small = FS_CM[n] < 3
+                if k > 30 or (not small and row is bot):
+                    ly = sy + (66 if (not small or i % 2 == 0) else 140)
+                    if small and i % 2 == 1:
+                        dd_ = ImageDraw.Draw(img); dd_.line([(cx, sy + 44), (cx, ly - 22)], fill=mix((5, 7, 15), (200, 205, 225), qa), width=2)
+                    lx_ = max(64, min(W - 64, cx))
+                    text(img, (lx_, ly), n.upper(), 28 if small else 40, (255, 255, 255) if n != "Earth" else acc, w="Black", stroke=4, a=qa)
+                    text(img, (lx_, ly + (32 if small else 42)), FS_LABEL[FS_FRUIT[n]], 24 if small else 30, acc2 if n != "Earth" else acc, w="ExtraBold", stroke=3, a=qa)
+                elif not small and k > 24:
+                    text(img, (cx, sy + 66), n.upper(), 34, (255, 255, 255), w="Black", stroke=4, a=(k - 24) / 6)
+                elif n == "Earth":
+                    d = ImageDraw.Draw(img); K.dashed_circle(d, cx, cy, r + 14, acc, 3)
+                    text(img, (cx, cy - r - 44), "EARTH", 32, acc, w="Black", stroke=4)
+        if mode == "big":
+            text(img, (540, 1480), "Jupiter: 21.9 cm", 54, acc, w="Black", stroke=5, a=ease((t - dur * 0.8) / 0.4))
+        return
+    if mode == "sun":
+        _fs_side(img, th, t, labels=True)
+        q = easeio((t - dur * 0.35) / max(0.6, dur * 0.5)); qa = ease((t - dur * 0.3) / 0.5)
+        if qa > 0:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rounded_rectangle([40, 340, W - 40, 510], 24, fill=(8, 10, 24, int(225 * qa)), outline=acc + (int(180 * qa),), width=3)
+            img.alpha_composite(lay); d = ImageDraw.Draw(img)
+            x0, x1 = 90, W - 90
+            d.line([(x0, 460), (x1, 460)], fill=mix((5, 7, 15), (200, 205, 225), qa), width=4)
+            R.paste_c(img, R.sun_sprite(12), x0, 460, qa)
+            xw = lerp(x0, x1, q); _fs_person(img, xw, 460, 46, col=(255, 255, 255), a=qa)
+            R.paste_c(img, _fs_fruit("grape", 6), x1, 454, qa)
+            text(img, (540, 385), f"Sun to Earth: {235 * q:.0f} m", 44, acc, w="Black", stroke=4, a=qa)
+            text(img, (x1, 495), "grape", 22, acc2, w="Bold", stroke=2, a=qa)
+            text(img, (540, 560), "a 3-minute walk", 38, (255, 255, 255), w="ExtraBold", stroke=4, a=ease((q - 0.9) / 0.1))
+        return
+
+# ---- scale64: "pitch" — the Solar System on a soccer pitch (IFAB: 105 × 68 m; centre circle r 9.15 m): Neptune's orbit (30.07 AU)
+# reaches both goal lines, so 1 AU = 1.746 m. Sun 16.2 mm (a marble on the centre spot), Earth 0.149 mm (half a 0.3 mm salt grain) at
+# 1.75 m, Jupiter 1.63 mm at 9.09 m (traces the centre circle), Uranus 33.5 m (≈ the touchlines, 34 m), Voyager 1 (1 light-day,
+# 173 AU) 302 m out, Proxima 469 km. Pitch drawn top-down in metres with mowing stripes and IFAB markings; camera = (vx, vy, px per m).
+# Modes: hook/tail (whole pitch + orbits + lens Earth vs salt grain) | orbits (orbits grow outward with labels) | speck (zoom 10 -> 240
+# px/m into the centre spot: marble Sun, dashed Earth orbit, 1.75 m ruler, lens) | circle (30 px/m: centre circle vs Jupiter's orbit) |
+# far (log zoom-out past Voyager 1, then a 0 -> 469 km strip to the nearest star).
+PT_AU = 105.0 / (2 * 30.07)
+PT_PL = [("Mercury", 0.387, (180, 170, 160), 200), ("Venus", 0.723, (235, 205, 140), 320), ("Earth", 1.0, (90, 160, 255), 35),
+         ("Mars", 1.524, (230, 110, 70), 140), ("Jupiter", 5.2038, (225, 180, 130), 300), ("Saturn", 9.537, (230, 205, 150), 210),
+         ("Uranus", 19.19, (150, 225, 235), 128), ("Neptune", 30.07, (100, 140, 255), 62)]
+PT_C = (540, 935)
+def _pt_xy(x, y, cam): vx, vy, s = cam; return (PT_C[0] + (x - vx) * s, PT_C[1] + (y - vy) * s)
+def _pt_pitch(img, cam, a=1.0):
+    vx, vy, s = cam; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    X = lambda x: PT_C[0] + (x - vx) * s; Y = lambda y: PT_C[1] + (y - vy) * s
+    m = 6.0
+    dl.rectangle([X(-34 - m), Y(-52.5 - m), X(34 + m), Y(52.5 + m)], fill=(28, 92, 46, al))
+    for i in range(20):
+        y0 = -52.5 + i * 5.25
+        dl.rectangle([X(-34), Y(y0), X(34), Y(y0 + 5.25)], fill=((44, 130, 62) if i % 2 else (38, 116, 56)) + (al,))
+    lw = max(2, int(0.12 * s + 0.5)); lc = (240, 245, 240, al)
+    dl.rectangle([X(-34), Y(-52.5), X(34), Y(52.5)], outline=lc, width=lw)
+    dl.line([(X(-34), Y(0)), (X(34), Y(0))], fill=lc, width=lw)
+    dl.ellipse([X(-9.15), Y(-9.15), X(9.15), Y(9.15)], outline=lc, width=lw)
+    cm = max(2.5, 0.11 * s); dl.ellipse([X(0) - cm, Y(0) - cm, X(0) + cm, Y(0) + cm], fill=lc)
+    for sg in (-1, 1):
+        gl = 52.5 * sg
+        dl.rectangle([X(-20.16), min(Y(gl), Y(gl - sg * 16.5)), X(20.16), max(Y(gl), Y(gl - sg * 16.5))], outline=lc, width=lw)
+        dl.rectangle([X(-9.16), min(Y(gl), Y(gl - sg * 5.5)), X(9.16), max(Y(gl), Y(gl - sg * 5.5))], outline=lc, width=lw)
+        ps = gl - sg * 11; dl.ellipse([X(0) - cm, Y(ps) - cm, X(0) + cm, Y(ps) + cm], fill=lc)
+        a0, a1 = (53.13, 126.87) if sg < 0 else (233.13, 306.87)
+        dl.arc([X(-9.15), Y(ps - 9.15), X(9.15), Y(ps + 9.15)], a0, a1, fill=lc, width=lw)
+        dl.rectangle([X(-3.66), min(Y(gl), Y(gl + sg * 2)), X(3.66), max(Y(gl), Y(gl + sg * 2))], outline=lc, width=lw)
+    img.alpha_composite(lay)
+def _pt_orbits(img, cam, upto=99.0, names=True, a=1.0, t=0.0, only=None):
+    d = ImageDraw.Draw(img); out = {}
+    for n, au, col, ang in PT_PL:
+        if only and n not in only: continue
+        rm = au * PT_AU
+        if rm > upto: continue
+        cx, cy = _pt_xy(0, 0, cam); r = rm * cam[2]
+        if r > 6000: continue
+        K.dashed_circle(d, cx, cy, r, mix((20, 60, 30), col, 0.85 * a), 3 if r < 200 else 4, step=4 if r > 300 else 8)
+        an = math.radians(ang + t * 360 / (au ** 1.5) / 40)
+        px, py = cx + r * math.cos(an), cy + r * math.sin(an)
+        d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=col, outline=(255, 255, 255), width=2); out[n] = (px, py)
+        if names and r > 60 and 0 < px < W and 300 < py < 1560:
+            text(img, (px + (16 if px < 900 else -16), py - 22), n, 30, col, w="Black", stroke=4, anchor="lm" if px < 900 else "rm", a=a)
+    return out
+def _pt_sunmark(img, cam, t, lab=True):
+    cx, cy = _pt_xy(0, 0, cam); d = ImageDraw.Draw(img); r = max(3.0, 0.0081 * cam[2])
+    R.paste_c(img, R.radial(60, [(0, (255, 230, 150, 200)), (0.3, (255, 200, 90, 90)), (1, (255, 160, 40, 0))]), cx, cy)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 214, 110))
+def _pt_lens_salt(L, q=1.0):
+    lr = L.width // 2; dl = ImageDraw.Draw(L); s = 500.0  # px per mm
+    h = 0.3 * s / 2; cx = lr + 62; cy = lr + 10
+    dl.polygon([(cx - h, cy - h), (cx + h, cy - h), (cx + h, cy + h), (cx - h, cy + h)], fill=(236, 240, 246, 255))
+    dl.polygon([(cx - h, cy - h), (cx - h + 26, cy - h - 22), (cx + h + 26, cy - h - 22), (cx + h, cy - h)], fill=(250, 252, 255, 255))
+    dl.polygon([(cx + h, cy - h), (cx + h + 26, cy - h - 22), (cx + h + 26, cy + h - 22), (cx + h, cy + h)], fill=(200, 206, 220, 255))
+    re = 0.1487 * s / 2
+    R.paste_c(L, R.earth_sprite(int(re), glow=None), lr - 88, lr + 30)
+    dl.text((lr - 88, lr + 30 + re + 26), "EARTH", font=F(26, "Black"), fill=(140, 200, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    dl.text((cx, cy + h + 26), "SALT GRAIN", font=F(24, "Black"), fill=(255, 255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+CAM0 = (0.0, 0.0, 9.6)
+def _pt_hook(img, th, t):
+    _pt_pitch(img, CAM0); pos = _pt_orbits(img, CAM0, names=False, t=t); _pt_sunmark(img, CAM0, t)
+    for n, xy in pos.items():
+        if n in ("Neptune", "Uranus", "Jupiter"):
+            text(img, (xy[0] + 14, xy[1] - 20), n, 30, (255, 255, 255), w="Black", stroke=4, anchor="lm")
+    _lensclip(img, (800, 1300), 175, pos["Earth"], _pt_lens_salt)
+    text(img, (800, 1505), "0.15 mm  vs  0.3 mm", 38, tuple(th["accent"]), w="Black", stroke=4)
+def pitch_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _pt_hook(img, th, t); return
+    if mode == "orbits":
+        q = easeio((t - 0.3) / max(0.6, dur * 0.75)); upto = 0.5 + q * 52.5
+        _pt_pitch(img, CAM0); _pt_orbits(img, CAM0, upto=upto, t=t); _pt_sunmark(img, CAM0, t)
+        def lens_m(L):
+            lr = L.width // 2; s = 9.0; R.paste_c(L, R.radial(int(16.2 * s * 1.6), [(0, (190, 230, 255, 255)), (0.55, (80, 140, 230, 255)), (0.62, (40, 80, 160, 255)), (0.625, (0, 0, 0, 0)), (1, (0, 0, 0, 0))]), lr, lr)
+            dl = ImageDraw.Draw(L); dl.arc([lr - 40, lr - 46, lr + 10, lr - 10], 200, 290, fill=(255, 255, 255, 230), width=6)
+            dl.text((lr, lr + 110), "16 mm", font=F(30, "Black"), fill=(255, 255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        _lensclip(img, (850, 470), 130, PT_C, lens_m, a=ease(t / 0.6))
+        text(img, (850, 625), "SUN = a marble", 34, acc, w="Black", stroke=4, a=ease(t / 0.6))
+        if upto > 52:
+            text(img, (540, 1530), "Neptune: the goal lines", 46, acc2, w="Black", stroke=5)
+        return
+    if mode == "speck":
+        q = easeio(t / max(0.6, dur * 0.4)); s = 9.6 * (240 / 9.6) ** q; cam = (0.0, 0.0, s)
+        _pt_pitch(img, cam); pos = _pt_orbits(img, cam, names=q > 0.95, t=0, only=("Mercury", "Venus", "Earth", "Mars"))
+        cx, cy = _pt_xy(0, 0, cam); d = ImageDraw.Draw(img)
+        mr = max(2.0, 0.0081 * s)
+        d.ellipse([cx - mr, cy - mr, cx + mr, cy + mr], fill=(120, 180, 250), outline=(230, 240, 255))
+        qr = ease((t - dur * 0.45) / 0.5)
+        if qr > 0 and "Earth" in pos:
+            ex, ey = pos["Earth"]
+            d.line([(cx, cy), (ex, ey)], fill=mix((30, 100, 50), (255, 255, 255), qr), width=4)
+            text(img, ((cx + ex) / 2 + 50, (cy + ey) / 2 - 10), "1.75 m", 50, (255, 255, 255), w="Black", stroke=5, a=qr)
+            _lensclip(img, (330, 1300), 165, (ex, ey), _pt_lens_salt, a=qr)
+            text(img, (330, 1495), "Earth: 0.15 mm", 40, acc, w="Black", stroke=4, a=qr)
+        return
+    if mode == "circle":
+        q = easeio(t / max(0.6, dur * 0.35)); s = lerp(9.6, 32.0, q); cam = (0.0, 0.0, s)
+        _pt_pitch(img, cam); _pt_sunmark(img, cam, t)
+        pos = _pt_orbits(img, cam, names=False, t=0, only=("Mercury", "Venus", "Earth", "Mars", "Jupiter"))
+        qa = ease((t - dur * 0.4) / 0.5)
+        if qa > 0:
+            cx, cy = _pt_xy(0, 0, cam); r = 5.2038 * PT_AU * s
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.ellipse([cx - r, cy - r, cx + r, cy + r], outline=acc + (int(230 * qa),), width=6); img.alpha_composite(lay)
+            jx, jy = pos["Jupiter"]
+            text(img, (540, 380), "centre circle: 9.15 m", 44, (255, 255, 255), w="Black", stroke=4, a=qa)
+            text(img, (540, 440), "Jupiter's orbit: 9.09 m", 44, acc, w="Black", stroke=4, a=qa)
+            text(img, (jx, jy + 50), "Jupiter · 1.6 mm", 34, acc, w="Black", stroke=4, a=qa)
+        return
+    if mode == "far":
+        q1 = easeio(t / max(0.6, dur * 0.4)); s = 9.6 * (0.9 / 9.6) ** q1; cam = (0.0, -150.0 * q1, s)
+        if q1 < 1 or t < dur * 0.45:
+            _pt_pitch(img, cam); _pt_sunmark(img, cam, t)
+            vy = -302.0; vx_, vy_ = _pt_xy(0, vy, cam); d = ImageDraw.Draw(img)
+            sx_, sy_ = _pt_xy(0, 0, cam)
+            if vy_ > 300:
+                for yy in range(int(vy_), int(sy_), 18): d.line([(vx_, yy), (vx_, yy + 9)], fill=(220, 225, 240), width=3)
+                d.ellipse([vx_ - 9, vy_ - 9, vx_ + 9, vy_ + 9], fill=acc)
+                text(img, (vx_ + 24, vy_), "Voyager 1 · 302 m", 40, acc, w="Black", stroke=4, anchor="lm")
+                text(img, (vx_ + 24, vy_ + 46), "one light-day out", 30, (255, 255, 255), w="ExtraBold", stroke=3, anchor="lm")
+        q2 = easeio((t - dur * 0.45) / max(0.6, dur * 0.45)); qa = ease((t - dur * 0.42) / 0.4)
+        if qa > 0:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, int(200 * qa))); img.alpha_composite(lay); d = ImageDraw.Draw(img)
+            y0, y1 = 1380, 470
+            d.line([(540, y0), (540, y1)], fill=mix((0, 0, 0), (120, 130, 160), qa), width=4)
+            yk = lerp(y0, y1, q2); d.line([(540, y0), (540, yk)], fill=mix((0, 0, 0), acc, qa), width=8)
+            d.rectangle([520, y0 - 14, 560, y0 + 14], fill=mix((0, 0, 0), (60, 150, 80), qa), outline=(255, 255, 255))
+            text(img, (590, y0), "the stadium", 34, (255, 255, 255), w="Black", stroke=3, anchor="lm", a=qa)
+            R.paste_c(img, K.star_sprite(16, (255, 190, 150)), 540, y1, qa)
+            text(img, (590, y1), "Proxima Centauri", 38, (255, 210, 180), w="Black", stroke=3, anchor="lm", a=qa)
+            text(img, (250, (y0 + y1) / 2), f"{469 * q2:,.0f} km", 74, acc, w="Black", stroke=5, a=qa)
+            text(img, (250, (y0 + y1) / 2 + 70), "the next marble", 32, (255, 255, 255), w="ExtraBold", stroke=3, a=qa)
         return
 
 def tts(beats, outdir, voice):
