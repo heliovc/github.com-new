@@ -4897,7 +4897,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d26a-perereca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-25T18:11:38.346491-03:00",
+  "thumb_retry_after": "2026-12-26T00:22:23.897746-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-25T22:13:07.327590-03:00"
@@ -5520,6 +5520,8 @@
   "related_key": "cosmic-ep20-long",
   "pinned_comment": "On this soccer field, where does Pluto land: inside the stadium or out in the parking lot? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
-  "related_done": "2026-12-25T08:46:31.425316-03:00"
+  "related_done": "2026-12-25T08:46:31.425316-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-182611-erro-comment-cosmic-scale64-short.png)"
  }
 }
