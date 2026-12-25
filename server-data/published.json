@@ -5521,7 +5521,7 @@
   "pinned_comment": "On this soccer field, where does Pluto land: inside the stadium or out in the parking lot? Full video: If the Sun Were a Grain of Sand, the Universe Would Fit Inside Our Solar System",
   "related_attempts": 1,
   "related_done": "2026-12-25T08:46:31.425316-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-183221-erro-comment-cosmic-scale64-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-184209-erro-comment-cosmic-scale64-short.png)"
  }
 }
