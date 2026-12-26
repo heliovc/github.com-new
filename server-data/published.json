@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T02:32:04.274547-03:00"
+  "comment_retry_after": "2026-12-26T08:42:22.970840-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -5357,7 +5357,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T02:33:15.345687-03:00",
+  "thumb_retry_after": "2026-12-26T08:43:33.219253-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T07:52:04.077015-03:00"
