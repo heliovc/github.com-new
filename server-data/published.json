@@ -5557,5 +5557,41 @@
   "kind": "long",
   "publish_at": "2026-12-27T11:45:00-03:00",
   "pinned_comment": "Qual bicho vem na próxima semana?"
+ },
+ "cosmic-scale65-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/KmPz7dFHMbA",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-26T12:15:00-03:00",
+  "at": "2026-12-26T08:36:12.962616-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "The Asteroid That Killed the Dinosaurs Was Taller Than Mount Everest #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-26T12:15:00-03:00",
+  "related_key": "cosmic-ep14-long",
+  "pinned_comment": "Which mountain should we line up next to it: K2, Olympus Mons or Mauna Kea? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
+  "related_attempts": 1,
+  "related_done": "2026-12-26T08:42:57.256143-03:00"
+ },
+ "cosmic-scale66-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/AmdpG2EhN6A",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-26T18:15:00-03:00",
+  "at": "2026-12-26T08:40:44.662031-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "The Sun's Surface Is Boiling. Each Bubble Is the Size of Texas #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-26T18:15:00-03:00",
+  "related_key": "cosmic-ep17-long",
+  "pinned_comment": "Driving at 100 km/h, how long would it take to cross one bubble? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
+  "related_attempts": 1,
+  "related_done": "2026-12-26T08:45:28.079159-03:00"
  }
 }
