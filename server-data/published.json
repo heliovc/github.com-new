@@ -5598,7 +5598,7 @@
   "pinned_comment": "Driving at 100 km/h, how long would it take to cross one bubble? Full video: What If We Swapped the Sun for 5 Other Stars? One Puts Earth INSIDE It",
   "related_attempts": 1,
   "related_done": "2026-12-26T08:45:28.079159-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261226-183303-erro-comment-cosmic-scale66-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261226-184229-erro-comment-cosmic-scale66-short.png)"
  }
 }
