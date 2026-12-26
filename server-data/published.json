@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T03:11:58.543496-03:00",
+  "thumb_retry_after": "2026-12-26T09:21:45.991671-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -5075,8 +5075,8 @@
   "kind": "long",
   "publish_at": "2026-12-20T11:45:00-03:00",
   "pinned_comment": "Qual bicho vem na próxima semana?",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=SGCTWdKEy_0\", waiting until \"domcontentloaded\"\n (20261226-032301-erro-comment-c5-longo-20261220.png)",
   "comment_retry_after": "2026-12-26T03:13:24.660482-03:00"
  },
  "cosmic-rank44-short": {
