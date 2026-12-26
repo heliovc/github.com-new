@@ -5577,7 +5577,9 @@
   "related_key": "cosmic-ep14-long",
   "pinned_comment": "Which mountain should we line up next to it: K2, Olympus Mons or Mauna Kea? Full video: What If an Asteroid Hit the Ocean? A 10 km Rock Would Hit the Seafloor",
   "related_attempts": 1,
-  "related_done": "2026-12-26T08:42:57.256143-03:00"
+  "related_done": "2026-12-26T08:42:57.256143-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261226-122328-erro-comment-cosmic-scale65-short.png)"
  },
  "cosmic-scale66-short": {
   "attempts": 1,
