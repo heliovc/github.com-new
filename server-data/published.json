@@ -4654,7 +4654,7 @@
   "thumb_retry_after": "2026-12-26T08:12:26.610881-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T07:02:16.172194-03:00"
+  "comment_retry_after": "2026-12-26T13:06:41.322921-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T07:03:22.757775-03:00",
+  "thumb_retry_after": "2026-12-26T13:07:48.478528-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T10:32:03.315705-03:00"
@@ -5423,7 +5423,7 @@
   "thumb_retry_after": "2026-12-26T08:16:33.147670-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T07:04:45.143263-03:00"
+  "comment_retry_after": "2026-12-26T13:09:12.842367-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5523,5 +5523,24 @@
   "related_done": "2026-12-25T08:46:31.425316-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261225-184209-erro-comment-cosmic-scale64-short.png)"
+ },
+ "c5-d34a-poraque": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/Ru2-CsRb8l8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-27T12:45:00-03:00",
+  "at": "2026-12-26T07:04:57.879608-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um poraquê, o peixe-elétrico? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-27T12:45:00-03:00",
+  "pinned_comment": "Você sabia que a pilha foi inspirada num peixe? Qual bicho elétrico vem no próximo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-26T13:10:36.547999-03:00"
  }
 }
