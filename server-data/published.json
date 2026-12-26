@@ -5076,8 +5076,8 @@
   "publish_at": "2026-12-20T11:45:00-03:00",
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=SGCTWdKEy_0\", waiting until \"domcontentloaded\"\n (20261226-032301-erro-comment-c5-longo-20261220.png)",
-  "comment_retry_after": "2026-12-26T03:13:24.660482-03:00"
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-26T09:32:05.270846-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
