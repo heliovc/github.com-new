@@ -1,0 +1,177 @@
+{
+ "total": 570.0504166666666,
+ "segments": [
+  {
+   "kind": "intro",
+   "t0": 0.0,
+   "dur": 17.47072916666667,
+   "dir": null
+  },
+  {
+   "kind": "bridge",
+   "t0": 17.47072916666667,
+   "dur": 5.790354166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 23.261083333333335,
+   "dur": 32.87,
+   "dir": "d28a-escorpiao"
+  },
+  {
+   "kind": "bridge",
+   "t0": 56.131083333333336,
+   "dur": 6.0013125,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 62.132395833333334,
+   "dur": 48.4,
+   "dir": "d04b-rato"
+  },
+  {
+   "kind": "bridge",
+   "t0": 110.53239583333334,
+   "dur": 6.463604166666666,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 116.99600000000001,
+   "dur": 45.61,
+   "dir": "d01b-lagartixa"
+  },
+  {
+   "kind": "bridge",
+   "t0": 162.606,
+   "dur": 5.706895833333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 168.31289583333333,
+   "dur": 37.06,
+   "dir": "d33a-acaro"
+  },
+  {
+   "kind": "bridge",
+   "t0": 205.37289583333333,
+   "dur": 5.58325,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 210.95614583333332,
+   "dur": 36.75,
+   "dir": "d05a-pulga"
+  },
+  {
+   "kind": "bridge",
+   "t0": 247.70614583333332,
+   "dur": 5.15375,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 252.85989583333333,
+   "dur": 49.29,
+   "dir": "d05b-cachorro"
+  },
+  {
+   "kind": "bridge",
+   "t0": 302.14989583333335,
+   "dur": 6.6915625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 308.8414583333333,
+   "dur": 35.46,
+   "dir": "d27a-vespa"
+  },
+  {
+   "kind": "bridge",
+   "t0": 344.3014583333333,
+   "dur": 5.614791666666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 349.91625,
+   "dur": 33.91,
+   "dir": "d32a-bichodaseda"
+  },
+  {
+   "kind": "bridge",
+   "t0": 383.82624999999996,
+   "dur": 5.278979166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 389.1052291666666,
+   "dur": 35.71,
+   "dir": "d31a-louva"
+  },
+  {
+   "kind": "bridge",
+   "t0": 424.8152291666666,
+   "dur": 5.867458333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 430.68268749999993,
+   "dur": 35.71,
+   "dir": "d29a-cigarra"
+  },
+  {
+   "kind": "bridge",
+   "t0": 466.3926874999999,
+   "dur": 6.2074375,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 472.60012499999993,
+   "dur": 34.33,
+   "dir": "d06a-morcego"
+  },
+  {
+   "kind": "bridge",
+   "t0": 506.9301249999999,
+   "dur": 6.140604166666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 513.0707291666666,
+   "dur": 33.13,
+   "dir": "d30a-besouro"
+  },
+  {
+   "kind": "outro",
+   "t0": 546.2007291666666,
+   "dur": 23.8496875,
+   "dir": null
+  }
+ ],
+ "chapters": [
+  "00:00 Abertura",
+  "00:17 1. Escorpião no ralo",
+  "00:56 2. Rato no poço do elevador",
+  "01:50 3. Lagartixa atrás da geladeira",
+  "02:42 4. Ácaro no travesseiro",
+  "03:25 5. Pulga pulando 80 vezes o tamanho",
+  "04:07 6. Cachorro no banco de trás do carro",
+  "05:02 7. Vespa que fabrica papel",
+  "05:44 8. Bicho-da-seda e o fio de seda",
+  "06:23 9. Louva-a-deus e os óculos 3D",
+  "07:04 10. Cigarra cantando",
+  "07:46 11. Morcego caçando no escuro",
+  "08:26 12. Besouro-bombardeiro",
+  "09:06 Ranking da semana"
+ ]
+}

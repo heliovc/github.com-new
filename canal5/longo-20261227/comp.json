@@ -1,0 +1,182 @@
+{
+ "key": "c5-longo-20261227",
+ "format": "compilation",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "music": {
+  "bpm": 94,
+  "root": 57,
+  "prog": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "seed": 361,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "intro": {
+  "headline": "12 BICHOS",
+  "text": [
+   "Um besouro dispara um jato a *100 graus*.",
+   "Um louva-a-deus vai ao cinema de *óculos 3D*.",
+   "E uma lagarta fabrica quase *1 quilômetro* de fio.",
+   "Hoje você vai ser *12* bichos diferentes.",
+   "Da sua casa até a beira da lagoa, cada um mostra como uma coisa funciona *por dentro*."
+  ]
+ },
+ "items": [
+  {
+   "dir": "d28a-escorpiao",
+   "name": "ESCORPIÃO",
+   "chapter": "Escorpião no ralo",
+   "bridge": [
+    "Começando no quintal, de noite, perto do ralo.",
+    "Quem mora no cano é um *escorpião*."
+   ]
+  },
+  {
+   "dir": "d04b-rato",
+   "name": "RATO",
+   "chapter": "Rato no poço do elevador",
+   "bridge": [
+    "Do cano do quintal para o fundo do prédio.",
+    "Você é um *rato*, lá embaixo do elevador."
+   ]
+  },
+  {
+   "dir": "d01b-lagartixa",
+   "name": "LAGARTIXA",
+   "chapter": "Lagartixa atrás da geladeira",
+   "bridge": [
+    "Subindo do poço para dentro de um apartamento.",
+    "Atrás da geladeira, mora uma *lagartixa*."
+   ]
+  },
+  {
+   "dir": "d33a-acaro",
+   "name": "ÁCARO",
+   "chapter": "Ácaro no travesseiro",
+   "bridge": [
+    "Da cozinha para o quarto.",
+    "O bicho agora é tão pequeno que cabe num *fio* da fronha."
+   ]
+  },
+  {
+   "dir": "d05a-pulga",
+   "name": "PULGA",
+   "chapter": "Pulga pulando 80 vezes o tamanho",
+   "bridge": [
+    "Do travesseiro para o tapete da sala.",
+    "Ali espera uma *pulga*, pronta pra pular."
+   ]
+  },
+  {
+   "dir": "d05b-cachorro",
+   "name": "CACHORRO",
+   "chapter": "Cachorro no banco de trás do carro",
+   "bridge": [
+    "A pulga queria o cachorro.",
+    "E o cachorro? Foi passear de *carro*."
+   ]
+  },
+  {
+   "dir": "d27a-vespa",
+   "name": "VESPA",
+   "chapter": "Vespa que fabrica papel",
+   "bridge": [
+    "De volta pra casa, olha pra cima, embaixo do telhado.",
+    "Uma *vespa* está fabricando papel."
+   ]
+  },
+  {
+   "dir": "d32a-bichodaseda",
+   "name": "BICHO-DA-SEDA",
+   "chapter": "Bicho-da-seda e o fio de seda",
+   "bridge": [
+    "A vespa faz papel. Outro inseto faz *fio*.",
+    "Você é um bicho-da-seda."
+   ]
+  },
+  {
+   "dir": "d31a-louva",
+   "name": "LOUVA-A-DEUS",
+   "chapter": "Louva-a-deus e os óculos 3D",
+   "bridge": [
+    "Da amoreira para a roseira do jardim.",
+    "Quem caça ali é um *louva-a-deus*."
+   ]
+  },
+  {
+   "dir": "d29a-cigarra",
+   "name": "CIGARRA",
+   "chapter": "Cigarra cantando",
+   "bridge": [
+    "No jardim, tem um barulho que não para.",
+    "É uma *cigarra*, lá no tronco da árvore."
+   ]
+  },
+  {
+   "dir": "d06a-morcego",
+   "name": "MORCEGO",
+   "chapter": "Morcego caçando no escuro",
+   "bridge": [
+    "A cigarra canta de dia. Quando escurece, sai outro caçador.",
+    "Você é um *morcego*."
+   ]
+  },
+  {
+   "dir": "d30a-besouro",
+   "name": "BESOURO",
+   "chapter": "Besouro-bombardeiro",
+   "bridge": [
+    "E terminando na beira de uma lagoa.",
+    "Um besourinho de *1 centímetro* tem uma arma secreta."
+   ]
+  }
+ ],
+ "outro": {
+  "ranking": [
+   {
+    "dir": "d32a-bichodaseda",
+    "at": "terceiro"
+   },
+   {
+    "dir": "d31a-louva",
+    "at": "segundo"
+   },
+   {
+    "dir": "d30a-besouro",
+    "at": "primeiro"
+   }
+  ],
+  "text": [
+   "E o bicho mais extremo da semana?",
+   "Em terceiro, o bicho-da-seda, com quase *1 quilômetro* de fio sem emenda.",
+   "Em segundo, o louva-a-deus, o único inseto conhecido que enxerga em *3D*.",
+   "E em primeiro, o besouro-bombardeiro: engolido por um sapo, ficou quase *2 horas* lá dentro e saiu vivo.",
+   "Qual desses você queria ser?",
+   "Escreve aqui embaixo qual bicho vem na *próxima* semana."
+  ]
+ },
+ "publish": {
+  "title": "E se você fosse um bicho? 12 animais mostram como funcionam a sua casa e o jardim",
+  "description": "Doze bichos, doze segredos por dentro: o escorpião que mora no cano do ralo, o rato no fundo do poço do elevador, a lagartixa atrás da geladeira, o ácaro do travesseiro, a pulga que pula 80 vezes o próprio tamanho, o cachorro no banco de trás do carro, a vespa que fabrica papel, o bicho-da-seda e seu quilômetro de fio, o louva-a-deus que foi ao cinema de óculos 3D, a cigarra que grita como um show, o morcego que caça no escuro e o besouro que dispara um jato fervendo.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n{CAPITULOS}\n\nFontes (de cada episódio):\n- Escorpião no ralo: Instituto Butantan, livreto/biologia dos escorpiões; Journal of Arachnology 49(2) (2021), Asexual reproduction in a sexual population of the Brazilian yellow scorpion.\n- Rato no poço do elevador: ASME; ASME A17.1 / CSA B44.\n- Lagartixa atrás da geladeira: Danfoss; Penn State EGEE 102.\n- Ácaro no travesseiro: Arlian (1992), Exp. Appl. Acarol. 16; Arlian & Morgan / PubMed 10096801.\n- Pulga pulando 80 vezes o tamanho: Sutton & Burrows (2011); Bennet-Clark & Lucey (1967).\n- Cachorro no banco de trás do carro: U.S. Department of Energy; Motor de 4 tempos.\n- Vespa que fabrica papel: Réaumur (1719), memória à Academia Real de Ciências de Paris; Sheehan & Tibbetts (2011), Specialized Face Learning Is Associated with Individual Recognition in Paper Wasps, Science 334.\n- Bicho-da-seda e o fio de seda: Tanaka et al. (2009), Current Biology 19; FAO, Silk reeling and testing manual, cap. 3.\n- Louva-a-deus e os óculos 3D: Nityananda et al. (2016), Scientific Reports 6; Nityananda et al. (2018), Current Biology 28.\n- Cigarra cantando: UFMG Ciência no Ar, Mitos sobre cigarras (não estoura; a casca é a exúvia da muda); University of Florida Book of Insect Records, cap. 24 Loudest (Petti).\n- Morcego caçando no escuro: Elemans, Mead, Jakobsen & Ratcliffe (2011); Grinnell & Griffin (1958).\n- Besouro-bombardeiro: Sugiura & Sato (2018), Biology Letters 14; Arndt et al. (2015), Science 348.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+  "tags": [
+   "e se você fosse",
+   "animais",
+   "como funciona",
+   "curiosidades",
+   "ciência",
+   "bichos",
+   "compilação"
+  ],
+  "publish_at": "2026-12-27T11:00:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ }
+}

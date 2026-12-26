@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-26T06:39:31-03:00",
+ "items": [
+  {
+   "key": "c5-d34a-poraque",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse um poraquê, o peixe-elétrico? #shorts",
+   "description": "O poraquê (Electrophorus), o famoso peixe-elétrico da Amazônia, não é uma enguia: é parente dos peixes-faca. Ele enxerga mal e vive em água turva, então usa um órgão de descarga fraquinha para criar um campo elétrico em volta do corpo e sentir o que mexe nesse campo (eletrolocalização). Quase todo o rabo é feito de órgãos elétricos: milhares de células achatadas (eletrócitos) empilhadas em fila. Cada uma gera só uns 0,15 volt, mas quando todas disparam ao mesmo tempo, em série, as tensões se somam, como pilhas numa lanterna. Em 2019, cientistas descreveram uma espécie nova, Electrophorus voltai, e mediram nela uma descarga de 860 volts, a mais forte já registrada num animal (o normal fica entre 150 e 570 V). O nome homenageia Alessandro Volta, que em 1800 apresentou a primeira pilha elétrica, discos de metal empilhados, e a descreveu como um \"órgão elétrico artificial\", comparando-a aos peixes elétricos (a raia-torpedo e o poraquê). Nunca chegue perto de um poraquê: o choque é perigoso. Qual bicho elétrico você quer ver no próximo?\n\nVisão do Bicho: o campo elétrico fraco em volta do corpo, que acende onde há uma pedra ou um peixinho.\n\nFontes: de Santana et al. (2019), Nature Communications — Electrophorus voltai, 860 V; Cornell CALS e PBS NOVA (2019) — notícias da descoberta; Wikipedia, Electric eel — eletrócitos em série e eletrolocalização; APS News, \"March 20, 1800: Volta describes the Electric Battery\"; JSTOR Daily, \"Electric fish and the first battery\". Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #poraque #peixeeletrico #amazonia #ciencia",
+   "tags": [
+    "poraquê",
+    "peixe-elétrico",
+    "enguia elétrica",
+    "Electrophorus voltai",
+    "Alessandro Volta",
+    "pilha",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-27T12:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Você sabia que a pilha foi inspirada num peixe? Qual bicho elétrico vem no próximo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}

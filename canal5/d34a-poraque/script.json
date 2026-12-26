@@ -1,0 +1,357 @@
+{
+ "key": "c5-d34a-poraque",
+ "title": "E se você fosse um poraquê, o peixe-elétrico?",
+ "animal": "poraquê (peixe-elétrico, Electrophorus voltai)",
+ "grupo": "peixe de água doce",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "poraque",
+ "accent": [
+  255,
+  214,
+  40
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 2 m · CHOQUE: 860 V",
+ "music": {
+  "bpm": 120,
+  "root": 47,
+  "prog": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "seed": 547,
+  "inst": "pluck",
+  "density": 0.55
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu sou um peixe de rio. E dou choque de *860* volts."
+  },
+  {
+   "scene": "river",
+   "text": "Eu enxergo mal. Moro na água *barrenta* da Amazônia."
+  },
+  {
+   "scene": "vision",
+   "text": "Então solto um choque fraquinho e *sinto* tudo em volta."
+  },
+  {
+   "scene": "cells",
+   "text": "Meu rabo é quase todo bateria: milhares de *células* empilhadas."
+  },
+  {
+   "scene": "cell",
+   "text": "Cada uma faz só uns 0,15 volt. Quase *nada*."
+  },
+  {
+   "scene": "series",
+   "text": "Mas todas disparam juntas, em fila, como pilhas *somadas*."
+  },
+  {
+   "scene": "boom",
+   "text": "Resultado: 860 volts. O choque mais forte já medido num *bicho*."
+  },
+  {
+   "scene": "volta",
+   "text": "Há mais de 200 anos, um italiano se inspirou em peixes elétricos."
+  },
+  {
+   "scene": "pile",
+   "text": "Empilhou discos de metal e inventou a primeira *pilha*."
+  },
+  {
+   "scene": "loop",
+   "text": "O nome dele era Volta. O meu, de cientista, é *Voltai*. Porque eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*860 VOLTS* NO RIO",
+     "at": "volts"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 90,
+     "gain": -24
+    },
+    {
+     "type": "kick",
+     "at": "860",
+     "gain": -11
+    }
+   ]
+  },
+  "river": {
+   "labels": [
+    {
+     "text": "ÁGUA *BARRENTA*",
+     "at": "barrenta"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "enxergo",
+     "gain": -13
+    },
+    {
+     "type": "wind",
+     "at": "barrenta",
+     "d": 1.2,
+     "gain": -23
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *campo elétrico*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "choque",
+     "gain": -14
+    },
+    {
+     "type": "rise",
+     "at": "sinto",
+     "d": 0.9,
+     "f0": 300,
+     "f1": 1100,
+     "gain": -18
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "cells": {
+   "labels": [
+    {
+     "text": "RABO = *BATERIA*",
+     "at": "bateria"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "milhares",
+     "gain": -13
+    },
+    {
+     "type": "tic",
+     "at": "células",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "cell": {
+   "labels": [
+    {
+     "text": "*0,15 V* CADA",
+     "at": "volt"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "0,15",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "nada",
+     "gain": -13
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "series": {
+   "labels": [
+    {
+     "text": "TODAS *JUNTAS*",
+     "at": "juntas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "disparam",
+     "d": 1.2,
+     "f0": 200,
+     "f1": 900,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "somadas",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "boom": {
+   "labels": [
+    {
+     "text": "*RECORDE* ANIMAL",
+     "at": "bicho"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "860",
+     "gain": -9
+    },
+    {
+     "type": "hum",
+     "at": "860",
+     "d": 1.4,
+     "f0": 120,
+     "gain": -20
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "volta": {
+   "labels": [
+    {
+     "text": "ITÁLIA, *1800*",
+     "at": "italiano"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "italiano",
+     "gain": -13
+    },
+    {
+     "type": "blip_up",
+     "at": "elétricos",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "pile": {
+   "labels": [
+    {
+     "text": "A PRIMEIRA *PILHA*",
+     "at": "pilha"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "discos",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "metal",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "pilha",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "VOLTA → *VOLTAI*",
+     "at": "voltai"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "voltai",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1100,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UM PEIXE*",
+   "DE 860 VOLTS?"
+  ],
+  "hook": "QUASE 4× A TOMADA",
+  "hook_y": 1740,
+  "sprite_s": 900,
+  "sprite_rot": -10,
+  "you": [
+   860,
+   1010
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um poraquê, o peixe-elétrico? #shorts",
+  "description": "O poraquê (Electrophorus), o famoso peixe-elétrico da Amazônia, não é uma enguia: é parente dos peixes-faca. Ele enxerga mal e vive em água turva, então usa um órgão de descarga fraquinha para criar um campo elétrico em volta do corpo e sentir o que mexe nesse campo (eletrolocalização). Quase todo o rabo é feito de órgãos elétricos: milhares de células achatadas (eletrócitos) empilhadas em fila. Cada uma gera só uns 0,15 volt, mas quando todas disparam ao mesmo tempo, em série, as tensões se somam, como pilhas numa lanterna. Em 2019, cientistas descreveram uma espécie nova, Electrophorus voltai, e mediram nela uma descarga de 860 volts, a mais forte já registrada num animal (o normal fica entre 150 e 570 V). O nome homenageia Alessandro Volta, que em 1800 apresentou a primeira pilha elétrica, discos de metal empilhados, e a descreveu como um \"órgão elétrico artificial\", comparando-a aos peixes elétricos (a raia-torpedo e o poraquê). Nunca chegue perto de um poraquê: o choque é perigoso. Qual bicho elétrico você quer ver no próximo?\n\nVisão do Bicho: o campo elétrico fraco em volta do corpo, que acende onde há uma pedra ou um peixinho.\n\nFontes: de Santana et al. (2019), Nature Communications — Electrophorus voltai, 860 V; Cornell CALS e PBS NOVA (2019) — notícias da descoberta; Wikipedia, Electric eel — eletrócitos em série e eletrolocalização; APS News, \"March 20, 1800: Volta describes the Electric Battery\"; JSTOR Daily, \"Electric fish and the first battery\". Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #poraque #peixeeletrico #amazonia #ciencia",
+  "tags": [
+   "poraquê",
+   "peixe-elétrico",
+   "enguia elétrica",
+   "Electrophorus voltai",
+   "Alessandro Volta",
+   "pilha",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-27T12:00:00-03:00",
+  "pinned_comment": "Você sabia que a pilha foi inspirada num peixe? Qual bicho elétrico vem no próximo?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "de Santana et al. (2019), Nature Communications 10: 4000, \"Unexpected species diversity in electric eels with a description of the strongest living bioelectricity generator\" — E. voltai, descarga de 860 V (normal 151–572 V). https://www.nature.com/articles/s41467-019-11690-z",
+  "Cornell CALS (2019), \"Scientists shocked: discover two new species of electric eel\". https://cals.cornell.edu/news/2019/09/scientists-shocked-discover-two-new-species-of-electric-eel",
+  "PBS NOVA (2019), \"Newly described species of electric eel serves up shocks of 860 volts\" — alta tensão, ~1 A; eletrolocalização em água turva. https://www.pbs.org/wgbh/nova/article/electric-eel-species",
+  "APS News (2006), \"March 20, 1800: Volta describes the Electric Battery\" — pilha de discos, \"órgão elétrico artificial\" comparado à raia-torpedo e ao poraquê. https://www.aps.org/apsnews/2006/03/this-month-in-physics-history",
+  "JSTOR Daily, \"Electric Fish and the First Battery\". https://daily.jstor.org/electric-fish-and-the-first-battery/",
+  "Wikipedia, Electric eel — eletrócitos em série (~0,15 V cada), órgão de Sachs de baixa tensão para eletrolocalização. https://en.wikipedia.org/wiki/Electric_eel"
+ ]
+}
