@@ -4654,7 +4654,7 @@
   "thumb_retry_after": "2026-12-26T14:21:51.866555-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T13:06:41.322921-03:00"
+  "comment_retry_after": "2026-12-26T19:12:32.873426-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T13:07:48.478528-03:00",
+  "thumb_retry_after": "2026-12-26T19:13:52.099339-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T16:42:21.342931-03:00"
@@ -5423,7 +5423,7 @@
   "thumb_retry_after": "2026-12-26T14:25:39.774890-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T13:09:12.842367-03:00"
+  "comment_retry_after": "2026-12-26T19:15:43.248244-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T13:10:36.547999-03:00"
+  "thumb_retry_after": "2026-12-26T19:17:11.859653-03:00"
  },
  "c5-longo-20261227": {
   "attempts": 1,
