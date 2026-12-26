@@ -4651,7 +4651,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T08:12:26.610881-03:00",
+  "thumb_retry_after": "2026-12-26T14:21:51.866555-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T13:06:41.322921-03:00"
@@ -4768,7 +4768,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d24a-sagui.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T08:13:42.658404-03:00",
+  "thumb_retry_after": "2026-12-26T14:23:00.884405-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T12:03:05.935607-03:00"
@@ -4793,7 +4793,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T08:14:59.283951-03:00",
+  "thumb_retry_after": "2026-12-26T14:24:22.891578-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T13:34:29.128341-03:00"
@@ -5420,7 +5420,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-26T08:16:33.147670-03:00",
+  "thumb_retry_after": "2026-12-26T14:25:39.774890-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-26T13:09:12.842367-03:00"
