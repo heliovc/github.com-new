@@ -202,8 +202,16 @@ Aprendizados (24/12): lente com conteúdo recortado (_lensclip: camada própria 
              Proxima a 469 km; campo visto de cima em metros com faixas de grama e marcações; vis.mode = hook/tail (campo + órbitas + lente
              Terra x grão de sal) | orbits (órbitas crescendo) | speck (zoom 10 -> 240 px/m no ponto central) | circle (círculo central x
              órbita de Júpiter) | far (zoom log para fora até a Voyager, depois faixa 0 -> 469 km) (scale64).
+  "dinorock": o asteroide de Chicxulub (10+ km) ao lado do Everest (8.849 m) na MESMA escala, vista lateral; vis.mode = hook/tail
+             (cena + colchetes + linha dos jatos a 10,7 km) | drop (rocha desce até o chão, jato cruza) | speed (3 raias 0–20 km, relógio
+             0 -> 1 s: avião 0,25, bala 1, asteroide 20 km/s) | fall (coluna 0–110 km, rocha EM ESCALA a 60°, contagem 5,8 s, flash) (scale65).
+  "granules": a granulação do Sol (células ~1.100 km, ruído celular animado numa grade infinita) com o contorno do Texas na mesma escala;
+             vis.mode = hook/tail | flow (partículas sobem no meio e escorrem para as bordas) | life (time-lapse 0 -> 20 min, células somem e
+             renascem) | zoom (zoom log até o Sol inteiro, contador até ~5 milhões) | earth (Terra em escala ≈ 12 células) (scale66).
 Aprendizados (25/12): comparação com objeto do dia a dia funciona melhor com UMA escala por cena e o objeto humano (pessoa, mesa,
   prateleira, campo) sempre na tela; trocar de escala só com zoom contínuo (nunca corte).
+Aprendizados (26/12): zoom log de textura procedural até o corpo inteiro: troque para uma imagem grande pré-renderizada recortada com
+  Image.transform(EXTENT) antes de a grade ficar fina demais; nunca R.radial com o raio do corpo em px (estoura memória quando o raio é enorme).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "neptune": 57 Terras cabem em Netuno (NASA: volume 57,74, massa 17,15, gravidade 1,14 g no nível de 1 bar); vis.mode = hook (globo de
              vidro azul com pilha 3D de 57 Terras ordenadas por profundidade) | fill (Terras caem uma a uma, contador até 57,7 + Terra em escala)
@@ -5885,10 +5893,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -6934,6 +6942,293 @@ def pitch_vis(img, v, th, t, dur, bp):
             text(img, (590, y1), "Proxima Centauri", 38, (255, 210, 180), w="Black", stroke=3, anchor="lm", a=qa)
             text(img, (250, (y0 + y1) / 2), f"{469 * q2:,.0f} km", 74, acc, w="Black", stroke=5, a=qa)
             text(img, (250, (y0 + y1) / 2 + 70), "the next marble", 32, (255, 255, 255), w="ExtraBold", stroke=3, a=qa)
+        return
+
+# ---- scale65: "dinorock" — the Chicxulub impactor (at least ~10 km wide; NASA/Space.com 2024: ~10 km if an asteroid; Collins et al.
+# 2020 used 17 km at 12 km/s) beside Mount Everest (8,849 m, 2020 survey) at ONE scale (DR_K px per metre), side view, ground at DR_GY;
+# airliners cruise ~10.7 km (35,000 ft). Modes: hook/tail (scene + brackets + jet line) | drop (rock lowers onto the ground, then a jet
+# crosses at cruise height) | speed (3 race lanes 0–20 km, slow-motion clock 0 -> 1 s: airliner 0.25 km/s, rifle bullet ~1 km/s,
+# asteroid ~20 km/s) | fall (altitude column 0–110 km, rock TO SCALE coming in at 60°, countdown 5.8 s from the 100 km line, flash).
+DR_K = 0.07; DR_GY = 1430; DR_RX = 700; DR_EX = 250
+_dr = {}
+def _dr_rock(dpx):
+    key = int(dpx)
+    if key in _dr: return _dr[key]
+    rng = random.Random(65); s = int(dpx * 1.15) + 8; c = s / 2; r0 = dpx / 2
+    lay = Image.new("RGBA", (s, s), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    ph = [rng.uniform(0, 6.28) for _ in range(5)]
+    pts = []
+    for k in range(120):
+        a = k / 120 * 2 * math.pi
+        rr = r0 * (1 + 0.06 * math.sin(3 * a + ph[0]) + 0.04 * math.sin(5 * a + ph[1]) + 0.025 * math.sin(9 * a + ph[2]) + 0.02 * math.sin(2 * a + ph[3]))
+        pts.append((c + rr * math.cos(a), c + rr * 0.92 * math.sin(a)))
+    dl.polygon(pts, fill=(92, 80, 70, 255))
+    for _ in range(int(40 * dpx / 700) + 6):
+        a = rng.uniform(0, 6.28); d0 = rng.uniform(0, 0.8) * r0; cr = rng.choice([0.03, 0.05, 0.07, 0.1]) * r0
+        x, y = c + d0 * math.cos(a), c + d0 * 0.9 * math.sin(a)
+        dl.ellipse([x - cr, y - cr * 0.8, x + cr, y + cr * 0.8], fill=(64, 56, 50, 255))
+        dl.arc([x - cr, y - cr * 0.8, x + cr, y + cr * 0.8], 200, 340, fill=(140, 126, 112, 255), width=max(1, int(cr * 0.18)))
+    arr = np.asarray(lay, np.float32); yy, xx = np.mgrid[0:s, 0:s]
+    sh = np.clip(1.25 - np.hypot(xx - c * 0.72, yy - c * 0.68) / (r0 * 1.35), 0.25, 1.15)[..., None]
+    rngn = np.random.default_rng(65); nz = Image.fromarray((rngn.random((48, 48)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+    nz = np.asarray(nz, np.float32)[..., None] / 255
+    arr[..., :3] = arr[..., :3] * sh * (0.85 + 0.3 * nz)
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(0.7))
+    _dr[key] = out; return out
+def _dr_plane(img, x, y, sc=1.0, a=1.0, trail=0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    if trail > 0: dl.line([(x - trail, y + 2 * sc), (x - 30 * sc, y + 2 * sc)], fill=(230, 235, 245, int(120 * a)), width=max(2, int(4 * sc)))
+    P = lambda pts: [(x + px * sc, y + py * sc) for px, py in pts]
+    dl.polygon(P([(-34, -3), (30, -4), (40, 0), (30, 4), (-34, 3)]), fill=(240, 242, 248, al))
+    dl.polygon(P([(-2, -2), (-14, -22), (-6, -22), (12, -2)]), fill=(220, 225, 235, al))
+    dl.polygon(P([(-2, 2), (-14, 20), (-6, 20), (12, 2)]), fill=(200, 205, 220, al))
+    dl.polygon(P([(-30, -2), (-38, -14), (-33, -14), (-24, -2)]), fill=(220, 225, 235, al))
+    img.alpha_composite(lay)
+def _dr_land(img, th, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    g = np.zeros((H, W, 4), np.uint8); yy = np.linspace(0, 1, H)[:, None]
+    g[..., 0] = 120; g[..., 1] = 50; g[..., 2] = 30; g[..., 3] = (np.clip((yy - 0.25) / 0.5, 0, 1) * 60 * a).astype(np.uint8)
+    img.alpha_composite(Image.fromarray(g, "RGBA"))
+    hk = 8849 * DR_K; hx = DR_EX
+    dl.polygon([(hx - 380, DR_GY), (hx - 210, DR_GY - hk * 0.55), (hx - 120, DR_GY - hk * 0.72), (hx - 40, DR_GY - hk * 0.9), (hx, DR_GY - hk),
+                (hx + 60, DR_GY - hk * 0.86), (hx + 150, DR_GY - hk * 0.66), (hx + 260, DR_GY - hk * 0.4), (hx + 420, DR_GY)], fill=(70, 66, 80, al))
+    dl.polygon([(hx, DR_GY - hk), (hx + 60, DR_GY - hk * 0.86), (hx + 150, DR_GY - hk * 0.66), (hx + 20, DR_GY - hk * 0.75), (hx - 40, DR_GY - hk * 0.9)], fill=(110, 104, 122, al))
+    dl.polygon([(hx - 40, DR_GY - hk * 0.9), (hx, DR_GY - hk), (hx + 60, DR_GY - hk * 0.86), (hx + 30, DR_GY - hk * 0.84), (hx + 5, DR_GY - hk * 0.88),
+                (hx - 20, DR_GY - hk * 0.85)], fill=(236, 240, 250, al))
+    dl.polygon([(-10, DR_GY + 2), (0, DR_GY - 30), (120, DR_GY - 50), (300, DR_GY - 20), (600, DR_GY - 42), (850, DR_GY - 24), (1090, DR_GY - 46), (1090, H), (-10, H)], fill=(52, 34, 26, al))
+    dl.rectangle([0, DR_GY, W, H], fill=(40, 26, 20, al))
+    img.alpha_composite(lay)
+def _dr_bracket(img, x, top, col, a=1.0):
+    d = ImageDraw.Draw(img); c = mix((5, 5, 10), col, a)
+    d.line([(x, top), (x, DR_GY)], fill=c, width=4)
+    for yy in (top, DR_GY): d.line([(x - 14, yy), (x + 14, yy)], fill=c, width=4)
+def _dr_jetline(img, th, a=1.0, px=None):
+    y = DR_GY - 10700 * DR_K; d = ImageDraw.Draw(img); c = mix((5, 5, 10), (200, 210, 235), a)
+    for x in range(30, 1050, 26): d.line([(x, y), (x + 13, y)], fill=c, width=3)
+    _dr_plane(img, px if px is not None else 880, y - 4, 1.1, a, trail=240 if px is not None else 0)
+    text(img, (190, y - 34), "jets cruise ~10.7 km", 30, (220, 228, 245), w="Black", stroke=4, a=a)
+def _dr_scene(img, th, t, rock_y=None, a=1.0, labels=True, jet=True, jx=None):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    _dr_land(img, th, a); dpx = 10000 * DR_K
+    spr = _dr_rock(dpx); cy = DR_GY - dpx * 0.92 / 2 if rock_y is None else rock_y
+    R.paste_c(img, R.radial(int(dpx * 1.5), [(0, (255, 140, 60, 50)), (1, (255, 90, 30, 0))]), DR_RX, cy)
+    R.paste_c(img, spr.rotate(t * 3, resample=Image.BICUBIC), DR_RX, cy, a)
+    if jet: _dr_jetline(img, th, a, jx)
+    if labels:
+        _dr_bracket(img, 40, DR_GY - 8849 * DR_K, acc2, a); _dr_bracket(img, 1060, cy - dpx * 0.46, acc, a)
+        text(img, (DR_EX + 10, DR_GY - 8849 * DR_K - 80), "EVEREST", 36, acc2, w="Black", stroke=4, a=a)
+        text(img, (DR_EX + 10, DR_GY - 8849 * DR_K - 40), "8,849 m", 34, acc2, w="Black", stroke=4, a=a)
+        text(img, (DR_RX + 40, cy), "10+ km", 64, acc, w="Black", stroke=5, a=a)
+        text(img, (DR_RX + 40, cy + 60), "THE ASTEROID", 32, (255, 255, 255), w="Black", stroke=4, a=a)
+    text(img, (W / 2, DR_GY + 60), "same scale · drawn by code", 26, (200, 205, 225), w="Bold", stroke=3, a=a)
+def dinorock_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _dr_scene(img, th, t); return
+    if mode == "drop":
+        q = easeio(t / max(0.6, dur * 0.4)); dpx = 10000 * DR_K; y1 = DR_GY - dpx * 0.92 / 2
+        qj = (t - dur * 0.45) / max(0.5, dur * 0.5)
+        _dr_scene(img, th, t, rock_y=lerp(-dpx, y1, q), labels=q > 0.98, jet=True, jx=lerp(-60, 1140, qj) if 0 < qj < 1 else (1140 if qj >= 1 else -200))
+        if q >= 1 and t - dur * 0.4 < 0.25:
+            lay = Image.new("RGBA", img.size, (255, 220, 170, int(90 * (1 - (t - dur * 0.4) / 0.25)))); img.alpha_composite(lay)
+        return
+    if mode == "speed":
+        q = easeio((t - 0.4) / max(0.6, dur * 0.7)); tsim = q * 1.0
+        x0, x1 = 90, 990; d = ImageDraw.Draw(img)
+        lanes = [("AIRLINER", 0.25, (220, 228, 245), 640), ("RIFLE BULLET", 1.0, acc2, 900), ("THE ASTEROID", 20.0, acc, 1160)]
+        text(img, (W / 2, 470), f"t = {tsim:.2f} s", 72, (255, 255, 255), w="Black", stroke=5)
+        for lab, kms, col, y in lanes:
+            d.line([(x0, y), (x1, y)], fill=(70, 74, 96), width=6)
+            for k in range(0, 21, 5):
+                xx = lerp(x0, x1, k / 20); d.line([(xx, y - 14), (xx, y + 14)], fill=(110, 116, 140), width=3)
+            xk = lerp(x0, x1, min(1.0, kms * tsim / 20)); d.line([(x0, y), (xk, y)], fill=col, width=10)
+            if lab == "THE ASTEROID":
+                R.paste_c(img, R.radial(90, [(0, (255, 200, 120, 220)), (1, (255, 120, 40, 0))]), xk, y)
+                R.paste_c(img, _dr_rock(46), xk, y)
+            else:
+                d.ellipse([xk - 10, y - 10, xk + 10, y + 10], fill=col)
+            text(img, (x0, y - 60), lab, 36, col, w="Black", stroke=4, anchor="lm")
+            text(img, (x1, y + 56), f"{kms * tsim:,.2f} km", 34, (255, 255, 255), w="ExtraBold", stroke=3, anchor="rm")
+        text(img, (W / 2, 1330), "20× a rifle bullet · 80× a jet", 44, acc, w="Black", stroke=4, a=ease((t - dur * 0.7) / 0.5))
+        return
+    if mode == "fall":
+        yb, yt = 1430, 420; kpx = (yb - yt) / 110.0; Y = lambda km: yb - km * kpx; d = ImageDraw.Draw(img)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(60):
+            k0 = i / 60 * 110; dl.rectangle([0, Y(k0 + 110 / 60), W, Y(k0)], fill=(60, 110, 200, int(110 * math.exp(-k0 / 12))))
+        img.alpha_composite(lay); d.rectangle([0, yb, W, H], fill=(40, 26, 20))
+        for km, lab in [(100, "edge of space · 100 km"), (10.7, "jets · 10.7 km")]:
+            for x in range(30, 1050, 24): d.line([(x, Y(km)), (x + 12, Y(km))], fill=(200, 210, 235), width=3)
+            text(img, (1040, Y(km) - 26), lab, 30, (220, 228, 245), w="Black", stroke=4, anchor="rm")
+        hk = 8.849 * kpx; d.polygon([(60, yb), (150, yb - hk), (240, yb)], fill=(236, 240, 250))
+        text(img, (150, yb - hk - 26), "Everest", 28, acc2, w="Black", stroke=3)
+        q = min(1.0, max(0.0, (t - 0.3) / max(0.6, dur * 0.6))); tleft = 5.77 * (1 - q)
+        rkm = 5.0; alt = 100 * (1 - q) + rkm; xc = lerp(330, 330 + 100 / math.tan(math.radians(60)) * kpx, q)
+        sx = 380 - 100 / math.tan(math.radians(60)) * kpx * 0
+        for k in range(14):  # plasma trail
+            kk = k / 14; tx, ty = lerp(xc, xc - 60 * kpx * 0.577, kk), Y(alt + kk * 60)
+            R.paste_c(img, R.radial(int(rkm * 2 * kpx * (1.6 - kk)), [(0, (255, 210, 140, int(170 * (1 - kk)))), (1, (255, 110, 40, 0))]), tx, ty)
+        R.paste_c(img, _dr_rock(int(rkm * 2 * kpx)), xc, Y(alt))
+        text(img, (330, 800), f"{tleft:.1f} s", 96, acc, w="Black", stroke=6)
+        text(img, (330, 880), "to the ground", 36, (255, 255, 255), w="ExtraBold", stroke=4)
+        if q >= 1:
+            k = (t - 0.3 - dur * 0.6) / 0.35
+            if k < 1: img.alpha_composite(Image.new("RGBA", img.size, (255, 230, 190, int(200 * (1 - k)))))
+            text(img, (xc, Y(10) - 120), "top: still at jet height", 40, (255, 255, 255), w="Black", stroke=5)
+        return
+
+# ---- scale66: "granules" — the Sun's boiling surface: granulation cells ~1,000+ km across (NASA MSFC: ~1,000 km, ~20 min), "each about
+# the size of Texas" (NSF Inouye Solar Telescope first light, Jan 2020). Field = cellular (Worley) noise on an infinite jittered grid
+# (GR_SP = 1,100 km spacing), evaluated at quarter resolution and upscaled, drifting with time; Texas = hand-simplified lon/lat outline
+# (~1,230 km E–W, ~688,000 km² own polygon). Sun surface 6.08e12 km² / 1.21e6 km² per cell ≈ 5.0 million cells (own estimate, "about 5
+# million"). Modes: hook/tail (field + Texas over one cell) | flow (particles rise in the bright middles and run out to the dark lanes) |
+# life (time-lapse 0 -> 20 min, cells fade and re-form) | zoom (log zoom-out to the whole Sun, cell counter) | earth (Earth to scale on the
+# field, ~12 cells across).
+GR_SP = 1100.0
+GR_TX = [(-106.6, 32.0), (-103.06, 32.0), (-103.04, 36.5), (-100.0, 36.5), (-100.0, 34.56), (-99.2, 34.4), (-98.1, 34.1), (-97.0, 33.8),
+         (-95.8, 33.85), (-94.5, 33.6), (-94.04, 33.55), (-94.04, 31.99), (-93.8, 31.0), (-93.7, 30.1), (-93.84, 29.7), (-94.7, 29.4),
+         (-95.1, 29.1), (-96.2, 28.6), (-97.0, 28.0), (-97.4, 27.4), (-97.3, 26.6), (-97.15, 25.95), (-97.5, 25.9), (-98.2, 26.1),
+         (-99.1, 26.5), (-99.5, 27.5), (-100.3, 28.3), (-100.7, 29.1), (-101.4, 29.77), (-102.4, 29.8), (-102.7, 29.6), (-103.1, 28.98),
+         (-103.9, 29.3), (-104.5, 29.7), (-104.9, 30.6), (-105.6, 31.1), (-106.2, 31.5), (-106.5, 31.78)]
+_gtx = [(x * 111.32 * math.cos(math.radians(31)), -y * 110.57) for x, y in GR_TX]
+_gcx = sum(p[0] for p in _gtx) / len(_gtx); _gcy = sum(p[1] for p in _gtx) / len(_gtx)
+GR_TXKM = [(x - _gcx, y - _gcy) for x, y in _gtx]
+def _gr_hash(i, j, k):
+    h = (i * 374761393 + j * 668265263 + k * 2147483647) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+def _gr_pt(i, j, tt):
+    """jittered seed point of grid cell (i, j) in km; drifts slowly; also a life phase in [0,1]"""
+    ax, ay, ph, sp = _gr_hash(i, j, 1), _gr_hash(i, j, 2), _gr_hash(i, j, 3), _gr_hash(i, j, 4)
+    ox = 0.5 + 0.34 * math.sin(6.283 * ax + tt * (0.5 + sp)); oy = 0.5 + 0.34 * math.cos(6.283 * ay + tt * (0.4 + sp))
+    return ((i + ox) * GR_SP, (j + oy) * GR_SP, ph)
+def _gr_field(cx_km, cy_km, s, tt, life=0.0, ds=4):
+    """RGBA field covering the screen; s = px per km; (cx_km, cy_km) at screen centre"""
+    w, h = W // ds, H // ds
+    xs = cx_km + (np.arange(w) * ds + ds / 2 - W / 2) / s; ys = cy_km + (np.arange(h) * ds + ds / 2 - H / 2) / s
+    X, Y = np.meshgrid(xs, ys)
+    I = np.floor(X / GR_SP).astype(np.int64); J = np.floor(Y / GR_SP).astype(np.int64)
+    f1 = np.full(X.shape, 1e12); f2 = np.full(X.shape, 1e12); wv = np.ones(X.shape)
+    i0, i1, j0, j1 = I.min() - 1, I.max() + 1, J.min() - 1, J.max() + 1
+    if (i1 - i0) * (j1 - j0) > 40000: return None
+    PX = np.zeros((j1 - j0 + 1, i1 - i0 + 1)); PY = np.zeros_like(PX); PW = np.ones_like(PX)
+    for jj in range(j0, j1 + 1):
+        for ii in range(i0, i1 + 1):
+            px, py, ph = _gr_pt(ii, jj, tt)
+            PX[jj - j0, ii - i0], PY[jj - j0, ii - i0] = px, py
+            PW[jj - j0, ii - i0] = 1.0 - life * 0.75 * (0.5 + 0.5 * math.cos(6.283 * (ph + tt * 0.9)))
+    for dj in (-1, 0, 1):
+        for di in (-1, 0, 1):
+            px = PX[J + dj - j0, I + di - i0]; py = PY[J + dj - j0, I + di - i0]; pw = PW[J + dj - j0, I + di - i0]
+            dd = np.hypot(X - px, Y - py)
+            closer = dd < f1
+            f2 = np.where(closer, f1, np.minimum(f2, dd)); wv = np.where(closer, pw, wv); f1 = np.where(closer, dd, f1)
+    edge = np.clip((f2 - f1) / (GR_SP * 0.16), 0, 1); core = np.clip(1 - f1 / (GR_SP * 0.75), 0, 1)
+    b = (0.18 + 0.82 * edge ** 0.6) * (0.55 + 0.45 * core) * (0.35 + 0.65 * wv)
+    pal = np.array([[60, 14, 2], [150, 50, 6], [235, 125, 24], [255, 196, 90], [255, 236, 170]], np.float32)
+    bi = np.clip(b, 0, 1) * 4; k = np.floor(bi).astype(int).clip(0, 3); fr = (bi - k)[..., None]
+    rgb = pal[k] * (1 - fr) + pal[k + 1] * fr
+    im = Image.fromarray(rgb.astype(np.uint8), "RGB").resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.2))
+    return im.convert("RGBA")
+def _gr_shade(img):
+    g = np.zeros((H, W, 4), np.uint8); yy = np.linspace(0, 1, H)[:, None]
+    g[..., 3] = (np.clip(np.maximum(0.32 - yy, yy - 0.78) / 0.2, 0, 1) * 200).astype(np.uint8); img.alpha_composite(Image.fromarray(g, "RGBA"))
+GR_C0 = None
+def _gr_center():
+    """km position of the seed point nearest the screen centre at tt = 0 (Texas goes there)"""
+    global GR_C0
+    if GR_C0 is None:
+        best = None
+        for jj in range(-2, 3):
+            for ii in range(-2, 3):
+                px, py, _ = _gr_pt(ii, jj, 0.0); dd = math.hypot(px, py)
+                if best is None or dd < best[0]: best = (dd, px, py)
+        GR_C0 = (best[1], best[2])
+    return GR_C0
+def _gr_texas(img, cx_km, cy_km, s, col, a=1.0, fill=0.18):
+    c0 = _gr_center(); pts = [(W / 2 + (c0[0] + x - cx_km) * s, H / 2 + (c0[1] + y - cy_km) * s) for x, y in GR_TXKM]
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.polygon(pts, fill=col + (int(255 * fill * a),)); dl.line(pts + [pts[0]], fill=col + (int(255 * a),), width=6, joint="curve")
+    img.alpha_composite(lay); return pts
+def _gr_hook(img, th, t):
+    c0 = _gr_center(); s = 0.36
+    img.alpha_composite(_gr_field(c0[0], c0[1], s, t * 0.05)); _gr_shade(img)
+    pts = _gr_texas(img, c0[0], c0[1], s, tuple(th["accent2"]))
+    yb = max(p[1] for p in pts)
+    text(img, (W / 2, yb + 50), "TEXAS · same scale", 40, tuple(th["accent2"]), w="Black", stroke=5)
+_gsb = {}
+def _gr_sunbig():
+    """4000 px Sun disc (radius 1900) with limb darkening and a fine cellular grain, for the zoom-out"""
+    if "s" in _gsb: return _gsb["s"]
+    n = 4000; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); r = np.hypot(xx - n / 2, yy - n / 2) / 1900.0
+    mu = np.sqrt(np.clip(1 - r * r, 0, 1)); limb = 0.35 + 0.65 * mu
+    rng = np.random.default_rng(66); g = Image.fromarray((rng.random((900, 900)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC)
+    g = np.asarray(g, np.float32) / 255
+    b = np.clip(limb * (0.8 + 0.28 * g), 0, 1.1)
+    rgb = np.stack([255 * np.clip(b * 1.05, 0, 1), 170 * b + 40 * b * b, 60 * b * b], -1)
+    a = (np.clip((1 - r) * 400, 0, 1) * 255)
+    _gsb["s"] = Image.fromarray(np.dstack([rgb, a]).clip(0, 255).astype(np.uint8), "RGBA"); return _gsb["s"]
+def granules_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook"); c0 = _gr_center()
+    if mode in ("hook", "tail"): _gr_hook(img, th, t); return
+    if mode == "flow":
+        s = 0.36; tt = t * 0.05; img.alpha_composite(_gr_field(c0[0], c0[1], s, tt)); _gr_shade(img)
+        lay2 = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl2 = ImageDraw.Draw(lay2); rng = random.Random(66)
+        for jj in range(-3, 4):
+            for ii in range(-2, 3):
+                px, py, ph = _gr_pt(ii, jj, tt); sx, sy = W / 2 + (px - c0[0]) * s, H / 2 + (py - c0[1]) * s
+                if not (-100 < sx < W + 100 and 250 < sy < 1650): continue
+                for n in range(10):
+                    an = rng.uniform(0, 6.283); kk = (t * 0.45 + rng.random()) % 1.0; rr = kk * GR_SP * 0.45 * s
+                    x, y = sx + rr * math.cos(an), sy + rr * math.sin(an); al = math.sin(kk * math.pi)
+                    dl2.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(255, 255, 230, int(200 * al)))
+        img.alpha_composite(lay2); sx, sy = W / 2, H / 2
+        text(img, (sx, sy - 20), "HOT · RISING", 40, (255, 255, 255), w="Black", stroke=5, a=ease(t / 0.6))
+        text(img, (W / 2, 1490), "dark lanes: cooler, sinking", 40, acc2, w="Black", stroke=5, a=ease((t - dur * 0.45) / 0.5))
+        return
+    if mode == "life":
+        q = min(1.0, max(0.0, t / max(0.6, dur * 0.9))); tt = q * 7.0; s = 0.36
+        img.alpha_composite(_gr_field(c0[0], c0[1], s, tt, life=1.0)); _gr_shade(img)
+        mins = q * 20
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([300, 1330, 780, 1520], 30, fill=(10, 6, 4, 210), outline=acc + (200,), width=4)
+        img.alpha_composite(lay)
+        text(img, (540, 1395), f"{int(mins):02d}:{int((mins % 1) * 60):02d}", 84, acc, w="Black", stroke=4)
+        text(img, (540, 1470), "minutes, sped up", 32, (255, 255, 255), w="ExtraBold", stroke=3)
+        return
+    if mode == "zoom":
+        q = easeio((t - 0.3) / max(0.6, dur * 0.7)); s0, s1 = 0.36, 880 / 1391400.0; s = s0 * (s1 / s0) ** q
+        f = _gr_field(c0[0], c0[1], s, t * 0.05) if s > 0.012 else None
+        Rs = 695700 * s; cx, cy = W / 2, H / 2 - (c0[1] * 0) + (Rs if Rs < 2000 else 0) * 0
+        disc_a = ease((0.02 - s) / 0.008) if s < 0.02 else 0.0
+        if f is not None:
+            if disc_a > 0: f.putalpha(int(255 * (1 - disc_a)))
+            img.alpha_composite(f)
+        if disc_a > 0:
+            if Rs < 1500: R.paste_c(img, R.radial(int(Rs * 2.6), [(0, (255, 200, 100, 120)), (0.5, (255, 150, 50, 40)), (1, (255, 120, 30, 0))]), cx, cy, disc_a)
+            sb = _gr_sunbig(); k = Rs / 1900.0
+            box = (2000 - cx / k, 2000 - cy / k, 2000 + (W - cx) / k, 2000 + (H - cy) / k)
+            im = sb.transform((W, H), Image.EXTENT, box, Image.BILINEAR)
+            if disc_a < 1: im.putalpha(Image.fromarray((np.asarray(im.getchannel("A"), np.float32) * disc_a).astype(np.uint8)))
+            img.alpha_composite(im)
+        _gr_shade(img)
+        tot = 4 * math.pi * 695700.0 ** 2 / GR_SP ** 2; n = tot * min(1.0, W * H / (math.pi * Rs * Rs))
+        text(img, (W / 2, 1340), f"{n:,.0f}" if n < 1e6 else f"{n / 1e6:.1f} million", 84, acc, w="Black", stroke=5)
+        text(img, (W / 2, 1415), "bubbles at once", 36, (255, 255, 255), w="ExtraBold", stroke=4)
+        return
+    if mode == "earth":
+        q = easeio(t / max(0.6, dur * 0.4)); s = lerp(0.36, 0.068, q)
+        img.alpha_composite(_gr_field(c0[0], c0[1], s, t * 0.05)); _gr_shade(img)
+        qa = ease((t - dur * 0.35) / 0.6)
+        if qa > 0:
+            er = 6371 * 0.068
+            R.paste_c(img, R.earth_sprite(int(er), glow=None), W / 2, H / 2, 0.55 * qa)
+            d = ImageDraw.Draw(img); c = mix((0, 0, 0), (140, 200, 255), qa)
+            d.ellipse([W / 2 - er, H / 2 - er, W / 2 + er, H / 2 + er], outline=c, width=5)
+            n = int(12 * ease((t - dur * 0.45) / max(0.5, dur * 0.4)))
+            y = H / 2 + er + 40
+            for k in range(12):
+                x = W / 2 - er + (k + 0.5) * 2 * er / 12
+                if k < n: d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=acc, outline=(0, 0, 0), width=2)
+            text(img, (W / 2, y + 60), "Earth ≈ 12 bubbles wide", 44, (255, 255, 255), w="Black", stroke=5, a=qa)
         return
 
 def tts(beats, outdir, voice):
