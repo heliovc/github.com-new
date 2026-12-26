@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-26T05:42:08.346082-03:00"
+  "comment_retry_after": "2026-12-26T11:52:07.508282-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4162,8 +4162,8 @@
   "publish_at": "2026-12-11T11:15:00-03:00",
   "pinned_comment": "Que bicho de lugar extremo você quer ver no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 2,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261226-055320-erro-thumb-c5-d18a-pinguim.png)",
   "thumb_retry_after": "2026-12-26T05:43:27.583841-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
