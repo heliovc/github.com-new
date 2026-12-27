@@ -1,0 +1,338 @@
+{
+ "key": "c5-d35a-libelula",
+ "title": "E se você fosse uma libélula?",
+ "animal": "libélula (Odonata, Anisoptera)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "libelula",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 6 cm · ACERTO: 95%",
+ "music": {
+  "bpm": 128,
+  "root": 55,
+  "prog": [
+   0,
+   5,
+   4,
+   3
+  ],
+  "seed": 613,
+  "inst": "marimba",
+  "density": 0.6
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu sou do tamanho de um dedo. E quase nunca *erro*."
+  },
+  {
+   "scene": "pond",
+   "text": "Moro na beira do lago. Caço *mosquitos* no ar."
+  },
+  {
+   "scene": "eyes",
+   "text": "Meus olhos têm 30 mil lentes. Veem quase tudo em *volta*."
+  },
+  {
+   "scene": "vision",
+   "text": "Achei um mosquito? Eu prendo ele num *ponto* do olho."
+  },
+  {
+   "scene": "vision",
+   "text": "Se ele fica parado ali, a gente vai se *encontrar*."
+  },
+  {
+   "scene": "aim",
+   "text": "Então não voo até ele. Voo até onde ele *vai* estar."
+  },
+  {
+   "scene": "wings",
+   "text": "Minhas quatro asas batem *separadas*. Eu viro na hora."
+  },
+  {
+   "scene": "stat",
+   "text": "Resultado: pego 95 de cada 100. Um leão pega uns *25*."
+  },
+  {
+   "scene": "fossil",
+   "text": "Meus parentes de 300 milhões de anos tinham asas de *70* centímetros."
+  },
+  {
+   "scene": "loop",
+   "text": "Hoje encolhi. Mas, pro mosquito, continuo um *monstro*. Porque eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "QUASE NUNCA *ERRA*",
+     "at": "erro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 140,
+     "gain": -24
+    },
+    {
+     "type": "kick",
+     "at": "erro",
+     "gain": -11
+    }
+   ]
+  },
+  "pond": {
+   "labels": [
+    {
+     "text": "CAÇA *NO AR*",
+     "at": "mosquitos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "at": "lago",
+     "gain": -13
+    },
+    {
+     "type": "wind",
+     "at": "mosquitos",
+     "d": 1.2,
+     "gain": -23
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "eyes": {
+   "labels": [
+    {
+     "text": "*30 MIL* LENTES",
+     "at": "lentes"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "30",
+     "gain": -13
+    },
+    {
+     "type": "blip_up",
+     "at": "volta",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *a mira*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "ponto",
+     "gain": -14
+    },
+    {
+     "type": "rise",
+     "at": "parado",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1100,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "encontrar",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "aim": {
+   "labels": [
+    {
+     "text": "VOA PARA O *FUTURO*",
+     "at": "vai"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "voo",
+     "gain": -16
+    },
+    {
+     "type": "pop",
+     "at": "estar",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "wings": {
+   "labels": [
+    {
+     "text": "*4 ASAS* SOLTAS",
+     "at": "separadas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": "quatro",
+     "d": 1.6,
+     "f0": 180,
+     "gain": -20
+    },
+    {
+     "type": "whoosh",
+     "at": "viro",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "stat": {
+   "labels": [
+    {
+     "text": "*95%* DE ACERTO",
+     "at": "100"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "95",
+     "gain": -10
+    },
+    {
+     "type": "tic",
+     "at": "leão",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "25",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "fossil": {
+   "labels": [
+    {
+     "text": "ASAS DE *70 cm*",
+     "at": "centímetros"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "300",
+     "gain": -12
+    },
+    {
+     "type": "wind",
+     "at": "asas",
+     "d": 1.4,
+     "gain": -21
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "PRO MOSQUITO, *MONSTRO*",
+     "at": "monstro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "monstro",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1100,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1160
+  ],
+  "title": [
+   "*UMA LIBÉLULA*",
+   "QUE NUNCA ERRA?"
+  ],
+  "hook": "95% DE ACERTO",
+  "hook_y": 1740,
+  "sprite_s": 720,
+  "sprite_rot": 0,
+  "you": [
+   540,
+   900
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma libélula? #shorts",
+  "description": "A libélula é uma das caçadoras mais certeiras da natureza: em testes de laboratório, ela pega até 95% das presas que persegue no ar (um leão acerta mais ou menos uma caçada em cada quatro). Cada olho dela tem até 30 mil omatídeos, as \"lentes\" do olho composto, e os dois juntos enxergam quase tudo em volta. Quando escolhe um mosquito, ela gira a cabeça para manter a imagem dele sempre no mesmo ponto do olho, uma espécie de mira. Se o mosquito fica parado nessa mira, os dois estão em rota de encontro. Por isso ela não voa atrás da presa: ela prevê o caminho e voa até onde o mosquito vai estar. As quatro asas são movidas por músculos próprios e batem de forma independente, o que deixa a libélula virar e frear no ar na hora. Há uns 300 milhões de anos, parentes dela, os grifos (Meganeura), tinham asas de até 70 centímetros. Que bicho caçador você quer ver no próximo?\n\nVisão do Bicho: a mira do olho — o fundo gira, mas o mosquito fica parado no mesmo ponto.\n\nFontes: Combes et al. (2012 e 2013), Harvard e UC Davis — taxa de captura das libélulas; National Wildlife Federation (2014), \"Dragonflies are Dangerous Beauties\" — mais de 95%; Olberg et al. (2007) e Mischiati et al. (2015), Nature — a presa mantida na mira do olho e a direção prevista; Natural History Museum (Londres), \"Giant dragonflies\" — grifos com asas de até 71 cm. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #libelula #insetos #natureza #ciencia",
+  "tags": [
+   "libélula",
+   "dragonfly",
+   "caçador",
+   "olho composto",
+   "Meganeura",
+   "inseto",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-28T12:00:00-03:00",
+  "pinned_comment": "Pegar 95 de cada 100 presas: qual outro bicho caçador você acha que chega perto disso?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "National Wildlife Federation (2014), \"Dragonflies are Dangerous Beauties\" — libélulas pegam a presa no ar em mais de 95% das vezes. https://nwf.org/Magazines/National-Wildlife/2014/AugSept/Animals/Dragonflies",
+  "UC Davis, \"How Dragonflies Catch Prey in Midair\" (laboratório de Stacey Combes) — até 95% das presas. https://www.ucdavis.edu/blog/how-dragonflies-catch-prey-midair",
+  "Combes et al. (2013), Integrative and Comparative Biology 53(5): 787, \"Capture success and efficiency of dragonflies pursuing different types of prey\". https://academic.oup.com/icb/article/53/5/787/733390",
+  "Mischiati et al. (2015), Nature 517: 333, \"Internal models direct dragonfly interception steering\" — a cabeça mantém a presa no mesmo ponto do olho e o corpo segue a rota prevista. https://www.nature.com/articles/nature14045",
+  "Natural History Museum (Londres), \"Giant dragonflies\" — grifos (Meganeura e parentes) do Carbonífero com asas de até 71 cm. https://www.nhm.ac.uk/discover/giant-dragonflies.html"
+ ]
+}
