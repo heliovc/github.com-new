@@ -212,6 +212,16 @@ Aprendizados (25/12): comparação com objeto do dia a dia funciona melhor com U
   prateleira, campo) sempre na tela; trocar de escala só com zoom contínuo (nunca corte).
 Aprendizados (26/12): zoom log de textura procedural até o corpo inteiro: troque para uma imagem grande pré-renderizada recortada com
   Image.transform(EXTENT) antes de a grade ficar fina demais; nunca R.radial com o raio do corpo em px (estoura memória quando o raio é enorme).
+  "cosmiccal": a idade do universo (13,787 bi anos) como 1 ano de calendário; vis.mode = hook/tail (folha "DEC 31" + relógio 11:48 com
+             fatia "humanos" e bonequinho) | year (12 mini-meses enchendo dia a dia até 1/set, Big Bang e Sol+Terra acesos) | dec (página
+             de dezembro: dinossauro em 25, impacto em 30) | clock (ponteiro 23:00 -> 23:59 + barra do último minuto: pirâmides −10,4 s,
+             ano 1 −4,6 s) | life (barra do último segundo: telescópio, Lua, vida de 80 anos = 0,18 s, olho piscando) (scale67).
+  "unibus": universo observável (93 bi a.l.) encolhido ao tamanho da Terra: 1 a.l. = 0,137 mm; vis.mode = hook/tail (rua noturna, ônibus
+             escolar de 13,7 m sob a Via Láctea inclinada do mesmo comprimento + pessoa + régua) | shrink (esfera de teia cósmica vira Terra)
+             | bus (régua 0 -> 13,7 m) | road (rua vista de cima, 2 ônibus a 343 m) | tiny (lentes: grão de areia 0,58 mm; vírus x
+             Sistema Solar 0,13 µm) (scale68).
+Aprendizados (27/12): _galface tem o disco externo muito fraco — para "galáxia do tamanho de X" use cópia com alfa ×3 e gama 0,6,
+  senão ela parece 1/3 do objeto; tempo profundo cabe no formato "objeto do dia a dia" usando calendário/relógio (1 s = 437 anos).
 Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "neptune": 57 Terras cabem em Netuno (NASA: volume 57,74, massa 17,15, gravidade 1,14 g no nível de 1 bar); vis.mode = hook (globo de
              vidro azul com pilha 3D de 57 Terras ordenadas por profundidade) | fill (Terras caem uma a uma, contador até 57,7 + Terra em escala)
