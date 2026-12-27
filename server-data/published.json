@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T19:22:18.088402-03:00",
+  "thumb_retry_after": "2026-12-28T01:32:47.824682-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-28T00:12:41.373234-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-22T21:37:21.843009-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T19:23:36.532497-03:00"
+  "comment_retry_after": "2026-12-28T01:33:51.021695-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T19:25:07.692711-03:00"
+  "comment_retry_after": "2026-12-28T01:34:41.859834-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -5298,7 +5298,7 @@
   "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T19:26:26.544330-03:00"
+  "comment_retry_after": "2026-12-28T01:35:44.492322-03:00"
  },
  "cosmic-scale57-short": {
   "attempts": 1,
@@ -5663,7 +5663,7 @@
   "pinned_comment": "At this scale, how far away is the most distant galaxy we've seen? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
   "related_attempts": 2,
   "related_done": "2026-12-27T08:47:37.366540-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261227-192243-erro-comment-cosmic-scale68-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261227-193824-erro-comment-cosmic-scale68-short.png)"
  }
 }
