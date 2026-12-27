@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T13:12:07.101804-03:00",
+  "thumb_retry_after": "2026-12-27T19:22:18.088402-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T18:03:50.512779-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-22T21:37:21.843009-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T13:13:20.566868-03:00"
+  "comment_retry_after": "2026-12-27T19:23:36.532497-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T13:14:39.764422-03:00"
+  "comment_retry_after": "2026-12-27T19:25:07.692711-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -5298,7 +5298,7 @@
   "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T13:16:31.729899-03:00"
+  "comment_retry_after": "2026-12-27T19:26:26.544330-03:00"
  },
  "cosmic-scale57-short": {
   "attempts": 1,
@@ -5642,7 +5642,9 @@
   "related_key": "cosmic-ep16-long",
   "pinned_comment": "What should go at exactly midnight on this calendar? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
-  "related_done": "2026-12-27T08:38:54.473470-03:00"
+  "related_done": "2026-12-27T08:38:54.473470-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261227-132942-erro-comment-cosmic-scale67-short.png)"
  },
  "cosmic-scale68-short": {
   "attempts": 1,
