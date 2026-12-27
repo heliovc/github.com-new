@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T16:42:20.354151-03:00",
+  "thumb_retry_after": "2026-12-27T23:00:55.666413-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T16:43:33.924242-03:00"
+  "comment_retry_after": "2026-12-27T23:01:52.030259-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T16:44:56.444629-03:00",
+  "thumb_retry_after": "2026-12-27T23:02:42.560044-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T22:39:59.845582-03:00"
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T16:46:32.471526-03:00",
+  "thumb_retry_after": "2026-12-27T23:04:20.771675-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T22:50:56.127060-03:00"
@@ -5643,8 +5643,8 @@
   "pinned_comment": "What should go at exactly midnight on this calendar? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
   "related_attempts": 1,
   "related_done": "2026-12-27T08:38:54.473470-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261227-165839-erro-comment-cosmic-scale67-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261227-170716-erro-comment-cosmic-scale67-short.png)"
  },
  "cosmic-scale68-short": {
   "attempts": 1,
