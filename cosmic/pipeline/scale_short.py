@@ -5893,10 +5893,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -7229,6 +7229,332 @@ def granules_vis(img, v, th, t, dur, bp):
                 x = W / 2 - er + (k + 0.5) * 2 * er / 12
                 if k < n: d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=acc, outline=(0, 0, 0), width=2)
             text(img, (W / 2, y + 60), "Earth ≈ 12 bubbles wide", 44, (255, 255, 255), w="Black", stroke=5, a=qa)
+        return
+
+# ---- scale67: "cosmiccal" — the universe's 13.787 billion years (Planck 2018) squeezed into one calendar year (Sagan's Cosmic Calendar,
+# own recalculation, 365-day year): 1 day = 37.8 million years, 1 s = 437 years. Big Bang Jan 1 00:00; Sun + Earth (4.6 Gyr) Sep 1;
+# first dinosaurs (~230 Myr) Dec 25 ~22:00; Chicxulub (66 Myr) Dec 30 ~06:00; Homo sapiens (~300,000 yr, Jebel Irhoud) Dec 31 23:48:34;
+# Great Pyramid (~4,570 yr) 10.4 s before midnight; year 1 AD 4.6 s; Galileo's telescope (1609) 0.95 s; an 80-year life = 0.18 s.
+# Visual NEW: a wall calendar drawn by code (12 mini months filling day by day, a December page with day cells, a dinosaur and the
+# impact drawn in the cells), an analog clock of the last hour of Dec 31 with a glowing "humans" wedge, and a last-second bar with an
+# eye that blinks. Modes: hook/tail | year | dec | clock | life.
+CC_AGE = 13.787e9
+_cc = {}
+def _cc_month_layout():
+    import calendar as _cal
+    out = []
+    for mth in range(12):
+        first, nd = _cal.monthrange(2026, mth + 1); out.append(((first + 1) % 7, nd))  # Sunday-first column
+    return out
+CC_MONTHS = _cc_month_layout()
+CC_MNAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+def _cc_doy(m, d):
+    return sum(n for _, n in CC_MONTHS[:m]) + d - 1
+def _cc_dino(img, cx, cy, s, col, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); c = col + (int(255 * a),)
+    P = lambda pts: [(cx + x * s, cy + y * s) for x, y in pts]
+    dl.ellipse([cx - 0.42 * s, cy - 0.22 * s, cx + 0.32 * s, cy + 0.2 * s], fill=c)                 # body
+    dl.polygon(P([(0.2, -0.12), (0.42, -0.55), (0.52, -0.72), (0.6, -0.7), (0.5, -0.5), (0.3, -0.02)]), fill=c)   # neck
+    dl.ellipse([cx + 0.5 * s, cy - 0.8 * s, cx + 0.72 * s, cy - 0.66 * s], fill=c)                  # head
+    dl.polygon(P([(-0.38, -0.05), (-0.95, 0.08), (-0.98, 0.12), (-0.36, 0.14)]), fill=c)              # tail
+    for x0 in (-0.3, -0.12, 0.08, 0.22): dl.rectangle([cx + x0 * s, cy + 0.08 * s, cx + (x0 + 0.08) * s, cy + 0.45 * s], fill=c)
+    img.alpha_composite(lay)
+def _cc_person(img, cx, foot, h, col, a=1.0):
+    d = ImageDraw.Draw(img); c = mix((5, 5, 12), col, a); hr = h * 0.11; w = max(3, int(h * 0.07))
+    d.ellipse([cx - hr, foot - h, cx + hr, foot - h + 2 * hr], fill=c)
+    d.line([(cx, foot - h + 2 * hr), (cx, foot - h * 0.45)], fill=c, width=w)
+    d.line([(cx, foot - h * 0.45), (cx - h * 0.14, foot)], fill=c, width=w); d.line([(cx, foot - h * 0.45), (cx + h * 0.14, foot)], fill=c, width=w)
+    d.line([(cx - h * 0.18, foot - h * 0.62), (cx + h * 0.18, foot - h * 0.62)], fill=c, width=w)
+def _cc_clock(img, th, c, r, mins, secs=0.0, wedge=0.0, a=1.0):
+    """analog clock at 11:mins:secs PM; wedge in [0,1] = how much of the 23:48:34 -> 24:00 'humans' slice is drawn"""
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); cx, cy = c
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.ellipse([cx - r - 18, cy - r - 18, cx + r + 18, cy + r + 18], fill=(48, 30, 70, int(255 * a)))
+    dl.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(246, 242, 232, int(255 * a)))
+    if wedge > 0:
+        a0 = -90 + 6 * (48 + 34 / 60); a1 = a0 + (270 - a0) * wedge
+        dl.pieslice([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], a0, a1, fill=acc + (int(200 * a),))
+    img.alpha_composite(lay); d = ImageDraw.Draw(img); ink = mix((5, 5, 12), (30, 26, 40), a)
+    for k in range(60):
+        ang = math.radians(k * 6 - 90); L = 34 if k % 5 == 0 else 16; wd = 7 if k % 5 == 0 else 3
+        d.line([(cx + (r - 10) * math.cos(ang), cy + (r - 10) * math.sin(ang)), (cx + (r - 10 - L) * math.cos(ang), cy + (r - 10 - L) * math.sin(ang))], fill=ink, width=wd)
+    for k, lab in [(0, "12"), (3, "3"), (6, "6"), (9, "9")]:
+        ang = math.radians(k * 30 - 90); text(img, (cx + (r - 80) * math.cos(ang), cy + (r - 80) * math.sin(ang)), lab, int(r * 0.2), (30, 26, 40), w="Black", a=a)
+    tot = 11 + mins / 60 + secs / 3600; ah = math.radians(tot * 30 - 90); am = math.radians((mins + secs / 60) * 6 - 90)
+    d.line([(cx, cy), (cx + r * 0.5 * math.cos(ah), cy + r * 0.5 * math.sin(ah))], fill=ink, width=16)
+    d.line([(cx, cy), (cx + r * 0.82 * math.cos(am), cy + r * 0.82 * math.sin(am))], fill=ink, width=10)
+    if secs:
+        asx = math.radians(secs * 6 - 90); d.line([(cx, cy), (cx + r * 0.88 * math.cos(asx), cy + r * 0.88 * math.sin(asx))], fill=(220, 40, 60), width=4)
+    d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=ink)
+def _cc_page(img, th, c, w, h, top, big, a=1.0):
+    cx, cy = c; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 16, fill=(250, 248, 242, int(255 * a)))
+    dl.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy - h / 2 + h * 0.3], 16, fill=tuple(th["accent"]) + (int(255 * a),))
+    dl.rectangle([cx - w / 2, cy - h / 2 + h * 0.18, cx + w / 2, cy - h / 2 + h * 0.3], fill=tuple(th["accent"]) + (int(255 * a),))
+    for k in (-0.3, 0.3): dl.ellipse([cx + k * w - 9, cy - h / 2 - 12, cx + k * w + 9, cy - h / 2 + 6], fill=(60, 50, 80, int(255 * a)))
+    img.alpha_composite(lay)
+    text(img, (cx, cy - h / 2 + h * 0.15), top, int(h * 0.17), (255, 255, 255), w="Black", a=a)
+    text(img, (cx, cy + h * 0.15), big, int(h * 0.48), (30, 26, 40), w="Black", a=a)
+def _cc_hook(img, th, t):
+    acc = tuple(th["accent"])
+    _cc_page(img, th, (540, 455), 230, 190, "DEC", "31")
+    _cc_clock(img, th, (540, 960), 330, 48 + 34 / 60 + 0.2 * math.sin(t), wedge=1.0)
+    ang = math.radians(-90 + 6 * 54); px, py = 540 + 215 * math.cos(ang), 960 + 215 * math.sin(ang)
+    _cc_person(img, px, py + 40, 80, (40, 20, 50))
+    text(img, (540, 1375), "11:48 PM", 92, acc, w="Black", stroke=5)
+    text(img, (540, 1460), "HUMANS SHOW UP", 46, (255, 255, 255), w="Black", stroke=4)
+def cosmiccal_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _cc_hook(img, th, t); return
+    if mode == "year":
+        q = easeio((t - 0.3) / max(0.6, dur * 0.8)); day = q * _cc_doy(8, 1)
+        x0, y0, cw, chh = 45, 345, 330, 270; sq = 38; gp = 5; d = ImageDraw.Draw(img)
+        for mth, (fc, nd) in enumerate(CC_MONTHS):
+            gx, gy = x0 + (mth % 3) * (cw + 0), y0 + (mth // 3) * chh
+            text(img, (gx + 155, gy + 20), CC_MNAMES[mth], 34, (255, 255, 255) if mth != 8 else acc2, w="Black", stroke=3)
+            for dd in range(nd):
+                k = fc + dd; col_, row = k % 7, k // 7; xx, yy = gx + 6 + col_ * (sq + gp), gy + 48 + row * (sq + gp - 4)
+                doy = _cc_doy(mth, dd + 1)
+                if doy < day: fill = mix((90, 60, 170), (60, 140, 255), doy / 243)
+                elif doy < day + 1: fill = (255, 255, 255)
+                else: fill = (40, 38, 62)
+                d.rounded_rectangle([xx, yy, xx + sq, yy + sq - 6], 5, fill=fill)
+        R.paste_c(img, R.radial(150, [(0, (255, 255, 255, 255)), (0.3, acc + (200,)), (1, acc + (0,))]), x0 + 6 + 4 * (sq + gp) + 19, y0 + 64)
+        text(img, (x0 + 160, y0 + 140), "BIG BANG", 34, acc, w="Black", stroke=4)
+        qs = ease((day - 240) / 3)
+        if qs > 0:
+            sx, sy = x0 + 2 * cw + 6 + 2 * (sq + gp) + 19, y0 + 2 * chh + 64
+            R.paste_c(img, R.radial(170, [(0, (255, 250, 220, 255)), (0.25, (255, 210, 90, 230)), (1, (255, 160, 40, 0))]), sx, sy, qs)
+            text(img, (sx + 10, sy + 95), "SUN + EARTH", 34, (255, 220, 110), w="Black", stroke=4, a=qs)
+        text(img, (540, 1500), f"{CC_AGE * (1 - day / 365) / 1e9:.1f} billion years ago", 50, acc2, w="Black", stroke=4)
+        return
+    if mode == "dec":
+        q = easeio((t - 0.2) / max(0.6, dur * 0.85)); day = 1 + q * 30.6
+        x0, y0, cw, ch = 40, 470, 143, 172; d = ImageDraw.Draw(img); fc, nd = CC_MONTHS[11]
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([x0 - 14, y0 - 130, x0 + 7 * cw + 14, y0 + 5 * ch + 16], 22, fill=(250, 248, 242, 255))
+        dl.rounded_rectangle([x0 - 14, y0 - 130, x0 + 7 * cw + 14, y0 - 40], 22, fill=acc + (255,)); img.alpha_composite(lay)
+        text(img, (540, y0 - 86), "DECEMBER", 54, (255, 255, 255), w="Black")
+        for k, dn in enumerate("SMTWTFS"): text(img, (x0 + k * cw + cw / 2, y0 - 16), dn, 26, (120, 110, 140), w="Black")
+        d = ImageDraw.Draw(img)
+        for dd in range(nd):
+            k = fc + dd; cx_, cy_ = x0 + (k % 7) * cw, y0 + 12 + (k // 7) * ch
+            past = dd + 1 < day
+            d.rectangle([cx_ + 4, cy_ + 4, cx_ + cw - 4, cy_ + ch - 4], fill=(222, 226, 246) if past else (244, 242, 236), outline=(200, 196, 210), width=2)
+            text(img, (cx_ + 26, cy_ + 28), str(dd + 1), 30, (60, 54, 80), w="Black")
+            if dd + 1 == 25 and day > 25.9: _cc_dino(img, cx_ + cw / 2 + 4, cy_ + ch * 0.66, 62, (40, 150, 80), ease((day - 25.9) / 0.8))
+            if dd + 1 in (26, 27, 28, 29) and day > dd + 1.5: _cc_dino(img, cx_ + cw / 2 + 4, cy_ + ch * 0.66, 50, (110, 170, 120), 0.6)
+            if dd + 1 == 30 and day > 30.25:
+                k2 = ease((day - 30.25) / 0.3)
+                d.line([(cx_ + cw - 10, cy_ + 20), (lerp(cx_ + cw - 10, cx_ + cw / 2, k2), lerp(cy_ + 20, cy_ + ch * 0.66, k2))], fill=(255, 140, 40), width=8)
+                if k2 >= 1: R.paste_c(img, R.radial(150, [(0, (255, 255, 230, 255)), (0.4, (255, 150, 50, 200)), (1, (255, 80, 20, 0))]), cx_ + cw / 2, cy_ + ch * 0.66)
+        if day > 25.9:
+            text(img, (300, y0 + 5 * ch + 90), "DEC 25: DINOSAURS", 44, (110, 230, 140), w="Black", stroke=4, a=ease((day - 25.9) / 0.6))
+        if day > 30.5:
+            text(img, (800, y0 + 5 * ch + 90), "DEC 30: GONE", 44, (255, 150, 70), w="Black", stroke=4, a=ease((day - 30.5) / 0.3))
+        return
+    if mode == "clock":
+        q = easeio((t - 0.2) / max(0.6, dur * 0.55)); mins = q * 59.0
+        wedge = ease((mins - 48.57) / 2.0) if mins > 48.57 else 0.0
+        _cc_page(img, th, (175, 450), 170, 150, "DEC", "31")
+        _cc_clock(img, th, (540, 860), 300, mins, wedge=wedge)
+        if wedge > 0:
+            ang = math.radians(-90 + 6 * 54); _cc_person(img, 540 + 195 * math.cos(ang), 860 + 195 * math.sin(ang) + 36, 72, (40, 20, 50), wedge)
+            text(img, (820, 440), "11:48 PM", 64, acc, w="Black", stroke=5, a=wedge); text(img, (820, 505), "HUMANS", 40, (255, 255, 255), w="Black", stroke=4, a=wedge)
+        qb = ease((t - dur * 0.6) / 0.5)
+        if qb > 0:
+            xa, xb, yb = 80, 1000, 1330; d = ImageDraw.Draw(img)
+            text(img, (290, 1230), "THE LAST MINUTE", 40, (255, 255, 255), w="Black", stroke=4, a=qb)
+            d.rounded_rectangle([xa, yb - 22, xb, yb + 22], 22, fill=mix((5, 5, 12), (60, 52, 90), qb))
+            for s_, lab, col in [(10.4, "PYRAMIDS", acc2), (4.6, "YEAR 1", (255, 220, 120))]:
+                xx = lerp(xa, xb, 1 - s_ / 60)
+                d.line([(xx, yb - 40), (xx, yb + 40)], fill=mix((5, 5, 12), col, qb), width=6)
+                text(img, (xx - 170, yb + 78) if lab == "PYRAMIDS" else (xx + 40, yb - 78), f"{lab} · −{s_:g} s", 32, col, w="Black", stroke=3, a=qb, anchor="mm" if lab == "PYRAMIDS" else "rm")
+            text(img, (xa, yb + 78), "23:59:00", 28, (200, 200, 220), w="Bold", stroke=3, anchor="lm", a=qb)
+            text(img, (xb, yb + 78), "MIDNIGHT", 28, (200, 200, 220), w="Bold", stroke=3, anchor="rm", a=qb)
+        return
+    if mode == "life":
+        xa, xb, yb = 70, 1010, 820; d = ImageDraw.Draw(img); q = ease((t - 0.2) / 0.6)
+        text(img, (540, 430), "THE LAST SECOND", 50, (255, 255, 255), w="Black", stroke=4)
+        text(img, (540, 500), "23:59:59 → MIDNIGHT", 34, (200, 200, 225), w="Bold", stroke=3)
+        d.rounded_rectangle([xa, yb - 26, xb, yb + 26], 26, fill=(60, 52, 90))
+        for k in range(11):
+            xx = lerp(xa, xb, k / 10); d.line([(xx, yb + 30), (xx, yb + 46)], fill=(150, 145, 180), width=3)
+        marks = [(0.95, "1609 · FIRST TELESCOPE", acc2, -1), (0.13, "MOON LANDING", (255, 220, 120), 1)]
+        for k, (s_, lab, col, up) in enumerate(marks):
+            qa = ease((t - 0.4 - 0.6 * k) / 0.4)
+            if qa <= 0: continue
+            xx = lerp(xa, xb, 1 - s_); d.line([(xx, yb - 50), (xx, yb + 50)], fill=mix((5, 5, 12), col, qa), width=6)
+            text(img, (min(max(xx, 250), 830), yb + up * 90), lab, 34, col, w="Black", stroke=3, a=qa)
+        ql = ease((t - dur * 0.45) / 0.6)
+        if ql > 0:
+            xl = lerp(xa, xb, 1 - 0.18 * ql)
+            d.rounded_rectangle([xl, yb - 26, xb, yb + 26], 20, fill=acc)
+            text(img, (720, yb + 175), "YOUR WHOLE LIFE", 52, acc, w="Black", stroke=5, a=ql)
+            text(img, (720, yb + 240), "0.18 s", 80, (255, 255, 255), w="Black", stroke=5, a=ql)
+            # an eye that blinks
+            ex, ey = 260, 1180; blink = abs(math.sin(t * 2.2)) ** 18; hh = 70 * (1 - 0.95 * blink)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.ellipse([ex - 120, ey - hh, ex + 120, ey + hh], fill=(245, 245, 250, int(255 * ql)))
+            if hh > 20: dl.ellipse([ex - 42, ey - min(42, hh), ex + 42, ey + min(42, hh)], fill=(70, 140, 200, int(255 * ql)))
+            if hh > 12: dl.ellipse([ex - 18, ey - min(18, hh), ex + 18, ey + min(18, hh)], fill=(10, 10, 20, int(255 * ql)))
+            img.alpha_composite(lay)
+            text(img, (ex, ey + 120), "≈ one blink", 36, (255, 255, 255), w="Black", stroke=4, a=ql)
+        return
+
+# ---- scale68: "unibus" — the observable universe (~93 billion light-years across) shrunk to the size of Earth (12,742 km):
+# 1 light-year = 0.137 mm. Milky Way ~100,000 ly -> 13.7 m = a 45-ft (13.7 m) school bus, the longest allowed (US National School
+# Transportation Specifications); Andromeda 2.5 million ly -> 343 m (3.3 soccer pitches of 105 m); Proxima 4.25 ly -> 0.58 mm (a grain
+# of sand); Solar System to Neptune (60 AU across) -> 0.13 µm (a virus ~0.1 µm). Visual NEW: a yellow school bus drawn by code under a
+# tilted spiral galaxy of the same length, a "cosmic web" sphere (ridged noise) collapsing into Earth, a top-down street with two
+# buses 343 m apart, and clipped lenses (sand grain on a mm ruler, virus beside the Solar System). Modes: hook/tail | shrink | bus | road | tiny.
+UB_X0, UB_GY = 120, 1280; UB_K = 820 / 13.7
+_ub = {}
+def _ub_bus(img, x0, gy, k, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    L, Hh = 13.7 * k, 3.1 * k; yb = gy - 0.45 * k
+    dl.rounded_rectangle([x0, yb - Hh, x0 + L, yb], int(0.35 * k), fill=(255, 190, 20, al))
+    dl.rectangle([x0, yb - 0.55 * k, x0 + L, yb - 0.42 * k], fill=(30, 28, 30, al))
+    dl.rectangle([x0, yb - 1.25 * k, x0 + L, yb - 1.15 * k], fill=(30, 28, 30, al))
+    n = 9; wx0, wx1 = x0 + 0.5 * k, x0 + L - 2.3 * k
+    for i in range(n):
+        xa = lerp(wx0, wx1, i / n) + 0.1 * k; xb = lerp(wx0, wx1, (i + 1) / n) - 0.1 * k
+        dl.rounded_rectangle([xa, yb - Hh + 0.45 * k, xb, yb - 1.55 * k], 6, fill=(40, 60, 90, al))
+        dl.line([(xa + 4, yb - Hh + 0.55 * k), (xa + (xb - xa) * 0.4, yb - Hh + 0.55 * k)], fill=(140, 180, 220, int(150 * a)), width=3)
+    dl.rounded_rectangle([x0 + L - 1.9 * k, yb - Hh + 0.4 * k, x0 + L - 0.15 * k, yb - 1.55 * k], 8, fill=(50, 75, 110, al))  # windshield
+    dl.rectangle([x0 + L - 3.4 * k, yb - Hh + 0.45 * k, x0 + L - 2.5 * k, yb - 0.2 * k], fill=(36, 50, 70, al))  # door
+    dl.rectangle([x0 + 0.1 * k, yb - Hh - 0.1 * k, x0 + L - 0.1 * k, yb - Hh + 0.12 * k], fill=(240, 170, 10, al))
+    for wxm in (2.4, 10.6):
+        cx = x0 + wxm * k; r = 0.5 * k
+        dl.ellipse([cx - r, gy - 2 * r, cx + r, gy], fill=(25, 25, 28, al)); dl.ellipse([cx - r * 0.45, gy - r * 1.45, cx + r * 0.45, gy - r * 0.55], fill=(150, 150, 160, al))
+    dl.ellipse([x0 + L - 0.35 * k, yb - 0.95 * k, x0 + L + 0.05 * k, yb - 0.6 * k], fill=(255, 250, 210, al))
+    dl.polygon([(x0 + 4.0 * k, yb - 2.0 * k), (x0 + 3.6 * k, yb - 2.35 * k), (x0 + 3.6 * k, yb - 1.65 * k)], fill=(210, 30, 30, al))
+    img.alpha_composite(lay)
+    if k > 30: text(img, (x0 + L * 0.42, yb - 0.85 * k), "SCHOOL BUS", int(0.42 * k), (30, 28, 30), w="Black", a=a)
+def _ub_gal(wpx, tilt=0.34):
+    key = (int(wpx), tilt)
+    if key not in _ub:
+        if "gb" not in _ub:  # brighter copy of the face-on galaxy: the faint outer disk must read at bus length
+            ga = np.asarray(_galface(), np.float32).copy(); ga[..., 3] = np.clip(ga[..., 3] * 3.2, 0, 255)
+            ga[..., :3] = np.clip(255 * (ga[..., :3] / 255) ** 0.6, 0, 255); _ub["gb"] = Image.fromarray(ga.astype(np.uint8), "RGBA")
+        g = _ub["gb"].rotate(25, resample=Image.BICUBIC); s = int(wpx * g.width / (2 * DC_R))
+        _ub[key] = g.resize((max(2, s), max(2, int(s * tilt))), Image.LANCZOS)
+    return _ub[key]
+def _ub_street(img, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    rng = random.Random(68); x = -20
+    while x < W:
+        bw = rng.randint(90, 180); bh = rng.randint(140, 420)
+        dl.rectangle([x, UB_GY - 60 - bh, x + bw - 8, UB_GY - 60], fill=(22, 26, 44, al))
+        for wy in range(UB_GY - 60 - bh + 20, UB_GY - 80, 34):
+            for wx in range(x + 12, x + bw - 24, 26):
+                if rng.random() < 0.35: dl.rectangle([wx, wy, wx + 12, wy + 16], fill=(255, 214, 140, int(al * 0.55)))
+        x += bw
+    dl.rectangle([0, UB_GY - 60, W, UB_GY], fill=(70, 74, 88, al)); dl.rectangle([0, UB_GY, W, H], fill=(38, 40, 50, al))
+    for xx in range(0, W, 120): dl.rectangle([xx, UB_GY + 60, xx + 60, UB_GY + 70], fill=(230, 220, 160, int(al * 0.8)))
+    img.alpha_composite(lay)
+def _ub_scene(img, th, t, gal=1.0, ruler=1.0, person=1.0, a=1.0):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    _ub_street(img, a)
+    gw = 13.7 * UB_K; gcx = UB_X0 + gw / 2; gcy = 760
+    if gal > 0:
+        R.paste_c(img, R.radial(int(gw * 1.2), [(0, (180, 170, 255, int(60 * gal))), (1, (120, 100, 255, 0))]), gcx, gcy)
+        R.paste_c(img, _ub_gal(gw), gcx, gcy, gal)
+        d = ImageDraw.Draw(img)
+        for x in (UB_X0, UB_X0 + gw):
+            for y in range(gcy + 40, UB_GY - 230, 22): d.line([(x, y), (x, y + 11)], fill=mix((5, 5, 12), (200, 205, 230), gal), width=3)
+        text(img, (gcx, gcy - 150), "THE MILKY WAY", 44, (255, 255, 255), w="Black", stroke=4, a=gal)
+    _ub_bus(img, UB_X0, UB_GY, UB_K, a)
+    if person > 0: _cc_person(img, 1010, UB_GY, 1.75 * UB_K, (235, 238, 248), person)
+    if ruler > 0:
+        d = ImageDraw.Draw(img); y = UB_GY + 110; xe = UB_X0 + gw * ruler
+        d.line([(UB_X0, y), (xe, y)], fill=acc, width=6)
+        for xx in (UB_X0, xe): d.line([(xx, y - 18), (xx, y + 18)], fill=acc, width=6)
+        text(img, ((UB_X0 + xe) / 2, y + 62), f"{13.7 * ruler:.1f} m", 64, acc, w="Black", stroke=5)
+def _ub_web(r):
+    key = ("web", int(r))
+    if key in _ub: return _ub[key]
+    if "web0" not in _ub:
+        s = 900; h = s / 2; yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); rr = np.hypot(xx - h, yy - h) / h
+        rng = np.random.default_rng(68); nz = np.zeros((s, s), np.float32)
+        for o in range(5):
+            n = 6 * 2 ** o; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+            nz += (1 - np.abs(np.asarray(lo, np.float32) / 127.5 - 1)) ** 4 / (1.5 ** o)
+        I = np.clip(nz / 1.6, 0, 1) ** 1.6
+        rgb = np.stack([120 + 135 * I, 90 + 120 * I, 200 + 55 * I], -1)
+        al = np.clip(I * 255 * 1.3 + 40, 0, 255) * (rr < 1) * np.clip((1 - rr) * 30, 0, 1)
+        _ub["web0"] = Image.fromarray(np.concatenate([rgb, al[..., None]], 2).clip(0, 255).astype(np.uint8), "RGBA")
+    im = _ub["web0"].resize((max(4, int(2 * r)),) * 2, Image.LANCZOS); _ub[key] = im; return im
+def _ub_hook(img, th, t):
+    _ub_scene(img, th, t)
+    R.paste_c(img, _mm_earth(70), 940, 430); text(img, (940, 525), "universe = Earth", 28, (255, 255, 255), w="Black", stroke=3)
+def unibus_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _ub_hook(img, th, t); return
+    if mode == "shrink":
+        q = easeio((t - 0.4) / max(0.6, dur * 0.7)); c = (540, 880); r = lerp(470, 300, q)
+        R.paste_c(img, _ub_web(r).rotate(t * 6, resample=Image.BICUBIC), c[0], c[1], 1 - q)
+        if q > 0: R.paste_c(img, _mm_earth(r), c[0], c[1], q)
+        text(img, (540, 1300), "93 billion light-years", 58, acc2, w="Black", stroke=5, a=1 - q)
+        text(img, (540, 1300), "12,742 km", 74, acc, w="Black", stroke=5, a=q)
+        text(img, (540, 1385), "the observable universe" if q < 0.5 else "the size of Earth", 40, (255, 255, 255), w="Black", stroke=4)
+        return
+    if mode == "bus":
+        _ub_scene(img, th, t, gal=ease((t - 0.2) / 0.8), ruler=easeio((t - 0.8) / max(0.6, dur * 0.55)), person=ease((t - dur * 0.6) / 0.5))
+        text(img, (540, 1525), "100,000 light-years → 13.7 m", 34, (255, 255, 255), w="Black", stroke=4, a=ease((t - 1.0) / 0.5))
+        return
+    if mode == "road":
+        y0, y1 = 1480, 430; kk = (y0 - y1) / 360.0; d = ImageDraw.Draw(img)
+        d.rectangle([380, 340, 700, 1540], fill=(56, 58, 68))
+        for y in range(350, 1540, 60): d.rectangle([535, y, 545, y + 30], fill=(230, 220, 160))
+        rng = random.Random(9)
+        for side in (0, 1):
+            y = 360
+            while y < 1530:
+                bh = rng.randint(50, 120); x0 = 150 if side == 0 else 720
+                d.rectangle([x0, y, x0 + 210, y + bh - 10], fill=(30, 34, 52)); y += bh
+        for yb_, lab in [(y0, "OUR GALAXY"), (y0 - 342.5 * kk, "ANDROMEDA")]:
+            bw, bl = 2.5 * kk, 13.7 * kk
+            d.rectangle([600 - bw / 2, yb_ - bl, 600 + bw / 2, yb_], fill=(255, 190, 20))
+            R.paste_c(img, _ub_gal(bl * 3.2, tilt=0.6), 600, yb_ - bl / 2)
+            text(img, (930, yb_ - bl / 2), lab, 34, (255, 255, 255), w="Black", stroke=4)
+        q = easeio((t - 0.3) / max(0.6, dur * 0.75)); yd = y0 - 342.5 * kk * q
+        d.line([(470, y0), (470, yd)], fill=acc, width=8); d.ellipse([458, yd - 12, 482, yd + 12], fill=acc)
+        text(img, (300, (y0 + yd) / 2), f"{342.6 * q:,.0f} m", 64, acc, w="Black", stroke=5)
+        text(img, (300, (y0 + yd) / 2 + 60), "down the road", 32, (255, 255, 255), w="Black", stroke=4, a=ease((q - 0.5) / 0.2))
+        text(img, (540, 1565), "≈ 3 soccer fields away", 36, acc2, w="Black", stroke=4, a=ease((q - 0.9) / 0.1))
+        return
+    if mode == "tiny":
+        q1 = ease((t - 0.2) / 0.5); q2 = ease((t - dur * 0.5) / 0.5)
+        if q1 > 0:
+            c, lr = (540, 680), 250
+            def l1(lay):
+                dl = ImageDraw.Draw(lay); k = 300.0  # px per mm
+                x0 = lr - 0.29 * k; yr = lr + 120
+                for i in range(0, 11):
+                    xx = lr - 0.75 * k + i * 0.15 * k; dl.line([(xx, yr), (xx, yr - (26 if i % 2 == 0 else 14))], fill=(230, 230, 240), width=3)
+                rg = random.Random(5); pts = [(lr + 0.3 * k * (1 + 0.08 * rg.uniform(-1, 1)) * math.cos(a_) * 0.98, lr - 10 + 0.24 * k * (1 + 0.1 * rg.uniform(-1, 1)) * math.sin(a_)) for a_ in [i / 14 * 6.283 for i in range(14)]]
+                dl.polygon(pts, fill=(214, 186, 140, 255))
+                for xx, col in [(x0, (255, 230, 120)), (x0 + 0.58 * k, (255, 170, 150))]:
+                    dl.ellipse([xx - 9, lr - 19, xx + 9, lr - 1], fill=col)
+                dl.line([(x0, lr - 40), (x0 + 0.58 * k, lr - 40)], fill=(255, 255, 255), width=3)
+            _lensclip(img, c, lr, None, l1, a=q1)
+            text(img, (540, c[1] - lr - 40), "Sun → nearest star: 0.58 mm", 38, acc, w="Black", stroke=4, a=q1)
+            text(img, (540, c[1] + lr + 40), "a grain of sand", 36, (255, 255, 255), w="Black", stroke=4, a=q1)
+        if q2 > 0:
+            c, lr = (540, 1230), 210
+            def l2(lay):
+                dl = ImageDraw.Draw(lay); k = 1.3  # px per nm
+                ox, oy = lr - 90, lr
+                for au in (5.2, 9.6, 19.2, 30.1):
+                    rr_ = au / 30.1 * 65 * k / 2; dl.ellipse([ox - rr_, oy - rr_ * 0.98, ox + rr_, oy + rr_ * 0.98], outline=(140, 180, 255), width=2)
+                dl.ellipse([ox - 5, oy - 5, ox + 5, oy + 5], fill=(255, 220, 100))
+                vx, vr = lr + 100, 50 * k
+                for i in range(18):
+                    a_ = i / 18 * 6.283; dl.line([(vx + vr * math.cos(a_), oy + vr * math.sin(a_)), (vx + (vr + 14) * math.cos(a_), oy + (vr + 14) * math.sin(a_))], fill=(255, 120, 140), width=4)
+                dl.ellipse([vx - vr, oy - vr, vx + vr, oy + vr], fill=(220, 90, 120))
+            _lensclip(img, c, lr, None, l2, a=q2)
+            text(img, (540, c[1] + lr + 40), "whole Solar System ≈ a virus", 36, acc2, w="Black", stroke=4, a=q2)
         return
 
 def tts(beats, outdir, voice):

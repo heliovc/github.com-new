@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-27T08:01:00-03:00",
+ "items": [
+  {
+   "key": "cosmic-scale67-short",
+   "kind": "short",
+   "video": "scale1.mp4",
+   "title": "Squeeze the Universe Into One Year. Humans Show Up at 11:48 PM on Dec 31 #shorts",
+   "description": "Squeeze all 13.8 billion years of the universe into one calendar year. The Big Bang is January 1 at midnight, and each day is about 38 million years. The Sun and Earth only form at the start of September. Dinosaurs arrive on Christmas Day and the asteroid ends them on the morning of December 30. Our species shows up at 11:48 PM on New Year's Eve, the pyramids about 10 seconds before midnight, and an 80-year life lasts 0.18 seconds.\n\nFull video: \"Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger\" on the channel.\n\nSources:\n- Planck Collaboration (2018): the universe is 13.787 billion years old\n- Carl Sagan, The Dragons of Eden (1977) and Cosmos: the Cosmic Calendar (recalculated here with today's numbers)\n- NASA: the Sun and Earth formed about 4.6 billion years ago\n- Natural History Museum London / USGS: first dinosaurs about 230 million years ago; Chicxulub impact 66 million years ago\n- Hublin et al. (2017), Nature: Homo sapiens fossils from Jebel Irhoud, about 300,000 years old\n- Own calculations (365-day year): 1 day = 37.8 million years, 1 second = 437 years; humans 11:48:34 PM; Great Pyramid (~4,570 years) 10.4 s; year 1 AD 4.6 s; first telescope (1609) 0.95 s; Moon landing 0.13 s; an 80-year life 0.18 s\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "cosmic calendar",
+    "carl sagan",
+    "age of the universe",
+    "big bang",
+    "human history",
+    "new year",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-27T13:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep16-long",
+   "pinned_comment": "What should go at exactly midnight on this calendar? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger"
+  },
+  {
+   "key": "cosmic-scale68-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "Shrink the Universe to the Size of Earth. Our Galaxy Is a School Bus #shorts",
+   "description": "Shrink the whole observable universe, about 93 billion light-years across, down to the size of Earth. One light-year becomes about 0.14 mm. The Milky Way, 100,000 light-years wide, becomes 13.7 m: the length of the longest school bus. Andromeda is another bus parked about 343 m down the road. Inside our bus, the Sun and the nearest star are 0.58 mm apart, and the whole Solar System out to Neptune is about 0.13 micrometers, the size of a virus.\n\nFull video: \"How Many Earths Fit Inside the Universe? A Number With 60 Digits\" on the channel.\n\nSources:\n- Observable universe: about 93 billion light-years across; Earth is 12,742 km wide (NASA)\n- NASA: the Milky Way is about 100,000 light-years across; Andromeda is about 2.5 million light-years away\n- US National School Transportation Specifications: school buses can be up to 45 ft (13.7 m) long\n- Proxima Centauri is 4.25 light-years away; Neptune orbits 30 AU from the Sun (NASA)\n- Own calculations: 1 light-year = 0.137 mm; Milky Way 13.7 m; Andromeda 343 m; nearest star 0.58 mm; Solar System to Neptune 0.13 µm (a virus is about 0.1 µm)\n- Bus, galaxy and street are drawn by code\n\nNarration uses a synthetic voice. Visuals are original and drawn by code.\n#shorts #space #universe #science",
+   "tags": [
+    "size of the universe",
+    "milky way",
+    "observable universe",
+    "andromeda",
+    "scale of the universe",
+    "school bus",
+    "space facts",
+    "cosmic scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-27T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep21-long",
+   "pinned_comment": "At this scale, how far away is the most distant galaxy we've seen? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits"
+  }
+ ]
+}
