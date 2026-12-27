@@ -4331,7 +4331,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T08:22:21.721895-03:00"
+  "comment_retry_after": "2026-12-27T14:33:40.153711-03:00"
  },
  "cosmic-rank36-short": {
   "attempts": 1,
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T08:11:37.010516-03:00",
+  "thumb_retry_after": "2026-12-27T14:35:05.551891-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T12:22:12.646894-03:00"
@@ -5619,5 +5619,41 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-27T12:56:04.494213-03:00"
+ },
+ "cosmic-scale67-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/aPab8Evk6D8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-27T13:15:00-03:00",
+  "at": "2026-12-27T08:26:53.525401-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Squeeze the Universe Into One Year. Humans Show Up at 11:48 PM on Dec 31 #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-27T13:15:00-03:00",
+  "related_key": "cosmic-ep16-long",
+  "pinned_comment": "What should go at exactly midnight on this calendar? Full video: Why Can't We See the Edge of the Universe? Far Galaxies Look Bigger",
+  "related_attempts": 1,
+  "related_done": "2026-12-27T08:38:54.473470-03:00"
+ },
+ "cosmic-scale68-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/VkL_wyyvTX0",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-27T19:15:00-03:00",
+  "at": "2026-12-27T08:30:39.253976-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink the Universe to the Size of Earth. Our Galaxy Is a School Bus #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-27T19:15:00-03:00",
+  "related_key": "cosmic-ep21-long",
+  "pinned_comment": "At this scale, how far away is the most distant galaxy we've seen? Full video: How Many Earths Fit Inside the Universe? A Number With 60 Digits",
+  "related_attempts": 1,
+  "related_error": "vídeo Z1V0cR1_F38 não apareceu na lista do 'Vídeo relacionado' (nao-achei) (20261227-084024-erro-related-cosmic-scale68-short.png)"
  }
 }
