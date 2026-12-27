@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T06:32:09.877684-03:00",
+  "thumb_retry_after": "2026-12-27T12:41:31.275691-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T09:46:13.378510-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-27T08:53:19.283474-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T06:33:34.955548-03:00"
+  "comment_retry_after": "2026-12-27T12:42:37.760642-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T06:34:53.181647-03:00",
+  "thumb_retry_after": "2026-12-27T12:43:46.307996-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T11:17:30.169917-03:00"
@@ -5600,5 +5600,24 @@
   "related_done": "2026-12-26T08:45:28.079159-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261226-184229-erro-comment-cosmic-scale66-short.png)"
+ },
+ "c5-d35a-libelula": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/N-IM_mfV3OM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-28T11:45:00-03:00",
+  "at": "2026-12-27T06:54:42.094395-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse uma libélula? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-28T11:45:00-03:00",
+  "pinned_comment": "Pegar 95 de cada 100 presas: qual outro bicho caçador você acha que chega perto disso?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d35a-libelula.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-27T12:56:04.494213-03:00"
  }
 }
