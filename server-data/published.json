@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T18:51:46.434172-03:00",
+  "thumb_retry_after": "2026-12-28T01:01:51.189279-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T22:37:17.685665-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-27T22:44:28.007653-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T18:52:57.922939-03:00"
+  "comment_retry_after": "2026-12-28T01:02:43.061777-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T18:54:10.765942-03:00",
+  "thumb_retry_after": "2026-12-28T01:03:34.132071-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-27T23:34:18.342017-03:00"
@@ -5547,7 +5547,7 @@
   "thumb_retry_after": "2026-12-27T22:56:09.552868-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T18:55:40.293891-03:00"
+  "comment_retry_after": "2026-12-28T01:04:25.883579-03:00"
  },
  "c5-longo-20261227": {
   "attempts": 1,
