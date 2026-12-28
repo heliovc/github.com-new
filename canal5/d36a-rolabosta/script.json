@@ -1,0 +1,348 @@
+{
+ "key": "c5-d36a-rolabosta",
+ "title": "E se você fosse um rola-bosta?",
+ "animal": "rola-bosta (Scarabaeus satyrus e parentes)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "visão do bicho",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "rolabosta",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 2 cm · GALÁXIA: 100 mil anos-luz",
+ "music": {
+  "bpm": 96,
+  "root": 53,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 736,
+  "inst": "pluck",
+  "density": 0.55
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 2 centímetros. E me guio pela *Via Láctea*."
+  },
+  {
+   "scene": "ball",
+   "text": "Na savana, faço uma bola de cocô. Até *50* vezes o meu peso."
+  },
+  {
+   "scene": "thief",
+   "text": "Tem ladrão por perto. Preciso fugir em linha *reta*."
+  },
+  {
+   "scene": "dance",
+   "text": "Primeiro, subo na bola e giro. Tiro uma *foto* do céu."
+  },
+  {
+   "scene": "vision",
+   "text": "Meus olhos não veem estrelas sozinhas. Veem a *faixa* da galáxia."
+  },
+  {
+   "scene": "roll",
+   "text": "Aí empurro de costas, de cabeça pra baixo, sem *desviar*."
+  },
+  {
+   "scene": "first",
+   "text": "Sou o primeiro bicho flagrado usando a Via Láctea como *bússola*."
+  },
+  {
+   "scene": "arena",
+   "text": "Num teste com o céu tapado, eu andei *perdido*."
+  },
+  {
+   "scene": "egypt",
+   "text": "Os egípcios achavam que um besouro como eu empurrava o *sol*."
+  },
+  {
+   "scene": "loop",
+   "text": "Eles erraram de bola. Mas acertaram no *céu*. Porque eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "GUIADO PELA *GALÁXIA*",
+     "at": "Via"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 110,
+     "gain": -24
+    },
+    {
+     "type": "kick",
+     "at": "Via",
+     "gain": -11
+    }
+   ]
+  },
+  "ball": {
+   "labels": [
+    {
+     "text": "*50×* O MEU PESO",
+     "at": "50"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "bola",
+     "gain": -13
+    },
+    {
+     "type": "kick",
+     "at": "50",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "thief": {
+   "labels": [
+    {
+     "text": "FUGA EM *LINHA RETA*",
+     "at": "reta"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "ladrão",
+     "gain": -12
+    },
+    {
+     "type": "whoosh",
+     "at": "reta",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "dance": {
+   "labels": [
+    {
+     "text": "*FOTO* DO CÉU",
+     "at": "foto"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "giro",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "foto",
+     "gain": -10
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *só a faixa*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "estrelas",
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1000,
+     "gain": -18
+    },
+    {
+     "type": "pop",
+     "at": "faixa",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "roll": {
+   "labels": [
+    {
+     "text": "DE COSTAS, *SEM DESVIAR*",
+     "at": "desviar"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": "empurro",
+     "d": 1.4,
+     "gain": -22
+    },
+    {
+     "type": "tic",
+     "at": "desviar",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "first": {
+   "labels": [
+    {
+     "text": "O *1º* BICHO A USAR A GALÁXIA",
+     "at": "primeiro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "primeiro",
+     "gain": -10
+    },
+    {
+     "type": "blip_up",
+     "at": "bússola",
+     "gain": -14
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "arena": {
+   "labels": [
+    {
+     "text": "SEM CÉU = *PERDIDO*",
+     "at": "perdido"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "tapado",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "perdido",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "egypt": {
+   "labels": [
+    {
+     "text": "QUEM EMPURRA O *SOL*?",
+     "at": "sol"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "egípcios",
+     "gain": -13
+    },
+    {
+     "type": "rise",
+     "at": "sol",
+     "d": 1.0,
+     "f0": 220,
+     "f1": 900,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "ACERTARAM NO *CÉU*",
+     "at": "céu"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "céu",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1100,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*UM ROLA-BOSTA*",
+   "QUE LÊ O CÉU?"
+  ],
+  "hook": "GPS DA VIA LÁCTEA",
+  "hook_y": 1740,
+  "sprite_s": 760,
+  "sprite_rot": 0,
+  "you": [
+   225,
+   1085
+  ],
+  "you_side": "left"
+ },
+ "publish": {
+  "title": "E se você fosse um rola-bosta? #shorts",
+  "description": "O rola-bosta (besouro-escaravelho) faz uma bola de esterco que pode pesar até umas 50 vezes o peso dele e foge com ela em linha reta, para longe dos outros besouros que tentam roubar a bola. Antes de sair, ele sobe na bola e gira: é uma espécie de \"foto\" do céu para pegar a direção. Depois empurra a bola de costas, de cabeça para baixo, com as patas de trás. À noite, o olho dele é pequeno demais para ver estrelas uma por uma, mas enxerga a faixa de luz da Via Láctea. Em 2013, pesquisadores da Suécia e da África do Sul testaram besouros num planetário em Joanesburgo: com a Via Láctea projetada, eles andavam reto; com o céu tapado (ou um bonezinho na cabeça), se perdiam. Foi a primeira prova de um animal usando a Via Láctea para se orientar. No Egito antigo, o escaravelho era o símbolo do deus Khepri, que empurrava o sol pelo céu. Que outro bicho você acha que se guia pelo céu?\n\nVisão do Bicho: as estrelas somem e fica só a faixa borrada da Via Láctea.\n\nFontes: Dacke et al. (2013), Current Biology, \"Dung beetles use the Milky Way for orientation\"; Scientific American (2013), \"Dung Beetles Follow the Stars\"; San Diego Zoo Wildlife Alliance — bolas de até 50 vezes o peso do besouro; Natural History Museum (Londres), \"How dung beetles keep the world clean\". Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #rolabosta #besouro #insetos #ciencia",
+  "tags": [
+   "rola-bosta",
+   "escaravelho",
+   "dung beetle",
+   "Via Láctea",
+   "besouro",
+   "inseto",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-29T12:00:00-03:00",
+  "pinned_comment": "Um besouro que se guia pela Via Láctea: que outro bicho você acha que usa o céu como mapa?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Dacke, Baird, Byrne, Scholtz & Warrant (2013), Current Biology 23(4): 298–300, \"Dung beetles use the Milky Way for orientation\" — planetário de Joanesburgo; Scarabaeus satyrus; Via Láctea sozinha basta, céu tapado/boné = perdidos; primeira prova de um animal usando a Via Láctea. https://lup.lub.lu.se/record/3438257",
+  "Scientific American (2013), \"Dung Beetles Follow the Stars\". https://www.scientificamerican.com/article/dung-beetles-follow-the-stars/",
+  "San Diego Zoo Wildlife Alliance, \"Dung beetle\" — bolas de até 50 vezes o peso do besouro. https://animals.sandiegozoo.org/node/97",
+  "Natural History Museum (Londres), \"How dung beetles keep the world clean\" — roladores; a dança em cima da bola. https://nhm.ac.uk/discover/how-dung-beetles-keep-the-world-clean.html"
+ ]
+}
