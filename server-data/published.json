@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2026-12-27T23:04:20.771675-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T22:50:56.127060-03:00"
+  "comment_retry_after": "2026-12-28T05:01:24.038267-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5357,10 +5357,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T22:52:39.287804-03:00",
+  "thumb_retry_after": "2026-12-28T05:02:55.666890-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T22:51:48.044778-03:00"
+  "comment_retry_after": "2026-12-28T05:02:09.495789-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
@@ -5420,10 +5420,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T22:54:22.297883-03:00",
+  "thumb_retry_after": "2026-12-28T05:04:40.826067-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-27T22:53:29.253634-03:00"
+  "comment_retry_after": "2026-12-28T05:03:49.550080-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T22:55:17.334150-03:00",
+  "thumb_retry_after": "2026-12-28T05:05:38.008809-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-28T00:42:05.125214-03:00"
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-27T22:56:09.552868-03:00",
+  "thumb_retry_after": "2026-12-28T05:06:40.663713-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-28T01:04:25.883579-03:00"
