@@ -1,0 +1,154 @@
+{
+ "key": "npd-m03-dompedro",
+ "title": "E se você fosse Dom Pedro I no grito do Ipiranga?",
+ "personagem": "Dom Pedro I",
+ "formato": "curto",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "dompedro",
+ "accent": [
+  40,
+  170,
+  90
+ ],
+ "hud_series": "NA PELE DA HISTÓRIA",
+ "hud": "VOCÊ: D. PEDRO · 7/SET/1822",
+ "music": {
+  "bpm": 100,
+  "root": 55,
+  "prog": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "seed": 903,
+  "inst": "pluck",
+  "density": 0.6
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Vou fundar um país. Mas antes preciso achar um *mato*."
+  },
+  {
+   "scene": "trip",
+   "text": "7 de setembro de *1822*. Tenho 23 anos e volto de Santos."
+  },
+  {
+   "scene": "mule",
+   "text": "Nada de cavalo bonito. Eu tô numa *mula*."
+  },
+  {
+   "scene": "belly",
+   "text": "E com uma dor de barriga *terrível*."
+  },
+  {
+   "scene": "letters",
+   "text": "Perto do Ipiranga, me entregam cartas. Portugal quer *mandar* em mim."
+  },
+  {
+   "scene": "anger",
+   "text": "Eu amasso o papel, jogo no chão e *piso*."
+  },
+  {
+   "scene": "shout",
+   "text": "Aí eu grito: independência ou *morte*!"
+  },
+  {
+   "scene": "painting",
+   "text": "Aquele quadro famoso? Pintaram *66* anos depois."
+  },
+  {
+   "scene": "truth",
+   "text": "Trocaram a mula por cavalo e a roupa suja por *farda*."
+  },
+  {
+   "scene": "loop",
+   "text": "Só esqueceram de pintar a parte do *mato*. Porque antes do grito…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "trip": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "mule": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "belly": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "letters": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "anger": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "shout": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "painting": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "truth": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "loop": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  }
+ },
+ "cover": {
+  "at": [
+   540,
+   1150
+  ],
+  "title": [
+   "*DOM PEDRO I*",
+   "NA MULA?"
+  ],
+  "hook": "O GRITO SEM FILTRO",
+  "you": [
+   600,
+   850
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "publish_at": "2027-01-05T19:00:00-03:00",
+  "title": "E se você fosse Dom Pedro I no grito do Ipiranga? #shorts",
+  "description": "Relatos de quem viajava com D. Pedro contam um 7 de setembro bem diferente do quadro: ele montava uma \"besta baia\" (mula), vestia roupa de viagem e estava com dor de barriga. A tela de Pedro Américo ficou pronta em 1888, 66 anos depois. Qual versão te ensinaram na escola?\n\nFontes: relatos do padre Belchior Pinheiro de Oliveira e do coronel Marcondes (Barão de Pindamonhangaba); Laurentino Gomes, \"1822\"; Revista Pesquisa FAPESP, \"Erros e acertos dos caminhos da Independência\". Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #dompedro #independencia #historiadobrasil #historia",
+  "tags": [
+   "Dom Pedro I",
+   "grito do Ipiranga",
+   "independência do Brasil",
+   "história do Brasil",
+   "e se você fosse",
+   "shorts"
+  ],
+  "pinned_comment": "Na escola te contaram da mula e da dor de barriga?"
+ },
+ "sources": [
+  "https://revistapesquisa.fapesp.br/erros-e-acertos-dos-caminhos-da-independencia/",
+  "https://www.tnh1.com.br/noticia/nid/a-historia-revisitada-mitos-e-verdades-do-sete-de-setembro-o-que-aconteceu-de-verdade-na-proclamacao-da-independencia/"
+ ]
+}

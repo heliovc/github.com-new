@@ -8,7 +8,7 @@ SEMANA-TIPO (v2, 21/11/2026)
 
 COMO FUNCIONA (leia primeiro)
 - Você roda na NUVEM, sem navegador. Você PRODUZ os vídeos e ENTREGA no GitHub. Quem publica no YouTube é o ROBÔ do servidor, que lê os publish.json da main a cada 10 minutos (e depois sobe a capa e fixa o comentário sozinho).
-- O repositório heliovc/github.com-new já vem clonado. Ele é PÚBLICO: nunca coloque nele senha, token, chave, e-mail, telefone, ids de contas ou dados pessoais. Sua pasta é canal5/. NUNCA mexa em cosmic/, ptd/, lab/, quiet/, ep*/, rotinas/, server/ nem server-data/.
+- O repositório heliovc/github.com-new já vem clonado. Ele é PÚBLICO: nunca coloque nele senha, token, chave, e-mail, telefone, ids de contas ou dados pessoais. Sua pasta é canal5/. Exceção: a pasta momentos/, só na etapa SÉRIE EXTRA do fim desta rotina. NUNCA mexa em cosmic/, ptd/, lab/, quiet/, ep*/, rotinas/, server/ nem server-data/.
 - Leia ANTES de tudo: canal5/plano.md (regras completas: formato, teste de duração, estilo, som, legendas, calendário, checklist, longos, replicação), canal5/README.md (como o motor funciona e o passo a passo de um episódio) e canal5/controle.md (animais usados, fontes, métricas, decisões).
 - Modelos prontos: canal5/d01a-formiga/script.json + canal5/pipeline/scenes/formiga.py e canal5/d01b-lagartixa/script.json + canal5/pipeline/scenes/lagartixa.py (incluindo cover_bg/cover_sprite da capa). Reaproveite canal5/pipeline/art.py e canal5/pipeline/scenes/common.py.
 - Canal verificado por telefone? = algum item "c5-*" em server-data/published.json tem "thumb_done" ou "comment_done". Sem isso, o YouTube não aceita capa nem comentário fixado (o robô fica tentando sozinho a cada 6 h; não é erro seu).
@@ -53,3 +53,9 @@ REPLICAÇÃO (DEPOIS do push; plano.md seção 16)
 REGRAS GERAIS
 - Se uma permissão for negada, não contorne. No máximo 2 tentativas por ação que falha.
 - Relatório final ao Helio em português, 3 a 5 bullets curtos, sem jargão nem nomes de arquivo: o que foi produzido (quais animais, formato curto/atual), horários agendados, views e "continuaram assistindo" dos vídeos com 48 h ou mais, se o Facebook foi postado ou pulado (e por quê), aos domingos o link do longo e a duração, e se precisa de algo dele.
+
+SÉRIE EXTRA "NA PELE DA HISTÓRIA" (última etapa, todo dia)
+- Só DEPOIS de terminar os bichos: Shorts e longo do dia entregues com push feito, ou "já adiantado". Nada acima muda por causa da série; os bichos têm prioridade.
+- Leia momentos/rotina.md inteiro e siga. Ele diz se há episódio para produzir hoje (na maioria dos dias não há). Vale também quando os bichos terminarem em "já adiantado".
+- Os vídeos da série não contam como Short do Canal 5: não entram na DATA ALVO, no calendário, no controle nem nas compilações dos bichos.
+- Se a série falhar, os bichos continuam entregues: não desfaça nada, só avise no relatório.

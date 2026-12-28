@@ -1,0 +1,156 @@
+{
+ "key": "npd-m02-balto",
+ "title": "E se você fosse o Balto?",
+ "personagem": "Balto",
+ "formato": "curto",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "balto",
+ "accent": [
+  70,
+  170,
+  255
+ ],
+ "hud_series": "NA PELE DA HISTÓRIA",
+ "hud": "VOCÊ: BALTO · 2/FEV/1925",
+ "music": {
+  "bpm": 112,
+  "root": 52,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 902,
+  "inst": "marimba",
+  "density": 0.7
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu não enxergo nada. E tem uma cidade inteira me *esperando*."
+  },
+  {
+   "scene": "town",
+   "text": "Alasca, *1925*. As crianças de Nome estão morrendo de difteria."
+  },
+  {
+   "scene": "plane",
+   "text": "Avião não dá. O remédio só chega de *trenó*."
+  },
+  {
+   "scene": "relay",
+   "text": "São *20* condutores e uns 150 cães, num revezamento."
+  },
+  {
+   "scene": "dark",
+   "text": "Eu pego o trecho final, de noite, na *nevasca*."
+  },
+  {
+   "scene": "vision",
+   "text": "Meu condutor não vê nem os cães. Eu sigo pelo *faro*."
+  },
+  {
+   "scene": "arrive",
+   "text": "Uns *85* quilômetros depois, a cidade aparece. O remédio chegou."
+  },
+  {
+   "scene": "statue",
+   "text": "Ganhei até estátua em *Nova York*."
+  },
+  {
+   "scene": "togo",
+   "text": "Mas o trecho mais longo e perigoso foi de outro cão: o *Togo*."
+  },
+  {
+   "scene": "loop",
+   "text": "Quase ninguém lembra o nome *dele*. Mas naquela noite…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "town": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "plane": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "relay": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "dark": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "vision": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "arrive": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "statue": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "togo": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  },
+  "loop": {
+   "sfx_cut": "whoosh",
+   "sfx": []
+  }
+ },
+ "cover": {
+  "at": [
+   540,
+   1150
+  ],
+  "title": [
+   "*O BALTO*",
+   "NA NEVASCA?"
+  ],
+  "hook": "85 KM NO ESCURO",
+  "you": [
+   620,
+   900
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "publish_at": "2027-01-02T19:00:00-03:00",
+  "title": "E se você fosse o Balto? #shorts",
+  "description": "Em 1925, um surto de difteria ameaçava a cidade de Nome, no Alasca. O soro viajou 1.085 km de trenó, com 20 condutores e cerca de 150 cães. Balto liderou o trecho final e ficou famoso; Togo fez o trecho mais longo e perigoso. Quem merecia a estátua?\n\nFontes: National Park Service, \"Togo\"; HISTORY, \"The Sled Dog Relay That Inspired the Iditarod\"; Cleveland Museum of Natural History (Balto). Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #balto #togo #historia #cachorro",
+  "tags": [
+   "Balto",
+   "Togo",
+   "Alasca",
+   "história",
+   "cachorro",
+   "e se você fosse",
+   "shorts"
+  ],
+  "pinned_comment": "Quem merecia a estátua: o Balto ou o Togo?"
+ },
+ "sources": [
+  "https://www.nps.gov/people/togo.htm",
+  "https://www.history.com/articles/the-sled-dog-relay-that-inspired-the-iditarod",
+  "https://cmnh.org/learn/science-blog/2025/01/23/100-years-after-the-great-serum-run-baltos-legacy-endures"
+ ]
+}
