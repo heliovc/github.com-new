@@ -5721,7 +5721,9 @@
   "title": "Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
   "kind": "long",
   "publish_at": "2026-12-28T16:45:00-03:00",
-  "pinned_comment": "If you could shrink the Sun to any object in your house, what would you pick?"
+  "pinned_comment": "If you could shrink the Sun to any object in your house, what would you pick?",
+  "comment_attempts": 1,
+  "comment_done": "2026-12-28T16:53:13.776510-03:00"
  },
  "cosmic-ep30-short": {
   "attempts": 1,
@@ -5737,6 +5739,8 @@
   "kind": "short",
   "publish_at": "2026-12-28T20:45:00-03:00",
   "related_key": "cosmic-ep30-long",
-  "pinned_comment": "Did you guess the Moon was that far? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You"
+  "pinned_comment": "Did you guess the Moon was that far? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
+  "related_attempts": 1,
+  "related_done": "2026-12-28T16:54:59.230729-03:00"
  }
 }
