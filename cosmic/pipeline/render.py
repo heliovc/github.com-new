@@ -338,6 +338,20 @@ EP18 added scenes: plunge (mode hook = cloud horizon from a cached full-frame la
   with two Shorts rendering alongside; never write a triple double-quote inside a header note. EP29 promised EP30: what if Earth were a
   cube? ranking.py: vis "oval" (rank45, most eccentric orbits, Kepler motion, Sun at the focus). scale_short.py: vis "bennu" (scale56,
   Bennu beside the Empire State Building at one scale).
+2026-12-28 (Monday) EP30 added scenes: shelf30 (chapter card: walnut shelf with six code-drawn objects (pool ball, grape, basketball, cup,
+  plate with the Milky Way, Earth); SETTING n OF 6, OBJECT = TARGET, log counter of the shrink factor in words; mode line = all six shrink
+  factors on one log axis 10^8-10^22, plate 53x beyond universe -> Earth), pooltable30 (top-down 9-ft table TO SCALE: pool-ball Earth +
+  marble Moon 1.72 m + tape | apollo = Apollo 13 record 1.79 m | edge = macro µm view of the ball top: hair, Everest, trench, WPA +-127 µm,
+  192 µm bulge, Kármán glow, credit card, ISS), sizeline30 (grape scale side views: hook street with 2.18 m Sun + person + lens | moon arm's
+  length with two lenses | fruit = planets as fruit on one counter | sun | walk 235 m with clock), court30 (night NBA court TO SCALE: Sun
+  ball in one hoop, Earth under the other | light front 0:00 -> 8:19 | zoom = log zoom over a city grid with orbits), usamap30 (cup =
+  top-down coffee cup with orbits TO SCALE + USA inset | inside = orbit on a mm ruler, Sun vs red blood cell | voyager | map | block),
+  plate30 (atom = 3 zoom panels | lap = Earth's yearly lap inside one atom | room = two plates 6.5 m apart + hair lens), unibus30 (road = bus
+  + galaxy + strip map with walker | tiny = three lenses). Helpers _poolball30, _grape30, _bball30, _cup30, _plate_top30, _wall30, _street30,
+  _us_poly30. Palette walnut / felt green / basketball orange / cream. Structure NEW: "the shrink shelf" (one object per chapter, each a
+  different shrink). Own numbers in calc30.py. Learned: 1,375 words + 41 scenes = 8.2 min; an expanding ring drawn with an inner offset
+  must guard r > offset (ValueError x1 < x0 at t = 0) -> the 0.4 s scan caught it; labels of small objects packed on a log axis need fixed
+  per-item offsets. EP30 renews the promise of EP31: what if Earth were a cube? scale_short.py: vis "twomoons" (scale69).
 """
 import sys, os, re, math, subprocess, importlib.util, json, random, hashlib
 import numpy as np
@@ -9311,6 +9325,824 @@ def sc_rubble29(img, v, t, dur):
         d.text((bx + 500 * val / 1.3 * qq + 20, y + 20), f"{val:.2f} g/cm³", font=F(30, "Black"), fill=mix(SPACE, WHITE, qq), anchor="lm")
     caption(img, "OSIRIS-REx: bulk density 1,190 kg/m³ · macroporosity ~40–50%", ease((t - 1.6) / 0.5), y=H - 70)
 
+
+# ---------------- EP30: the shrink shelf (six everyday objects, one shrink each) ----------------
+WOOD30, WOODL30, FELT30, ORANGE30, CREAM30, GREEN30, VIO30 = (96, 60, 34), (150, 102, 62), (26, 104, 66), (255, 150, 60), (250, 236, 210), (110, 200, 140), (170, 150, 255)
+OBJ30 = [("POOL BALL", "EARTH", 2.2296e8, "Earth → 57 mm"), ("GRAPE", "EARTH", 6.371e8, "Earth → 2 cm"),
+         ("BASKETBALL", "THE SUN", 5.8218e9, "Sun → 24 cm"), ("COFFEE CUP", "THE SOLAR SYSTEM", 2.1024e14, "Milky Way → USA · solar system → 4.3 cm"),
+         ("DINNER PLATE", "THE MILKY WAY", 3.6387e21, "Milky Way → 26 cm"), ("EARTH", "THE UNIVERSE", 6.9051e19, "observable universe → 12,742 km")]
+_c30 = {}
+
+def _words30(x):
+    for v, w in ((1e21, "SEXTILLION"), (1e18, "QUINTILLION"), (1e15, "QUADRILLION"), (1e12, "TRILLION"), (1e9, "BILLION"), (1e6, "MILLION"), (1e3, "THOUSAND")):
+        if x >= v:
+            q = x / v; return (f"{q:.1f}" if q < 10 else f"{q:.0f}") + " " + w
+    return f"{x:.0f}"
+
+def _shine30(im, r, c=None):
+    c = c if c is not None else im.width / 2
+    hl = radial(max(4, int(r * 0.7)), [(0, (255, 255, 255, 150)), (1, (255, 255, 255, 0))])
+    im.alpha_composite(hl, (int(c - r * 0.38 - hl.width / 2), int(c - r * 0.42 - hl.height / 2)))
+
+def _mask_disc30(lay, c, r):
+    m = Image.new("L", lay.size, 0); ImageDraw.Draw(m).ellipse([c - r, c - r, c + r, c + r], fill=255)
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m))))
+
+def _poolball30(r, col=(235, 190, 30), num="1", earth=False):
+    r = max(3, int(r)); key = ("pb", r, col, num, earth)
+    if key not in _c30:
+        im = (earth_sprite(r, light=(-0.7, -0.6), glow=None) if earth else planet_sprite(r, col, light=(-0.7, -0.6))).copy(); c = im.width / 2
+        if not earth:
+            d = ImageDraw.Draw(im); rr = r * 0.4; ox, oy = c - r * 0.1, c - r * 0.12
+            d.ellipse([ox - rr, oy - rr, ox + rr, oy + rr], fill=(245, 244, 236, 255))
+            if r > 14: d.text((ox, oy), num, font=F(max(8, int(r * 0.5)), "Black"), fill=(22, 22, 22), anchor="mm")
+        _shine30(im, r); _c30[key] = im
+    return _c30[key]
+
+def _grape30(r):
+    r = max(3, int(r)); key = ("gr", r)
+    if key not in _c30:
+        im = planet_sprite(r, (112, 46, 128), light=(-0.7, -0.6)).copy(); c = im.width / 2; _shine30(im, r)
+        d = ImageDraw.Draw(im); d.line([(c + r * 0.05, c - r * 0.95), (c + r * 0.25, c - r * 1.25)], fill=(110, 140, 60, 255), width=max(2, r // 7))
+        _c30[key] = im
+    return _c30[key]
+
+def _bball30(r):
+    r = max(3, int(r)); key = ("bb", r)
+    if key not in _c30:
+        im = planet_sprite(r, (226, 112, 40), light=(-0.7, -0.6)).copy(); c = im.width / 2
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); w = max(1, r // 18); k = (25, 14, 10, 230)
+        d.line([(c, c - r), (c, c + r)], fill=k, width=w); d.line([(c - r, c), (c + r, c)], fill=k, width=w)
+        d.arc([c - r * 1.55, c - r, c + r * 0.25, c + r], -60, 60, fill=k, width=w)
+        d.arc([c - r * 0.25, c - r, c + r * 1.55, c + r], 120, 240, fill=k, width=w)
+        _mask_disc30(lay, c, r); im.alpha_composite(lay); _shine30(im, r); _c30[key] = im
+    return _c30[key]
+
+def _cup30(d, x, ybase, h, a=1.0):
+    """side view of a cup on a saucer, base centre (x, ybase), cup height h"""
+    al = int(255 * a); w0, w1 = h * 0.62, h * 0.84
+    d.ellipse([x - h * 0.75, ybase - h * 0.1, x + h * 0.75, ybase + h * 0.06], fill=(232, 222, 205, al), outline=(150, 135, 115, al), width=2)
+    d.arc([x + w1 * 0.36, ybase - h * 0.82, x + w1 * 0.9, ybase - h * 0.28], -90, 90, fill=(240, 232, 218, al), width=max(3, int(h * 0.08)))
+    d.polygon([(x - w1 / 2, ybase - h), (x + w1 / 2, ybase - h), (x + w0 / 2, ybase - h * 0.04), (x - w0 / 2, ybase - h * 0.04)], fill=(246, 240, 228, al))
+    d.ellipse([x - w1 / 2, ybase - h - h * 0.09, x + w1 / 2, ybase - h + h * 0.09], fill=(250, 246, 238, al))
+    d.ellipse([x - w1 / 2 + h * 0.05, ybase - h - h * 0.06, x + w1 / 2 - h * 0.05, ybase - h + h * 0.06], fill=(92, 52, 28, al))
+
+def _plate_top30(r, gal=True):
+    """dinner plate seen from above (radius r px) with the Milky Way on it"""
+    r = max(6, int(r)); key = ("pl", r, gal)
+    if key not in _c30:
+        s = 2 * r + 8; im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = s / 2
+        d.ellipse([c - r + 6, c - r + 10, c + r + 6, c + r + 10], fill=(0, 0, 0, 90))
+        d.ellipse([c - r, c - r, c + r, c + r], fill=(244, 240, 232, 255), outline=(200, 194, 182, 255), width=max(1, r // 60))
+        d.ellipse([c - r * 0.72, c - r * 0.72, c + r * 0.72, c + r * 0.72], fill=(18, 26, 58, 255))
+        d.ellipse([c - r * 0.76, c - r * 0.76, c + r * 0.76, c + r * 0.76], outline=(210, 180, 90, 255), width=max(1, r // 50))
+        if gal:
+            g = galaxy_sprite().resize((int(r * 1.5), int(r * 1.5)), Image.LANCZOS).rotate(20, resample=Image.BICUBIC)
+            im.alpha_composite(g, (int(c - g.width / 2), int(c - g.height / 2)))
+        _c30[key] = im
+    return _c30[key]
+
+def _wall30(spot_x=None, a=1.0):
+    if "wall" not in _c30:
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 255)); arr = np.zeros((H, W, 4), np.uint8)
+        yy = np.linspace(0, 1, H)[:, None]; arr[..., 0] = (34 - 14 * yy).astype(np.uint8); arr[..., 1] = (24 - 10 * yy).astype(np.uint8)
+        arr[..., 2] = (20 - 8 * yy).astype(np.uint8); arr[..., 3] = 255
+        im = Image.fromarray(arr, "RGBA"); d = ImageDraw.Draw(im)
+        rng = random.Random(30)
+        for x in range(0, W, 3):  # faint vertical plaster texture
+            c = rng.randint(-3, 3); d.line([(x, 0), (x, H)], fill=(34 + c, 24 + c, 20 + c, 40))
+        # shelf plank + brackets
+        d.rectangle([80, 700, W - 80, 726], fill=WOODL30); d.rectangle([80, 726, W - 80, 748], fill=WOOD30)
+        for k in range(0, W - 160, 7): d.line([(80 + k, 703 + (k * 13) % 9), (80 + k + 5, 703 + (k * 13) % 9)], fill=(170, 120, 76), width=1)
+        for bx in (150, W - 150):
+            d.polygon([(bx - 10, 748), (bx + 10, 748), (bx + 10, 830), (bx - 10, 790)], fill=(60, 40, 26))
+        d.rectangle([80, 748, W - 80, 760], fill=(0, 0, 0, 120))
+        _c30["wall"] = im
+    img = _c30["wall"]
+    return img
+
+SLOTS30 = [260 + i * 280 for i in range(6)]
+def _shelf_obj30(img, i, x, ybase, s=1.0, a=1.0):
+    if i == 0: paste_c(img, _poolball30(55 * s), x, ybase - 55 * s, a)
+    elif i == 1: paste_c(img, _grape30(30 * s), x, ybase - 30 * s, a)
+    elif i == 2: paste_c(img, _bball30(105 * s), x, ybase - 105 * s, a)
+    elif i == 3:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _cup30(ImageDraw.Draw(lay), x, ybase, 120 * s, a); img.alpha_composite(lay)
+    elif i == 4:  # plate standing upright on a little stand
+        p = _plate_top30(int(105 * s)); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).polygon(
+            [(x - 40 * s, ybase), (x + 40 * s, ybase), (x + 10 * s, ybase - 60 * s), (x - 10 * s, ybase - 60 * s)], fill=(70, 48, 30, int(255 * a)))
+        img.alpha_composite(lay); paste_c(img, p, x, ybase - 112 * s, a)
+    else:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([x - 50 * s, ybase - 14 * s, x + 50 * s, ybase + 4 * s], fill=(80, 56, 36, int(255 * a)))
+        img.alpha_composite(lay); paste_c(img, earth_sprite(int(95 * s), light=(-0.7, -0.4)), x, ybase - 100 * s, a)
+
+def sc_shelf30(img, v, t, dur):
+    """chapter card: wooden shelf with the six objects (pool ball, grape, basketball, cup, plate, Earth). v.n = active setting (0 = intro,
+    v.intro = objects light one by one); kicker SETTING n OF 6, 'OBJECT = TARGET', log counter of the shrink factor rolling from the previous
+    setting. mode line = the six shrink factors on one log axis 10^8 -> 10^22 (plate beyond Earth: 53x more squeeze)"""
+    img.alpha_composite(_wall30()); a = ease(t / 0.5); n = v.get("n", 0)
+    if v.get("mode") == "line":
+        lay = Image.new("RGBA", img.size, (8, 6, 6, 225)); img.alpha_composite(lay); d = ImageDraw.Draw(img); y = 600; xa, xb = 200, 1720
+        alpha_text(img, (W / 2, 120), "HOW HARD EACH SHRINK SQUEEZES", F(60, "Black"), CREAM30, a)
+        alpha_text(img, (W / 2, 180), "times smaller · log scale", F(30, "SemiBold"), DIM, a, shadow=False)
+        p = ease((t - 0.3) / 1.0)
+        d.line([(xa, y), (lerp(xa, xb, p), y)], fill=CREAM30, width=4)
+        X = lambda f: xa + (math.log10(f) - 8) / 14 * (xb - xa)
+        for e in range(8, 23):
+            if X(10 ** e) > lerp(xa, xb, p) + 1: break
+            d.line([(X(10 ** e), y - 10), (X(10 ** e), y + 10)], fill=CREAM30, width=2)
+            if e % 2 == 0: d.text((X(10 ** e), y + 34), f"10^{e}", font=F(22, "SemiBold"), fill=DIM, anchor="mm")
+        offs = [-300, 190, -150, 190, -150, 190]
+        for i, (o, tg, f, _) in enumerate(OBJ30):
+            q = ease((t - 0.6 - i * 0.35) / 0.4)
+            if q <= 0: continue
+            x = X(f); yy = y + offs[i]
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).line([(x, y), (x, yy)], fill=(200, 190, 170, int(200 * q)), width=2); img.alpha_composite(lay)
+            d = ImageDraw.Draw(img); d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=ORANGE30 if i in (4, 5) else CREAM30)
+            if offs[i] < 0:
+                _shelf_obj30(img, i, x, yy, s=0.42, a=q); ty = yy - 100
+            else:
+                _shelf_obj30(img, i, x, yy + 95, s=0.42, a=q); ty = yy + 125
+            alpha_text(img, (x, ty), o, F(26, "Black"), ORANGE30 if i in (4, 5) else CREAM30, q)
+            alpha_text(img, (x, ty + 30), "1 : " + _words30(f).lower(), F(21, "SemiBold"), (200, 190, 175), q, shadow=False)
+        q = ease((t - 3.0) / 0.6)
+        if q > 0:
+            x5, x4 = X(OBJ30[5][2]), X(OBJ30[4][2]); yy = 1010
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+            d2.line([(x5, yy), (x4, yy)], fill=ORANGE30 + (int(255 * q),), width=6)
+            for xx in (x5, x4): d2.line([(xx, yy - 14), (xx, yy + 14)], fill=ORANGE30 + (int(255 * q),), width=6)
+            img.alpha_composite(lay)
+            alpha_text(img, (x5 - 30, yy), "the plate squeezes 53× harder than universe → Earth", F(32, "Black"), ORANGE30, q, anchor="rm")
+        return
+    # spotlight on the active object
+    if 1 <= n <= 6:
+        paste_c(img, radial(760, [(0, (255, 220, 160, 70)), (0.5, (255, 200, 140, 25)), (1, (255, 200, 140, 0))]), SLOTS30[n - 1], 560, a)
+    for i in range(6):
+        x = SLOTS30[i]
+        if v.get("intro"):
+            q = ease((t - 1.2 - i * 0.9) / 0.5); s = 0.6 + 0.4 * q; al = 0.35 + 0.65 * q
+        elif n == 0: s, al = 1.0, 1.0
+        else:
+            act = (i + 1 == n); s = 1.0 + (0.12 * ease(t / 0.6) if act else 0); al = 1.0 if act else (0.55 if i + 1 < n else 0.32)
+        lift = (24 * ease(t / 0.6)) if (i + 1 == n) else 0
+        _shelf_obj30(img, i, x, 700 - lift, s=s, a=al)
+        lab = OBJ30[i][0]
+        alpha_text(img, (x, 800), lab, F(26, "Black"), ORANGE30 if i + 1 == n else (170, 150, 130), al * a, shadow=False)
+        if n and i + 1 < n:
+            d = ImageDraw.Draw(img); d.line([(x + 60, 790), (x + 70, 802), (x + 92, 776)], fill=GREEN30, width=5)
+    if n == 0:
+        alpha_text(img, (W / 2, 175), "THE SHRINK SHELF", F(84, "Black"), CREAM30, a)
+        alpha_text(img, (W / 2, 260), "six everyday objects · six different shrinks", F(36, "SemiBold"), (210, 190, 170), ease((t - 0.3) / 0.5))
+        alpha_text(img, (W / 2, 930), "one piece of the universe per object", F(34, "Bold"), ORANGE30, ease((t - 0.8) / 0.5))
+        return
+    o, tg, f, sub = OBJ30[n - 1]
+    alpha_text(img, (W / 2, 120), f"SETTING {n} OF 6", F(40, "Black"), ORANGE30, a)
+    alpha_text(img, (W / 2, 205), f"{o}  =  {tg}", F(76, "Black"), CREAM30, ease((t - 0.2) / 0.5))
+    f0 = OBJ30[n - 2][2] if n > 1 else 1.0
+    p = easeio((t - 0.6) / 1.6); val = 10 ** lerp(math.log10(f0), math.log10(f), p)
+    alpha_text(img, (W / 2, 925), f"SHRINK  1 : {_words30(val)}", F(58, "Black"), ORANGE30, ease((t - 0.5) / 0.4))
+    alpha_text(img, (W / 2, 1000), sub, F(34, "SemiBold"), (215, 200, 180), ease((t - 1.2) / 0.5), shadow=False)
+
+# ---- pool table ----
+PT_K = 600; PT_C = (960, 575); PT_L, PT_WD = 2.54, 1.27
+def _table30():
+    if "table" not in _c30:
+        im = Image.new("RGBA", (W, H), (14, 10, 8, 255)); d = ImageDraw.Draw(im)
+        x0, x1 = PT_C[0] - PT_L / 2 * PT_K, PT_C[0] + PT_L / 2 * PT_K; y0, y1 = PT_C[1] - PT_WD / 2 * PT_K, PT_C[1] + PT_WD / 2 * PT_K
+        paste_c(im, radial(2200, [(0, (255, 230, 170, 40)), (1, (255, 230, 170, 0))]), PT_C[0], PT_C[1])
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([x0 - 70, y0 - 70, x1 + 70, y1 + 70], 34, fill=(88, 50, 26))
+        d.rounded_rectangle([x0 - 70, y0 - 70, x1 + 70, y1 + 70], 34, outline=(140, 90, 50), width=4)
+        felt = np.zeros((int(y1 - y0), int(x1 - x0), 4), np.float32); felt[..., :3] = FELT30; felt[..., 3] = 255
+        rng = np.random.default_rng(30); felt[..., :3] += rng.normal(0, 4, felt.shape[:2])[..., None]
+        yy, xx = np.mgrid[0:felt.shape[0], 0:felt.shape[1]]
+        vig = 1 - 0.25 * (((xx / felt.shape[1]) - 0.5) ** 2 * 4 + ((yy / felt.shape[0]) - 0.5) ** 2 * 4) / 2
+        felt[..., :3] *= vig[..., None]
+        im.alpha_composite(Image.fromarray(np.clip(felt, 0, 255).astype(np.uint8), "RGBA"), (int(x0), int(y0)))
+        d = ImageDraw.Draw(im)
+        for px in (x0, PT_C[0], x1):
+            for py in (y0, y1):
+                d.ellipse([px - 26, py - 26, px + 26, py + 26], fill=(8, 6, 6))
+        for k in range(1, 8):  # diamonds on the rails
+            xx_ = x0 + k * (x1 - x0) / 8
+            if k != 4:
+                for py in (y0 - 38, y1 + 38): d.ellipse([xx_ - 5, py - 5, xx_ + 5, py + 5], fill=(240, 230, 200))
+        d.line([(x0 + 0.635 * PT_K, y0), (x0 + 0.635 * PT_K, y1)], fill=(200, 230, 210, 90), width=2)  # head string
+        _c30["table"] = im
+    return _c30["table"]
+
+def _edge_bg30():
+    if "edge" not in _c30:
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 255)); arr = np.zeros((H, W, 4), np.uint8)
+        yy = np.linspace(0, 1, H)[:, None]; arr[..., 0] = 8; arr[..., 1] = (30 + 30 * yy).astype(np.uint8); arr[..., 2] = (24 + 14 * yy).astype(np.uint8); arr[..., 3] = 255
+        _c30["edge"] = Image.fromarray(arr, "RGBA")
+    return _c30["edge"]
+
+def sc_pooltable30(img, v, t, dur):
+    """Earth = a 57.15 mm pool ball (1:223 million). mode table: top-down 9-ft table TO SCALE (600 px per m), Earth near the head spot, the
+    Moon marble 1.72 m away, tape measure counts | apollo: + Apollo 13 record line at 1.79 m | edge: macro side view of the ball's top at
+    a µm scale; v.show = any of hair, everest, trench, tol (WPA ±127 µm band), bulge (192 µm), air (Kármán 449 µm), card (760 µm), iss (1.79 mm)"""
+    mode = v.get("mode", "table"); a = ease(t / 0.5)
+    if mode in ("table", "apollo"):
+        img.alpha_composite(_table30())
+        x0 = PT_C[0] - PT_L / 2 * PT_K; xe = x0 + 0.30 * PT_K; xm = xe + 1.7237 * PT_K; y = PT_C[1]
+        paste_c(img, radial(140, [(0, (140, 200, 255, 90)), (1, (140, 200, 255, 0))]), xe, y, a)
+        paste_c(img, _poolball30(0.028575 * PT_K, earth=True), xe, y, a)
+        paste_c(img, planet_sprite(max(3, int(0.0078 * PT_K)), (205, 205, 210), light=(-0.7, -0.5)), xm, y, ease((t - 0.3) / 0.5))
+        p = easeio((t - 0.6) / 1.6) if mode == "table" else 1.0
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); yt = y + 70
+        xr = lerp(xe, xm, p)
+        d.rectangle([xe, yt - 14, xr, yt + 14], fill=(250, 210, 40, int(235 * a)))
+        for k in range(0, int((xr - xe) / (0.1 * PT_K)) + 1):
+            xx = xe + k * 0.1 * PT_K; d.line([(xx, yt - 14), (xx, yt + 4)], fill=(40, 30, 10, int(255 * a)), width=2)
+        img.alpha_composite(lay)
+        alpha_text(img, ((xe + xm) / 2, yt + 50), f"{1.724 * p:.2f} m", F(46, "Black"), (250, 210, 40), a)
+        alpha_text(img, (xe, y - 70), "EARTH", F(34, "Black"), WHITE, a); alpha_text(img, (xe, y - 36), "57 mm pool ball", F(24, "SemiBold"), (200, 230, 210), a, shadow=False)
+        alpha_text(img, (xm, y - 60), "MOON", F(34, "Black"), WHITE, ease((t - 0.3) / 0.5)); alpha_text(img, (xm, y - 28), "15.6 mm marble", F(24, "SemiBold"), (200, 230, 210), ease((t - 0.3) / 0.5), shadow=False)
+        alpha_text(img, (W / 2, 70), "EARTH = A POOL BALL", F(52, "Black"), CREAM30, a)
+        if mode == "apollo":
+            xa = xe + 1.7953 * PT_K; q = ease((t - 0.5) / 0.6)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            for yy in range(int(y - 300), int(y + 250), 22): d.line([(xa, yy), (xa, yy + 12)], fill=(255, 120, 90, int(255 * q)), width=4)
+            d.rectangle([xe, y - 330, xa, y - 318], fill=(255, 120, 90, int(140 * q)))
+            img.alpha_composite(lay)
+            alpha_text(img, (xa - 10, y - 370), "APOLLO 13 · 400,171 km = 1.79 m", F(34, "Black"), (255, 140, 110), q, anchor="rm")
+            alpha_text(img, ((xe + xa) / 2, y - 280), "every human journey ever, all on this felt", F(30, "Bold"), CREAM30, ease((t - 1.4) / 0.6))
+            q2 = ease((t - 2.2) / 0.6)
+            if q2 > 0:
+                d = ImageDraw.Draw(img)
+                for k in range(12):
+                    ang = k / 12 * 2 * math.pi; d.ellipse([xm + 22 * math.cos(ang) - 3, y + 22 * math.sin(ang) - 3, xm + 22 * math.cos(ang) + 3, y + 22 * math.sin(ang) + 3], fill=(255, 230, 150))
+                alpha_text(img, (xm, y + 160), "12 moonwalkers", F(28, "Bold"), (255, 230, 150), q2)
+        return
+    # ---- macro edge ----
+    img.alpha_composite(_edge_bg30()); show = v.get("show", [])
+    s = 0.45 if "iss" in show else (0.9 if ("card" in show or "air" in show) else 2.2)
+    y0 = 960; Rpx = 28575 * s
+    surf = lambda x: y0 + (x - W / 2) ** 2 / (2 * Rpx)
+    # atmosphere glow
+    if "air" in show:
+        q = ease((t - 0.3) / 0.7); hh = 449 * s
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for k in range(int(hh)):
+            al = int(200 * q * (1 - k / hh) ** 1.2)
+            d.line([(x, surf(x) - k) for x in range(0, W + 40, 40)], fill=(110, 180, 255, al), width=1)
+        img.alpha_composite(lay)
+        alpha_text(img, (300, surf(300) - hh - 30), "edge of space · 100 km = 0.45 mm", F(32, "Black"), (140, 200, 255), q)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    pts = [(x, surf(x)) for x in range(-20, W + 40, 20)]
+    # bumps
+    ex, tx = 820, 1140
+    def bump(x):
+        b = 0
+        if "everest" in show: b += 40 * s * max(0, 1 - abs(x - ex) / 60)
+        if "trench" in show: b -= 49 * s * max(0, 1 - abs(x - tx) / 50)
+        return b
+    pts = [(x, surf(x) - bump(x)) for x in range(-20, W + 40, 4)]
+    d.polygon(pts + [(W + 40, H), (-20, H)], fill=(52, 104, 190, 255))
+    d.line(pts, fill=(210, 235, 255, 255), width=3)
+    img.alpha_composite(lay)
+    d = ImageDraw.Draw(img)
+    if "hair" in show:
+        r = 35 * s; hx = 330; q = ease((t - 0.3) / 0.5)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([hx - r, surf(hx) - 2 * r, hx + r, surf(hx)], fill=(60, 40, 28, int(255 * q)), outline=(150, 110, 80, int(255 * q)), width=3)
+        img.alpha_composite(lay); alpha_text(img, (hx, surf(hx) - 2 * r - 30), "human hair ~70 µm", F(28, "Bold"), (230, 200, 170), q)
+    if "everest" in show:
+        alpha_text(img, (ex, surf(ex) - 40 * s - 40), "Everest 40 µm", F(30, "Black"), WHITE, ease((t - 0.6) / 0.5))
+    if "trench" in show:
+        alpha_text(img, (tx, surf(tx) + 49 * s + 40), "deepest trench", F(28, "Bold"), (200, 225, 255), ease((t - 1.0) / 0.5))
+        if "tol" not in show: alpha_text(img, (W / 2 + 150, 260), "Everest top → trench bottom: 89 µm", F(40, "Black"), CREAM30, ease((t - 1.6) / 0.5))
+    if "tol" in show:
+        q = ease((t - 0.4) / 0.6); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        for sg in (-1, 1):
+            for x in range(0, W, 36): d2.line([(x, surf(x) + sg * 127 * s), (x + 18, surf(x + 18) + sg * 127 * s)], fill=(250, 210, 40, int(230 * q)), width=4)
+        img.alpha_composite(lay)
+        alpha_text(img, (360, surf(360) - 127 * s - 34), "WPA allowed: ± 127 µm", F(32, "Black"), (250, 210, 40), q)
+        alpha_text(img, (W / 2, 120), "SMOOTHER THAN A POOL BALL", F(52, "Black"), GREEN30, ease((t - 1.0) / 0.5))
+    if "bulge" in show:
+        q = ease((t - 2.4) / 0.6); bx = 1600; hb = 192 * s
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        _arrow29(d2, (bx, surf(bx)), (bx, surf(bx) - hb), (255, 110, 90, int(255 * q)), w=6)
+        _arrow29(d2, (bx, surf(bx) - hb), (bx, surf(bx)), (255, 110, 90, int(255 * q)), w=6)
+        img.alpha_composite(lay)
+        alpha_text(img, (bx - 20, surf(bx) - hb - 40), "equator bulge 192 µm", F(32, "Black"), (255, 130, 110), q, anchor="rm")
+        alpha_text(img, (W / 2, 190), "...BUT NOT ROUNDER", F(52, "Black"), (255, 120, 100), q)
+    if "card" in show:
+        q = ease((t - 1.2) / 0.5); cx_ = 1450; hc = 760 * s
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([cx_ - 16, surf(cx_) - hc, cx_ + 16, surf(cx_)], fill=(190, 196, 210, int(255 * q)))
+        img.alpha_composite(lay); alpha_text(img, (cx_ + 30, surf(cx_) - hc - 10), "credit card 0.76 mm", F(30, "Black"), (210, 215, 225), q, anchor="lm")
+    if "iss" in show:
+        q = ease((t - 2.2) / 0.5); hi = 1790 * s; ix = 300 + (t * 120) % 1300
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+        for x in range(0, W, 30): d2.line([(x, surf(x) - hi), (x + 12, surf(x + 12) - hi)], fill=(255, 255, 255, int(110 * q)), width=2)
+        d2.rectangle([ix - 14, surf(ix) - hi - 3, ix + 14, surf(ix) - hi + 3], fill=(255, 230, 150, int(255 * q))); d2.rectangle([ix - 3, surf(ix) - hi - 8, ix + 3, surf(ix) - hi + 8], fill=(255, 230, 150, int(255 * q)))
+        img.alpha_composite(lay); alpha_text(img, (W / 2, surf(W / 2) - hi - 40), "space station · 400 km = 1.8 mm", F(32, "Black"), (255, 230, 150), q)
+    alpha_text(img, (W - 60, 45), "Earth as a 57 mm pool ball · macro view (vertical scale in µm)", F(24, "SemiBold"), DIM, a, anchor="rm", shadow=False)
+
+# ---- side views at the grape scale ----
+PL30 = [("Mercury", 4879, (165, 155, 145), "pea", 57.9), ("Venus", 12104, (232, 205, 150), "grape", 108.2), ("Earth", 12742, None, "THE GRAPE", 149.6),
+        ("Mars", 6779, (205, 105, 60), "blueberry", 227.9), ("Neptune", 49244, (80, 120, 230), "orange", 0), ("Uranus", 50724, (150, 220, 230), "orange", 0),
+        ("Jupiter", 139820, None, "watermelon", 0), ("Saturn", 116460, (222, 196, 140), "cantaloupe", 0)]
+def _pl30(name, r, col):
+    if name == "Earth": return earth_sprite(max(2, int(r)), glow=None)
+    if name == "Jupiter": return jup10(max(3, int(r)))
+    return planet_sprite(max(2, int(r)), col, light=(-0.7, -0.4))
+
+def _saturn30(img, x, y, r, a=1.0, rings_km=273550, body_km=116460):
+    rw = r * rings_km / body_km; lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([x - rw, y - rw * 0.14, x + rw, y + rw * 0.14], outline=(225, 205, 160, int(220 * a)), width=max(2, int(r * 0.12)))
+    img.alpha_composite(lay); paste_c(img, _pl30("Saturn", r, PL30[7][2]), x, y, a)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.arc([x - rw, y - rw * 0.14, x + rw, y + rw * 0.14], 0, 180, fill=(235, 215, 170, int(240 * a)), width=max(2, int(r * 0.12)))
+    img.alpha_composite(lay)
+
+def _street30():
+    if "street" not in _c30:
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 255)); arr = np.zeros((H, W, 4), np.uint8); yy = np.linspace(0, 1, H)[:, None]
+        arr[..., 0] = (20 + 40 * yy).astype(np.uint8); arr[..., 1] = (18 + 22 * yy).astype(np.uint8); arr[..., 2] = (40 + 10 * yy).astype(np.uint8); arr[..., 3] = 255
+        im = Image.fromarray(arr, "RGBA"); d = ImageDraw.Draw(im); rng = random.Random(31); x = -10
+        while x < W:
+            bw = rng.randint(110, 220); bh = rng.randint(120, 380)
+            d.rectangle([x, 880 - bh, x + bw - 10, 880], fill=(26, 24, 40))
+            for wy in range(880 - bh + 20, 860, 40):
+                for wx in range(x + 14, x + bw - 30, 30):
+                    if rng.random() < 0.3: d.rectangle([wx, wy, wx + 12, wy + 18], fill=(255, 210, 140, 110))
+            x += bw
+        d.rectangle([0, 880, W, H], fill=(46, 42, 50)); d.line([(0, 880), (W, 880)], fill=(120, 110, 120), width=3)
+        _c30["street"] = im
+    return _c30["street"]
+
+def sc_sizeline30(img, v, t, dur):
+    """grape scale (Earth = 2 cm, 1:637 million) side views. mode hook: dusk street, 2.18 m Sun beside a 1.75 m person, magnifier with the
+    grape, '235 m' arrow | moon: grape + 5.4 mm Moon 60 cm apart on a counter with a ruler | fruit: all planets on one counter TO SCALE
+    (2,200 px per m) with fruit names (Saturn's rings 43 cm) | sun: Sun vs person + the planet lineup at its foot | walk: 235 m strip,
+    walker passes Mercury (91 m) and Venus (170 m), distance + clock at 5 km/h"""
+    mode = v.get("mode", "hook"); a = ease(t / 0.5)
+    if mode in ("hook", "sun"):
+        img.alpha_composite(_street30()); k = 300; gy = 880; sr = 2.18 / 2 * k; sx = 640
+        paste_c(img, radial(int(sr * 4.2), [(0, (255, 200, 120, 90)), (1, (255, 160, 60, 0))]), sx, gy - sr)
+        paste_c(img, sun_sprite(int(sr)), sx, gy - sr, 1.0)
+        px_ = 1060 if mode == "hook" else 1400; d = ImageDraw.Draw(img); _person24(d, px_, gy, k, (230, 232, 245))
+        alpha_text(img, (px_, gy - 1.75 * k - 40), "you · 1.75 m", F(30, "Bold"), WHITE, a)
+        d.line([(sx - sr - 40, gy), (sx - sr - 40, gy - 2 * sr)], fill=ORANGE30, width=5)
+        for yy in (gy, gy - 2 * sr): d.line([(sx - sr - 58, yy), (sx - sr - 22, yy)], fill=ORANGE30, width=5)
+        alpha_text(img, (sx - sr - 60, gy - sr), "2.18 m", F(44, "Black"), ORANGE30, a, anchor="rm")
+        if mode == "hook":
+            q = ease((t - 0.4) / 0.5); mx, my, mr = 1500, 470, 190
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(18, 16, 30, int(235 * q)), outline=(240, 240, 255, int(255 * q)), width=6)
+            dl.line([(mx + mr * 0.7, my + mr * 0.7), (mx + mr * 1.15, my + mr * 1.15)], fill=(200, 200, 215, int(255 * q)), width=18)
+            img.alpha_composite(lay)
+            paste_c(img, _grape30(70), mx - 40, my + 10, q); paste_c(img, earth_sprite(34, glow=None), mx + 85, my + 25, q)
+            alpha_text(img, (mx - 40, my + 110), "grape", F(26, "Bold"), (210, 180, 230), q, shadow=False)
+            alpha_text(img, (mx + 85, my + 80), "Earth", F(26, "Bold"), (170, 210, 255), q, shadow=False)
+            alpha_text(img, (mx, my - mr - 40), "EARTH = A 2 cm GRAPE", F(38, "Black"), WHITE, q)
+            q2 = ease((t - 1.2) / 0.5); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            _arrow29(dl, (1200, 960), (1860, 960), CREAM30 + (int(255 * q2),), w=6); img.alpha_composite(lay)
+            alpha_text(img, (1530, 1010), "the grape is 235 m down the street", F(32, "Black"), CREAM30, q2)
+            alpha_text(img, (W / 2, 110), "EARTH = A GRAPE · THE SUN IS TALLER THAN YOU", F(46, "Black"), CREAM30, a)
+        else:
+            q = ease((t - 0.8) / 0.6); x = sx + sr + 20; kk = k / 1000.0  # planets at the same 300 px per metre
+            for name, km, col, fr, _ in PL30:
+                r = km / 12742 * 0.01 * k
+                if name == "Saturn": _saturn30(img, x + r * 2.3, gy - r, r, q); x += r * 4.8
+                else: paste_c(img, _pl30(name, r, col), x + r, gy - r, q); x += 2 * r + 10
+            alpha_text(img, (sx + sr + 160, gy + 50), "every planet, same scale", F(30, "Bold"), CREAM30, q)
+            alpha_text(img, (W / 2, 110), "THE SUN · 109 GRAPES WIDE", F(56, "Black"), ORANGE30, a)
+        return
+    if mode in ("moon", "fruit"):
+        d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(24, 18, 16)); gy = 860
+        paste_c(img, radial(1900, [(0, (255, 220, 170, 40)), (1, (255, 220, 170, 0))]), W / 2, 500)
+        d = ImageDraw.Draw(img); d.rectangle([0, gy, W, gy + 26], fill=WOODL30); d.rectangle([0, gy + 26, W, H], fill=WOOD30)
+        k = 2200 if mode == "moon" else 1700
+        if mode == "moon":
+            xe = 330; xm = xe + 0.603 * k
+            paste_c(img, _grape30(int(0.01 * k)), xe, gy - 0.01 * k, a); paste_c(img, planet_sprite(max(3, int(0.00273 * k)), (200, 200, 205)), xm, gy - 0.00273 * k, ease((t - 0.3) / 0.5))
+            p = easeio((t - 0.5) / 1.5); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); yr = gy + 70
+            dl.rectangle([xe, yr - 18, lerp(xe, xm, p), yr + 18], fill=(240, 225, 190, 240))
+            for c in range(0, int(60.3 * p) + 1):
+                xx = xe + c * 0.01 * k; dl.line([(xx, yr - 18), (xx, yr - (2 if c % 10 == 0 else 8))], fill=(40, 30, 20, 255), width=2)
+            img.alpha_composite(lay)
+            alpha_text(img, ((xe + xm) / 2, yr + 70), f"{60.3 * p:.0f} cm", F(54, "Black"), CREAM30, a)
+            alpha_text(img, (xe, gy - 0.01 * k - 60), "EARTH · grape", F(32, "Black"), (210, 180, 230), a)
+            alpha_text(img, (xm, gy - 80), "MOON · peppercorn, 5 mm", F(32, "Black"), (220, 220, 225), ease((t - 0.3) / 0.5))
+            for mx_, my_, spr, lab in ((xe, 420, _grape30(80), "2 cm"), (xm, 420, planet_sprite(22, (200, 200, 205), light=(-0.7, -0.4)), "5.4 mm")):
+                q = ease((t - 0.4) / 0.5); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+                dl.ellipse([mx_ - 130, my_ - 130, mx_ + 130, my_ + 130], fill=(18, 14, 24, int(230 * q)), outline=(240, 240, 255, int(255 * q)), width=5)
+                dl.line([(mx_, my_ + 130), (mx_, gy - 50)], fill=(240, 240, 255, int(120 * q)), width=2); img.alpha_composite(lay)
+                paste_c(img, spr, mx_, my_ - 10, q); alpha_text(img, (mx_ + 150, my_ - 100), lab + " · magnified", F(22, "Bold"), CREAM30, q, shadow=False, anchor="lm") if False else alpha_text(img, (mx_, my_ - 150), lab + " · magnified", F(22, "Bold"), CREAM30, q, shadow=False)
+            alpha_text(img, (W / 2, 150), "ABOUT AN ARM'S LENGTH", F(60, "Black"), CREAM30, ease((t - 1.6) / 0.5))
+            return
+        q0 = t; CX30 = [90, 170, 250, 330, 440, 590, 860]
+        for i, (name, km, col, fr, _) in enumerate(PL30):
+            r = km / 12742 * 0.01 * k; q = ease((q0 - 0.2 - i * 0.35) / 0.4)
+            if name != "Saturn": x = CX30[i] - r
+            if name == "Saturn":
+                cx_ = 1490; _saturn30(img, cx_, gy - r, r, q)
+                alpha_text(img, (cx_, gy + 60), "Saturn · " + fr, F(30, "Black"), CREAM30, q, shadow=False); alpha_text(img, (cx_, gy + 95), "18 cm · rings 43 cm", F(22, "SemiBold"), (230, 210, 180), q, shadow=False)
+                continue
+            cx_ = x + r; paste_c(img, _pl30(name, r, col), cx_, gy - r, q)
+            if r < 60:
+                yl = gy - 2 * r - 60 - i * 58
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).line([(cx_, yl + 14), (cx_, gy - 2 * r - 6)], fill=(230, 210, 180, int(160 * q)), width=2); img.alpha_composite(lay)
+                alpha_text(img, (cx_, yl), f"{name} · {fr.lower()}", F(24, "Black"), ORANGE30 if name == "Earth" else CREAM30, q, shadow=False)
+            else:
+                yl = gy + 60 + (70 if name == "Uranus" else 0); alpha_text(img, (cx_, yl), f"{name} · {fr}", F(28, "Black"), CREAM30, q, shadow=False)
+            if r >= 60: alpha_text(img, (cx_, yl + 34), f"{km / 12742 * 2:.1f} cm".replace(".0 cm", " cm"), F(22, "SemiBold"), (230, 210, 180), q, shadow=False)
+            x += 2 * r + 22
+        alpha_text(img, (W / 2, 110), "THE PLANETS AS FRUIT · ONE SCALE", F(56, "Black"), CREAM30, a)
+        alpha_text(img, (W / 2, 175), "Earth = a 2 cm grape", F(32, "SemiBold"), (210, 180, 230), a, shadow=False)
+        return
+    # walk
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(16, 14, 26)); y = 600; xa, xb = 150, 1770; k = (xb - xa) / 235.0
+    d.rectangle([0, y + 30, W, H], fill=(34, 32, 40)); d.line([(0, y + 30), (W, y + 30)], fill=(90, 86, 100), width=3)
+    for xx in range(0, W, 80): d.rectangle([xx, y + 120, xx + 40, y + 128], fill=(200, 190, 140))
+    paste_c(img, radial(260, [(0, (255, 210, 120, 200)), (0.3, (255, 170, 60, 120)), (1, (255, 150, 40, 0))]), xa, y)
+    paste_c(img, sun_sprite(14), xa, y); alpha_text(img, (xa, y - 70), "SUN", F(32, "Black"), ORANGE30, a)
+    for name, km, col, fr, au in PL30[:3]:
+        x = xa + au * 1e9 * 0.02 / 12.742e6 * k
+        d = ImageDraw.Draw(img); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 255, 255)); d.ellipse([x - 16, y - 16, x + 16, y + 16], outline=CREAM30, width=2)
+        alpha_text(img, (x, y - 60), name.upper(), F(28, "Black"), WHITE, a); alpha_text(img, (x, y + 70), f"{au * 1e9 * 0.02 / 12.742e6:.0f} m · {fr.lower()}", F(26, "SemiBold"), CREAM30, a, shadow=False)
+    p = easeio((t - 0.4) / max(1.0, dur - 1.2)); xw = lerp(xa + 30, xb, p)
+    _person24(ImageDraw.Draw(img), xw, y + 28, 60, (230, 232, 245))
+    alpha_text(img, (W / 2, 180), f"{235 * p:.0f} m", F(110, "Black"), CREAM30, a)
+    sec = 235 * p / (5000 / 3600); alpha_text(img, (W / 2, 290), f"walking · {int(sec // 60)}:{int(sec % 60):02d}", F(40, "Bold"), (200, 190, 230), a)
+    alpha_text(img, (W / 2, 900), "everything between: empty air", F(36, "Bold"), DIM, ease((t - 2.0) / 0.5))
+
+# ---- basketball court ----
+CT_K = 54; CT_C = (960, 585); CT_L, CT_WD = 28.65, 15.24
+def _court30():
+    if "court" not in _c30:
+        im = Image.new("RGBA", (W, H), (10, 8, 14, 255)); d = ImageDraw.Draw(im)
+        x0, x1 = CT_C[0] - CT_L / 2 * CT_K, CT_C[0] + CT_L / 2 * CT_K; y0, y1 = CT_C[1] - CT_WD / 2 * CT_K, CT_C[1] + CT_WD / 2 * CT_K
+        fl = np.zeros((int(y1 - y0), int(x1 - x0), 4), np.float32); fl[..., :3] = (170, 120, 70); fl[..., 3] = 255
+        rng = np.random.default_rng(3)
+        for yy in range(0, fl.shape[0], 12): fl[yy:yy + 12, :, :3] += rng.normal(0, 7)
+        fl[::12, :, :3] *= 0.85
+        im.alpha_composite(Image.fromarray(np.clip(fl, 0, 255).astype(np.uint8), "RGBA"), (int(x0), int(y0)))
+        d = ImageDraw.Draw(im); L = (250, 248, 240); w = 3; K = CT_K
+        d.rectangle([x0, y0, x1, y1], outline=L, width=w); d.line([(CT_C[0], y0), (CT_C[0], y1)], fill=L, width=w)
+        d.ellipse([CT_C[0] - 1.83 * K, CT_C[1] - 1.83 * K, CT_C[0] + 1.83 * K, CT_C[1] + 1.83 * K], outline=L, width=w)
+        for side in (-1, 1):
+            xb = x0 if side < 0 else x1; xk = xb - side * 5.79 * K
+            d.rectangle([min(xb, xk), CT_C[1] - 2.44 * K, max(xb, xk), CT_C[1] + 2.44 * K], fill=(150, 60, 40), outline=L, width=w)
+            xh = xb - side * 1.6 * K
+            d.arc([xh - 7.24 * K, CT_C[1] - 7.24 * K, xh + 7.24 * K, CT_C[1] + 7.24 * K], -68 if side < 0 else 112, 68 if side < 0 else 248, fill=L, width=w)
+            d.line([(xb - side * 1.22 * K, CT_C[1] - 0.9 * K), (xb - side * 1.22 * K, CT_C[1] + 0.9 * K)], fill=L, width=5)
+            d.ellipse([xh - 0.23 * K, CT_C[1] - 0.23 * K, xh + 0.23 * K, CT_C[1] + 0.23 * K], outline=(255, 120, 40), width=3)
+        dark = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(dark).rectangle([0, 0, W, H], fill=(6, 6, 20, 90)); im.alpha_composite(dark)
+        _c30["court"] = im
+    return _c30["court"]
+
+def sc_court30(img, v, t, dur):
+    """Sun = a 23.9 cm basketball (1:5.8 billion). mode court: night court TO SCALE (54 px per m), Sun ball in one hoop, Earth 2.2 mm
+    25.7 m away = right under the other hoop | light: a light front crawls 5.1 cm/s, clock 0:00 -> 8:19 | zoom: log zoom out over a city
+    grid with orbits Earth 25.7 / Mars 39 / Jupiter 134 / Saturn 246 / Uranus 493 / Neptune 772 m; Voyager 1 arrow (4.4 km)"""
+    mode = v.get("mode", "court"); a = ease(t / 0.5)
+    x0 = CT_C[0] - CT_L / 2 * CT_K; xs = x0 + 1.6 * CT_K; y = CT_C[1]
+    if mode in ("court", "light"):
+        img.alpha_composite(_court30()); xe = xs + 25.7 * CT_K
+        paste_c(img, radial(200, [(0, (255, 190, 90, 200)), (0.25, (255, 150, 50, 110)), (1, (255, 120, 30, 0))]), xs, y)
+        paste_c(img, _bball30(7), xs, y)
+        d = ImageDraw.Draw(img); d.ellipse([xe - 2, y - 2, xe + 2, y + 2], fill=(140, 200, 255)); d.ellipse([xe - 18, y - 18, xe + 18, y + 18], outline=(140, 200, 255), width=3)
+        alpha_text(img, (xs, y - 80), "SUN", F(36, "Black"), ORANGE30, a); alpha_text(img, (xs, y - 46), "basketball, 24 cm", F(24, "SemiBold"), CREAM30, a, shadow=False)
+        alpha_text(img, (xe - 10, y - 80), "EARTH", F(36, "Black"), (140, 200, 255), a, anchor="rm"); alpha_text(img, (xe - 10, y - 46), "2.2 mm pinhead", F(24, "SemiBold"), CREAM30, a, anchor="rm", shadow=False)
+        if mode == "court":
+            p = easeio((t - 0.6) / 1.6); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); yr = y + 250
+            dl.line([(xs, yr), (lerp(xs, xe, p), yr)], fill=(255, 220, 80, 255), width=6)
+            for xx in (xs, lerp(xs, xe, p)): dl.line([(xx, yr - 16), (xx, yr + 16)], fill=(255, 220, 80, 255), width=6)
+            img.alpha_composite(lay); alpha_text(img, ((xs + xe) / 2, yr + 50), f"{25.7 * p:.1f} m", F(50, "Black"), (255, 220, 80), a)
+            alpha_text(img, (W / 2, 70), "SUN = A BASKETBALL", F(52, "Black"), CREAM30, a)
+        else:
+            p = min(1.0, max(0.0, (t - 0.5) / max(1.0, dur - 1.5))); r = 25.7 * CT_K * p
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            if r > 1: dl.ellipse([xs - r, y - r, xs + r, y + r], outline=(255, 245, 190, 220), width=5)
+            if r > 10: dl.ellipse([xs - r + 8, y - r + 8, xs + r - 8, y + r - 8], outline=(255, 245, 190, 70), width=8)
+            m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rectangle([x0, CT_C[1] - CT_WD / 2 * CT_K, x0 + CT_L * CT_K, CT_C[1] + CT_WD / 2 * CT_K], fill=255)
+            lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m)))); img.alpha_composite(lay)
+            sec = 499 * p; alpha_text(img, (W / 2, 70), f"LIGHT · {int(sec // 60)}:{int(sec % 60):02d}", F(60, "Black"), (255, 245, 190), a)
+            alpha_text(img, (W / 2, 1040), "at this scale light moves 5 cm per second", F(30, "Bold"), CREAM30, ease((t - 1.0) / 0.5))
+        return
+    # zoom out
+    q = easeio((t - 0.3) / max(1.0, dur * 0.7)); k = math.exp(lerp(math.log(CT_K), math.log(0.55), q))
+    cx, cy = lerp(xs, W / 2, q), lerp(y, H / 2 + 20, q)
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, W, H], fill=(12, 12, 22))
+    blk = 100 * k
+    if blk > 14:
+        al = int(min(1, (blk - 14) / 20) * 255)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        ox = cx % blk; oy = cy % blk; gw = max(2, 16 * k)
+        for gx in np.arange(ox - blk, W + blk, blk): dl.rectangle([gx - gw / 2, 0, gx + gw / 2, H], fill=(40, 40, 54, al))
+        for gyy in np.arange(oy - blk, H + blk, blk): dl.rectangle([0, gyy - gw / 2, W, gyy + gw / 2], fill=(40, 40, 54, al))
+        img.alpha_composite(lay)
+    # the court itself
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    cxc = cx + (CT_C[0] - xs) * k / CT_K
+    dl.rectangle([cxc - CT_L / 2 * k, cy - CT_WD / 2 * k, cxc + CT_L / 2 * k, cy + CT_WD / 2 * k], fill=(170, 120, 70, 255), outline=(250, 248, 240, 255), width=2)
+    img.alpha_composite(lay)
+    paste_c(img, radial(120, [(0, (255, 190, 90, 220)), (0.3, (255, 150, 50, 110)), (1, (255, 120, 30, 0))]), cx, cy)
+    orbs = [("EARTH", 25.7, (140, 200, 255)), ("MARS", 39.1, (230, 120, 80)), ("JUPITER", 133.7, (230, 190, 140)), ("SATURN", 246.2, (230, 210, 160)),
+            ("URANUS", 493.4, (160, 225, 235)), ("NEPTUNE", 772.1, (100, 140, 240))]
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for i, (nm, dist, col) in enumerate(orbs):
+        r = dist * k
+        if r < 6 or r > 2200: continue
+        dl.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (200,), width=3)
+        ang = -0.6 + i * 0.9 + t * 0.05; px, py = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        dl.ellipse([px - 6, py - 6, px + 6, py + 6], fill=col + (255,))
+    img.alpha_composite(lay)
+    for i, (nm, dist, col) in enumerate(orbs):
+        r = dist * k
+        if 40 < r < 560:
+            ang = -0.6 + i * 0.9 + t * 0.05; px, py = cx + r * math.cos(ang), cy + r * math.sin(ang)
+            alpha_text(img, (px, py - 30), f"{nm} {dist:.0f} m", F(26, "Black"), col, 1.0)
+    qv = ease((t - dur * 0.7) / 0.6)
+    if qv > 0:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _arrow29(ImageDraw.Draw(lay), (W - 420, 160), (W - 60, 160), (255, 255, 255, int(255 * qv)), w=6); img.alpha_composite(lay)
+        alpha_text(img, (W - 240, 210), "VOYAGER 1 · 4.4 km", F(32, "Black"), WHITE, qv)
+    sb = 100 * k
+    if sb > 30:
+        d = ImageDraw.Draw(img); d.line([(80, 1020), (80 + sb, 1020)], fill=CREAM30, width=5)
+        alpha_text(img, (80 + sb / 2, 990), "100 m", F(26, "Bold"), CREAM30, 1.0)
+    alpha_text(img, (W / 2, 60), "THE SOLAR SYSTEM AROUND A BASKETBALL SUN", F(44, "Black"), CREAM30, a)
+
+# ---- Milky Way = USA, solar system = coffee cup ----
+US30 = [(-124.7, 48.4), (-124.0, 46.3), (-124.2, 43.0), (-124.4, 40.4), (-122.4, 37.8), (-120.6, 34.6), (-117.1, 32.5), (-114.7, 32.7),
+        (-111.0, 31.3), (-108.2, 31.3), (-106.5, 31.8), (-104.5, 29.6), (-103.0, 29.0), (-101.4, 29.8), (-99.5, 27.5), (-97.4, 25.9),
+        (-97.4, 27.8), (-94.7, 29.4), (-91.0, 29.2), (-89.4, 29.0), (-89.6, 30.2), (-87.5, 30.3), (-85.0, 29.7), (-83.0, 29.0), (-82.6, 27.5),
+        (-81.8, 26.0), (-80.4, 25.2), (-80.0, 26.8), (-81.2, 29.9), (-81.4, 30.7), (-80.9, 32.0), (-79.1, 33.4), (-77.9, 34.0), (-75.5, 35.2),
+        (-76.0, 37.0), (-75.0, 38.5), (-74.0, 40.5), (-72.0, 41.0), (-70.0, 41.6), (-70.6, 42.6), (-70.2, 43.7), (-67.0, 44.8), (-67.8, 47.1),
+        (-69.2, 47.4), (-71.5, 45.0), (-74.9, 45.0), (-76.9, 43.6), (-79.0, 43.3), (-79.2, 42.5), (-82.5, 41.7), (-83.1, 42.3), (-82.4, 43.0),
+        (-82.5, 45.3), (-84.6, 46.4), (-88.4, 48.3), (-89.6, 48.0), (-95.2, 49.0), (-123.0, 49.0), (-122.8, 48.2)]
+def _us_poly30(cx, cy, kpx):
+    c = math.cos(math.radians(39)); pts = [(lo * c * 111.32, la * 110.57) for lo, la in US30]
+    xs_ = [p[0] for p in pts]; ys_ = [p[1] for p in pts]; mx = (min(xs_) + max(xs_)) / 2; my = (min(ys_) + max(ys_)) / 2
+    f = 4500 / (max(xs_) - min(xs_))
+    return [(cx + (x - mx) * f * kpx, cy - (y - my) * f * kpx) for x, y in pts]
+
+def _map30(cx, cy, kpx, a=1.0, gal=1.0, pin=1.0):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); poly = _us_poly30(cx, cy, kpx)
+    dl.polygon(poly, fill=(30, 60, 52, int(230 * a))); dl.line(poly + [poly[0]], fill=(140, 220, 170, int(255 * a)), width=3)
+    gw = int(4500 * kpx * 900 / 840)
+    key = ("galm", gw)
+    if key not in _c30: _c30[key] = galaxy_sprite().resize((gw, gw), Image.LANCZOS)
+    paste_c(lay, _c30[key], cx, cy, gal * a)
+    return lay
+
+def _cup_top30(img, cx, cy, kcm, a=1.0, rings=True):
+    """coffee cup from above on a saucer, kcm = px per cm; Neptune / Uranus / Saturn / Jupiter / Earth orbits TO SCALE in the coffee"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); al = int(255 * a)
+    rs = 6.6 * kcm; d.ellipse([cx - rs + 10, cy - rs + 16, cx + rs + 10, cy + rs + 16], fill=(0, 0, 0, int(90 * a)))
+    d.ellipse([cx - rs, cy - rs, cx + rs, cy + rs], fill=(236, 228, 214, al), outline=(190, 180, 165, al), width=3)
+    d.ellipse([cx - rs * 0.55, cy - rs * 0.55, cx + rs * 0.55, cy + rs * 0.55], outline=(210, 200, 185, al), width=2)
+    ro = 4.5 * kcm; d.rounded_rectangle([cx + ro - 10, cy - 0.7 * kcm, cx + ro + 2.4 * kcm, cy + 0.7 * kcm], int(0.7 * kcm), fill=(246, 240, 230, al), outline=(200, 190, 175, al), width=2)
+    d.ellipse([cx - ro, cy - ro, cx + ro, cy + ro], fill=(250, 246, 238, al), outline=(205, 195, 180, al), width=3)
+    ri = 4.0 * kcm; d.ellipse([cx - ri, cy - ri, cx + ri, cy + ri], fill=(80, 44, 22, al))
+    d.ellipse([cx - ri * 0.92, cy - ri * 0.92, cx + ri * 0.92, cy + ri * 0.92], outline=(150, 96, 56, int(160 * a)), width=max(2, int(0.25 * kcm)))
+    img.alpha_composite(lay)
+    if rings:
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for nm, au, col in (("Neptune", 30.07, (110, 160, 255)), ("Uranus", 19.2, (160, 230, 240)), ("Saturn", 9.58, (240, 215, 160)), ("Jupiter", 5.2, (240, 190, 140)), ("Earth", 1.0, (140, 210, 255))):
+            r = au * 1.495978707e8 * 4.757e-15 * 1e5 * kcm
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (int(230 * a),), width=2 if r > 20 else 1)
+        d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(255, 220, 140, al)); img.alpha_composite(lay)
+
+def _woodtable30():
+    if "wtable" not in _c30:
+        arr = np.zeros((H, W, 4), np.float32); arr[..., :3] = (92, 62, 40); arr[..., 3] = 255; rng = np.random.default_rng(8)
+        for yy in range(0, H, 90): arr[yy:yy + 90, :, :3] += rng.normal(0, 8)
+        xx = np.arange(W)[None, :]; arr[..., :3] += (np.sin(xx / 37.0 + np.arange(H)[:, None] / 210.0) * 5)[..., None]
+        arr[::90, :, :3] *= 0.7
+        _c30["wtable"] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+    return _c30["wtable"]
+
+def sc_usamap30(img, v, t, dur):
+    """Milky Way squeezed to the width of the contiguous USA (4,500 km, 1:2.1×10^14). mode cup: top-down cup on a wooden table with the
+    solar system orbits TO SCALE in the coffee (Neptune 4.3 cm) + small map inset | inside: two magnifiers (Earth's orbit 1.4 mm on a mm ruler;
+    the 6.6 µm Sun beside a 7.5 µm red blood cell) | voyager: cup + Voyager 1 line 12.3 cm across the table | map: map + galaxy, pin 1,170 km
+    from the centre | block: top-down street grid, two glowing cups 191 m apart (cups enlarged)"""
+    mode = v.get("mode", "map"); a = ease(t / 0.5)
+    if mode in ("cup", "voyager"):
+        img.alpha_composite(_woodtable30()); kcm = 52 if mode == "cup" else 44; cx, cy = (1180, 560) if mode == "cup" else (520, 600)
+        _cup_top30(img, cx, cy, kcm, a)
+        if mode == "cup":
+            r = 6.6 * kcm; alpha_text(img, (cx, cy - r - 30), "Neptune's orbit (blue ring) · 4.3 cm", F(30, "Black"), (150, 190, 255), ease((t - 0.6) / 0.5))
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([60, 330, 580, 760], 20, fill=(8, 10, 24, int(215 * a)), outline=(140, 220, 170, int(200 * a)), width=3)
+            img.alpha_composite(lay); img.alpha_composite(_map30(320, 560, 460 / 4500, a))
+            alpha_text(img, (320, 375), "THE MILKY WAY = THE USA", F(28, "Black"), (170, 235, 190), a)
+            alpha_text(img, (320, 735), "4,500 km coast to coast", F(24, "SemiBold"), CREAM30, a, shadow=False)
+            alpha_text(img, (W / 2, 70), "OUR SOLAR SYSTEM FITS IN A COFFEE CUP", F(50, "Black"), CREAM30, a)
+        else:
+            xv = cx + 12.3 * kcm; p = easeio((t - 0.5) / 1.6)
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.line([(cx, cy), (lerp(cx, xv, p), lerp(cy, cy - 120, p))], fill=(255, 255, 255, 230), width=4)
+            img.alpha_composite(lay); xe, ye = lerp(cx, xv, p), lerp(cy, cy - 120, p)
+            d = ImageDraw.Draw(img); d.ellipse([xe - 7, ye - 7, xe + 7, ye + 7], fill=(255, 240, 200))
+            alpha_text(img, (xe, ye - 50), f"VOYAGER 1 · {12.3 * p:.1f} cm", F(36, "Black"), WHITE, a)
+            alpha_text(img, (W / 2 + 200, 900), "49 years of flight · still on the table", F(38, "Black"), CREAM30, ease((t - 1.8) / 0.5))
+            alpha_text(img, (W / 2, 70), "IF THE MILKY WAY WERE THE USA", F(48, "Black"), CREAM30, a)
+        return
+    d = ImageDraw.Draw(img)
+    if mode == "inside":
+        img.alpha_composite(_woodtable30()); lay = Image.new("RGBA", img.size, (0, 0, 0, 120)); img.alpha_composite(lay)
+        for i, (cx, ttl, sub) in enumerate([(520, "EARTH'S WHOLE ORBIT", "1.4 mm across"), (1400, "THE SUN", "6.6 µm · smaller than a red blood cell")]):
+            q = ease((t - 0.3 - i * 1.2) / 0.6); cy, r = 560, 300
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(14, 12, 24, int(240 * q)), outline=(240, 240, 255, int(255 * q)), width=6)
+            if i == 0:
+                k = 300  # px per mm
+                for m in range(-1, 2):
+                    dl.line([(cx + m * k, cy + 150), (cx + m * k, cy + 190)], fill=(240, 230, 200, int(255 * q)), width=3)
+                for m in range(-10, 11):
+                    xx = cx + m * k / 10
+                    if abs(xx - cx) < r * 0.9: dl.line([(xx, cy + 170), (xx, cy + 190)], fill=(240, 230, 200, int(200 * q)), width=1)
+                rr = 0.71 * k; dl.ellipse([cx - rr, cy - 40 - rr * 0.3, cx + rr, cy - 40 + rr * 0.3], outline=(140, 210, 255, int(255 * q)), width=4)
+                dl.ellipse([cx - 4, cy - 44, cx + 4, cy - 36], fill=(255, 220, 140, int(255 * q)))
+                img.alpha_composite(lay); alpha_text(img, (cx, cy + 225), "1 mm", F(24, "Bold"), CREAM30, q, shadow=False)
+            else:
+                k = 22  # px per µm
+                rb = 3.75 * k; dl.ellipse([cx + 60 - rb, cy + 10 - rb, cx + 60 + rb, cy + 10 + rb], fill=(200, 40, 50, int(255 * q))); dl.ellipse([cx + 60 - rb * 0.5, cy + 10 - rb * 0.5, cx + 60 + rb * 0.5, cy + 10 + rb * 0.5], fill=(160, 25, 40, int(255 * q)))
+                img.alpha_composite(lay); paste_c(img, radial(int(3.3 * k / 0.38 * 2), [(0, (255, 240, 200, 255)), (0.34, (255, 190, 80, 255)), (0.38, (255, 160, 60, 160)), (1, (255, 140, 40, 0))]), cx - 140, cy - 20, q)
+                alpha_text(img, (cx - 140, cy - 130), "Sun 6.6 µm", F(26, "Bold"), (255, 200, 120), q, shadow=False); alpha_text(img, (cx + 60, cy + 115), "red blood cell 7.5 µm", F(26, "Bold"), (255, 150, 150), q, shadow=False)
+            alpha_text(img, (cx, cy - r - 70), ttl, F(40, "Black"), CREAM30, q); alpha_text(img, (cx, cy - r - 25), sub, F(28, "SemiBold"), (220, 205, 185), q, shadow=False)
+        alpha_text(img, (W / 2, 1010), "inside the coffee cup · Milky Way = USA", F(30, "Bold"), DIM, a, shadow=False)
+        return
+    if mode == "map":
+        d.rectangle([0, 0, W, H], fill=(8, 12, 22)); kpx = 1500 / 4500
+        img.alpha_composite(_map30(960, 560, kpx, a, gal=ease((t - 0.3) / 0.8)))
+        q = ease((t - 1.0) / 0.6); px, py = 960 + 1170 * kpx, 560
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for xx in range(960, int(px), 18): dl.line([(xx, py), (min(px, xx + 9), py)], fill=(255, 255, 255, int(230 * q)), width=3)
+        dl.ellipse([px - 14, py - 14, px + 14, py + 14], fill=ORANGE30 + (int(255 * q),)); dl.polygon([(px - 14, py - 10), (px + 14, py - 10), (px, py + 30)], fill=ORANGE30 + (int(255 * q),))
+        img.alpha_composite(lay)
+        alpha_text(img, ((960 + px) / 2, py - 36), "1,170 km", F(36, "Black"), WHITE, q)
+        alpha_text(img, (px + 30, py + 70), "our coffee cup", F(32, "Black"), ORANGE30, q, anchor="lm")
+        alpha_text(img, (960, py + 60), "galactic centre", F(26, "Bold"), (255, 230, 190), q)
+        alpha_text(img, (W / 2, 70), "THE MILKY WAY, SQUEEZED TO THE USA", F(50, "Black"), CREAM30, a)
+        alpha_text(img, (W / 2, 1035), "map outline simplified · galaxy drawn by code", F(24, "SemiBold"), DIM, a, shadow=False)
+        return
+    # block: top-down streets, 1 m = 4.4 px
+    d.rectangle([0, 0, W, H], fill=(30, 30, 36)); k = 4.4; blk, st = 80 * k, 16 * k
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); rng = random.Random(4)
+    for bx in np.arange(-40, W, blk + st):
+        for by in np.arange(-60, H, blk + st):
+            dl.rectangle([bx, by, bx + blk, by + blk], fill=(52, 50, 58, 255))
+            for _ in range(5):
+                rx, ry = bx + rng.uniform(8, blk - 70), by + rng.uniform(8, blk - 70); dl.rectangle([rx, ry, rx + rng.uniform(30, 60), ry + rng.uniform(30, 60)], fill=(70, 66, 76, 255))
+    img.alpha_composite(lay)
+    xa = 520; xb = xa + 191 * k; yy = 545
+    for i, x in enumerate((xa, xb)):
+        q = ease((t - 0.3 - i * 0.8) / 0.5)
+        paste_c(img, radial(220, [(0, (255, 200, 120, 220)), (0.3, (255, 170, 80, 110)), (1, (255, 150, 60, 0))]), x, yy, q)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _cup30(ImageDraw.Draw(lay), x, yy + 40, 70, q); img.alpha_composite(lay)
+        alpha_text(img, (x, yy + 90), "SUN" if i == 0 else "PROXIMA CENTAURI", F(30, "Black"), WHITE, q)
+    p = easeio((t - 1.6) / 1.4); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.line([(xa, yy + 160), (lerp(xa, xb, p), yy + 160)], fill=(255, 220, 80, 255), width=6); img.alpha_composite(lay)
+    alpha_text(img, ((xa + xb) / 2, yy + 205), f"{191 * p:.0f} m", F(54, "Black"), (255, 220, 80), a)
+    alpha_text(img, (W / 2, 80), "THE NEAREST STAR: A SECOND CUP", F(52, "Black"), CREAM30, a)
+    alpha_text(img, (W / 2, 1030), "cups glow, enlarged: at this scale each solar system is 4.3 cm", F(26, "SemiBold"), DIM, a, shadow=False)
+
+# ---- Milky Way = dinner plate ----
+def _atom30(img, cx, cy, r, a=1.0):
+    paste_c(img, radial(int(r * 2.6), [(0, (140, 170, 255, 210)), (0.35, (110, 140, 255, 120)), (0.62, (90, 110, 240, 30)), (1, (80, 100, 230, 0))]), cx, cy, a)
+    d = ImageDraw.Draw(img); d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 120, 120))
+
+def sc_plate30(img, v, t, dur):
+    """Milky Way = a 26 cm dinner plate (1:3.6×10^21). mode atom: three zoom panels (plate | 2.5 nm solar system | hydrogen atom 106 pm with
+    Earth's 82 pm orbit inside) | lap: big atom, Earth's orbit ring + a dot running one lap, year counter | room: top-down dining table,
+    two plates 6.5 m apart + magnifier: Proxima 11 µm away beside a 70 µm hair"""
+    mode = v.get("mode", "atom"); a = ease(t / 0.5); d = ImageDraw.Draw(img)
+    if mode == "atom":
+        d.rectangle([0, 0, W, H], fill=(14, 12, 20))
+        pans = [(330, "THE PLATE", "Milky Way · 26 cm"), (960, "× 100 MILLION ZOOM", "solar system · 2.5 nm"), (1590, "× 30 MORE", "one hydrogen atom · 0.1 nm")]
+        for i, (cx, ttl, sub) in enumerate(pans):
+            q = ease((t - 0.2 - i * 1.3) / 0.6); cy = 560
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([cx - 270, cy - 270, cx + 270, cy + 270], 22, fill=(6, 8, 18, int(230 * q)), outline=(200, 200, 230, int(200 * q)), width=3)
+            img.alpha_composite(lay)
+            if i == 0: paste_c(img, _plate_top30(230), cx, cy, q)
+            elif i == 1:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); kk = 220 / 30.07
+                for au, col in ((30.07, (110, 160, 255)), (19.2, (160, 230, 240)), (9.58, (240, 215, 160)), (5.2, (240, 190, 140)), (1.0, (140, 210, 255))):
+                    r = au * kk; dl.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (int(230 * q),), width=2)
+                dl.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=(255, 220, 140, int(255 * q))); img.alpha_composite(lay)
+            else:
+                _atom30(img, cx, cy, 200, q); r = 200 * 82.2 / 106
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 210, 90, int(255 * q)), width=4)
+                img.alpha_composite(lay); alpha_text(img, (cx, cy + 185), "Earth's orbit · 82 pm", F(26, "Black"), (255, 210, 90), q)
+            alpha_text(img, (cx, cy - 310), ttl, F(32, "Black"), CREAM30, q); alpha_text(img, (cx, cy + 310), sub, F(28, "SemiBold"), (210, 205, 225), q, shadow=False)
+            if i > 0:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _arrow29(ImageDraw.Draw(lay), (cx - 350, cy), (cx - 285, cy), (255, 255, 255, int(255 * q)), w=4); img.alpha_composite(lay)
+        alpha_text(img, (W / 2, 80), "EARTH'S ORBIT IS SMALLER THAN AN ATOM", F(52, "Black"), (255, 210, 90), ease((t - 3.0) / 0.5))
+        return
+    if mode == "lap":
+        d.rectangle([0, 0, W, H], fill=(10, 10, 22)); cx, cy = W / 2, 560; R_ = 360
+        _atom30(img, cx, cy, R_, a); r = R_ * 82.2 / 106
+        d = ImageDraw.Draw(img); d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 210, 90), width=4)
+        p = min(1.0, max(0.0, (t - 0.4) / max(1.0, dur - 0.8))); ang = -math.pi / 2 + 2 * math.pi * p
+        ex, ey = cx + r * math.cos(ang), cy + r * math.sin(ang); d.ellipse([ex - 9, ey - 9, ex + 9, ey + 9], fill=(140, 210, 255))
+        alpha_text(img, (cx, cy - R_ - 60), "one hydrogen atom of the plate", F(36, "Black"), (170, 190, 255), a)
+        alpha_text(img, (cx + r + 30, cy), f"day {int(365 * p)}", F(40, "Black"), (140, 210, 255), a, anchor="lm")
+        alpha_text(img, (cx, cy + R_ + 70), "Earth's yearly lap: 82 trillionths of a metre", F(36, "Black"), (255, 210, 90), a)
+        return
+    # room
+    d.rectangle([0, 0, W, H], fill=(28, 20, 16)); k = 230; xa, xb = 220, 220 + 6.5 * k; y = 520
+    d.rounded_rectangle([120, y - 170, W - 120, y + 170], 30, fill=(110, 72, 44)); d.rounded_rectangle([120, y - 170, W - 120, y + 170], 30, outline=(160, 112, 70), width=4)
+    for i, x in enumerate((xa, xb)):
+        q = ease((t - 0.3 - i * 0.6) / 0.5); paste_c(img, _plate_top30(int(0.13 * k * 2.2)), x, y, q)
+        alpha_text(img, (x, y - 110), "MILKY WAY" if i == 0 else "ANDROMEDA", F(30, "Black"), WHITE, q)
+    p = easeio((t - 1.2) / 1.4); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.line([(xa, y + 120), (lerp(xa, xb, p), y + 120)], fill=(255, 220, 80, 255), width=6); img.alpha_composite(lay)
+    alpha_text(img, ((xa + xb) / 2, y + 120 - 34), f"{6.5 * p:.1f} m", F(48, "Black"), (255, 220, 80), a)
+    q = ease((t - 0.5) / 0.6); mx, my, mr = 760, 880, 150
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(14, 12, 24, int(240 * q)), outline=(240, 240, 255, int(255 * q)), width=5)
+    kk = 2.0; dl.rectangle([mx - mr * 0.85, my + 4, mx + mr * 0.85, my + 4 + 70 * kk], fill=(70, 46, 30, int(255 * q)))
+    dl.ellipse([mx - 11 * kk / 2 - 5, my - 45, mx - 11 * kk / 2 + 5, my - 35], fill=(255, 220, 140, int(255 * q))); dl.ellipse([mx + 11 * kk / 2 - 4, my - 44, mx + 11 * kk / 2 + 4, my - 36], fill=(255, 150, 120, int(255 * q)))
+    m_ = Image.new("L", img.size, 0); ImageDraw.Draw(m_).ellipse([mx - mr + 3, my - mr + 3, mx + mr - 3, my + mr - 3], fill=255)
+    rim = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(rim).ellipse([mx - mr, my - mr, mx + mr, my + mr], outline=(240, 240, 255, int(255 * q)), width=5)
+    lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m_)))); img.alpha_composite(lay); img.alpha_composite(rim)
+    alpha_text(img, (mx + mr + 20, my - 40), "Sun → nearest star: 11 µm", F(30, "Black"), CREAM30, q, anchor="lm")
+    alpha_text(img, (mx + mr + 20, my + 55), "a hair is ~70 µm (below)", F(26, "SemiBold"), (220, 200, 180), q, anchor="lm", shadow=False)
+    alpha_text(img, (W / 2, 80), "TWO GALAXIES, ACROSS THE DINING ROOM", F(50, "Black"), CREAM30, a)
+
+# ---- Observable universe = Earth ----
+def _bus30(img, x0, gy, k, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    L, Hh = 13.7 * k, 3.1 * k; yb = gy - 0.45 * k
+    dl.rounded_rectangle([x0, yb - Hh, x0 + L, yb], int(0.35 * k), fill=(255, 190, 20, al))
+    dl.rectangle([x0, yb - 0.55 * k, x0 + L, yb - 0.42 * k], fill=(30, 28, 30, al)); dl.rectangle([x0, yb - 1.25 * k, x0 + L, yb - 1.15 * k], fill=(30, 28, 30, al))
+    n = 9; wx0, wx1 = x0 + 0.5 * k, x0 + L - 2.3 * k
+    for i in range(n):
+        xa = lerp(wx0, wx1, i / n) + 0.1 * k; xb = lerp(wx0, wx1, (i + 1) / n) - 0.1 * k
+        dl.rounded_rectangle([xa, yb - Hh + 0.45 * k, xb, yb - 1.55 * k], max(1, int(0.1 * k)), fill=(40, 60, 90, al))
+    dl.rounded_rectangle([x0 + L - 1.9 * k, yb - Hh + 0.4 * k, x0 + L - 0.15 * k, yb - 1.55 * k], max(1, int(0.12 * k)), fill=(50, 75, 110, al))
+    for wxm in (2.4, 10.6):
+        cx = x0 + wxm * k; r = 0.5 * k
+        dl.ellipse([cx - r, gy - 2 * r, cx + r, gy], fill=(25, 25, 28, al)); dl.ellipse([cx - r * 0.45, gy - r * 1.45, cx + r * 0.45, gy - r * 0.55], fill=(150, 150, 160, al))
+    img.alpha_composite(lay)
+
+def sc_unibus30(img, v, t, dur):
+    """observable universe (93 billion ly) shrunk to Earth's size (1:6.9×10^19). mode road: dusk street side view (55 px per m), school bus
+    13.7 m with the Milky Way above at the same length; lower strip map: second bus 343 m away + walker clock (~4 min) | tiny: three lenses
+    (Sun -> Proxima 0.58 mm on a mm ruler; 1 light-year = 0.14 mm; solar system 130 nm beside a ~100 nm virus)"""
+    mode = v.get("mode", "road"); a = ease(t / 0.5)
+    img.alpha_composite(_street30())
+    if mode == "road":
+        k = 55; x0 = 140; gy = 880
+        gw = 13.7 * k; key = ("gbus", int(gw))
+        if key not in _c30:
+            g = np.asarray(galaxy_sprite(), np.float32).copy(); g[..., 3] = np.clip(g[..., 3] * 2.5, 0, 255)
+            _c30[key] = Image.fromarray(g.astype(np.uint8), "RGBA").resize((int(gw * 900 / 840), int(gw * 900 / 840 * 0.6)), Image.LANCZOS)
+        q = ease((t - 0.3) / 0.8)
+        paste_c(img, radial(int(gw * 1.1), [(0, (180, 170, 255, int(50 * q))), (1, (120, 100, 255, 0))]), x0 + gw / 2, 420)
+        paste_c(img, _c30[key], x0 + gw / 2, 420, q)
+        _bus30(img, x0, gy, k, a)
+        d = ImageDraw.Draw(img); _person24(d, x0 + gw + 80, gy, k, (230, 232, 245))
+        for x in (x0, x0 + gw):
+            for yy in range(560, 700, 20): d.line([(x, yy), (x, yy + 10)], fill=(200, 205, 230), width=3)
+        alpha_text(img, (x0 + gw / 2, 230), "THE MILKY WAY = 13.7 m", F(44, "Black"), (200, 190, 255), q)
+        # strip map
+        q2 = ease((t - 1.5) / 0.6); sx0, sx1, sy = 1080, 1840, 330
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([sx0 - 40, sy - 150, sx1 + 40, sy + 150], 20, fill=(8, 10, 24, int(220 * q2)), outline=(255, 196, 30, int(200 * q2)), width=3)
+        dl.rectangle([sx0, sy - 12, sx1, sy + 12], fill=(70, 74, 88, int(255 * q2)))
+        for x in (sx0, sx1): dl.rectangle([x - 18, sy - 8, x + 18, sy + 8], fill=(255, 190, 20, int(255 * q2)))
+        p = easeio((t - 2.2) / max(1.0, dur - 3.0)); xw = lerp(sx0, sx1, p)
+        img.alpha_composite(lay)
+        if q2 > 0: _person24(ImageDraw.Draw(img), xw, sy - 16, 20, (230, 232, 245))
+        alpha_text(img, ((sx0 + sx1) / 2, sy - 100), "ANDROMEDA: another bus, 343 m away", F(30, "Black"), (255, 210, 90), q2)
+        sec = 343 * p / (5000 / 3600)
+        alpha_text(img, ((sx0 + sx1) / 2, sy + 70), f"{343 * p:.0f} m · walking {int(sec // 60)}:{int(sec % 60):02d}", F(30, "Bold"), CREAM30, q2)
+        alpha_text(img, (W / 2, 70), "IF THE UNIVERSE WERE THE SIZE OF EARTH", F(46, "Black"), CREAM30, a)
+        return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 150)); img.alpha_composite(lay)
+    lens = [(360, "SUN → NEAREST STAR", "0.58 mm"), (960, "ONE LIGHT-YEAR", "0.14 mm"), (1560, "WHOLE SOLAR SYSTEM", "130 nm ≈ a virus")]
+    for i, (cx, ttl, sub) in enumerate(lens):
+        q = ease((t - 0.3 - i * 1.4) / 0.6); cy, r = 560, 250
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(14, 12, 24, int(240 * q)), outline=(240, 240, 255, int(255 * q)), width=6)
+        if i < 2:
+            kmm = 300; mm = 0.582 if i == 0 else 0.137
+            for m in range(-8, 9):
+                xx = cx + m * kmm / 10
+                if abs(xx - cx) < r * 0.85: dl.line([(xx, cy + 80), (xx, cy + (110 if m % 5 == 0 else 98))], fill=(240, 230, 200, int(230 * q)), width=2)
+            xa, xb = cx - mm * kmm / 2, cx + mm * kmm / 2
+            if i == 0:
+                dl.ellipse([xa - 6, cy - 6, xa + 6, cy + 6], fill=(255, 220, 140, int(255 * q))); dl.ellipse([xb - 5, cy - 5, xb + 5, cy + 5], fill=(255, 150, 120, int(255 * q)))
+            dl.line([(xa, cy + 40), (xb, cy + 40)], fill=(255, 220, 80, int(255 * q)), width=5)
+            for xx in (xa, xb): dl.line([(xx, cy + 28), (xx, cy + 52)], fill=(255, 220, 80, int(255 * q)), width=4)
+        else:
+            kn = 1.6  # px per nm
+            rr = 65 * kn
+            for au, col in ((30.07, (110, 160, 255)), (9.58, (240, 215, 160)), (1.0, (140, 210, 255))):
+                rad = rr * au / 30.07; dl.ellipse([cx - 90 - rad, cy - rad, cx - 90 + rad, cy + rad], outline=col + (int(230 * q),), width=2)
+            vr = 50 * kn; vx = cx + 110
+            for kk in range(14):
+                ang = kk / 14 * 2 * math.pi; dl.line([(vx + vr * math.cos(ang), cy + vr * math.sin(ang)), (vx + (vr + 14) * math.cos(ang), cy + (vr + 14) * math.sin(ang))], fill=(140, 230, 160, int(255 * q)), width=3)
+            dl.ellipse([vx - vr, cy - vr, vx + vr, cy + vr], fill=(70, 160, 100, int(255 * q)), outline=(160, 240, 180, int(255 * q)), width=3)
+        img.alpha_composite(lay)
+        alpha_text(img, (cx, cy - r - 60), ttl, F(34, "Black"), CREAM30, q); alpha_text(img, (cx, cy + r + 50), sub, F(38, "Black"), (255, 220, 80), q)
+    alpha_text(img, (W / 2, 70), "INSIDE THE SCHOOL-BUS GALAXY", F(50, "Black"), CREAM30, a)
 
 SC = {k[3:]: f for k, f in globals().items() if k.startswith("sc_")}
 

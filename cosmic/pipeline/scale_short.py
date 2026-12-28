@@ -258,6 +258,10 @@ Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
              10 cm -> 10 nm em passos 1-3, alvo "the Sun", termina nas órbitas até Netuno sobre 23 átomos de hidrogênio) | atom (1 átomo
              de 106 pm, órbita da Terra 82 pm, lupa no Sol 0,38 pm) | star (fio de cabelo de 70 µm, Sol e Proxima a 11 µm) | andromeda
              (mesa vista de cima, régua 0–6,5 m, dois pratos) (scale60).
+  "twomoons": duas Luas lado a lado dentro do núcleo da Terra (raio 3.485 km, NASA; Lua 1.737,4 km; ~20 km de folga no total), visual
+             raio-X (globo em arame, manto translúcido, núcleo de ferro brilhando); vis.mode = hook/tail | xray (Terra sólida vira raio-X, seta
+             2.886 km, régua 6.970 km) | drop (as Luas caem uma de cada vez + lupa na borda com ~10 km) | volume (8 ícones de Lua derretem
+             no núcleo, contador até 8,1) | inner (zoom 2,2× no núcleo interno; quadro: núcleo interno 2.440 km x Lua 3.475 km) (scale69).
 Aprendizados (23/12): zoom que enche a tela de cor clara (Sol) = gradiente escuro em cima E embaixo para título e @handle;
   zoom de potências de dez com só passos de 10× deixa 1 quadro na tela -> passos 1-3 + alvo fixo no centro.
 Aprendizados (22/12): objeto de 1–15 px na cena em escala = sempre lupa/callout com o mesmo objeto ampliado + rótulo do tamanho real;
@@ -5830,6 +5834,150 @@ def courtstar_vis(img, v, th, t, dur, bp):
         return
 
 
+# ---- scale69: "twomoons" — two Moons side by side inside Earth's core (NASA: core radius 3,485 km, Moon radius 1,737.4 km;
+# 20 km to spare in total), x-ray style: wireframe globe + translucent mantle + glowing iron core; volume = 8.07 Moons; USGS inner core
+# radius ~1,220 km = 70% of the Moon's width. Modes: hook/tail | xray (solid Earth fades to x-ray, core lights, 2,886 km depth arrow) |
+# drop (two Moons fall in one after the other, sum bar, edge magnifier with the ~10 km gap) | volume (8 Moon icons melt into the core,
+# level rises) | inner (zoom 2.2x on the centre: inner core beside a Moon at the same scale, width bars).
+TM_C = (540, 930); TM_RE = 470.0; TM_K = TM_RE / 6371.0
+_tm = {}
+def _tm_core(z=1.0):
+    key = round(z, 2)
+    if key in _tm: return _tm[key]
+    r = 3485 * TM_K * z; s = int(2 * r + 40); h = s / 2
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32); d = np.hypot(xx - h, yy - h) / r
+    rng = np.random.default_rng(69); nz = np.zeros((s, s), np.float32)
+    for o in range(4):
+        n = 5 * 2 ** o; lo = Image.fromarray((rng.random((n, n)) * 255).astype(np.uint8)).resize((s, s), Image.BICUBIC)
+        nz += (np.asarray(lo, np.float32) / 255 - 0.5) / (1.6 ** o)
+    ri = 1220 / 3485
+    c_in = np.array((255, 248, 220), np.float32); c_mid = np.array((255, 170, 60), np.float32); c_out = np.array((200, 70, 20), np.float32)
+    u = np.clip((d - ri) / (1 - ri), 0, 1)[..., None]
+    rgb = np.where((d <= ri)[..., None], c_in * (1 - 0.15 * d[..., None] / ri), c_mid * (1 - u) + c_out * u)
+    rgb = rgb * (1 + 0.18 * nz[..., None])
+    al = np.clip((1 - d) * r, 0, 1) * 235
+    im = Image.fromarray(np.concatenate([np.clip(rgb, 0, 255), al[..., None]], 2).astype(np.uint8), "RGBA")
+    if len(_tm) > 30: _tm.clear()
+    _tm[key] = im; return im
+
+def _tm_xray(img, a=1.0, z=1.0, cx=None, cy=None):
+    cx = TM_C[0] if cx is None else cx; cy = TM_C[1] if cy is None else cy; r = TM_RE * z
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    dl.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(10, 40, 70, int(170 * a)))
+    for k in range(1, 6):  # latitude lines
+        yy = cy + r * (k / 3 - 1); hw = math.sqrt(max(0, r * r - (yy - cy) ** 2))
+        dl.ellipse([cx - hw, yy - hw * 0.12, cx + hw, yy + hw * 0.12], outline=(120, 230, 255, int(70 * a)), width=2)
+    for k in range(-2, 3):  # meridians
+        w = r * abs(math.sin(k * math.pi / 6))
+        if w > 2: dl.ellipse([cx - w, cy - r, cx + w, cy + r], outline=(120, 230, 255, int(70 * a)), width=2)
+    dl.line([(cx, cy - r), (cx, cy + r)], fill=(120, 230, 255, int(70 * a)), width=2)
+    dl.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(150, 240, 255, al), width=5)
+    img.alpha_composite(lay)
+    R.paste_c(img, R.radial(int(r * 2.3), [(0.8, (120, 230, 255, 0)), (0.87, (120, 230, 255, int(70 * a))), (1, (120, 230, 255, 0))]), cx, cy)
+
+def _tm_moon(r): return R.moon19(int(r), -1.0)
+
+def _tm_scene(img, th, t, moons=2, core=1.0, xray=1.0, solid=0.0, drop=(1.0, 1.0)):
+    cx, cy = TM_C
+    if solid > 0: R.paste_c(img, R.earth_sprite(int(TM_RE), glow=None), cx, cy, solid)
+    _tm_xray(img, xray)
+    rc = 3485 * TM_K
+    R.paste_c(img, R.radial(int(rc * 2.8), [(0, (255, 170, 60, int(110 * core))), (1, (255, 120, 30, 0))]), cx, cy)
+    R.paste_c(img, _tm_core(), cx, cy, core)
+    rm = 1737.4 * TM_K
+    for i in range(moons):
+        q = drop[i]; x = cx + (-1 if i == 0 else 1) * rm; y = cy - (1 - q) * 1100
+        if q > 0: R.paste_c(img, _tm_moon(rm), x, y)
+
+def _tm_hook(img, th, t):
+    _tm_scene(img, th, t)
+    acc2 = tuple(th["accent2"])
+    text(img, (TM_C[0], TM_C[1] - 3485 * TM_K - 40), "Earth's iron core", 34, (255, 210, 150), w="Black", stroke=4)
+    text(img, (TM_C[0] - 1737.4 * TM_K, TM_C[1]), "MOON", 40, (255, 255, 255), w="Black", stroke=4)
+    text(img, (TM_C[0] + 1737.4 * TM_K, TM_C[1]), "MOON", 40, (255, 255, 255), w="Black", stroke=4)
+    text(img, (TM_C[0], TM_C[1] + TM_RE + 50), "x-ray view of Earth · to scale", 30, acc2, w="Bold", stroke=3)
+
+def twomoons_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook"); cx, cy = TM_C
+    if mode in ("hook", "tail"): _tm_hook(img, th, t); return
+    if mode == "xray":
+        q = ease((t - 0.3) / 1.0); qc = ease((t - 1.0) / 0.8)
+        _tm_scene(img, th, t, moons=0, core=qc, xray=q, solid=1 - q)
+        q2 = ease((t - 1.8) / 0.6); rc = 3485 * TM_K; d = ImageDraw.Draw(img)
+        if q2 > 0:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.line([(cx, cy - TM_RE), (cx, cy - rc)], fill=acc2 + (int(255 * q2),), width=6)
+            dl.polygon([(cx - 16, cy - rc - 18), (cx + 16, cy - rc - 18), (cx, cy - rc + 4)], fill=acc2 + (int(255 * q2),))
+            dl.line([(cx - rc, cy + rc + 40), (cx + rc, cy + rc + 40)], fill=acc + (int(255 * q2),), width=6)
+            for xx in (cx - rc, cx + rc): dl.line([(xx, cy + rc + 24), (xx, cy + rc + 56)], fill=acc + (int(255 * q2),), width=6)
+            img.alpha_composite(lay)
+            text(img, (cx + 30, cy - (TM_RE + rc) / 2), "2,886 km of rock", 34, acc2, w="Black", stroke=4, anchor="lm", a=q2)
+            text(img, (cx, cy + rc + 95), "6,970 km", 52, acc, w="Black", stroke=5, a=q2)
+        return
+    if mode == "drop":
+        q1 = ease((t - 0.2) / 0.9); q2 = ease((t - 1.3) / 0.9)
+        q1 = 1 - (1 - q1) ** 2; q2 = 1 - (1 - q2) ** 2
+        _tm_scene(img, th, t, moons=2, drop=(q1, q2))
+        qm = ease((t - 2.6) / 0.6)
+        if qm > 0:
+            rc = 3485 * TM_K; ex, ey = cx + rc, cy; mx, my, mr = 850, 1300, 150; z = 30.0
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.line([(ex, ey), (mx - mr * 0.7, my - mr * 0.7)], fill=(255, 255, 255, int(200 * qm)), width=3)
+            dl.ellipse([ex - 14, ey - 14, ex + 14, ey + 14], outline=(255, 255, 255, int(255 * qm)), width=3)
+            dl.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(30, 12, 6, int(245 * qm)))
+            # inside the lens: core boundary (vertical line), moon edge 20.4 km / 2 = 10.2 km to its left, 1 km = z px... show 10 km = 120 px
+            kk = 12.0; xb = mx + 60; xm = xb - 10.2 * kk
+            dl.rectangle([mx - mr, my - mr, xb, my + mr], fill=(230, 120, 40, int(235 * qm)))
+            dl.rectangle([xb, my - mr, mx + mr, my + mr], fill=(12, 40, 70, int(240 * qm)))
+            dl.rectangle([mx - mr, my - mr, xm, my + mr], fill=(185, 185, 190, int(255 * qm)))
+            m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([mx - mr + 3, my - mr + 3, mx + mr - 3, my + mr - 3], fill=255)
+            keep = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(keep).line([(ex, ey), (mx - mr * 0.7, my - mr * 0.7)], fill=(255, 255, 255, int(200 * qm)), width=3)
+            ImageDraw.Draw(keep).ellipse([ex - 14, ey - 14, ex + 14, ey + 14], outline=(255, 255, 255, int(255 * qm)), width=3)
+            lens = lay.copy(); lens.putalpha(Image.fromarray(np.minimum(np.asarray(lens.getchannel("A")), np.asarray(m))))
+            img.alpha_composite(keep); img.alpha_composite(lens)
+            d = ImageDraw.Draw(img); d.ellipse([mx - mr, my - mr, mx + mr, my + mr], outline=(255, 255, 255), width=5)
+            d.line([(xm, my + 40), (xb, my + 40)], fill=(255, 255, 255), width=4)
+            text(img, ((xm + xb) / 2, my + 80), "~10 km", 34, (255, 255, 255), w="Black", stroke=4, a=qm)
+            text(img, (xm - 55, my - 60), "MOON", 26, (60, 60, 66), w="Black", a=qm)
+            text(img, (xb + 45, my - 60), "ROCK", 24, (150, 220, 255), w="Black", a=qm)
+            text(img, (mx - mr - 20, my - 20), "edge of the core,", 28, (255, 220, 180), w="Bold", stroke=3, anchor="rm", a=qm)
+            text(img, (mx - mr - 20, my + 18), "magnified", 28, (255, 220, 180), w="Bold", stroke=3, anchor="rm", a=qm)
+        return
+    if mode == "volume":
+        _tm_scene(img, th, t, moons=0, core=0.35)
+        rc = 3485 * TM_K; lvl = easeio((t - 1.0) / max(1.0, dur - 1.6))
+        # level of molten moon inside the core disc (area fraction is illustrative: count in the box is the real number)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        ytop = cy + rc - 2 * rc * lvl; dl.rectangle([cx - rc, ytop, cx + rc, cy + rc], fill=(200, 200, 210, 230))
+        m = Image.new("L", img.size, 0); ImageDraw.Draw(m).ellipse([cx - rc, cy - rc, cx + rc, cy + rc], fill=255)
+        lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m)))); img.alpha_composite(lay)
+        n = int(8 * lvl + 1e-6); rs = 34
+        for i in range(8):
+            x = 540 + (i - 3.5) * 100; y = 1440
+            if i < n:
+                d = ImageDraw.Draw(img); d.ellipse([x - rs, y - rs, x + rs, y + rs], outline=(200, 200, 210), width=3)
+            else: R.paste_c(img, _tm_moon(rs), x, y)
+        text(img, (540, 1510), f"{min(8.07, 8.07 * lvl):.1f} Moons poured in", 40, (230, 230, 240), w="Black", stroke=4)
+        return
+    if mode == "inner":
+        zq = easeio((t - 0.2) / 1.2); z = lerp(1.0, 1.55, zq); cy = lerp(TM_C[1], 820, zq); rc = 3485 * TM_K * z
+        R.paste_c(img, R.radial(int(rc * 2.6), [(0, (255, 170, 60, 90)), (1, (255, 120, 30, 0))]), cx, cy)
+        R.paste_c(img, _tm_core(z), cx, cy)
+        ri = 1220 * TM_K * z; q = ease((t - 1.4) / 0.6)
+        d = ImageDraw.Draw(img); d.ellipse([cx - ri, cy - ri, cx + ri, cy + ri], outline=(255, 255, 240), width=4)
+        if q > 0:
+            ri2 = 1220 * TM_K * 1.0; rm2 = 1737.4 * TM_K * 1.0; yb = 1370
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rounded_rectangle([90, 1225, 990, 1550], 26, fill=(0, 0, 0, int(200 * q)))
+            dl.ellipse([320 - ri2, yb - ri2, 320 + ri2, yb + ri2], fill=(255, 245, 210, int(255 * q)))
+            img.alpha_composite(lay)
+            R.paste_c(img, _tm_moon(rm2), 740, yb, q)
+            text(img, (320, yb + rm2 + 25), "inner core 2,440 km", 30, (255, 240, 200), w="Black", stroke=3, a=q)
+            text(img, (740, yb + rm2 + 25), "Moon 3,475 km", 30, (230, 230, 240), w="Black", stroke=3, a=q)
+        text(img, (cx, cy - ri - 36), "solid inner core", 34, (255, 250, 230), w="Black", stroke=4)
+        return
+
+
 def chrome(img, th, gt, total):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, int(W * gt / total), 10], fill=tuple(th["accent"]))
@@ -5903,10 +6051,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
