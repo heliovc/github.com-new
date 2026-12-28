@@ -5705,8 +5705,8 @@
   "pinned_comment": "Which world should we drop into Earth's core next? Full video: What If Earth Were Hollow? You'd Weigh 250 Grams",
   "related_attempts": 1,
   "related_done": "2026-12-28T08:53:48.031895-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261228-125318-erro-comment-cosmic-scale69-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261228-130225-erro-comment-cosmic-scale69-short.png)"
  },
  "cosmic-ep30-long": {
   "attempts": 1,
