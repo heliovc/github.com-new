@@ -1,0 +1,1794 @@
+{
+ "key": "c5-longo-20261230",
+ "format": "long",
+ "title": "E se você fosse um escorpião? (longo original)",
+ "animal": "escorpião-amarelo (Tityus serrulatus)",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "escorpiao_longo",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE… UM ESCORPIÃO",
+ "hud": "VOCÊ: 6 cm · RALO: 10 cm",
+ "music": {
+  "bpm": 88,
+  "root": 50,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 1230,
+  "inst": "pluck",
+  "density": 0.4
+ },
+ "music_db": -22.0,
+ "tail": 1.5,
+ "say_map": {},
+ "chapters": [
+  {
+   "scene": null,
+   "title": "Abertura"
+  },
+  {
+   "scene": "ch1",
+   "title": "1. Quem sou eu: um aracnídeo de 430 milhões de anos"
+  },
+  {
+   "scene": "ch2",
+   "title": "2. Caçar sem ver: pelos que sentem o vento"
+  },
+  {
+   "scene": "ch3",
+   "title": "3. Os pentes da barriga: provar o chão"
+  },
+  {
+   "scene": "ch4",
+   "title": "4. O ferrão: o veneno e o que fazer numa picada"
+  },
+  {
+   "scene": "ch5",
+   "title": "5. 400 dias sem comer e filhos sem pai"
+  },
+  {
+   "scene": "ch6",
+   "title": "6. O brilho na luz ultravioleta"
+  }
+ ],
+ "thumb": {
+  "words": [
+   "400 DIAS",
+   "*SEM COMER*"
+  ],
+  "at": [
+   560,
+   560
+  ],
+  "sprite_s": 470,
+  "sprite_rot": -8,
+  "text_side": "right",
+  "size": 170
+ },
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 6 centímetros. E consigo ficar mais de um ano sem *comer*."
+  },
+  {
+   "scene": "hook",
+   "text": "E eu nem preciso de macho pra ter *filhos*."
+  },
+  {
+   "scene": "hook2",
+   "text": "Quando acendem uma lanterna roxa no escuro, o meu corpo inteiro *brilha*."
+  },
+  {
+   "scene": "hook2",
+   "text": "E os cientistas ainda discutem o *porquê*."
+  },
+  {
+   "scene": "title",
+   "text": "Eu sou o escorpião-amarelo, e moro embaixo da sua *cidade*."
+  },
+  {
+   "scene": "title",
+   "text": "Hoje você vai passar uma noite inteira na minha *pele*, do pôr do sol até a *madrugada*."
+  },
+  {
+   "scene": "title2",
+   "text": "Vou te mostrar como eu caço sem enxergar, como funciona o meu *ferrão*,"
+  },
+  {
+   "scene": "title2",
+   "text": "e por que é tão difícil me tirar da *cidade*."
+  },
+  {
+   "scene": "title2",
+   "text": "São 6 partes. Cada uma com um sentido que você não *tem*."
+  },
+  {
+   "scene": "ch1",
+   "text": "Parte 1: quem sou *eu*."
+  },
+  {
+   "scene": "body",
+   "text": "Primeiro: eu não sou inseto. Sou um *aracnídeo*, primo das aranhas e dos ácaros."
+  },
+  {
+   "scene": "body",
+   "text": "Tenho 8 patas, duas *pinças* na frente e uma cauda que termina num ferrão."
+  },
+  {
+   "scene": "armor",
+   "text": "Meu esqueleto fica por fora, como uma *armadura*."
+  },
+  {
+   "scene": "armor",
+   "text": "Pra crescer, eu preciso sair dela inteira e fazer uma nova. Umas 5 vezes até virar *adulto*."
+  },
+  {
+   "scene": "ancient",
+   "text": "Minha família é antiga. Escorpiões já existiam há uns 430 milhões de *anos*."
+  },
+  {
+   "scene": "ancient",
+   "text": "Antes das árvores. Muito antes dos *dinossauros*."
+  },
+  {
+   "scene": "ancient",
+   "text": "E os mais antigos provavelmente viviam na *água*."
+  },
+  {
+   "scene": "species",
+   "text": "No Brasil vivem mais de 160 espécies de escorpião. E eu sou a mais *perigosa*."
+  },
+  {
+   "scene": "species",
+   "text": "Tityus serrulatus: amarelo-palha, com uma serrinha escura na *cauda*."
+  },
+  {
+   "scene": "species",
+   "text": "É dela que vem o meu nome: serrulatus quer dizer *serrilhado*."
+  },
+  {
+   "scene": "city",
+   "text": "Eu sou de Minas Gerais. Mas descobri um lugar muito melhor que o mato: a *cidade*."
+  },
+  {
+   "scene": "city",
+   "text": "Aqui tem esconderijo em todo canto. Ralo, entulho, muro, *esgoto*."
+  },
+  {
+   "scene": "city",
+   "text": "E tem comida de sobra, a noite inteira: *barata*."
+  },
+  {
+   "scene": "city",
+   "text": "Hoje eu já apareço em quase todo o Brasil, até em cidades do Sul, onde antes eu nem *existia*."
+  },
+  {
+   "scene": "night",
+   "text": "De dia, eu fico enfiado no escuro e no úmido."
+  },
+  {
+   "scene": "night",
+   "text": "Quando o sol se põe e a cidade esfria, eu *saio*."
+  },
+  {
+   "scene": "eyes",
+   "text": "Eu tenho olhos, mas eles não servem pra ver detalhe. Dois no alto da cabeça e outros nas *bordas*."
+  },
+  {
+   "scene": "eyes",
+   "text": "Só que eles são feitos pra noite. Com a luz fraquinha das *estrelas*, eu já sei se estou exposto."
+  },
+  {
+   "scene": "eyes",
+   "text": "Pra mim, o mundo é isso: sombra e *claridade*."
+  },
+  {
+   "scene": "ch2",
+   "text": "Parte 2: caçar sem *ver*."
+  },
+  {
+   "scene": "ambush",
+   "text": "Eu caço de noite, de *emboscada*."
+  },
+  {
+   "scene": "ambush",
+   "text": "Fico parado na boca do cano, com as pinças abertas, esperando a comida *passar*."
+  },
+  {
+   "scene": "wait",
+   "text": "Eu não persigo ninguém. Correr gasta energia, e energia pra mim vale *ouro*."
+  },
+  {
+   "scene": "wait",
+   "text": "Então eu espero. Às vezes, a noite *inteira*."
+  },
+  {
+   "scene": "hairs",
+   "text": "Nas pinças, eu tenho pelinhos finíssimos, os *tricobótrios*."
+  },
+  {
+   "scene": "hairs",
+   "text": "Eles balançam com o menor sopro de ar. Até o vento empurrado por uma barata *andando*."
+  },
+  {
+   "scene": "hairs",
+   "text": "São tão finos que, a olho nu, você quase não *vê*."
+  },
+  {
+   "scene": "airvis",
+   "text": "É assim que eu vejo uma barata chegando: como uma onda de *vento*."
+  },
+  {
+   "scene": "airvis",
+   "text": "Cada pelinho aponta pra um lado. Juntos, eles me dizem a *direção*."
+  },
+  {
+   "scene": "grab",
+   "text": "Quando ela passa, as pinças fecham num *estalo*."
+  },
+  {
+   "scene": "grab",
+   "text": "Se a presa é pequena, eu nem uso o ferrão. Só *seguro*."
+  },
+  {
+   "scene": "thin",
+   "text": "Olha as minhas pinças: são *finas*."
+  },
+  {
+   "scene": "thin",
+   "text": "Escorpião de pinça fina costuma ter veneno forte. De pinça grossa, veneno mais *fraco*."
+  },
+  {
+   "scene": "thin",
+   "text": "Eu sou do primeiro *time*."
+  },
+  {
+   "scene": "eat",
+   "text": "E eu não tenho dentes pra mastigar. Eu solto suco digestivo e bebo a comida já *líquida*."
+  },
+  {
+   "scene": "eat",
+   "text": "Uma barata grande dá pra muitos *dias*."
+  },
+  {
+   "scene": "eat",
+   "text": "Eu também como grilos, aranhas, cupins e até outros *escorpiões*."
+  },
+  {
+   "scene": "ch3",
+   "text": "Parte 3: os pentes da *barriga*."
+  },
+  {
+   "scene": "combs",
+   "text": "Embaixo da barriga, eu tenho dois órgãos que nenhum outro bicho tem: os *pentes*."
+  },
+  {
+   "scene": "combs",
+   "text": "Eles arrastam no chão enquanto eu ando, como duas *vassourinhas*."
+  },
+  {
+   "scene": "taste",
+   "text": "Cada dente do pente tem centenas de pontinhos que sentem *gosto* e textura."
+  },
+  {
+   "scene": "taste",
+   "text": "Eu provo o chão com a *barriga*."
+  },
+  {
+   "scene": "taste",
+   "text": "É como se a sua língua ficasse arrastando no chão, o tempo *todo*."
+  },
+  {
+   "scene": "pair",
+   "text": "Nos escorpiões que têm macho, os pentes ainda ajudam a achar um chão *lisinho*."
+  },
+  {
+   "scene": "pair",
+   "text": "É ali que o macho deixa o pacotinho de esperma pra fêmea. Eu pulo essa *parte*."
+  },
+  {
+   "scene": "combvis",
+   "text": "O chão vira um mapa de *gosto*."
+  },
+  {
+   "scene": "combvis",
+   "text": "O rastro de uma barata. O caminho que eu mesmo fiz. A trilha de outro *escorpião*."
+  },
+  {
+   "scene": "combvis",
+   "text": "Eu nunca vi uma barata direito. Mas sei exatamente por onde ela *passou*."
+  },
+  {
+   "scene": "tease1",
+   "text": "Mas o meu maior segredo não aparece com nenhuma luz que você *enxerga*."
+  },
+  {
+   "scene": "tease1",
+   "text": "Daqui a pouco eu te mostro. Antes, o *ferrão*."
+  },
+  {
+   "scene": "ch4",
+   "text": "Parte 4: o *ferrão*."
+  },
+  {
+   "scene": "sting",
+   "text": "A ponta da minha cauda é uma bolsa de veneno com uma *agulha*."
+  },
+  {
+   "scene": "sting",
+   "text": "Dois tubinhos levam o veneno até a *ponta*."
+  },
+  {
+   "scene": "sting",
+   "text": "E o meu ferrão não fica preso, como o da abelha. Eu posso picar mais de uma *vez*."
+  },
+  {
+   "scene": "sting",
+   "text": "E veneno é caro de fazer. Depois de usar, eu levo dias pra encher a bolsa de novo. Por isso eu *economizo*."
+  },
+  {
+   "scene": "venom",
+   "text": "O meu veneno mexe nos nervos. Ele deixa os nervos disparando sem *parar*."
+  },
+  {
+   "scene": "venom",
+   "text": "Numa barata, isso paralisa. Numa pessoa, dá dor forte, suor e *vômito*."
+  },
+  {
+   "scene": "danger",
+   "text": "Em criança pequena e em idoso, pode ser *grave*."
+  },
+  {
+   "scene": "danger",
+   "text": "No Brasil, são mais de 200 mil acidentes com escorpião por *ano*."
+  },
+  {
+   "scene": "danger",
+   "text": "E esse número cresce quase todo *ano*."
+  },
+  {
+   "scene": "what",
+   "text": "Por isso, se alguém levar uma picada, a regra é uma só: ir rápido pro *hospital*."
+  },
+  {
+   "scene": "what",
+   "text": "Lá tem soro antiescorpiônico, feito aqui no *Brasil*."
+  },
+  {
+   "scene": "what",
+   "text": "E nada de cortar, amarrar ou chupar o lugar da picada. Isso só *piora*."
+  },
+  {
+   "scene": "drug",
+   "text": "E tem um lado bom no veneno. De um primo meu, do deserto, saiu uma molécula que gruda em *tumor*."
+  },
+  {
+   "scene": "drug",
+   "text": "Ela está sendo testada pra ajudar médicos a enxergar câncer no *cérebro*, durante a cirurgia."
+  },
+  {
+   "scene": "feet",
+   "text": "Mas eu não ataco ninguém. Eu sinto os seus passos pelas *patas*."
+  },
+  {
+   "scene": "feet",
+   "text": "Tenho fendinhas nas pernas que percebem o chão *tremendo*."
+  },
+  {
+   "scene": "feet",
+   "text": "Primos meus do deserto sentem um besouro andando a meio metro de *distância*."
+  },
+  {
+   "scene": "feet",
+   "text": "Quando você chega, eu me escondo. Eu só pico quando sou *apertado*."
+  },
+  {
+   "scene": "feet",
+   "text": "Num sapato, numa toalha, num *lençol*."
+  },
+  {
+   "scene": "tips",
+   "text": "Então: sacuda o sapato antes de calçar. Tampe o ralo. Não deixe lixo nem entulho no *quintal*."
+  },
+  {
+   "scene": "tips",
+   "text": "E se me achar em casa, não tente me pegar com a mão. Chame o serviço de *zoonoses* da sua cidade."
+  },
+  {
+   "scene": "ch5",
+   "text": "Parte 5: a fome e os filhos sem *pai*."
+  },
+  {
+   "scene": "hunger",
+   "text": "Agora, por que é tão difícil me tirar da cidade. Primeiro: eu aguento *fome*."
+  },
+  {
+   "scene": "hunger",
+   "text": "Num laboratório, escorpiões como eu ficaram até 400 dias sem *comer*."
+  },
+  {
+   "scene": "slow",
+   "text": "O meu corpo gasta quase *nada*."
+  },
+  {
+   "scene": "slow",
+   "text": "O que eu não aguento é ficar sem *água*. Por isso eu adoro um ralo *úmido*."
+  },
+  {
+   "scene": "slow",
+   "text": "Meu coração bate devagar, eu mal me mexo, e espero a próxima *barata*."
+  },
+  {
+   "scene": "clone",
+   "text": "Segundo: eu não preciso de *macho*."
+  },
+  {
+   "scene": "clone",
+   "text": "Em quase todos os bichos, filhote precisa de pai. Comigo, *não*."
+  },
+  {
+   "scene": "clone",
+   "text": "Os meus óvulos começam a se desenvolver sozinhos. Os cientistas chamam isso de *partenogênese*."
+  },
+  {
+   "scene": "litter",
+   "text": "Eu tenho uns 20 filhotes de cada vez, duas vezes por *ano*."
+  },
+  {
+   "scene": "litter",
+   "text": "Todas fêmeas. Todas cópias de *mim*."
+  },
+  {
+   "scene": "starve",
+   "text": "No mesmo laboratório, uma fêmea deu à luz depois de 209 dias sem *comer*."
+  },
+  {
+   "scene": "babies",
+   "text": "E eu não boto ovo. Meus filhotes nascem *vivos*, brancos e moles."
+  },
+  {
+   "scene": "babies",
+   "text": "Eles saem um por um, embrulhados numa película fina, e rasgam ela *sozinhos*."
+  },
+  {
+   "scene": "babies",
+   "text": "Eles sobem nas minhas costas e ficam ali até a primeira troca de *pele*."
+  },
+  {
+   "scene": "babies",
+   "text": "Eles ainda não veem nada. Só sentem o *toque* da mãe."
+  },
+  {
+   "scene": "math",
+   "text": "Faça a conta: uma fêmea, num ralo só, vira uma *família inteira*."
+  },
+  {
+   "scene": "math",
+   "text": "Sem precisar de *ninguém*."
+  },
+  {
+   "scene": "why",
+   "text": "Em cerca de um ano, cada filhote vira adulto e começa a ter filhotes também, *sozinho*."
+  },
+  {
+   "scene": "why",
+   "text": "No mato, galinhas, sapos, lagartos e corujas me comem. Na cidade, quase ninguém faz esse *serviço*."
+  },
+  {
+   "scene": "why",
+   "text": "E inseticida funciona mal comigo. Eu fico enfiado nas frestas, e ainda posso fugir pra casa do *vizinho*."
+  },
+  {
+   "scene": "tease2",
+   "text": "E agora, o segredo que eu prometi. Apaga a *luz*."
+  },
+  {
+   "scene": "ch6",
+   "text": "Parte 6: o *brilho*."
+  },
+  {
+   "scene": "uvon",
+   "text": "Quando bate luz ultravioleta em mim, eu fico *verde-azulado*, brilhando no escuro."
+  },
+  {
+   "scene": "uvon",
+   "text": "Quem faz isso é uma substância na minha *casca*."
+  },
+  {
+   "scene": "uvon",
+   "text": "E não sou só eu: quase todo escorpião do mundo *brilha*."
+  },
+  {
+   "scene": "molt",
+   "text": "Logo depois de trocar de pele, eu quase não brilho."
+  },
+  {
+   "scene": "molt",
+   "text": "Conforme a casca nova *endurece*, o brilho volta."
+  },
+  {
+   "scene": "molt",
+   "text": "Por isso, escorpião recém-trocado é difícil de achar com *lanterna*."
+  },
+  {
+   "scene": "eyebody",
+   "text": "Por que eu brilho? Uma ideia dos cientistas: o meu corpo inteiro funciona como um *olho*."
+  },
+  {
+   "scene": "eyebody",
+   "text": "Ele transforma a luz ultravioleta em verde-azulado, a cor que os meus olhos enxergam *melhor*."
+  },
+  {
+   "scene": "eyebody",
+   "text": "Pense num casaco que é, ao mesmo tempo, uma *antena* de luz."
+  },
+  {
+   "scene": "eyebody",
+   "text": "Mas ninguém provou de vez. Tem cientista que acha que o brilho é só um efeito da casca *dura*."
+  },
+  {
+   "scene": "uvvis",
+   "text": "Se a luz da lua bate em qualquer pedacinho de mim, eu *sinto*."
+  },
+  {
+   "scene": "uvvis",
+   "text": "E corro pra *sombra*."
+  },
+  {
+   "scene": "hunters",
+   "text": "Só que esse truque tem um preço. Os agentes de saúde sabem que eu *brilho*."
+  },
+  {
+   "scene": "hunters",
+   "text": "De noite, eles saem com lanternas de luz *roxa*."
+  },
+  {
+   "scene": "hunters",
+   "text": "E me acham de *longe*."
+  },
+  {
+   "scene": "hunters",
+   "text": "Tem cidade que faz caçada noturna em galeria, terreno baldio e até *cemitério*."
+  },
+  {
+   "scene": "rank",
+   "text": "Recapitulando: olhos de *noite*, pelos que sentem o *vento*, pentes que provam o *chão*,"
+  },
+  {
+   "scene": "rank",
+   "text": "um *ferrão* de verdade, *400* dias sem comer e filhos sem *pai*."
+  },
+  {
+   "scene": "payoff",
+   "text": "Eu atravessei 430 milhões de anos e tudo o que veio pela *frente*."
+  },
+  {
+   "scene": "payoff",
+   "text": "Os dinossauros vieram e foram. Eu continuo aqui, no seu *ralo*."
+  },
+  {
+   "scene": "payoff",
+   "text": "E agora eu sou caçado com a mesma luz que o meu corpo usa pra se *esconder*."
+  },
+  {
+   "scene": "end",
+   "text": "Qual dessas você queria ter? Escreve aqui nos *comentários*."
+  },
+  {
+   "scene": "end",
+   "text": "E me diz qual bicho você quer ser no próximo *episódio*.",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "fn": "hook",
+   "v": 0,
+   "labels": [
+    {
+     "text": "MAIS DE *1 ANO* SEM COMER",
+     "at": "comer"
+    },
+    {
+     "text": "FILHOS *SEM PAI*",
+     "at": "filhos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "gain": -24,
+     "d": 2.0,
+     "f0": 110
+    },
+    {
+     "type": "kick",
+     "at": "comer",
+     "gain": -10
+    },
+    {
+     "type": "pop",
+     "at": "filhos",
+     "gain": -12
+    }
+   ]
+  },
+  "hook2": {
+   "fn": "hook",
+   "v": 1,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "EU *BRILHO*",
+     "at": "brilha"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "lanterna",
+     "gain": -18,
+     "d": 1.2,
+     "f0": 200,
+     "f1": 900
+    },
+    {
+     "type": "pop",
+     "at": "brilha",
+     "gain": -12
+    }
+   ]
+  },
+  "title": {
+   "fn": "title",
+   "v": 0,
+   "sfx_cut": "whoosh"
+  },
+  "title2": {
+   "fn": "title",
+   "v": 1,
+   "sfx_cut": "pop"
+  },
+  "ch1": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "1",
+   "title": "QUEM SOU EU"
+  },
+  "body": {
+   "fn": "body",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*ARACNÍDEO*, não inseto",
+     "at": "aracn"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "patas",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "pinças",
+     "gain": -12
+    }
+   ]
+  },
+  "armor": {
+   "fn": "armor",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "ESQUELETO *POR FORA*",
+     "at": "armadura"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "armadura",
+     "gain": -12
+    },
+    {
+     "type": "whoosh",
+     "at": "sair",
+     "gain": -15
+    }
+   ]
+  },
+  "ancient": {
+   "fn": "ancient",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*430 MILHÕES* DE ANOS",
+     "at": "milhões"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "430",
+     "gain": -12
+    },
+    {
+     "type": "rise",
+     "at": "dinossauros",
+     "gain": -19,
+     "d": 1.0,
+     "f0": 200,
+     "f1": 700
+    }
+   ]
+  },
+  "species": {
+   "fn": "species",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "A MAIS *PERIGOSA* DO BRASIL",
+     "at": "perigosa"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "perigosa",
+     "gain": -10
+    },
+    {
+     "type": "tic",
+     "at": "serrinha",
+     "gain": -12
+    }
+   ]
+  },
+  "city": {
+   "fn": "city",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "ESCONDERIJO + *BARATA*",
+     "at": "barata"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "cidade",
+     "gain": -15
+    },
+    {
+     "type": "tic",
+     "at": "ralo",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "barata",
+     "gain": -12
+    }
+   ]
+  },
+  "night": {
+   "fn": "night",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "SÓ SAIO DE *NOITE*",
+     "at": "saio"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "gain": -26,
+     "d": 2.5,
+     "f0": 80
+    },
+    {
+     "type": "pop",
+     "at": "saio",
+     "gain": -12
+    }
+   ]
+  },
+  "eyes": {
+   "fn": "eyes",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *olhos feitos pra noite*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "estrelas",
+     "gain": -19,
+     "d": 1.0,
+     "f0": 300,
+     "f1": 900
+    }
+   ]
+  },
+  "ch2": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "2",
+   "title": "CAÇAR SEM VER"
+  },
+  "ambush": {
+   "fn": "ambush",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*EMBOSCADA*",
+     "at": "emboscada"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "gain": -26,
+     "d": 3.0,
+     "f0": 90
+    },
+    {
+     "type": "tic",
+     "at": "passar",
+     "gain": -12
+    }
+   ]
+  },
+  "wait": {
+   "fn": "wait",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "ENERGIA VALE *OURO*",
+     "at": "ouro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "ouro",
+     "gain": -12
+    },
+    {
+     "type": "hum",
+     "at": "espero",
+     "gain": -26,
+     "d": 2.0,
+     "f0": 70
+    }
+   ]
+  },
+  "hairs": {
+   "fn": "hairs",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "PELOS QUE SENTEM O *AR*",
+     "at": "sopro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": "sopro",
+     "gain": -22,
+     "d": 1.5
+    },
+    {
+     "type": "tic",
+     "at": "andando",
+     "gain": -12
+    }
+   ]
+  },
+  "airvis": {
+   "fn": "airvis",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o ar se mexendo*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": "onda",
+     "gain": -20,
+     "d": 1.6
+    },
+    {
+     "type": "pop",
+     "at": "direção",
+     "gain": -12
+    }
+   ]
+  },
+  "grab": {
+   "fn": "grab",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*PÁ!*",
+     "at": "estalo"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "estalo",
+     "gain": -9
+    },
+    {
+     "type": "thud",
+     "at": "seguro",
+     "gain": -12
+    }
+   ]
+  },
+  "thin": {
+   "fn": "thin",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "PINÇA FINA = *VENENO FORTE*",
+     "at": "finas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "finas",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "time",
+     "gain": -11
+    }
+   ]
+  },
+  "eat": {
+   "fn": "eat",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "COMIDA *LÍQUIDA*",
+     "at": "líquida"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "suco",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "dias",
+     "gain": -12
+    }
+   ]
+  },
+  "ch3": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "3",
+   "title": "OS PENTES DA BARRIGA"
+  },
+  "combs": {
+   "fn": "combs",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "2 *PENTES* NA BARRIGA",
+     "at": "pentes"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "pentes",
+     "gain": -12
+    },
+    {
+     "type": "steps",
+     "at": "arrastam",
+     "gain": -21,
+     "d": 2.0,
+     "rate": 8
+    }
+   ]
+  },
+  "taste": {
+   "fn": "taste",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "PROVO O CHÃO",
+     "at": "barriga"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "gosto",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "barriga",
+     "gain": -12
+    }
+   ]
+  },
+  "pair": {
+   "fn": "pair",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "PENTE QUE ESCOLHE O *CHÃO*",
+     "at": "lisinho"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "lisinho",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "parte",
+     "gain": -12
+    }
+   ]
+  },
+  "combvis": {
+   "fn": "combvis",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *mapa de gosto no chão*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "mapa",
+     "gain": -19,
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1000
+    },
+    {
+     "type": "tic",
+     "at": "escorpião",
+     "gain": -12
+    }
+   ]
+  },
+  "tease1": {
+   "fn": "tease",
+   "v": 0,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "UMA LUZ QUE VOCÊ *NÃO VÊ*",
+     "at": "enxerga"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "segredo",
+     "gain": -18,
+     "d": 1.5,
+     "f0": 200,
+     "f1": 800
+    }
+   ]
+  },
+  "ch4": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "4",
+   "title": "O FERRÃO"
+  },
+  "sting": {
+   "fn": "sting",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "BOLSA DE *VENENO*",
+     "at": "veneno"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "agulha",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "tubinhos",
+     "gain": -15
+    }
+   ]
+  },
+  "venom": {
+   "fn": "venom",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "NERVOS *SEM PARAR*",
+     "at": "parar"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "nervos",
+     "gain": -19,
+     "d": 1.0,
+     "f0": 400,
+     "f1": 1200
+    },
+    {
+     "type": "thud",
+     "at": "paralisa",
+     "gain": -12
+    }
+   ]
+  },
+  "danger": {
+   "fn": "danger",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*200 MIL* ACIDENTES POR ANO",
+     "at": "200"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "grave",
+     "gain": -10
+    },
+    {
+     "type": "thud",
+     "at": "200",
+     "gain": -12
+    }
+   ]
+  },
+  "what": {
+   "fn": "what",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "PICADA = *HOSPITAL*",
+     "at": "hospital"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "hospital",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "soro",
+     "gain": -15
+    }
+   ]
+  },
+  "drug": {
+   "fn": "drug",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "VENENO QUE VIRA *LANTERNA*",
+     "at": "tumor"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "molécula",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "cérebro",
+     "gain": -12
+    }
+   ]
+  },
+  "feet": {
+   "fn": "feet",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o chão tremendo*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "passos",
+     "gain": -18,
+     "d": 2.0,
+     "rate": 2
+    },
+    {
+     "type": "thud",
+     "at": "tremendo",
+     "gain": -12
+    }
+   ]
+  },
+  "tips": {
+   "fn": "tips",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "SACUDA O *SAPATO*",
+     "at": "sacuda"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "sapato",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "ralo",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "quintal",
+     "gain": -12
+    }
+   ]
+  },
+  "ch5": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "5",
+   "title": "FOME E FILHOS SEM PAI"
+  },
+  "hunger": {
+   "fn": "hunger",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*400 DIAS* SEM COMER",
+     "at": "400"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "fome",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "400",
+     "gain": -10
+    }
+   ]
+  },
+  "slow": {
+   "fn": "slow",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "SEM ÁGUA, *NÃO*",
+     "at": "água"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "gain": -26,
+     "d": 2.0,
+     "f0": 70
+    },
+    {
+     "type": "pop",
+     "at": "água",
+     "gain": -12
+    }
+   ]
+  },
+  "clone": {
+   "fn": "clone",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*SEM* MACHO",
+     "at": "macho"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "macho",
+     "gain": -10
+    },
+    {
+     "type": "blip_up",
+     "at": "partenog",
+     "gain": -15
+    }
+   ]
+  },
+  "litter": {
+   "fn": "litter",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*20* FILHOTES, 2× POR ANO",
+     "at": "20"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "20",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "cópias",
+     "gain": -12
+    }
+   ]
+  },
+  "starve": {
+   "fn": "starve",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "*209 DIAS* DE FOME",
+     "at": "209"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "209",
+     "gain": -10
+    }
+   ]
+  },
+  "babies": {
+   "fn": "babies",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o toque da mãe*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "vivos",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "sobem",
+     "gain": -16
+    }
+   ]
+  },
+  "math": {
+   "fn": "familia",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "1 FÊMEA = *1 FAMÍLIA*",
+     "at": "família"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "conta",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "ninguém",
+     "gain": -11
+    }
+   ]
+  },
+  "why": {
+   "fn": "why",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "POUCOS *PREDADORES* NA CIDADE",
+     "at": "serviço"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "sozinho",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "corujas",
+     "gain": -12
+    },
+    {
+     "type": "whoosh",
+     "at": "vizinho",
+     "gain": -15
+    }
+   ]
+  },
+  "tease2": {
+   "fn": "tease",
+   "v": 1,
+   "sfx_cut": "pop",
+   "labels": [
+    {
+     "text": "APAGA A *LUZ*",
+     "at": "luz"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "luz",
+     "gain": -10
+    }
+   ]
+  },
+  "ch6": {
+   "fn": "chapter",
+   "v": 0,
+   "sfx_cut": "whoosh",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": 0.3,
+     "gain": -12
+    }
+   ],
+   "num": "6",
+   "title": "O BRILHO"
+  },
+  "uvon": {
+   "fn": "uvon",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "LUZ *ULTRAVIOLETA*",
+     "at": "ultravioleta"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "ultravioleta",
+     "gain": -17,
+     "d": 1.4,
+     "f0": 200,
+     "f1": 1100
+    },
+    {
+     "type": "pop",
+     "at": "casca",
+     "gain": -12
+    }
+   ]
+  },
+  "molt": {
+   "fn": "molt",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "CASCA NOVA = *SEM BRILHO*",
+     "at": "quase"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "trocar",
+     "gain": -12
+    },
+    {
+     "type": "rise",
+     "at": "endurece",
+     "gain": -19,
+     "d": 1.0,
+     "f0": 300,
+     "f1": 900
+    }
+   ]
+  },
+  "eyebody": {
+   "fn": "eyebody",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "O CORPO INTEIRO É UM *OLHO*?",
+     "at": "olho"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "olho",
+     "gain": -12
+    },
+    {
+     "type": "blip_up",
+     "at": "transforma",
+     "gain": -15
+    }
+   ]
+  },
+  "uvvis": {
+   "fn": "uvvis",
+   "v": 0,
+   "sfx_cut": "glitch",
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *o corpo sente a lua*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "lua",
+     "gain": -18,
+     "d": 1.0,
+     "f0": 300,
+     "f1": 1000
+    },
+    {
+     "type": "whoosh",
+     "at": "corro",
+     "gain": -14
+    }
+   ]
+  },
+  "hunters": {
+   "fn": "hunters",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "LANTERNA *ROXA*",
+     "at": "roxa"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "noite",
+     "gain": -20,
+     "d": 2.0,
+     "rate": 2
+    },
+    {
+     "type": "pop",
+     "at": "longe",
+     "gain": -12
+    }
+   ]
+  },
+  "rank": {
+   "fn": "rank",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "noite",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "vento",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "chão",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "ferrão",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "400",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "pai",
+     "gain": -12
+    }
+   ]
+  },
+  "payoff": {
+   "fn": "payoff",
+   "v": 0,
+   "sfx_cut": "whoosh_lo",
+   "labels": [
+    {
+     "text": "CAÇADO PELO PRÓPRIO *BRILHO*",
+     "at": "esconder"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "agora",
+     "gain": -19,
+     "d": 2.0,
+     "f0": 200,
+     "f1": 900
+    }
+   ]
+  },
+  "end": {
+   "fn": "end",
+   "v": 0,
+   "sfx_cut": "pop"
+  }
+ },
+ "publish": {
+  "title": "E se você fosse um escorpião? Como o escorpião-amarelo vive dentro da cidade",
+  "description": "Passe uma noite na pele do escorpião-amarelo (Tityus serrulatus), o escorpião mais perigoso do Brasil: os olhos feitos para a luz das estrelas, os pelinhos das pinças que sentem o vento de uma barata andando, os dois pentes da barriga que provam o chão, o ferrão com duas glândulas de veneno, as fendas nas pernas que sentem seus passos, os 400 dias sem comer, os filhotes que nascem sem pai e o brilho verde-azulado na luz ultravioleta (que pode ser um jeito de o corpo inteiro \"enxergar\" a luz).\n\nPicada de escorpião: lave o local, não corte, não amarre, não chupe e procure atendimento médico na hora, principalmente com crianças e idosos. O soro antiescorpiônico é distribuído pelo SUS. Prevenção: sacuda sapatos e roupas, use tela ou tampa nos ralos, não acumule lixo e entulho.\n\nQual dessas você queria ter? E qual bicho você quer ser no próximo episódio?\n\nCapítulos:\n{CAPITULOS}\n\nFontes:\n- Lourenço (2015) e Butantan/Ministério da Saúde — Tityus serrulatus: origem em Minas Gerais, expansão urbana, partenogênese, ~20 filhotes por ninhada, cerca de 2 ninhadas por ano; ~160 espécies de escorpião no Brasil.\n- Pimenta et al. (2019), PLOS ONE, \"Selected to survive and kill: Tityus serrulatus, the Brazilian yellow scorpion\" — até 400 dias sem comida; parto após 209 dias de fome; sem água, não sobrevivem.\n- Ministério da Saúde, Boletim Epidemiológico vol. 56 nº 5 (2025) — mais de 200 mil acidentes com escorpião notificados em 2023.\n- Wendruff et al. (2020), Scientific Reports 10 — Parioscorpio venator, escorpião de ~437 milhões de anos.\n- Fleissner & Fleissner (2001), em Scorpion Biology and Research (Oxford) — olhos medianos e laterais adaptados a luz muito fraca.\n- Brownell & Farley (1979), Journal of Comparative Physiology — tricobótrios e fendas nas pernas sentem o ar e as vibrações da presa.\n- Gaffin & Brownell (1997), Journal of Comparative Physiology A 181 — os pentes (péctens) têm sensilas de gosto e textura de contato.\n- Veiseh et al. (2007), Cancer Research 67 — \"tumor paint\": clorotoxina (do escorpião Leiurus quinquestriatus, do deserto) ligada a corante fluorescente marca tumores cerebrais; versão BLZ-100 testada em cirurgias.\n- Gaffin (2002) e Polis (1990), The Biology of Scorpions — os pentes também avaliam o chão onde o macho deposita o espermatóforo.\n- Stachel, Stockwell & Van Vranken (1999), Chemistry & Biology 6 — substâncias fluorescentes na camada hialina da cutícula; recém-mudados quase não brilham.\n- Gaffin, Bumm, Taylor, Popokina & Mann (2012), Animal Behaviour 83 — hipótese de que a fluorescência transforma UV em luz azul-esverdeada e ajuda o escorpião a perceber a luz.\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #escorpiao #escorpiaoamarelo #ciencia #natureza",
+  "tags": [
+   "escorpião",
+   "escorpião-amarelo",
+   "Tityus serrulatus",
+   "como funciona",
+   "escorpião brilha luz ultravioleta",
+   "picada de escorpião",
+   "e se você fosse",
+   "na pele de"
+  ],
+  "publish_at": "2026-12-30T11:00:00-03:00",
+  "pinned_comment": "Olhos de noite, pentes que provam o chão ou brilho no escuro: qual dessas você queria ter?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Ver descrição (fontes completas também em canal5/controle.md)."
+ ]
+}
