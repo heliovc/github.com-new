@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T17:41:45.427280-03:00",
+  "thumb_retry_after": "2026-12-29T23:51:50.372841-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T17:42:34.687042-03:00",
+  "thumb_retry_after": "2026-12-29T23:52:35.196542-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T17:43:33.247213-03:00",
+  "thumb_retry_after": "2026-12-29T23:53:26.801535-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T17:44:23.707390-03:00",
+  "thumb_retry_after": "2026-12-29T23:54:26.901523-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
  },
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2026-12-29T20:12:02.296937-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T17:45:22.297541-03:00"
+  "comment_retry_after": "2026-12-29T23:55:20.933982-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T17:46:18.843927-03:00"
+  "comment_retry_after": "2026-12-29T23:56:21.088657-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
@@ -4331,7 +4331,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T17:47:16.158310-03:00"
+  "comment_retry_after": "2026-12-29T23:57:14.917913-03:00"
  },
  "cosmic-rank36-short": {
   "attempts": 1,
@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2026-12-29T18:12:42.308173-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T17:48:11.469487-03:00"
+  "comment_retry_after": "2026-12-29T23:58:08.611967-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4495,7 +4495,7 @@
   "thumb_retry_after": "2026-12-29T17:52:05.754714-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T17:51:08.220068-03:00"
+  "comment_retry_after": "2026-12-29T23:59:02.102565-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
