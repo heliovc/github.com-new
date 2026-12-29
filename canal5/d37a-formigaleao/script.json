@@ -1,0 +1,340 @@
+{
+ "key": "c5-d37a-formigaleao",
+ "title": "E se você fosse uma formiga-leão?",
+ "animal": "formiga-leão (larva de Myrmeleontidae)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "formigaleao",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 1 cm · FUNIL: 5 cm",
+ "music": {
+  "bpm": 118,
+  "root": 57,
+  "prog": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "seed": 837,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 1 centímetro. E faço uma armadilha que *engole* formigas."
+  },
+  {
+   "scene": "dig",
+   "text": "Ando de ré, em espiral, e cavo um *funil* na areia."
+  },
+  {
+   "scene": "angle",
+   "text": "A parede fica no limite exato. Mais um grão e tudo *desliza*."
+  },
+  {
+   "scene": "wait",
+   "text": "Aí me enterro no fundo, só com as mandíbulas de *fora*."
+  },
+  {
+   "scene": "vision",
+   "text": "Eu quase não enxergo. Sinto os passos da formiga pela *areia*."
+  },
+  {
+   "scene": "sand",
+   "text": "Ela escorrega. Eu jogo areia e faço uma *avalanche*."
+  },
+  {
+   "scene": "jaws",
+   "text": "Minhas mandíbulas são canudos. Injeto saliva e bebo ela por *dentro*."
+  },
+  {
+   "scene": "anus",
+   "text": "E o mais estranho: eu não tenho *ânus*."
+  },
+  {
+   "scene": "years",
+   "text": "Guardo todo o cocô por 1, 2, até *3 anos*."
+  },
+  {
+   "scene": "loop",
+   "text": "Só solto tudo quando ganho asas. Até lá, eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "ARMADILHA DE *AREIA*",
+     "at": "engole"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 2.0,
+     "f0": 140,
+     "gain": -25
+    },
+    {
+     "type": "kick",
+     "at": "engole",
+     "gain": -11
+    }
+   ]
+  },
+  "dig": {
+   "labels": [
+    {
+     "text": "CAVO DE *RÉ*",
+     "at": "funil"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "Ando",
+     "d": 2.2,
+     "rate": 10,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "funil",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "angle": {
+   "labels": [
+    {
+     "text": "NO *LIMITE* DE DESLIZAR",
+     "at": "desliza"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "grão",
+     "gain": -11
+    },
+    {
+     "type": "whoosh",
+     "at": "desliza",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "wait": {
+   "labels": [
+    {
+     "text": "SÓ AS *MANDÍBULAS*",
+     "at": "mandíbulas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "enterro",
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": "fora",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *passos na areia*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "passos",
+     "d": 1.0,
+     "f0": 200,
+     "f1": 700,
+     "gain": -19
+    },
+    {
+     "type": "tic",
+     "at": "areia",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "sand": {
+   "labels": [
+    {
+     "text": "*AVALANCHE*!",
+     "at": "avalanche"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "jogo",
+     "gain": -14
+    },
+    {
+     "type": "thud",
+     "at": "avalanche",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "jaws": {
+   "labels": [
+    {
+     "text": "MANDÍBULA = *CANUDO*",
+     "at": "canudos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "Injeto",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "dentro",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "anus": {
+   "labels": [
+    {
+     "text": "SEM *SAÍDA*",
+     "at": "ânus"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "ânus",
+     "gain": -10
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "years": {
+   "labels": [
+    {
+     "text": "*3 ANOS* SEM COCÔ",
+     "at": "anos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "2",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "anos",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "UM DIA, *ASAS*",
+     "at": "asas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "asas",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 1000,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1200
+  ],
+  "title": [
+   "*FORMIGA-LEÃO*",
+   "NO FUNIL DE AREIA?"
+  ],
+  "hook": "3 ANOS SEM COCÔ",
+  "hook_y": 1740,
+  "sprite_s": 620,
+  "sprite_rot": 0,
+  "you": [
+   560,
+   1090
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse uma formiga-leão? #shorts",
+  "description": "A formiga-leão é a larva de um inseto (família Myrmeleontidae, parente das crisopas) que vive em areia seca e fofa, embaixo de beirais, pedras e árvores. Ela anda de ré, em espiral, jogando a areia para fora com a cabeça, e deixa um funil com a parede bem perto do ângulo em que a areia começa a escorregar. Depois se enterra no fundo, só com as mandíbulas de fora. Ela enxerga pouco, mas sente pela areia a vibração dos passos de uma formiga. Quando a presa escorrega, a larva joga areia e provoca pequenas avalanches que levam a formiga para o fundo. As mandíbulas são ocas, como canudos: ela injeta saliva com veneno e enzimas e suga o conteúdo da presa. E o intestino dela não tem saída: o cocô fica guardado durante toda a fase de larva, que dura de 1 a 3 anos, e só sai de uma vez quando ela vira adulta, um inseto de asas compridas parecido com uma libélula. Fique tranquilo: ela é inofensiva para gente. Você já viu esses funis na areia?\n\nVisão do Bicho: o mundo quase sem imagem, e os passos da formiga chegando como ondas pela areia.\n\nFontes: Fertin & Casas (2006), Journal of Experimental Biology 209, \"Efficiency of antlion trap construction\"; Fertin & Casas (2007), Journal of Experimental Biology 210, \"Orientation towards prey in antlions: efficient use of wave propagation in sand\"; Büsse et al. (2021), Journal of Experimental Biology 224, sand throwing em formiga-leão; Science News, \"Ant lions hunt despite sealed lips\" (intestino sem saída e cocô guardado até a fase adulta). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #formigaleao #insetos #natureza #ciencia",
+  "tags": [
+   "formiga-leão",
+   "antlion",
+   "larva",
+   "armadilha de areia",
+   "inseto",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-30T12:00:00-03:00",
+  "pinned_comment": "Uma larva que passa até 3 anos sem fazer cocô: você já viu esses funis na areia?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Fertin & Casas (2006), J. Exp. Biol. 209: 3510 — construção do funil; parede perto do ângulo crítico da areia.",
+  "Fertin & Casas (2007), J. Exp. Biol. 210: 3337 — a larva localiza a presa pelas vibrações que se propagam na areia.",
+  "Büsse et al. (2021), J. Exp. Biol. 224 — jogar areia mantém a parede íngreme e provoca deslizamentos que derrubam a presa.",
+  "Science News, \"Ant lions hunt despite sealed lips\" — intestino que termina sem saída; o cocô fica guardado até a fase adulta; Wikipedia/ fontes de divulgação: fase larval de 1 a 3 anos."
+ ]
+}
