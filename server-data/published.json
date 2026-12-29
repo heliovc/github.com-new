@@ -5686,7 +5686,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d36a-rolabosta.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T13:39:32.949605-03:00"
+  "thumb_retry_after": "2026-12-29T13:39:32.949605-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-29T17:22:03.782413-03:00"
  },
  "cosmic-scale69-short": {
   "attempts": 1,
