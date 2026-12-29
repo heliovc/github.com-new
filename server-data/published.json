@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T01:22:18.306595-03:00"
+  "comment_retry_after": "2026-12-29T07:31:48.801309-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -5485,7 +5485,7 @@
   "thumb_retry_after": "2026-12-29T05:49:26.345511-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T01:23:07.798634-03:00"
+  "comment_retry_after": "2026-12-29T07:32:40.772333-03:00"
  },
  "cosmic-scale63-short": {
   "attempts": 1,
@@ -5686,7 +5686,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d36a-rolabosta.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T01:24:05.117201-03:00"
+  "thumb_retry_after": "2026-12-29T07:33:32.539324-03:00"
  },
  "cosmic-scale69-short": {
   "attempts": 1,
