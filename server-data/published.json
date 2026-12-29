@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-22T21:37:21.843009-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T20:42:29.357258-03:00"
+  "comment_retry_after": "2026-12-30T02:51:23.040239-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T20:44:33.794375-03:00"
+  "comment_retry_after": "2026-12-30T02:52:08.620963-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -4897,7 +4897,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d26a-perereca.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T20:46:26.049038-03:00",
+  "thumb_retry_after": "2026-12-30T02:53:01.628275-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T00:52:22.884085-03:00"
@@ -5298,7 +5298,7 @@
   "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T20:48:22.888914-03:00"
+  "comment_retry_after": "2026-12-30T02:53:50.907046-03:00"
  },
  "cosmic-scale57-short": {
   "attempts": 1,
