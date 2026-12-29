@@ -5547,7 +5547,7 @@
   "thumb_retry_after": "2026-12-30T00:23:55.275871-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T20:22:06.571949-03:00"
+  "comment_retry_after": "2026-12-30T02:31:12.616754-03:00"
  },
  "c5-longo-20261227": {
   "attempts": 1,
@@ -5624,7 +5624,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d35a-libelula.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T20:22:51.464927-03:00",
+  "thumb_retry_after": "2026-12-30T02:32:00.533263-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T00:41:49.436408-03:00"
