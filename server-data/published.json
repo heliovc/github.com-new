@@ -5838,7 +5838,7 @@
   "pinned_comment": "What should we put on the seesaw against the Sun next? Full video: What If Jupiter Became a Star? It Would Need 80 Jupiters",
   "related_attempts": 1,
   "related_done": "2026-12-29T08:37:19.071986-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261229-185651-erro-comment-cosmic-scale71-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261229-190229-erro-comment-cosmic-scale71-short.png)"
  }
 }
