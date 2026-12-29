@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T13:37:50.845551-03:00"
+  "comment_retry_after": "2026-12-29T19:41:27.645508-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -5485,7 +5485,7 @@
   "thumb_retry_after": "2026-12-29T18:08:49.582716-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T13:38:40.604692-03:00"
+  "comment_retry_after": "2026-12-29T19:42:17.961395-03:00"
  },
  "cosmic-scale63-short": {
   "attempts": 1,
@@ -5686,7 +5686,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d36a-rolabosta.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T13:39:32.949605-03:00",
+  "thumb_retry_after": "2026-12-29T19:43:08.657529-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-29T17:22:03.782413-03:00"
@@ -5799,7 +5799,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m01-laika.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T13:40:23.293037-03:00"
+  "thumb_retry_after": "2026-12-29T19:43:57.576088-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
