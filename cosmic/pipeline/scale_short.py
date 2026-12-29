@@ -262,6 +262,15 @@ Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
              raio-X (globo em arame, manto translúcido, núcleo de ferro brilhando); vis.mode = hook/tail | xray (Terra sólida vira raio-X, seta
              2.886 km, régua 6.970 km) | drop (as Luas caem uma de cada vez + lupa na borda com ~10 km) | volume (8 ícones de Lua derretem
              no núcleo, contador até 8,1) | inner (zoom 2,2× no núcleo interno; quadro: núcleo interno 2.440 km x Lua 3.475 km) (scale69).
+  "landmars": Marte (6.779 km, 53% da largura da Terra) tem 97% da terra firme da Terra (144,4 x 148,9 milhões de km²); vis.mode = hook/tail
+             (Terra e Marte em escala + 2 barras de área) | width (Marte desliza ao lado, réguas) | tiles (superfície da Terra em 10×10
+             ladrilhos de 5,1 mi km²: 71 oceano com ondas, 29 terra) | mars (29 ladrilhos de terra viram bloco ao lado de 28,3 de Marte) |
+             cover (Marte "embrulhado" por varredura verde recortada no disco + sobra de 3%) (scale70).
+  "seesaw": gangorra de parquinho: os 8 planetas (2.666,6e24 kg) x o Sol (1.988.400e24) = 0,13%; 745,7 conjuntos equilibram, o 746º inclina;
+             vis.mode = hook/tail (pilha de caixotes vence) | load (planetas caem na ponta, nada se mexe) | grid (Sol = 746 quadrados, 1 aceso) |
+             share (barra empilhada Júpiter 71 / Saturno 21 + lupa nos rochosos) | stack (contador de conjuntos 1 -> 746, a gangorra vira) (scale71).
+Aprendizados (29/12): objeto que entra deslizando com régua embaixo = régua e rótulo acompanham o objeto (saem da tela no começo, ok);
+  rótulos de um bloco que se reorganiza = aparecer só depois da transição (fade após ~1 s).
 Aprendizados (23/12): zoom que enche a tela de cor clara (Sol) = gradiente escuro em cima E embaixo para título e @handle;
   zoom de potências de dez com só passos de 10× deixa 1 quadro na tela -> passos 1-3 + alvo fixo no centro.
 Aprendizados (22/12): objeto de 1–15 px na cena em escala = sempre lupa/callout com o mesmo objeto ampliado + rótulo do tamanho real;
@@ -6051,10 +6060,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons", "landmars", "seesaw"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis"), "landmars": globals().get("landmars_vis"), "seesaw": globals().get("seesaw_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -7713,6 +7722,265 @@ def unibus_vis(img, v, th, t, dur, bp):
                 dl.ellipse([vx - vr, oy - vr, vx + vr, oy + vr], fill=(220, 90, 120))
             _lensclip(img, c, lr, None, l2, a=q2)
             text(img, (540, c[1] + lr + 40), "whole Solar System ≈ a virus", 36, acc2, w="Black", stroke=4, a=q2)
+        return
+
+# ---- scale70: "landmars" — Mars (NASA: radius 3,389.5 km -> 6,779 km wide) is 53% of Earth's width (12,742 km), but its whole surface
+# (4π·3,389.5² = 144.4 million km², own calc) is 97% of Earth's dry land (CIA World Factbook: 148.94 of 510.072 million km²; 70.8% water).
+# Visual NEW: Earth's surface "peeled" into a 10×10 tile board (1 tile = 5.1 million km², 29 land tiles in continent-like clusters, 71 ocean
+# tiles with moving wave lines), land tiles regroup into a 6-wide block beside a Mars block of 28.3 rust tiles (same tile size), and a
+# Mars globe that gets "wrapped" by a green sweep (clipped to the disc) up to 100% with a leftover strip. Theme: rust + sea green.
+# Modes: hook/tail | width | tiles | mars | cover.
+LM_TS, LM_GAP = 60, 7
+_lm = {}
+def _lm_land():
+    if "land" in _lm: return _lm["land"]
+    rng = random.Random(70); grid = [[0] * 10 for _ in range(10)]
+    seeds = [(2, 2), (3, 6), (6, 3), (7, 7), (1, 8)]; cells = set()
+    for s in seeds: cells.add(s)
+    while len(cells) < 29:
+        c = rng.choice(sorted(cells)); dx, dy = rng.choice([(1, 0), (-1, 0), (0, 1), (0, -1)])
+        n = (c[0] + dx, c[1] + dy)
+        if 0 <= n[0] < 10 and 1 <= n[1] < 10: cells.add(n)
+    _lm["land"] = cells; return cells
+def _lm_tile(img, x, y, kind, a=1.0, t=0.0, s=LM_TS):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    if kind == "sea":
+        dl.rounded_rectangle([x, y, x + s, y + s], 8, fill=(28, 90, 160, al))
+        for k in range(3):
+            yy = y + s * (0.28 + 0.24 * k); ph = t * 2 + k + x * 0.01
+            pts = [(x + 6 + i * (s - 12) / 8, yy + 3 * math.sin(ph + i * 0.9)) for i in range(9)]
+            dl.line(pts, fill=(120, 190, 255, int(al * 0.55)), width=2)
+    elif kind == "land":
+        dl.rounded_rectangle([x, y, x + s, y + s], 8, fill=(84, 160, 80, al))
+        rg = random.Random(int(x * 7 + y))
+        for _ in range(3):
+            cx, cy, r = x + rg.uniform(10, s - 10), y + rg.uniform(10, s - 10), rg.uniform(5, 11)
+            dl.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(150, 130, 80, int(al * 0.7)))
+    else:  # mars
+        dl.rounded_rectangle([x, y, x + s, y + s], 8, fill=(196, 92, 58, al))
+        rg = random.Random(int(x * 3 + y * 5))
+        for _ in range(3):
+            cx, cy, r = x + rg.uniform(10, s - 10), y + rg.uniform(10, s - 10), rg.uniform(4, 9)
+            dl.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(120, 50, 30, int(al * 0.8)), width=2)
+    img.alpha_composite(lay)
+def _lm_board_xy(i, j, x0=540 - (10 * LM_TS + 9 * LM_GAP) / 2, y0=430):
+    return x0 + i * (LM_TS + LM_GAP), y0 + j * (LM_TS + LM_GAP)
+def _lm_block_xy(n, side):
+    cols = 5; bw = cols * LM_TS + (cols - 1) * LM_GAP
+    x0 = 70 if side == 0 else W - 70 - bw; y0 = 520
+    return x0 + (n % cols) * (LM_TS + LM_GAP), y0 + (n // cols) * (LM_TS + LM_GAP)
+def _lm_mars(r): return R.planet_sprite(int(r), (196, 92, 58), light=(-0.4, -0.35))
+def _lm_bar(img, x0, y, w, h, col, lab, val, a=1.0):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle([x0, y, x0 + max(h, w), y + h], h // 2, fill=col + (int(255 * a),)); img.alpha_composite(lay)
+    text(img, (x0, y - 30), lab, 32, (235, 238, 248), w="ExtraBold", stroke=3, anchor="lm", a=a)
+    text(img, (x0 + max(h, w) - 12, y + h / 2), val, 34, (15, 15, 20), w="Black", anchor="rm", a=a)
+def _lm_hook(img, th, t):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    re_ = 250; rm = re_ * 6779 / 12742
+    R.paste_c(img, R.earth_sprite(re_, glow=None), 320, 700); R.paste_c(img, _lm_mars(rm), 830, 700 + re_ - rm)
+    text(img, (320, 700 + re_ + 45), "EARTH", 40, (150, 200, 255), w="Black", stroke=4)
+    text(img, (830, 700 + re_ + 45), "MARS", 40, acc, w="Black", stroke=4)
+    text(img, (830, 700 + re_ - 2 * rm - 40), "53% as wide", 34, (255, 255, 255), w="Black", stroke=4)
+    _lm_bar(img, 110, 1170, 860, 64, acc2, "All the dry land on Earth", "149 million km²")
+    _lm_bar(img, 110, 1330, int(860 * 144.37 / 148.94), 64, acc, "ALL of Mars", "144 million km²")
+def landmars_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _lm_hook(img, th, t); return
+    if mode == "width":
+        q = easeio((t - 0.2) / max(0.6, dur * 0.6)); re_ = 330; rm = re_ * 6779 / 12742; cy = 860
+        R.paste_c(img, R.earth_sprite(re_, glow=None), 540 - re_ * 0.62, cy)
+        mx = lerp(1300, 540 + re_ * 0.62 + rm * 0.62, q)
+        R.paste_c(img, _lm_mars(rm), mx, cy + re_ - rm)
+        d = ImageDraw.Draw(img); y = cy + re_ + 60; ex0 = 540 - re_ * 1.62
+        for (x0, x1, col, yy, lab) in [(ex0, ex0 + 2 * re_, (150, 200, 255), y, "12,742 km"), (mx - rm, mx + rm, acc, y + 110, "6,779 km")]:
+            d.line([(x0, yy), (x1, yy)], fill=col, width=6)
+            for xx in (x0, x1): d.line([(xx, yy - 16), (xx, yy + 16)], fill=col, width=6)
+            text(img, ((x0 + x1) / 2, yy + 42), lab, 42, col, w="Black", stroke=4)
+        text(img, (540, 470), "= 53%", 60, (255, 255, 255), w="Black", stroke=5, a=ease((t - dur * 0.55) / 0.4))
+        return
+    if mode == "tiles":
+        land = _lm_land(); q0 = ease((t - 0.1) / 0.6)
+        R.paste_c(img, R.earth_sprite(200, glow=None), 540, 860, max(0, 1 - q0 * 1.6))
+        order = sorted([(i, j) for i in range(10) for j in range(10)], key=lambda c: math.hypot(c[0] - 4.5, c[1] - 4.5))
+        qs = ease((t - 0.6) / 0.6); dim = ease((t - dur * 0.45) / 0.5)
+        for n, (i, j) in enumerate(order):
+            qa = min(1, max(0, (t - 0.3 - n * 0.012) / 0.25))
+            if qa <= 0: continue
+            x, y = _lm_board_xy(i, j); kind = "land" if (i, j) in land else "sea"
+            _lm_tile(img, x, y, kind, qa * (1 - 0.7 * dim if kind == "sea" else 1), t)
+        ylab = _lm_board_xy(0, 10)[1] + 30
+        text(img, (300, ylab + 30), "71 ocean", 50, (120, 190, 255), w="Black", stroke=4, a=qs)
+        text(img, (780, ylab + 30), "29 land", 50, acc2, w="Black", stroke=4, a=qs)
+        text(img, (540, ylab + 100), "1 tile = 5.1 million km²", 32, (220, 225, 240), w="Bold", stroke=3, a=qs)
+        return
+    if mode == "mars":
+        land = sorted(_lm_land()); q = easeio((t - 0.2) / 1.0)
+        for n, (i, j) in enumerate(land):
+            sx, sy = _lm_board_xy(i, j); ex, ey = _lm_block_xy(n, 0)
+            _lm_tile(img, lerp(sx, ex, q), lerp(sy, ey, q), "land", 1, t)
+        nm = 28.3; shown = min(nm, max(0, (t - 1.2) / max(0.6, dur * 0.55)) * nm)
+        for n in range(int(math.ceil(shown))):
+            x, y = _lm_block_xy(n, 1); fr = min(1, shown - n)
+            if fr < 1 and n == 28:  # partial last tile (0.3)
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _lm_tile(lay, x, y, "mars", 1, t)
+                m_ = Image.new("L", img.size, 0); ImageDraw.Draw(m_).rectangle([x, y, x + LM_TS * min(fr, 0.3) / 0.3 * 0.3, y + LM_TS], fill=255)
+                lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m_)))); img.alpha_composite(lay)
+            else: _lm_tile(img, x, y, "mars", min(1, fr * 3) if n < 28 else 1, t)
+        yb = _lm_block_xy(29, 0)[1] + LM_TS + 60; ql = ease((t - 1.0) / 0.4)
+        text(img, (70 + 165, yb), "Earth's land", 40, acc2, w="Black", stroke=4, a=ql)
+        text(img, (W - 70 - 165, yb), "all of Mars", 40, acc, w="Black", stroke=4, a=ql)
+        text(img, (70 + 165, yb + 55), "29.2 tiles", 36, (255, 255, 255), w="Bold", stroke=3, a=ql)
+        text(img, (W - 70 - 165, yb + 55), f"{shown:.1f} tiles", 36, (255, 255, 255), w="Bold", stroke=3, a=ql)
+        return
+    if mode == "cover":
+        c = (540, 860); r = 330; q = easeio((t - 0.3) / max(0.6, dur * 0.7))
+        R.paste_c(img, _lm_mars(r), *c)
+        sweep = 1.0 if q >= 1 else q
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        xe = c[0] - r + 2 * r * sweep
+        dl.rectangle([c[0] - r, c[1] - r, xe, c[1] + r], fill=(84, 160, 80, 190))
+        rg = random.Random(3)
+        for _ in range(60):
+            x, y, rr = rg.uniform(c[0] - r, c[0] + r), rg.uniform(c[1] - r, c[1] + r), rg.uniform(8, 30)
+            if x < xe: dl.ellipse([x - rr, y - rr * 0.7, x + rr, y + rr * 0.7], fill=(150, 130, 80, 150))
+        m_ = Image.new("L", img.size, 0); ImageDraw.Draw(m_).ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=255)
+        lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m_)))); img.alpha_composite(lay)
+        pct = min(100, q * 103.2)
+        text(img, (540, c[1] + r + 70), f"Mars wrapped: {min(100, pct):.0f}%", 52, acc2, w="Black", stroke=5)
+        ql = ease((t - dur * 0.78) / 0.4)
+        if ql > 0:
+            d = ImageDraw.Draw(img); x0, y = 230, c[1] + r + 170
+            d.rounded_rectangle([x0, y, x0 + 620, y + 34], 17, fill=mix((5, 7, 15), (84, 160, 80), ql))
+            d.rounded_rectangle([x0 + 620 * 0.969, y, x0 + 620, y + 34], 8, fill=mix((5, 7, 15), (255, 255, 255), ql))
+            text(img, (540, y + 80), "3% of Earth's land left over", 36, (255, 255, 255), w="Black", stroke=4, a=ql)
+        return
+
+# ---- scale71: "seesaw" — every planet's mass (NASA planetary fact sheet, 10^24 kg: Mercury 0.330, Venus 4.87, Earth 5.97, Mars 0.642,
+# Jupiter 1,898, Saturn 568, Uranus 86.8, Neptune 102 -> 2,666.6) vs the Sun (NASA Sun fact sheet ~1,988,400): 0.134%; 745.7 sets balance,
+# set 746 tips it (own calc). Shares of the planets' mass: Jupiter 71.2%, Saturn 21.3%, Neptune 3.8%, Uranus 3.3%, Earth 0.22%.
+# Visual NEW: a playground seesaw drawn by code (plank rotates on a triangular pivot; Sun ball on the left seat, a crate pile on the right),
+# a 746-cell grid where the whole Sun is made of "planet sets" and one cell lights up, a stacked mass bar with a clipped lens on the
+# rocky-planet sliver, and a crate tower with a set counter that tips the plank at 746. Theme: gold + violet on deep purple.
+# Modes: hook/tail | load | grid | share | stack.
+SS_P = (540, 1250); SS_L = 470; SS_SETS = 1988400 / 2666.6
+SS_PL = [("Mercury", 0.330, (170, 160, 150)), ("Venus", 4.87, (230, 200, 140)), ("Earth", 5.97, (70, 130, 230)), ("Mars", 0.642, (196, 92, 58)),
+         ("Jupiter", 1898, (215, 170, 120)), ("Saturn", 568, (226, 196, 140)), ("Uranus", 86.8, (150, 220, 230)), ("Neptune", 102, (80, 120, 230))]
+def _ss_ang(sets):
+    """degrees; negative = left (Sun) end down"""
+    return lerp(-13.0, 13.0, ease((sets - 745.0) / 1.2))
+def _ss_end(ang, side):
+    a = math.radians(ang); s = -1 if side == 0 else 1
+    return SS_P[0] + s * SS_L * math.cos(a), SS_P[1] - 70 + s * SS_L * math.sin(a)
+def _ss_draw(img, ang, sun=1.0, pile=0.0, planets=None, a=1.0, label=True):
+    d = ImageDraw.Draw(img); px, py = SS_P
+    d.polygon([(px, py - 70), (px - 90, py + 90), (px + 90, py + 90)], fill=(120, 90, 200)); d.ellipse([px - 16, py - 86, px + 16, py - 54], fill=(230, 220, 255))
+    d.rectangle([0, py + 90, W, py + 104], fill=(60, 50, 90))
+    xl, yl = _ss_end(ang, 0); xr, yr = _ss_end(ang, 1)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.line([(xl, yl), (xr, yr)], fill=(255, 200, 70, 255), width=26)
+    nx, ny = -math.sin(math.radians(ang)), math.cos(math.radians(ang))
+    for (x, y) in ((xl + (xr - xl) * 0.07, yl + (yr - yl) * 0.07), (xl + (xr - xl) * 0.93, yl + (yr - yl) * 0.93)):
+        dl.line([(x - nx * 10, y - ny * 10), (x - nx * 60, y - ny * 60)], fill=(230, 220, 255, 255), width=8)
+    img.alpha_composite(lay)
+    up = (-nx, -ny)
+    if sun > 0:
+        rs = 150; cx, cy = xl + (xr - xl) * 0.17 + up[0] * (rs + 14), yl + (yr - yl) * 0.17 + up[1] * (rs + 14)
+        R.paste_c(img, R.sun_sprite(rs), cx, cy, sun)
+        if label: text(img, (cx, cy), "SUN", 54, (120, 50, 10), w="Black", a=sun)
+    if planets:  # list of (name, q) placed on the right seat, illustrative sizes
+        sizes = {"Mercury": 14, "Venus": 22, "Earth": 23, "Mars": 17, "Jupiter": 62, "Saturn": 54, "Uranus": 34, "Neptune": 34}
+        slots = {"Jupiter": (0.70, 0), "Saturn": (0.83, 0), "Uranus": (0.92, 0), "Neptune": (0.62, 0),
+                 "Mercury": (0.73, 1), "Venus": (0.80, 1), "Earth": (0.87, 1), "Mars": (0.66, 1)}
+        for nm, q in planets:
+            if q <= 0: continue
+            f, row = slots[nm]; r = sizes[nm]; col = [c for n_, _, c in SS_PL if n_ == nm][0]
+            bx, by = xl + (xr - xl) * f, yl + (yr - yl) * f
+            h = r + 13 + (120 if row else 0)
+            cx, cy = bx + up[0] * h, by + up[1] * h - (1 - q) * 700
+            spr = R.earth_sprite(r, glow=None) if nm == "Earth" else R.planet_sprite(r, col, light=(-0.4, -0.4))
+            R.paste_c(img, spr, cx, cy, min(1, q * 2))
+    if pile > 0:  # crate tower: 1 crate = 25 sets
+        n = int(pile / 25) + (1 if pile % 25 > 0 else 0); cw = 46
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for k in range(n):
+            col_i, row_i = k % 5, k // 5
+            f = 0.62 + col_i * 0.075; bx, by = xl + (xr - xl) * f, yl + (yr - yl) * f
+            cx, cy = bx + up[0] * (13 + cw / 2 + row_i * (cw + 3)), by + up[1] * (13 + cw / 2 + row_i * (cw + 3))
+            sq = [(cx + dx * math.cos(math.radians(ang)) - dy * math.sin(math.radians(ang)),
+                   cy + dx * math.sin(math.radians(ang)) + dy * math.cos(math.radians(ang))) for dx, dy in ((-cw / 2, -cw / 2), (cw / 2, -cw / 2), (cw / 2, cw / 2), (-cw / 2, cw / 2))]
+            dl.polygon(sq, fill=(170, 140, 255, 255), outline=(60, 40, 120, 255))
+            dl.line([sq[0], sq[2]], fill=(90, 70, 170, 255), width=3)
+        img.alpha_composite(lay)
+def _ss_hook(img, th, t):
+    _ss_draw(img, _ss_ang(746), pile=746)
+    text(img, (780, 520), "746 sets of", 46, tuple(th["accent2"]), w="Black", stroke=4)
+    text(img, (780, 575), "all 8 planets", 46, tuple(th["accent2"]), w="Black", stroke=4)
+    text(img, (780, 630), "1 crate = 25 sets", 28, (220, 225, 240), w="Bold", stroke=3)
+def seesaw_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _ss_hook(img, th, t); return
+    if mode == "load":
+        names = [n for n, _, _ in SS_PL]; span = max(0.8, dur * 0.62)
+        pl = [(n, ease((t - 0.4 - i * span / 8) / 0.5)) for i, n in enumerate(names)]
+        wob = 0.6 * math.sin(t * 9) * math.exp(-((t - 0.4 - span) % 99) * 3) if t > 0.4 + span else 0
+        _ss_draw(img, _ss_ang(0) + wob, planets=pl)
+        cur = [n for n, q in pl if q > 0.05]
+        if cur: text(img, (780, 560), cur[-1], 54, acc2, w="Black", stroke=5)
+        text(img, (540, 470), "nothing moves", 44, (255, 255, 255), w="Black", stroke=4, a=ease((t - 0.6 - span) / 0.4))
+        return
+    if mode == "grid":
+        cols, n = 28, 746; s = 30; x0 = 540 - cols * s / 2; y0 = 420
+        q = ease((t - 0.2) / 0.6); hl = ease((t - dur * 0.4) / 0.4)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for i in range(n):
+            x, y = x0 + (i % cols) * s, y0 + (i // cols) * s
+            rr = math.hypot((i % cols) - 13.5, (i // cols) - 13.3) / 19
+            col = mix((255, 250, 220), (255, 140, 40), min(1, rr))
+            dl.rounded_rectangle([x + 2, y + 2, x + s - 2, y + s - 2], 5, fill=col + (int(255 * q),))
+        img.alpha_composite(lay)
+        if hl > 0:
+            i = 745; x, y = x0 + (i % cols) * s, y0 + (i // cols) * s
+            d = ImageDraw.Draw(img); d.rounded_rectangle([x + 2, y + 2, x + s - 2, y + s - 2], 5, fill=mix((255, 140, 40), acc2, hl))
+            rr = 26 + 5 * math.sin(t * 6); d.ellipse([x + s / 2 - rr, y + s / 2 - rr, x + s / 2 + rr, y + s / 2 + rr], outline=acc2, width=5)
+            text(img, (540, y0 + 27 * s + 70), "1 square = all 8 planets", 42, acc2, w="Black", stroke=4, a=hl)
+            text(img, (540, y0 + 27 * s + 130), "the Sun = 746 squares", 42, (255, 220, 150), w="Black", stroke=4, a=hl)
+        return
+    if mode == "share":
+        x0, x1, y = 90, 990, 760; tot = sum(m_ for _, m_, _ in SS_PL); q = easeio((t - 0.2) / max(0.6, dur * 0.5))
+        order = ["Jupiter", "Saturn", "Neptune", "Uranus", "Earth", "Venus", "Mars", "Mercury"]
+        d = ImageDraw.Draw(img); x = x0
+        for nm in order:
+            m_ = [mm for n_, mm, _ in SS_PL if n_ == nm][0]; col = [c for n_, _, c in SS_PL if n_ == nm][0]
+            w_ = (x1 - x0) * m_ / tot * q
+            if w_ > 0.3: d.rectangle([x, y, x + w_, y + 120], fill=col)
+            if nm in ("Jupiter", "Saturn") and w_ > 120:
+                text(img, (x + w_ / 2, y + 60), f"{nm} {m_ / tot * 100:.0f}%", 36, (25, 20, 30), w="Black")
+            x += w_
+        d.rectangle([x0 - 4, y - 4, x1 + 4, y + 124], outline=(255, 255, 255), width=3)
+        ql = ease((t - dur * 0.55) / 0.4)
+        if ql > 0:
+            src = (x1 - 3, y + 60); c, lr = (680, 1170), 210
+            def l1(lay):
+                dl = ImageDraw.Draw(lay); k = 1.3 * 2 * lr / ((x1 - x0) * 0.0045)  # zoom on the last 0.45% of the bar
+                xx = 30
+                for nm in ("Earth", "Venus", "Mars", "Mercury"):
+                    m_ = [mm for n_, mm, _ in SS_PL if n_ == nm][0]; col = [cc for n_, _, cc in SS_PL if n_ == nm][0]
+                    w_ = m_ / tot * (x1 - x0) * k / 1.3 * 0.62
+                    dl.rectangle([xx, lr - 50, xx + w_, lr + 50], fill=col + (255,)); xx += w_
+                ImageDraw.Draw(lay)
+            _lensclip(img, c, lr, src, l1, a=ql)
+            text(img, (c[0], c[1] - lr - 40), "Earth + Venus + Mars + Mercury", 32, (255, 255, 255), w="Black", stroke=4, a=ql)
+            text(img, (c[0], c[1] + lr + 40), "Earth = 0.22% of the planets", 38, (150, 200, 255), w="Black", stroke=4, a=ql)
+        return
+    if mode == "stack":
+        span = max(1.0, dur * 0.78); u = max(0.0, min(1.0, (t - 0.2) / span))
+        sets = 1 + 745 * (u ** 1.6)
+        sets = min(746, sets)
+        _ss_draw(img, _ss_ang(sets), pile=sets)
+        text(img, (780, 470), f"set #{int(sets):,}", 64, acc2, w="Black", stroke=5)
+        text(img, (780, 535), "1 crate = 25 sets", 28, (220, 225, 240), w="Bold", stroke=3)
+        if sets >= 746: text(img, (540, 640), "IT TIPS", 70, acc, w="Black", stroke=5)
         return
 
 def tts(beats, outdir, voice):

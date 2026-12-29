@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2026-12-29T08:10:00-03:00",
+ "items": [
+  {
+   "key": "cosmic-scale70-short",
+   "kind": "short",
+   "video": "scale1.mp4",
+   "title": "Mars Is Half as Wide as Earth. It Has as Much Land #shorts",
+   "description": "Mars is only 6,779 km wide, 53% of Earth's 12,742 km. But 71% of Earth is ocean, and all of Earth's dry land adds up to about 149 million km². Mars has no oceans: its whole surface is about 144 million km², 97% of Earth's land. Peel off every continent and you could wrap all of Mars, with a little left over.\n\nFull video: \"Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You\" on the channel.\n\nSources:\n- NASA Mars facts: radius 3,389.5 km; \"its surface has nearly the same area as Earth's dry land\"\n- NASA Earth fact sheet: mean diameter 12,742 km\n- CIA World Factbook: Earth's surface 510.072 million km², land 148.94 million km² (29.2%), water 70.8%\n- Own calculations: Mars surface 4π × 3,389.5² = 144.4 million km² = 97% of Earth's land; width 6,779 ÷ 12,742 = 53%; 1 tile = 5.1 million km²\n- Tiles and globes drawn by code; the land/ocean tile pattern is illustrative, the tile counts are to scale\n\nVisuals are original. Narration uses a synthetic voice.\n#space #shorts",
+   "tags": [
+    "space",
+    "mars",
+    "earth",
+    "planets",
+    "land area",
+    "scale",
+    "size comparison",
+    "shorts"
+   ],
+   "publish_at": "2026-12-29T13:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep30-long",
+   "pinned_comment": "Would you rather explore all of Mars or every continent on Earth? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You"
+  },
+  {
+   "key": "cosmic-scale71-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "It Takes 746 Copies of Every Planet to Outweigh the Sun #shorts",
+   "description": "Put all eight planets on one end of a seesaw and the Sun on the other: nothing moves. Together the planets weigh only 0.13% of the Sun, and 71% of that is Jupiter. Earth is about 0.2% of the planets' mass. You need 745.7 full sets of every planet to balance the Sun, so the seesaw only tips at set number 746.\n\nFull video: \"What If Jupiter Became a Star? It Would Need 80 Jupiters\" on the channel.\n\nSources:\n- NASA planetary fact sheet (masses, 10^24 kg): Mercury 0.330, Venus 4.87, Earth 5.97, Mars 0.642, Jupiter 1,898, Saturn 568, Uranus 86.8, Neptune 102\n- NASA Sun fact sheet: mass about 1,988,400 × 10^24 kg (1.99 × 10^30 kg)\n- Own calculations: all 8 planets = 2,666.6 × 10^24 kg = 0.134% of the Sun; Sun ÷ planets = 745.7, so set 746 tips it; Jupiter = 71% and Saturn = 21% of the planets' mass, Earth 0.22%\n- Seesaw, crates and planets drawn by code; planet sizes on the seesaw are illustrative, the masses and counts are exact\n\nVisuals are original. Narration uses a synthetic voice.\n#space #shorts",
+   "tags": [
+    "space",
+    "sun",
+    "planets",
+    "jupiter",
+    "mass",
+    "solar system",
+    "scale",
+    "shorts"
+   ],
+   "publish_at": "2026-12-29T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "related_key": "cosmic-ep10-long",
+   "pinned_comment": "What should we put on the seesaw against the Sun next? Full video: What If Jupiter Became a Star? It Would Need 80 Jupiters"
+  }
+ ]
+}
