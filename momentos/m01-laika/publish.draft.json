@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-29T07:18:45-03:00",
+ "items": [
+  {
+   "key": "npd-m01-laika",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse a Laika? #shorts",
+   "description": "Laika era uma vira-lata das ruas de Moscou. Em 3 de novembro de 1957, a bordo do Sputnik 2, ela virou o primeiro ser vivo a orbitar a Terra. A nave não tinha como trazê-la de volta. Por décadas, a versão oficial dizia que ela viveu dias em órbita; em 2002, o cientista Dimitri Malashenkov revelou que foram só algumas horas, porque a cabine superaqueceu. Você teria mandado a Laika pro espaço?\n\nFontes: Smithsonian Air & Space, \"Laika Declassified\"; Space.com, \"Laika the space dog\"; Wikipedia, \"Laika\" (batimentos e temperatura da cabine). Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #laika #historia #espaco #cachorro",
+   "tags": [
+    "Laika",
+    "Sputnik 2",
+    "cachorro no espaço",
+    "história",
+    "corrida espacial",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-30T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Você teria mandado a Laika pro espaço, sabendo que não tinha volta?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
