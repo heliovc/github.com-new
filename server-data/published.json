@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T07:31:48.801309-03:00"
+  "comment_retry_after": "2026-12-29T13:37:50.845551-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -5485,7 +5485,7 @@
   "thumb_retry_after": "2026-12-29T11:58:32.388997-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T07:32:40.772333-03:00"
+  "comment_retry_after": "2026-12-29T13:38:40.604692-03:00"
  },
  "cosmic-scale63-short": {
   "attempts": 1,
@@ -5686,7 +5686,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d36a-rolabosta.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T07:33:32.539324-03:00"
+  "thumb_retry_after": "2026-12-29T13:39:32.949605-03:00"
  },
  "cosmic-scale69-short": {
   "attempts": 1,
@@ -5763,5 +5763,39 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-29T12:56:02.631557-03:00"
+ },
+ "c5-longo-20261230": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/xYNNxhZClas",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-30T10:30:00-03:00",
+  "at": "2026-12-29T07:34:04.189757-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um escorpião? Como o escorpião-amarelo vive dentro da cidade",
+  "kind": "long",
+  "publish_at": "2026-12-30T10:30:00-03:00",
+  "pinned_comment": "Olhos de noite, pentes que provam o chão ou brilho no escuro: qual dessas você queria ter?"
+ },
+ "npd-m01-laika": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/CDkEiozM9Yw",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-30T18:30:00-03:00",
+  "at": "2026-12-29T07:37:06.739222-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse a Laika? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-30T18:30:00-03:00",
+  "pinned_comment": "Você teria mandado a Laika pro espaço, sabendo que não tinha volta?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m01-laika.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-29T13:40:23.293037-03:00"
  }
 }
