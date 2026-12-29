@@ -5817,7 +5817,9 @@
   "related_key": "cosmic-ep30-long",
   "pinned_comment": "Would you rather explore all of Mars or every continent on Earth? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
   "related_attempts": 1,
-  "related_done": "2026-12-29T08:35:39.825630-03:00"
+  "related_done": "2026-12-29T08:35:39.825630-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261229-125315-erro-comment-cosmic-scale70-short.png)"
  },
  "cosmic-scale71-short": {
   "attempts": 1,
