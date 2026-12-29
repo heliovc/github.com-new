@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-30T00:06:56.490519-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T18:41:44.109434-03:00"
+  "comment_retry_after": "2026-12-30T00:51:34.795002-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -4900,7 +4900,7 @@
   "thumb_retry_after": "2026-12-29T20:46:26.049038-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T18:42:32.747655-03:00"
+  "comment_retry_after": "2026-12-30T00:52:22.884085-03:00"
  },
  "cosmic-rank42-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-29T20:13:44.975677-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-29T18:43:22.163231-03:00"
+  "comment_retry_after": "2026-12-30T00:53:14.202932-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-29T18:44:12.793073-03:00",
+  "thumb_retry_after": "2026-12-30T00:54:02.800190-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T00:13:20.855709-03:00"
@@ -5837,6 +5837,8 @@
   "related_key": "cosmic-ep10-long",
   "pinned_comment": "What should we put on the seesaw against the Sun next? Full video: What If Jupiter Became a Star? It Would Need 80 Jupiters",
   "related_attempts": 1,
-  "related_done": "2026-12-29T08:37:19.071986-03:00"
+  "related_done": "2026-12-29T08:37:19.071986-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261229-185651-erro-comment-cosmic-scale71-short.png)"
  }
 }
