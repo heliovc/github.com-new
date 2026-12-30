@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T08:31:25.153988-03:00",
+  "thumb_retry_after": "2026-12-30T14:39:54.765570-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T12:14:19.769139-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-30T12:24:22.867951-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T08:32:08.131923-03:00"
+  "comment_retry_after": "2026-12-30T14:40:52.322787-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T08:32:51.759897-03:00",
+  "thumb_retry_after": "2026-12-30T14:41:48.276941-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T13:05:57.596847-03:00"
@@ -5878,5 +5878,41 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-30T13:06:45.869932-03:00"
+ },
+ "cosmic-scale72-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/huftsoCks4E",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-30T12:30:00-03:00",
+  "at": "2026-12-30T08:34:48.513843-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "A Jet Would Need 202 Days to Fly Around the Sun #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-30T12:30:00-03:00",
+  "related_key": "cosmic-ep13-long",
+  "pinned_comment": "Which world should our jet circle next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
+  "related_attempts": 1,
+  "related_done": "2026-12-30T08:44:21.410941-03:00"
+ },
+ "cosmic-scale73-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/UcoBAEFP2KI",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-30T18:30:00-03:00",
+  "at": "2026-12-30T08:37:59.188043-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "The Space Station Is a Football Field Moving Nearly 8 km Every Second #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-30T18:30:00-03:00",
+  "related_key": "cosmic-ep22-long",
+  "pinned_comment": "What should we race the space station against next? Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It",
+  "related_attempts": 1,
+  "related_done": "2026-12-30T08:45:55.714870-03:00"
  }
 }
