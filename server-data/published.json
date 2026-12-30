@@ -5780,7 +5780,10 @@
   "title": "E se você fosse um escorpião? Como o escorpião-amarelo vive dentro da cidade",
   "kind": "long",
   "publish_at": "2026-12-30T10:30:00-03:00",
-  "pinned_comment": "Olhos de noite, pentes que provam o chão ou brilho no escuro: qual dessas você queria ter?"
+  "pinned_comment": "Olhos de noite, pentes que provam o chão ou brilho no escuro: qual dessas você queria ter?",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-30T16:41:29.439737-03:00"
  },
  "npd-m01-laika": {
   "attempts": 1,
