@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-30T12:26:55.624236-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T07:01:19.954530-03:00"
+  "comment_retry_after": "2026-12-30T13:04:22.459532-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -4900,7 +4900,7 @@
   "thumb_retry_after": "2026-12-30T09:03:05.518251-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T07:02:05.315877-03:00"
+  "comment_retry_after": "2026-12-30T13:05:13.299761-03:00"
  },
  "cosmic-rank42-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-30T08:32:51.759897-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T07:02:50.927847-03:00"
+  "comment_retry_after": "2026-12-30T13:05:57.596847-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
@@ -5859,5 +5859,24 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-30T12:55:36.020100-03:00"
+ },
+ "npd-m02-balto": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/xrD_dxjuaes",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-31T18:30:00-03:00",
+  "at": "2026-12-30T07:03:28.924615-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse o Balto? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-31T18:30:00-03:00",
+  "pinned_comment": "Quem merecia a estátua: o Balto ou o Togo?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-30T13:06:45.869932-03:00"
  }
 }
