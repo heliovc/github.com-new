@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T19:20:55.947485-03:00"
+  "comment_retry_after": "2026-12-31T01:31:56.799418-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -4410,7 +4410,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T19:23:08.715126-03:00",
+  "thumb_retry_after": "2026-12-31T01:32:42.140040-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T00:37:50.079214-03:00"
@@ -4818,7 +4818,7 @@
   "thumb_retry_after": "2026-12-31T00:46:23.034835-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T19:25:34.526467-03:00"
+  "comment_retry_after": "2026-12-31T01:33:28.303957-03:00"
  },
  "cosmic-rank41-short": {
   "attempts": 1,
@@ -4900,7 +4900,7 @@
   "thumb_retry_after": "2026-12-30T21:32:06.382978-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T19:27:40.578299-03:00"
+  "comment_retry_after": "2026-12-31T01:34:23.539176-03:00"
  },
  "cosmic-rank42-short": {
   "attempts": 1,
@@ -5059,7 +5059,7 @@
   "thumb_retry_after": "2026-12-30T20:51:49.335399-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T19:29:27.690618-03:00"
+  "comment_retry_after": "2026-12-31T01:35:17.467170-03:00"
  },
  "c5-longo-20261220": {
   "attempts": 1,
