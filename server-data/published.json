@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:41:24.536089-03:00",
+  "thumb_retry_after": "2026-12-31T00:52:23.203481-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-30T20:03:30.694314-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:42:18.247517-03:00"
+  "comment_retry_after": "2026-12-31T00:53:23.408242-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5258,7 +5258,7 @@
   "thumb_retry_after": "2026-12-30T19:31:34.465803-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:43:08.689441-03:00"
+  "comment_retry_after": "2026-12-31T00:54:08.135845-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2026-12-30T19:33:30.731499-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:43:56.151631-03:00"
+  "comment_retry_after": "2026-12-31T00:54:51.745057-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5357,10 +5357,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:46:30.171044-03:00",
+  "thumb_retry_after": "2026-12-31T00:56:50.938517-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:44:54.580202-03:00"
+  "comment_retry_after": "2026-12-31T00:55:55.828283-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
@@ -5423,7 +5423,7 @@
   "thumb_retry_after": "2026-12-30T18:51:25.777400-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:49:19.858088-03:00"
+  "comment_retry_after": "2026-12-31T00:57:47.256305-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5925,7 +5925,7 @@
   "pinned_comment": "What should we race the space station against next? Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It",
   "related_attempts": 1,
   "related_done": "2026-12-30T08:45:55.714870-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261230-185028-erro-comment-cosmic-scale73-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261230-190027-erro-comment-cosmic-scale73-short.png)"
  }
 }
