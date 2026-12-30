@@ -5627,7 +5627,7 @@
   "thumb_retry_after": "2026-12-30T08:42:07.660826-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T06:51:20.762614-03:00"
+  "comment_retry_after": "2026-12-30T12:54:45.317951-03:00"
  },
  "cosmic-scale67-short": {
   "attempts": 1,
@@ -5840,5 +5840,24 @@
   "related_done": "2026-12-29T08:37:19.071986-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261229-191608-erro-comment-cosmic-scale71-short.png)"
+ },
+ "c5-d38a-tatuzinho": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/ZnQ3Je6yZYU",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-31T11:30:00-03:00",
+  "at": "2026-12-30T06:53:55.664355-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um tatuzinho-de-jardim? #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-31T11:30:00-03:00",
+  "pinned_comment": "Na sua casa ele se chama tatuzinho, tatu-bola ou outro nome?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d38a-tatuzinho.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-30T12:55:36.020100-03:00"
  }
 }
