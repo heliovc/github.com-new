@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T02:41:32.168840-03:00",
+  "thumb_retry_after": "2026-12-30T08:51:18.524522-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T07:42:16.793352-03:00"
