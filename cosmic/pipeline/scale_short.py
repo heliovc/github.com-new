@@ -269,6 +269,16 @@ Reaproveita render.py (sprites, fontes) e ranking.py (fundo, texto, legendas).
   "seesaw": gangorra de parquinho: os 8 planetas (2.666,6e24 kg) x o Sol (1.988.400e24) = 0,13%; 745,7 conjuntos equilibram, o 746º inclina;
              vis.mode = hook/tail (pilha de caixotes vence) | load (planetas caem na ponta, nada se mexe) | grid (Sol = 746 quadrados, 1 aceso) |
              share (barra empilhada Júpiter 71 / Saturno 21 + lupa nos rochosos) | stack (contador de conjuntos 1 -> 746, a gangorra vira) (scale71).
+  "jetloop": um jato a 900 km/h dando a volta no equador: Lua 12,1 h, Terra 44,5 h, Júpiter 20,8 dias, Sol 202,4 dias (1/jan -> 22/jul),
+             Terra -> Sol 19 anos; painel de voo (rota, distância, relógio) + jato girado numa rota tracejada que fica sólida; vis.mode =
+             hook/tail | moon | earth | jupiter | sun (zoom Júpiter -> Sol com o Sol como elipse lisa enquanto > 700 px, depois sprite
+             redimensionado; faixa de calendário) | far (linha Terra -> Sol, contador de anos) (scale72).
+  "gridiron": a ISS (109 m) sobre um campo de futebol americano (109,7 x 48,8 m) na MESMA escala (9,1 px/m), ISS simplificada vista de
+             cima; vis.mode = hook/tail (campo + ISS + colchetes) | drop (ISS desce 2,6× -> 1×) | speed (passagem em câmera lenta recortada
+             no campo, cronômetro 0 -> 0,014 s) | map (EUA, Nova York -> Los Angeles, 8 min 34 s) | up (coluna 0–400 km, carro a 100 km/h,
+             4 h) | orbit (Terra com lado noturno, 16 voltas = 16 nascer do sol em 24 h) (scale73).
+Aprendizados (30/12): objeto que atravessa a cena (speed) = recortar numa máscara da área do campo para não invadir título e painel;
+  zoom de 10× num corpo gigante = elipse lisa barata enquanto o raio > 700 px e só então o sprite com textura (nada de sprite de 3.000 px).
 Aprendizados (29/12): objeto que entra deslizando com régua embaixo = régua e rótulo acompanham o objeto (saem da tela no começo, ok);
   rótulos de um bloco que se reorganiza = aparecer só depois da transição (fade após ~1 s).
 Aprendizados (23/12): zoom que enche a tela de cor clara (Sol) = gradiente escuro em cima E embaixo para título e @handle;
@@ -6060,10 +6070,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons", "landmars", "seesaw"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons", "landmars", "seesaw", "jetloop", "gridiron"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis"), "landmars": globals().get("landmars_vis"), "seesaw": globals().get("seesaw_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis"), "landmars": globals().get("landmars_vis"), "seesaw": globals().get("seesaw_vis"), "jetloop": globals().get("jetloop_vis"), "gridiron": globals().get("gridiron_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -7981,6 +7991,279 @@ def seesaw_vis(img, v, th, t, dur, bp):
         text(img, (780, 470), f"set #{int(sets):,}", 64, acc2, w="Black", stroke=5)
         text(img, (780, 535), "1 crate = 25 sets", 28, (220, 225, 240), w="Bold", stroke=3)
         if sets >= 746: text(img, (540, 640), "IT TIPS", 70, acc, w="Black", stroke=5)
+        return
+
+# ---- scale72: "jetloop" — a jet cruising nonstop at 900 km/h (typical airliner cruise, ~Mach 0.85) flying once around the equator of
+# the Moon (radius 1,737.4 km -> 10,916 km, 12.1 h), Earth (equatorial 6,378.1 km -> 40,075 km, 44.5 h), Jupiter (71,492 km -> 449,197 km,
+# 20.8 days) and the Sun (IAU nominal 695,700 km -> 4,371,000 km, 202.4 days = leave Jan 1, land Jul 22); just reaching the Sun
+# (1 AU = 149.6 million km) takes 19.0 years (all own calc). Visual NEW: a flight-tracker board (departure-board panel with route,
+# distance and a ticking flight clock) + a rotated jet flying a dashed great-circle route around each body; the flown part of the route
+# turns solid. Sun = hard-edged disc (no glow, see learnings 17/12). Modes: hook/tail | moon | earth | jupiter | sun (zoom-out from
+# Jupiter to the Sun + calendar strip Jan 1 -> Jul 22) | far (Earth -> Sun line, year counter 0 -> 19). Theme: runway orange + sky cyan.
+JL_V = 900.0
+JL_C = (540, 800)
+_jl = {}
+def _jl_plane(img, x, y, ang, sc=1.0, a=1.0, col=(245, 246, 250)):
+    """jet seen from above; ang = heading in radians (screen coords)"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    ca, sa = math.cos(ang), math.sin(ang)
+    P = lambda pts: [(x + (px * ca - py * sa) * sc, y + (px * sa + py * ca) * sc) for px, py in pts]
+    dl.polygon(P([(-30, -3.5), (26, -4), (36, 0), (26, 4), (-30, 3.5)]), fill=col + (al,))
+    dl.polygon(P([(4, -3), (-10, -30), (-3, -30), (14, -3)]), fill=col + (al,))
+    dl.polygon(P([(4, 3), (-10, 30), (-3, 30), (14, 3)]), fill=col + (al,))
+    dl.polygon(P([(-24, -3), (-34, -13), (-29, -13), (-20, -3)]), fill=col + (al,))
+    dl.polygon(P([(-24, 3), (-34, 13), (-29, 13), (-20, 3)]), fill=col + (al,))
+    img.alpha_composite(lay)
+def _jl_route(img, c, r, frac, col, a=1.0, start=-math.pi / 2, sc=1.0):
+    """dashed circle around a body; flown part (frac of a lap, clockwise from the top) drawn solid; jet at the head"""
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    n = 120
+    for k in range(n):
+        a0 = start + 2 * math.pi * k / n; a1 = start + 2 * math.pi * (k + 0.5) / n
+        dl.line([(c[0] + r * math.cos(a0), c[1] + r * math.sin(a0)), (c[0] + r * math.cos(a1), c[1] + r * math.sin(a1))],
+                fill=(220, 230, 245, int(150 * a)), width=4)
+    if frac > 0:
+        m = max(2, int(240 * min(frac, 1)))
+        pts = [(c[0] + r * math.cos(start + 2 * math.pi * frac * k / m), c[1] + r * math.sin(start + 2 * math.pi * frac * k / m)) for k in range(m + 1)]
+        dl.line(pts, fill=col + (int(255 * a),), width=7, joint="curve")
+    img.alpha_composite(lay)
+    ang = start + 2 * math.pi * min(frac, 1)
+    _jl_plane(img, c[0] + r * math.cos(ang), c[1] + r * math.sin(ang), ang + math.pi / 2, sc, a)
+def _jl_fmt(h):
+    if h < 48: return f"{int(h)} h {int((h % 1) * 60):02d} min"
+    return f"{int(h // 24)} days {int(h % 24)} h"
+def _jl_board(img, th, route, dist, hours, done=True, y0=1225, a=1.0):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle([70, y0, W - 70, y0 + 250], 22, fill=(12, 14, 20, int(235 * a)), outline=acc + (int(200 * a),), width=4)
+    for k in range(3): dl.line([(100, y0 + 83 + 80 * k), (W - 100, y0 + 83 + 80 * k)], fill=(60, 66, 80, int(200 * a)), width=2) if k < 2 else None
+    img.alpha_composite(lay)
+    for k, (lab, val, col) in enumerate([("ROUTE", route, (255, 255, 255)), ("DISTANCE", dist, acc2), ("FLIGHT TIME", _jl_fmt(hours), acc)]):
+        y = y0 + 45 + 80 * k
+        text(img, (110, y), lab, 30, (150, 160, 180), w="Bold", anchor="lm", a=a)
+        text(img, (W - 110, y), val, 44 if k < 2 else 50, col, w="Black", anchor="rm", a=a)
+    text(img, (W / 2, y0 + 285), "jet cruising nonstop at 900 km/h · plane not to scale", 26, (170, 178, 195), w="Bold", stroke=2, a=a)
+def _jl_hook(img, th, t):
+    c = (540, 745); r = 380
+    _fs_sundisc(img, c[0], c[1], r)
+    frac = 0.37 + 0.004 * t
+    _jl_route(img, c, r + 26, frac, tuple(th["accent2"]), sc=1.5)
+    re_ = r / 109.1; ex, ey = c[0] + r + 70, c[1] + r - 60
+    R.paste_c(img, R.earth_sprite(max(3, int(re_ + 0.5)), glow=None), ex, ey)
+    d = ImageDraw.Draw(img); d.ellipse([ex - 18, ey - 18, ex + 18, ey + 18], outline=(150, 200, 255), width=3)
+    text(img, (ex - 10, ey + 42), "Earth", 30, (150, 200, 255), w="Black", stroke=3)
+    _jl_board(img, th, "AROUND THE SUN", "4,371,000 km", 4857.0)
+def jetloop_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _jl_hook(img, th, t); return
+    if mode in ("moon", "earth", "jupiter"):
+        r = {"moon": 300, "earth": 310, "jupiter": 330}[mode]; c = JL_C
+        circ = {"moon": 10916, "earth": 40075, "jupiter": 449197}[mode]
+        if mode == "moon": R.paste_c(img, R.moon19(r), *c)
+        elif mode == "earth": R.paste_c(img, R.earth_sprite(r, glow=None), *c)
+        else:
+            R.paste_c(img, R.jup10(r), *c)
+            re_ = r * 6378.1 / 71492; ex, ey = c[0] + r + 30, c[1] + r - 10
+            R.paste_c(img, R.earth_sprite(int(re_), glow=None), ex, ey)
+            text(img, (ex, ey + re_ + 30), "Earth", 30, (150, 200, 255), w="Black", stroke=3)
+        q = easeio((t - 0.3) / max(0.8, dur * 0.75))
+        _jl_route(img, c, r + 40, q, acc2, sc=1.4)
+        _jl_board(img, th, {"moon": "AROUND THE MOON", "earth": "AROUND EARTH", "jupiter": "AROUND JUPITER"}[mode], f"{circ:,} km", q * circ / JL_V)
+        return
+    if mode == "sun":
+        z = easeio((t - 0.2) / 1.5); c = (540, 765); rs1 = 330.0; rj1 = rs1 * 71492 / 695700
+        rj = 330 * (rj1 / 330) ** z; rs = rj * 695700 / 71492
+        jx = lerp(c[0], c[0] + rs1 + rj1 + 24, z); jy = c[1]
+        sx = jx - rs - rj - 24
+        if rs > 700:
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([sx - rs, jy - rs, sx + rs, jy + rs], fill=(255, 196, 92, 255)); img.alpha_composite(lay)
+        else:
+            if "s380" not in _jl: _jl["s380"] = Image.new("RGBA", (800, 800), (0, 0, 0, 0)); _fs_sundisc(_jl["s380"], 400, 400, 380)
+            R.paste_c(img, _jl["s380"].resize((int(800 * rs / 380), int(800 * rs / 380)), Image.BILINEAR), sx, jy)
+        R.paste_c(img, R.jup10(max(3, int(rj))), jx, jy)
+        text(img, (jx, jy + rj + 30), "Jupiter", 30, (230, 200, 160), w="Black", stroke=3)
+        q = easeio((t - 1.8) / max(0.8, dur * 0.68))
+        if z >= 1: _jl_route(img, c, rs1 + 26, q, acc2, sc=1.4)
+        hours = q * 4371212 / JL_V
+        _jl_board(img, th, "AROUND THE SUN", "4,371,000 km", hours, a=ease((t - 1.2) / 0.4))
+        # calendar strip: Jan 1 -> Jul 22
+        y = 1158; x0, x1 = 110, W - 110; ql = ease((t - 1.4) / 0.4)
+        if ql > 0:
+            d = ImageDraw.Draw(img); d.rounded_rectangle([x0, y - 14, x1, y + 14], 14, fill=mix((5, 7, 15), (50, 56, 70), ql))
+            xd = x0 + (x1 - x0) * min(1, hours / 24 / 365)
+            d.rounded_rectangle([x0, y - 14, max(x0 + 28, xd), y + 14], 14, fill=mix((5, 7, 15), acc, ql))
+            for k, mth in enumerate("JFMAMJJASOND"):
+                text(img, (x0 + (x1 - x0) * (k + 0.5) / 12, y + 36), mth, 22, (200, 205, 220), w="Bold", a=ql)
+            if q >= 1: text(img, (x1 - 10, y - 40), "lands Jul 22", 30, acc, w="Black", stroke=3, anchor="rm")
+            text(img, (x0 + 10, y - 40), "takes off Jan 1", 28, (220, 225, 240), w="Black", stroke=3, anchor="lm", a=ql)
+        return
+    if mode == "far":
+        e = (250, 470); s = (720, 1060); rs = 150
+        _fs_sundisc(img, s[0], s[1], rs)
+        R.paste_c(img, R.earth_sprite(40, glow=None), *e)
+        text(img, (e[0], e[1] - 70), "EARTH", 36, (150, 200, 255), w="Black", stroke=4)
+        q = easeio((t - 0.3) / max(0.8, dur * 0.72))
+        ang = math.atan2(s[1] - e[1], s[0] - e[0]); L = math.hypot(s[0] - e[0], s[1] - e[1]) - rs - 50
+        d = ImageDraw.Draw(img)
+        for k in range(30):
+            f0, f1 = k / 30, (k + 0.5) / 30
+            d.line([(e[0] + (50 + L * f0) * math.cos(ang), e[1] + (50 + L * f0) * math.sin(ang)), (e[0] + (50 + L * f1) * math.cos(ang), e[1] + (50 + L * f1) * math.sin(ang))], fill=(200, 210, 230), width=4)
+        px, py = e[0] + (50 + L * q) * math.cos(ang), e[1] + (50 + L * q) * math.sin(ang)
+        d.line([(e[0] + 50 * math.cos(ang), e[1] + 50 * math.sin(ang)), (px, py)], fill=acc2, width=7)
+        _jl_plane(img, px, py, ang, 1.5)
+        yrs = q * 149.6e6 / JL_V / 24 / 365.25
+        text(img, (W / 2 + 160, 560), f"{yrs:.1f} years", 76, acc, w="Black", stroke=5)
+        text(img, (W / 2 + 160, 640), "just to get there", 40, (255, 255, 255), w="Black", stroke=4)
+        text(img, (W / 2, 1300), "149.6 million km at 900 km/h", 40, acc2, w="Black", stroke=4)
+        return
+
+# ---- scale73: "gridiron" — the ISS (NASA: 109 m / 356 ft end to end, "one yard shy of a football field including the end zones",
+# 120 yd = 109.7 m × 48.8 m; ~5 miles per second, 16 orbits and sunrises a day, ~90 min orbit, ~400 km up) at ONE scale on an American
+# football field seen from above (9.1 px per metre). Own calc: circular orbit at ~420 km = 7.66 km/s, 92.8 min; 109 m / 7,660 m/s =
+# 0.0142 s ≈ 1/70 s; New York -> Los Angeles ~3,940 km = 8.6 min; 400 km straight up at 100 km/h = 4 h.
+# Visual NEW: field drawn by code (stripes, yard lines, hash marks, end zones), simplified ISS top view (truss, 8 array wings, radiators,
+# module stack) to scale; slow-motion stopwatch pass; US map ground track (us_poly6) with a timer; vertical "drive up" column with a car;
+# Earth with the orbit, a day/night terminator and a sunrise counter. Theme: turf green + gold on deep green-black.
+# Modes: hook/tail | drop | speed | map | up | orbit.
+GI_C = (540, 840); GI_PXM = 9.1
+def _gi_field(img, c=GI_C, s=GI_PXM, a=1.0):
+    L, Wd = 109.73 * s, 48.77 * s; x0, x1 = c[0] - Wd / 2, c[0] + Wd / 2; y0, y1 = c[1] - L / 2, c[1] + L / 2
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); al = int(255 * a)
+    dl.rectangle([x0 - 26, y0 - 26, x1 + 26, y1 + 26], fill=(30, 90, 40, al))
+    yd = s * 0.9144
+    for k in range(24):
+        dl.rectangle([x0, y0 + k * 5 * yd, x1, y0 + (k + 1) * 5 * yd], fill=((52, 130, 60) if k % 2 else (46, 120, 54)) + (al,))
+    for yy, col in ((y0, (150, 40, 40)), (y1 - 10 * yd, (40, 60, 150))):
+        dl.rectangle([x0, yy, x1, yy + 10 * yd], fill=col + (al,))
+    for k in range(0, 21):
+        yy = y0 + (10 + k * 5) * yd; dl.line([(x0, yy), (x1, yy)], fill=(245, 245, 245, al), width=3)
+    for k in range(10, 111):
+        yy = y0 + k * yd
+        for xx in (x0, x0 + (Wd / 2 - 3.08 * s), x0 + (Wd / 2 + 3.08 * s) - 8, x1 - 8): dl.line([(xx, yy), (xx + 8, yy)], fill=(235, 235, 235, int(al * 0.8)), width=2)
+    dl.rectangle([x0, y0, x1, y1], outline=(250, 250, 250, al), width=5)
+    img.alpha_composite(lay)
+    for k, n in enumerate([10, 20, 30, 40, 50, 40, 30, 20, 10]):
+        yy = y0 + (20 + k * 10) * yd
+        text(img, (x0 + 34, yy), str(n), 24, (245, 245, 245), w="Black", a=a * 0.9)
+        text(img, (x1 - 34, yy), str(n), 24, (245, 245, 245), w="Black", a=a * 0.9)
+    return x0, x1, y0, y1
+def _gi_iss(img, cx, cy, s=GI_PXM, a=1.0, blur=0.0):
+    """simplified ISS top view, truss vertical: truss 109 m, 8 wings 35 × 12 m, module stack ~73 m across"""
+    pad = int(60 * s); sz = int(130 * s) + 2 * pad
+    lay = Image.new("RGBA", (sz, sz), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); c = sz / 2; al = 255
+    dl.rectangle([c - 1.6 * s, c - 54.5 * s, c + 1.6 * s, c + 54.5 * s], fill=(200, 200, 205, al))
+    for k in range(-27, 28): dl.line([(c - 1.6 * s, c + k * 2 * s), (c + 1.6 * s, c + (k + 1) * 2 * s)], fill=(120, 120, 130, al), width=1)
+    for sy in (-1, 1):
+        for off in (40.0, 52.0):
+            yy = c + sy * off * s
+            for sx in (-1, 1):
+                xa, xb = c + sx * 2.5 * s, c + sx * 37.5 * s
+                dl.rectangle([min(xa, xb), yy - 5.6 * s, max(xa, xb), yy + 5.6 * s], fill=(190, 140, 60, al))
+                for g in range(1, 7):
+                    xg = xa + (xb - xa) * g / 7; dl.line([(xg, yy - 5.6 * s), (xg, yy + 5.6 * s)], fill=(110, 80, 40, al), width=max(1, int(s * 0.3)))
+                dl.line([(xa, yy), (xb, yy)], fill=(230, 220, 200, al), width=max(1, int(s * 0.35)))
+    for sy in (-1, 1):  # radiators
+        dl.rectangle([c - 9 * s, c + sy * 18 * s - 2 * s, c + 9 * s, c + sy * 18 * s + 2 * s], fill=(235, 235, 240, al))
+    dl.rounded_rectangle([c - 36 * s, c - 2.1 * s, c + 36 * s, c + 2.1 * s], int(2 * s), fill=(225, 225, 230, al))  # module stack
+    for xm in (-28, -18, 14, 24): dl.rounded_rectangle([c + (xm - 1.5) * s, c - 7 * s, c + (xm + 1.5) * s, c + 7 * s], int(s), fill=(215, 215, 222, al))
+    dl.rectangle([c - 30 * s, c - 9 * s, c - 25 * s, c + 9 * s], fill=(40, 60, 140, al))
+    if blur > 0: lay = lay.filter(ImageFilter.BoxBlur(blur))
+    R.paste_c(img, lay, cx, cy, a * 0.93)
+def _gi_brk(img, x, y0, y1, col, lab, side=1, a=1.0):
+    d = ImageDraw.Draw(img); cc = mix((5, 7, 15), col, a)
+    d.line([(x, y0), (x, y1)], fill=cc, width=5)
+    for yy in (y0, y1): d.line([(x - 14, yy), (x + 14, yy)], fill=cc, width=5)
+    text(img, (x + side * 18, (y0 + y1) / 2), lab, 34, col, w="Black", stroke=4, anchor="lm" if side > 0 else "rm", a=a)
+def _gi_hook(img, th, t, iss_a=1.0):
+    x0, x1, y0, y1 = _gi_field(img)
+    _gi_iss(img, GI_C[0], GI_C[1] + 0.35 * GI_PXM, a=iss_a)
+    _gi_brk(img, x1 + 175, y0, y1, (255, 255, 255), "field", 1)
+    text(img, (x1 + 193, (y0 + y1) / 2 + 42), "109.7 m", 30, (230, 235, 245), w="Bold", stroke=3, anchor="lm")
+    _gi_brk(img, x0 - 175, GI_C[1] + 0.35 * GI_PXM - 54.5 * GI_PXM, GI_C[1] + 0.35 * GI_PXM + 54.5 * GI_PXM, tuple(th["accent"]), "ISS", -1, a=iss_a)
+    text(img, (x0 - 193, (y0 + y1) / 2 + 42), "109 m", 30, tuple(th["accent"]), w="Bold", stroke=3, anchor="rm", a=iss_a)
+def gridiron_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _gi_hook(img, th, t); return
+    if mode == "drop":
+        q = easeio((t - 0.2) / 1.1)
+        x0, x1, y0, y1 = _gi_field(img)
+        sc = GI_PXM * lerp(2.6, 1.0, q)
+        _gi_iss(img, GI_C[0], GI_C[1] + 0.35 * GI_PXM, s=sc, a=min(1, 0.4 + q))
+        ql = ease((t - 1.4) / 0.4)
+        _gi_brk(img, x1 + 175, y0, y1, (255, 255, 255), "120 yd", 1, a=ql)
+        _gi_brk(img, x0 - 175, GI_C[1] + 0.35 * GI_PXM - 54.5 * GI_PXM, GI_C[1] + 0.35 * GI_PXM + 54.5 * GI_PXM, acc, "356 ft", -1, a=ql)
+        text(img, (540, y1 + 75), "1 yard shorter, wider than the field", 38, acc2, w="Black", stroke=4, a=ease((t - dur * 0.55) / 0.4))
+        return
+    if mode == "speed":
+        x0, x1, y0, y1 = _gi_field(img)
+        span = max(1.0, dur * 0.7); u = max(0.0, min(1.0, (t - 0.4) / span))
+        L = 109 * GI_PXM; yc = lerp(y1 + L / 2, y0 + L / 2, u)
+        tmp = Image.new("RGBA", img.size, (0, 0, 0, 0)); _gi_iss(tmp, GI_C[0], yc, blur=6 if 0 < u < 1 else 0)
+        mk = Image.new("L", img.size, 0); ImageDraw.Draw(mk).rectangle([0, y0 - 30, W, y1 + 30], fill=255)
+        tmp.putalpha(Image.fromarray(np.minimum(np.asarray(tmp.getchannel("A")), np.asarray(mk)))); img.alpha_composite(tmp)
+        d = ImageDraw.Draw(img); d.line([(x0 - 40, yc - L / 2), (x0 - 10, yc - L / 2)], fill=acc, width=6)
+        text(img, (x0 - 50, yc - L / 2), "nose", 28, acc, w="Black", stroke=3, anchor="rm")
+        ms = u * 109.73 / 7660 * 1000
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([250, 1250, 830, 1450], 24, fill=(8, 10, 16, 230), outline=acc + (200,), width=4); img.alpha_composite(lay)
+        text(img, (540, 1320), f"0.{int(ms):03d} s", 92, acc, w="Black")
+        text(img, (540, 1405), "≈ 1/70 of a second" if u >= 1 else "stopwatch · slow motion", 34 if u >= 1 else 28, (255, 255, 255) if u >= 1 else (200, 205, 220), w="Black" if u >= 1 else "Bold")
+        return
+    if mode == "map":
+        kpx = 900 / 4500.0; pts = us_poly6(540, 840, kpx)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.polygon(pts, fill=(46, 120, 54, 120)); dl.line(pts + [pts[0]], fill=(150, 230, 160, 255), width=4, joint="curve"); img.alpha_composite(lay)
+        def ll(lo, la):
+            c = math.cos(math.radians(39)); P = [(x * c * 111.32, y * 110.57) for x, y in US6]
+            mx = (min(p[0] for p in P) + max(p[0] for p in P)) / 2; my = (min(p[1] for p in P) + max(p[1] for p in P)) / 2
+            f = US_KM6 / (max(p[0] for p in P) - min(p[0] for p in P))
+            return (540 + (lo * c * 111.32 - mx) * f * kpx, 840 - (la * 110.57 - my) * f * kpx)
+        ny, la_ = ll(-74.0, 40.7), ll(-118.2, 34.05)
+        d = ImageDraw.Draw(img)
+        for p, nm in ((ny, "New York"), (la_, "Los Angeles")):
+            d.ellipse([p[0] - 10, p[1] - 10, p[0] + 10, p[1] + 10], fill=(255, 255, 255))
+            text(img, (p[0], p[1] - 40), nm, 32, (255, 255, 255), w="Black", stroke=4)
+        q = easeio((t - 0.3) / max(0.8, dur * 0.7)); px, py = lerp(ny[0], la_[0], q), lerp(ny[1], la_[1], q)
+        d.line([ny, (px, py)], fill=acc, width=7)
+        d.ellipse([px - 11, py - 11, px + 11, py + 11], fill=acc); rr = 26 + 4 * math.sin(t * 8)
+        d.ellipse([px - rr, py - rr, px + rr, py + rr], outline=acc, width=4)
+        text(img, (px, py + 50), "ISS", 32, acc, w="Black", stroke=4)
+        secs = q * 3940 / 7.66
+        text(img, (540, 1250), f"{int(secs // 60)} min {int(secs % 60):02d} s", 90, acc, w="Black", stroke=5)
+        text(img, (540, 1335), "about 3,940 km", 36, (230, 235, 245), w="Bold", stroke=3)
+        return
+    if mode == "up":
+        gy, ty = 1380, 420; d = ImageDraw.Draw(img)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for k in range(60):
+            yy = lerp(gy, ty, k / 60); dl.rectangle([0, yy - (gy - ty) / 60, W, yy], fill=(40, 90, 170, int(120 * (1 - k / 60) ** 2)))
+        dl.rectangle([0, gy, W, H], fill=(30, 70, 36, 255)); img.alpha_composite(lay)
+        x = 400; d.line([(x, gy), (x, ty)], fill=(220, 225, 240), width=4)
+        for km in range(0, 401, 100):
+            yy = lerp(gy, ty, km / 400); d.line([(x - 18, yy), (x + 18, yy)], fill=(220, 225, 240), width=4)
+            text(img, (x - 34, yy), f"{km} km", 30, (220, 225, 240), w="Bold", stroke=3, anchor="rm")
+        _gi_iss(img, x + 210, ty, s=1.6)
+        text(img, (x + 210, ty + 110), "space station", 32, acc, w="Black", stroke=4)
+        q = easeio((t - 0.3) / max(0.8, dur * 0.72)); cy = lerp(gy - 22, ty, q)
+        d.rounded_rectangle([x - 32, cy - 22, x + 32, cy + 22], 10, fill=acc)
+        d.rectangle([x - 18, cy - 14, x + 18, cy - 2], fill=(40, 50, 70))
+        for wx in (-20, 20): d.ellipse([x + wx - 9, cy + 12, x + wx + 9, cy + 30], fill=(20, 20, 24))
+        hrs = q * 4.0
+        text(img, (W - 220, gy - 140), f"{int(hrs)} h {int((hrs % 1) * 60):02d}", 80, acc2, w="Black", stroke=5)
+        text(img, (W - 220, gy - 70), "at 100 km/h", 34, (255, 255, 255), w="Black", stroke=4)
+        return
+    if mode == "orbit":
+        c = (540, 860); r = 300; R.paste_c(img, R.earth_sprite(r, glow=None), *c)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.pieslice([c[0] - r, c[1] - r, c[0] + r, c[1] + r], 90, 270, fill=(0, 0, 10, 150)); img.alpha_composite(lay)
+        ro = r * (6371 + 420) / 6371; d = ImageDraw.Draw(img); d.ellipse([c[0] - ro, c[1] - ro, c[0] + ro, c[1] + ro], outline=(220, 225, 240), width=3)
+        span = max(1.0, dur * 0.8); u = max(0.0, min(1.0, (t - 0.3) / span))
+        laps = u * 16; ang = -math.pi / 2 + 2 * math.pi * laps
+        ix, iy = c[0] + ro * math.cos(ang), c[1] + ro * math.sin(ang)
+        d.ellipse([ix - 14, iy - 14, ix + 14, iy + 14], fill=acc)
+        n = int(laps + 0.5) if laps > 0.5 else 0
+        text(img, (540, 1290), f"sunrise #{min(16, max(1, int(laps + 0.75)))}", 76, acc, w="Black", stroke=5)
+        hrs = u * 24
+        text(img, (540, 1370), f"{int(hrs):02d}:{int((hrs % 1) * 60):02d} of one day · 1 lap ≈ 90 min", 34, (230, 235, 245), w="Bold", stroke=3)
         return
 
 def tts(beats, outdir, voice):
