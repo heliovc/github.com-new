@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T19:31:34.465803-03:00",
+  "thumb_retry_after": "2026-12-31T01:41:24.780908-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T00:54:08.135845-03:00"
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T19:33:30.731499-03:00",
+  "thumb_retry_after": "2026-12-31T01:42:10.219852-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T00:54:51.745057-03:00"
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T19:34:25.248566-03:00",
+  "thumb_retry_after": "2026-12-31T01:43:02.566923-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T20:52:45.454751-03:00"
@@ -5627,7 +5627,7 @@
   "thumb_retry_after": "2026-12-30T20:53:37.276956-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T19:35:35.748647-03:00"
+  "comment_retry_after": "2026-12-31T01:43:59.131926-03:00"
  },
  "cosmic-scale67-short": {
   "attempts": 1,
@@ -5886,7 +5886,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T19:36:31.327023-03:00"
+  "thumb_retry_after": "2026-12-31T01:44:54.542630-03:00"
  },
  "cosmic-scale72-short": {
   "attempts": 1,
