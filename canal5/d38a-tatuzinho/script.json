@@ -1,0 +1,322 @@
+{
+ "key": "c5-d38a-tatuzinho",
+ "title": "E se você fosse um tatuzinho-de-jardim?",
+ "animal": "tatuzinho-de-jardim (tatu-bola, Armadillidium vulgare)",
+ "grupo": "crustáceo",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "casa",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "tatuzinho",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 1 cm · VASO: 30 cm",
+ "music": {
+  "bpm": 108,
+  "root": 50,
+  "prog": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "seed": 938,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu tenho 1 centímetro. Sou primo do *camarão*, mas moro na terra."
+  },
+  {
+   "scene": "pot",
+   "text": "Por isso eu vivo embaixo do vaso, onde a terra é *úmida*."
+  },
+  {
+   "scene": "gills",
+   "text": "Eu respiro pela barriga, com plaquinhas que precisam ficar *molhadas*."
+  },
+  {
+   "scene": "dry",
+   "text": "No sol seco, elas secam rápido. E eu *sufoco*."
+  },
+  {
+   "scene": "vision",
+   "text": "Quase não enxergo. Minhas antenas sentem onde o ar está *úmido*."
+  },
+  {
+   "scene": "drink",
+   "text": "Tenho sede? Bebo pela boca. E também pelo *bumbum*."
+  },
+  {
+   "scene": "gas",
+   "text": "E não faço xixi. Solto amônia, um *gás*, direto no ar."
+  },
+  {
+   "scene": "ball",
+   "text": "Se o perigo chega, fecho a armadura e viro uma *bola*."
+  },
+  {
+   "scene": "loop",
+   "text": "E uma bola fechada não seca. Porque, lá no fundo, eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "PRIMO DO *CAMARÃO*",
+     "at": "camarão"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.4,
+     "rate": 14,
+     "gain": -21
+    },
+    {
+     "type": "kick",
+     "at": "camarão",
+     "gain": -11
+    }
+   ]
+  },
+  "pot": {
+   "labels": [
+    {
+     "text": "EMBAIXO DO *VASO*",
+     "at": "vaso"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "vaso",
+     "gain": -14
+    },
+    {
+     "type": "pop",
+     "at": "úmida",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "gills": {
+   "labels": [
+    {
+     "text": "PLAQUINHAS *MOLHADAS*",
+     "at": "molhadas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "barriga",
+     "gain": -15
+    },
+    {
+     "type": "pop",
+     "at": "molhadas",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "dry": {
+   "labels": [
+    {
+     "text": "SOL SECO = *PERIGO*",
+     "at": "sufoco"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "d": 1.8,
+     "f0": 110,
+     "gain": -24
+    },
+    {
+     "type": "kick",
+     "at": "sufoco",
+     "gain": -10
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *umidade no ar*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "antenas",
+     "d": 1.0,
+     "f0": 220,
+     "f1": 760,
+     "gain": -19
+    },
+    {
+     "type": "tic",
+     "at": "úmido",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "drink": {
+   "labels": [
+    {
+     "text": "BEBE PELO *BUMBUM*",
+     "at": "bumbum"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "boca",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "bumbum",
+     "gain": -10
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "gas": {
+   "labels": [
+    {
+     "text": "XIXI QUE VIRA *GÁS*",
+     "at": "gás"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "amônia",
+     "gain": -15
+    },
+    {
+     "type": "blip_up",
+     "at": "gás",
+     "gain": -13
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "ball": {
+   "labels": [
+    {
+     "text": "VIRO *BOLA*",
+     "at": "bola"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 1.4,
+     "rate": 9,
+     "gain": -21
+    },
+    {
+     "type": "thud",
+     "at": "bola",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "ARMADURA *FECHADA*",
+     "at": "fechada"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "fundo",
+     "d": 1.0,
+     "f0": 260,
+     "f1": 980,
+     "gain": -19
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1180
+  ],
+  "title": [
+   "*TATUZINHO*",
+   "SEM XIXI?"
+  ],
+  "hook": "BEBE PELO BUMBUM",
+  "hook_y": 1740,
+  "sprite_s": 660,
+  "sprite_rot": -4,
+  "you": [
+   800,
+   1262
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um tatuzinho-de-jardim? #shorts",
+  "description": "O tatuzinho-de-jardim (tatu-bola, Armadillidium vulgare) não é inseto: é um crustáceo terrestre, parente de camarões e caranguejos, com 14 patas e cerca de 1 centímetro. Ele respira pela barriga, por placas (os pleópodes) que precisam ficar úmidas; algumas têm tubinhos de ar parecidos com pulmões. Por isso ele vive embaixo de vasos, pedras e folhas, e no ar seco perde água rápido. Enxerga pouco e usa as antenas para achar os lugares úmidos. Ele bebe pela boca e também pelo ânus, e tem sulcos no corpo que espalham a água por fora. E, como os parentes do mar, não faz xixi como a gente: solta o resto do que comeu como amônia, um gás, que sai pela parte de trás do corpo. Quando se sente ameaçado, fecha a armadura e vira uma bola, que também segura a umidade. Ele é inofensivo e ajuda a reciclar folhas no jardim. Você chamava ele de tatuzinho ou de tatu-bola?\n\nVisão do Bicho: o mundo quase sem imagem, e o ar úmido aparecendo em verde para as antenas.\n\nFontes: Spencer & Edney (1954), Journal of Experimental Biology 31, \"The absorption of water by woodlice\" (bebem pela boca e pelo ânus; sistema de canais de água na superfície); Wright & O'Donnell (1993), Journal of Experimental Biology 176, amônia eliminada como gás pela parte de trás do corpo (pleon) em tatuzinhos; Universidade de Wuppertal (2025), \"The native woodlouse and its relatives\" (respiração pelos pleópodes, sistema de condução de água, enrolar em bola). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #tatuzinho #tatubola #natureza #ciencia",
+  "tags": [
+   "tatuzinho",
+   "tatu-bola",
+   "tatuzinho-de-jardim",
+   "crustáceo",
+   "isópode",
+   "woodlouse",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2026-12-31T12:00:00-03:00",
+  "pinned_comment": "Na sua casa ele se chama tatuzinho, tatu-bola ou outro nome?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Spencer & Edney (1954), J. Exp. Biol. 31: 491 — tatuzinhos absorvem água pela boca e pelo ânus; canais de água na superfície do corpo (Wasserleitungssystem).",
+  "Wright & O'Donnell (1993), J. Exp. Biol. 176: 233 — excreção de nitrogênio como amônia gasosa (volatilização) pelo pleon, ligada à absorção de vapor d'água.",
+  "Universidade de Wuppertal (2025), \"The native woodlouse and its relatives\" — crustáceos terrestres, pleópodes para respirar, sistema de condução de água, enrolar em bola."
+ ]
+}
