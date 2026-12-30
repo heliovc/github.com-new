@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+ "created_at": "2026-12-30T06:44:19-03:00",
+ "items": [
+  {
+   "key": "npd-m02-balto",
+   "kind": "short",
+   "video": "video.mp4",
+   "title": "E se você fosse o Balto? #shorts",
+   "description": "Em janeiro de 1925, um surto de difteria ameaçava as crianças de Nome, no Alasca. O avião foi descartado (inverno, cabine aberta, pouca luz), e o soro viajou 1.085 km de trenó, num revezamento de 20 condutores e cerca de 150 cães. Balto liderou a equipe de Gunnar Kaasen no trecho final, uns 85 km na nevasca e no escuro; o próprio Kaasen contou que não enxergava nem os cães. O soro chegou na madrugada de 2 de fevereiro, e Balto ganhou uma estátua no Central Park, em Nova York, ainda em 1925. Mas o trecho mais longo e perigoso foi o de Leonhard Seppala e do cão Togo: 146 km com o soro, atravessando o gelo do Norton Sound (e mais de 400 km contando a ida). Quem merecia a estátua?\n\nFontes: HISTORY, \"The Sled Dog Relay That Inspired the Iditarod\"; NEH, \"Dog vs. Airplane\"; Smithsonian Magazine, sobre Togo; Linda Hall Library, \"Balto\". Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #balto #togo #historia #cachorro",
+   "tags": [
+    "Balto",
+    "Togo",
+    "Alasca",
+    "história",
+    "cachorro",
+    "e se você fosse",
+    "shorts"
+   ],
+   "publish_at": "2026-12-31T19:00:00-03:00",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true,
+   "pinned_comment": "Quem merecia a estátua: o Balto ou o Togo?",
+   "thumbnail": "capa.jpg"
+  }
+ ]
+}
