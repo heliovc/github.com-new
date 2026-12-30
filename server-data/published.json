@@ -4492,7 +4492,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d22a-sauva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:31:20.577172-03:00",
+  "thumb_retry_after": "2026-12-31T00:41:03.851822-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T00:38:51.793528-03:00"
@@ -4651,10 +4651,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:32:59.433924-03:00",
+  "thumb_retry_after": "2026-12-31T00:42:50.174167-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:32:10.718892-03:00"
+  "comment_retry_after": "2026-12-31T00:41:59.413791-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4768,7 +4768,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d24a-sagui.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:33:52.748914-03:00",
+  "thumb_retry_after": "2026-12-31T00:43:39.902245-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T20:51:01.123826-03:00"
@@ -4793,10 +4793,10 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:35:50.729686-03:00",
+  "thumb_retry_after": "2026-12-31T00:45:32.284404-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:34:49.978155-03:00"
+  "comment_retry_after": "2026-12-31T00:44:37.003141-03:00"
  },
  "c5-d25a-abelha": {
   "attempts": 1,
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T18:36:46.814790-03:00",
+  "thumb_retry_after": "2026-12-31T00:46:23.034835-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T19:25:34.526467-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T18:37:50.462653-03:00"
+  "comment_retry_after": "2026-12-31T00:47:11.937799-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5805,7 +5805,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m01-laika.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T20:24:04.076551-03:00"
+  "thumb_retry_after": "2026-12-30T20:24:04.076551-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2026-12-31T00:48:08.134151-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
@@ -5921,6 +5924,8 @@
   "related_key": "cosmic-ep22-long",
   "pinned_comment": "What should we race the space station against next? Full video: You're Moving 1.3 Million km/h Right Now. You Can't Feel Any of It",
   "related_attempts": 1,
-  "related_done": "2026-12-30T08:45:55.714870-03:00"
+  "related_done": "2026-12-30T08:45:55.714870-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261230-185028-erro-comment-cosmic-scale73-short.png)"
  }
 }
