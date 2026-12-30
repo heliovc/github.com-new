@@ -4289,8 +4289,8 @@
   "thumb_attempts": 3,
   "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-093023-erro-thumb-c5-d19a-camaleao.png)",
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261230-130019-erro-comment-c5-d19a-camaleao.png)",
   "comment_retry_after": "2026-12-30T12:41:36.276078-03:00"
  },
  "c5-d20a-urubu": {
@@ -4408,8 +4408,8 @@
   "publish_at": "2026-12-14T11:45:00-03:00",
   "pinned_comment": "Qual coisa da sua casa a gente desmonta no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d21a-gato.jpg",
-  "thumb_attempts": 1,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 2,
+  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261230-130231-erro-thumb-c5-d21a-gato.png)",
   "thumb_retry_after": "2026-12-30T12:42:19.658136-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -5275,8 +5275,8 @@
   "publish_at": "2026-12-23T11:30:00-03:00",
   "pinned_comment": "Você já viu um besouro desses por aí? Onde?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://studio.youtube.com/video/ma_9Pn0yMdw/edit\", waiting until \"domcontentloaded\"\n (20261230-130751-erro-thumb-c5-d30a-besouro.png)",
   "thumb_retry_after": "2026-12-30T12:43:08.377892-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -5542,8 +5542,8 @@
   "publish_at": "2026-12-27T12:45:00-03:00",
   "pinned_comment": "Você sabia que a pilha foi inspirada num peixe? Qual bicho elétrico vem no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
-  "thumb_attempts": 0,
-  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_attempts": 1,
+  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261230-131053-erro-thumb-c5-d34a-poraque.png)",
   "thumb_retry_after": "2026-12-30T12:43:57.379829-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
@@ -5625,8 +5625,8 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-30T14:49:03.681842-03:00",
-  "comment_attempts": 0,
-  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_attempts": 1,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=N-IM_mfV3OM\", waiting until \"domcontentloaded\"\n (20261230-131238-erro-comment-c5-d35a-libelula.png)",
   "comment_retry_after": "2026-12-30T12:54:45.317951-03:00"
  },
  "cosmic-scale67-short": {
@@ -5864,7 +5864,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d38a-tatuzinho.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-30T12:55:36.020100-03:00"
+  "thumb_retry_after": "2026-12-30T19:15:32.690022-03:00"
  },
  "npd-m02-balto": {
   "attempts": 1,
@@ -5902,8 +5902,8 @@
   "pinned_comment": "Which world should our jet circle next? Full video: How Long to Reach Every Planet? By Car, Neptune Takes 4,912 Years",
   "related_attempts": 1,
   "related_done": "2026-12-30T08:44:21.410941-03:00",
-  "comment_attempts": 1,
-  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/watch?v=huftsoCks4E\", waiting until \"domcontentloaded\"\n (20261230-125744-erro-comment-cosmic-scale72-short.png)"
+  "comment_attempts": 2,
+  "comment_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.youtube.com/channel_switcher\", waiting until \"domcontentloaded\"\n (20261230-131716-erro-comment-cosmic-scale72-short.png)"
  },
  "cosmic-scale73-short": {
   "attempts": 1,
