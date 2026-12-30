@@ -4896,8 +4896,8 @@
   "pinned_comment": "Qual cômodo da casa a gente explora no próximo?",
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d26a-perereca.jpg",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261230-091412-erro-thumb-c5-d26a-perereca.png)",
-  "thumb_retry_after": "2026-12-30T09:03:05.518251-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-30T15:21:35.737044-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-30T13:05:13.299761-03:00"
