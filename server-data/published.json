@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T00:52:23.203481-03:00",
+  "thumb_retry_after": "2026-12-31T07:01:09.115050-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-31T02:13:28.513356-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T00:53:23.408242-03:00"
+  "comment_retry_after": "2026-12-31T07:01:49.885057-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5258,7 +5258,7 @@
   "thumb_retry_after": "2026-12-31T01:41:24.780908-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T00:54:08.135845-03:00"
+  "comment_retry_after": "2026-12-31T07:02:43.965731-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2026-12-31T01:42:10.219852-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T00:54:51.745057-03:00"
+  "comment_retry_after": "2026-12-31T07:03:29.391308-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5357,10 +5357,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T00:56:50.938517-03:00",
+  "thumb_retry_after": "2026-12-31T07:05:23.175508-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T00:55:55.828283-03:00"
+  "comment_retry_after": "2026-12-31T07:04:19.851290-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
@@ -5423,7 +5423,7 @@
   "thumb_retry_after": "2026-12-31T01:03:07.029744-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T00:57:47.256305-03:00"
+  "comment_retry_after": "2026-12-31T07:06:17.425769-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
