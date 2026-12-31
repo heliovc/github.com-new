@@ -5967,8 +5967,8 @@
   "pinned_comment": "Which city should we drop a moon on next? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
   "related_done": "2026-12-31T09:29:52.564512-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-133707-erro-comment-cosmic-scale74-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-134149-erro-comment-cosmic-scale74-short.png)"
  },
  "cosmic-scale75-short": {
   "attempts": 1,
