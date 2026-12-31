@@ -5420,7 +5420,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T07:11:20.410464-03:00",
+  "thumb_retry_after": "2026-12-31T13:20:25.712329-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T13:18:21.063357-03:00"
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T07:11:58.605003-03:00",
+  "thumb_retry_after": "2026-12-31T13:21:13.907804-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T08:42:10.730251-03:00"
