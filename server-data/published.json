@@ -5867,7 +5867,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d38a-tatuzinho.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T13:41:16.881437-03:00",
+  "thumb_retry_after": "2026-12-31T19:52:32.851495-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T17:42:07.669168-03:00"
