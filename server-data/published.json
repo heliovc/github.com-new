@@ -5870,7 +5870,7 @@
   "thumb_retry_after": "2026-12-31T19:52:32.851495-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T17:42:07.669168-03:00"
+  "comment_retry_after": "2026-12-31T23:51:58.866378-03:00"
  },
  "npd-m02-balto": {
   "attempts": 1,
