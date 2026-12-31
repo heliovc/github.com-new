@@ -5768,7 +5768,7 @@
   "thumb_retry_after": "2026-12-31T01:52:50.959827-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-30T23:51:41.897096-03:00"
+  "comment_retry_after": "2026-12-31T06:01:18.871884-03:00"
  },
  "c5-longo-20261230": {
   "attempts": 1,
