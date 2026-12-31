@@ -5889,7 +5889,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T20:14:59.737522-03:00"
+  "thumb_retry_after": "2026-12-31T20:14:59.737522-03:00",
+  "comment_attempts": 0,
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2027-01-01T00:41:21.867817-03:00"
  },
  "cosmic-scale72-short": {
   "attempts": 1,
