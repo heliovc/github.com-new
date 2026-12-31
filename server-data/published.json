@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T19:31:58.826752-03:00",
+  "thumb_retry_after": "2027-01-01T01:47:34.166870-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T21:34:16.298245-03:00"
@@ -5808,7 +5808,7 @@
   "thumb_retry_after": "2026-12-31T21:38:09.097826-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T19:32:48.919793-03:00"
+  "comment_retry_after": "2027-01-01T01:48:35.548019-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
@@ -5990,7 +5990,7 @@
   "pinned_comment": "What should we put on the inch ruler next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
   "related_attempts": 1,
   "related_done": "2026-12-31T09:31:24.851438-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-194521-erro-comment-cosmic-scale75-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-195122-erro-comment-cosmic-scale75-short.png)"
  }
 }
