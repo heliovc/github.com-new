@@ -1,0 +1,344 @@
+{
+ "key": "c5-d39a-picapau",
+ "title": "E se você fosse um pica-pau?",
+ "animal": "pica-pau (pica-pau-de-banda-branca, Dryocopus lineatus, e parentes)",
+ "grupo": "ave",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "picapau",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 35 cm · ÁRVORE: 20 m",
+ "music": {
+  "bpm": 136,
+  "root": 52,
+  "prog": [
+   0,
+   4,
+   3,
+   5
+  ],
+  "seed": 1039,
+  "inst": "marimba",
+  "density": 0.65
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu bato o bico numa árvore até *20 vezes* por segundo."
+  },
+  {
+   "scene": "tree",
+   "text": "Cavo a madeira atrás de *larvas* escondidas lá dentro."
+  },
+  {
+   "scene": "tail",
+   "text": "Me apoio nos pés e no *rabo* duro, como um tripé."
+  },
+  {
+   "scene": "hammer",
+   "text": "Aí jogo o corpo inteiro pra frente. Minha cabeça vira um *martelo*."
+  },
+  {
+   "scene": "vision",
+   "text": "E, antes da pancada, uma terceira *pálpebra* fecha meus olhos."
+  },
+  {
+   "scene": "myth",
+   "text": "Por anos, acharam que meu crânio *amortecia* o golpe."
+  },
+  {
+   "scene": "truth",
+   "text": "Não amortece. Ele é *duro*, pra não perder força."
+  },
+  {
+   "scene": "brain",
+   "text": "Meu segredo: um cérebro *700 vezes* menor que o seu."
+  },
+  {
+   "scene": "human",
+   "text": "Essa pancada daria uma *concussão* num cérebro humano."
+  },
+  {
+   "scene": "loop",
+   "text": "No meu, nada. Então, mais uma vez, eu…",
+   "payoff": true,
+   "pause_before": 0.3
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*20* POR SEGUNDO",
+     "at": "20"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.6,
+     "rate": 20,
+     "gain": -15
+    },
+    {
+     "type": "kick",
+     "at": "20",
+     "gain": -11
+    }
+   ]
+  },
+  "tree": {
+   "labels": [
+    {
+     "text": "LARVA NA *MADEIRA*",
+     "at": "larvas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tic",
+     "at": "madeira",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "larvas",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "tail": {
+   "labels": [
+    {
+     "text": "RABO = *TRIPÉ*",
+     "at": "rabo"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pés",
+     "gain": -14
+    },
+    {
+     "type": "pop",
+     "at": "tripé",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "hammer": {
+   "labels": [
+    {
+     "text": "CABEÇA *MARTELO*",
+     "at": "martelo"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "corpo",
+     "gain": -15
+    },
+    {
+     "type": "thud",
+     "at": "martelo",
+     "gain": -9
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *terceira pálpebra*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "antes",
+     "d": 0.8,
+     "f0": 240,
+     "f1": 820,
+     "gain": -19
+    },
+    {
+     "type": "thud",
+     "at": "fecha",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "myth": {
+   "labels": [
+    {
+     "text": "CRÂNIO DE *ESPONJA*?",
+     "at": "amortecia"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "crânio",
+     "gain": -14
+    },
+    {
+     "type": "pop",
+     "at": "amortecia",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "truth": {
+   "labels": [
+    {
+     "text": "CRÂNIO *DURO*",
+     "at": "duro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "Não",
+     "gain": -11
+    },
+    {
+     "type": "metal",
+     "at": "duro",
+     "gain": -15
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "brain": {
+   "labels": [
+    {
+     "text": "*700×* MENOR",
+     "at": "700"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "cérebro",
+     "gain": -12
+    },
+    {
+     "type": "kick",
+     "at": "menor",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "human": {
+   "labels": [
+    {
+     "text": "HUMANO: *CONCUSSÃO*",
+     "at": "concussão"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "pancada",
+     "gain": -10
+    },
+    {
+     "type": "rise",
+     "at": "concussão",
+     "d": 0.7,
+     "f0": 900,
+     "f1": 300,
+     "gain": -18
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "NO MEU, *NADA*",
+     "at": "nada"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "vez",
+     "d": 1.4,
+     "rate": 20,
+     "gain": -16
+    }
+   ],
+   "sfx_cut": "whoosh"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   560,
+   1240
+  ],
+  "title": [
+   "*UM PICA-PAU*",
+   "SEM CAPACETE?"
+  ],
+  "hook": "20 BATIDAS POR SEGUNDO",
+  "hook_y": 1740,
+  "sprite_s": 760,
+  "sprite_rot": 0,
+  "you": [
+   430,
+   960
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um pica-pau? #shorts",
+  "description": "O pica-pau bate o bico na madeira até cerca de 20 vezes por segundo quando tamborila, e milhares de vezes por dia quando cava atrás de larvas. Ele se firma com os pés e com as penas duras do rabo, que funcionam como uma terceira perna, e joga o corpo todo para a frente. Antes de cada batida, uma terceira pálpebra transparente (a membrana nictitante) fecha e protege o olho das lascas. Por muito tempo se achou que o crânio dele funcionava como um amortecedor. Um estudo de 2022, com vídeos em alta velocidade de três espécies, mostrou o contrário: a cabeça é dura como um martelo, porque amortecer jogaria força fora. O que protege o cérebro é o tamanho: ele é umas 700 vezes menor que o nosso, e cérebros pequenos aguentam desacelerações maiores. A mesma pancada, num cérebro do tamanho do humano, passaria do limite de uma concussão. Qual outro bicho você acha que precisaria de capacete?\n\nVisão do Bicho: a terceira pálpebra fechando a cada batida, como uma cortina translúcida.\n\nFontes: Van Wassenbergh et al. (2022), Current Biology, \"Woodpeckers minimize cranial absorption of shocks\" (cabeça dura como martelo; cérebro pequeno aguenta o impacto; cerca de 700 vezes menor que o humano); Missouri Department of Conservation, \"Woodpecker Superpowers\" (até 20 batidas por segundo, rabo como terceira perna, terceira pálpebra fecha antes do golpe). Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #picapau #aves #natureza #ciencia",
+  "tags": [
+   "pica-pau",
+   "picapau",
+   "woodpecker",
+   "aves",
+   "cérebro",
+   "concussão",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2027-01-01T12:00:00-03:00",
+  "pinned_comment": "Qual outro bicho você acha que precisaria de capacete?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Van Wassenbergh et al. (2022), Current Biology 32 — \"Woodpeckers minimize cranial absorption of shocks\": a cabeça funciona como martelo duro, não como amortecedor; o cérebro pequeno (~700× menor que o humano) aguenta desacelerações que dariam concussão num humano (ScienceDaily/NPR, 14/07/2022).",
+  "Missouri Department of Conservation, \"Woodpecker Superpowers\" — até 20 batidas por segundo, rabo duro como terceira perna, membrana nictitante fecha logo antes do golpe."
+ ]
+}
