@@ -4792,8 +4792,8 @@
   "related_attempts": 3,
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 2,
-  "thumb_error": "o seletor de arquivo da miniatura não abriu (20261231-132013-erro-thumb-c5-x02-cupim-rainha.png)",
-  "thumb_retry_after": "2026-12-31T13:10:48.892226-03:00",
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2026-12-31T19:22:19.271646-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T19:19:18.518398-03:00"
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T13:11:39.196050-03:00",
+  "thumb_retry_after": "2026-12-31T19:23:11.090616-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T13:53:19.953905-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:12:39.330971-03:00"
+  "comment_retry_after": "2026-12-31T19:24:00.069638-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2026-12-31T14:32:55.815387-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:13:33.294632-03:00"
+  "comment_retry_after": "2026-12-31T19:25:09.793858-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5258,7 +5258,7 @@
   "thumb_retry_after": "2026-12-31T14:01:20.517217-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:14:28.935021-03:00"
+  "comment_retry_after": "2026-12-31T19:26:13.418726-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2026-12-31T14:02:03.922842-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:15:30.829543-03:00"
+  "comment_retry_after": "2026-12-31T19:27:14.236773-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5357,10 +5357,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T13:17:24.191910-03:00",
+  "thumb_retry_after": "2026-12-31T19:28:48.392731-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:16:28.899694-03:00"
+  "comment_retry_after": "2026-12-31T19:28:01.292552-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
@@ -5420,10 +5420,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T13:20:25.712329-03:00",
+  "thumb_retry_after": "2026-12-31T19:30:53.168413-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:18:21.063357-03:00"
+  "comment_retry_after": "2026-12-31T19:29:44.101491-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T13:21:13.907804-03:00",
+  "thumb_retry_after": "2026-12-31T19:31:58.826752-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T15:23:55.846482-03:00"
@@ -5808,7 +5808,7 @@
   "thumb_retry_after": "2026-12-31T15:27:20.735095-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T13:19:19.244141-03:00"
+  "comment_retry_after": "2026-12-31T19:32:48.919793-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
@@ -5966,7 +5966,9 @@
   "related_key": "cosmic-ep08-long",
   "pinned_comment": "Which city should we drop a moon on next? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
   "related_attempts": 1,
-  "related_done": "2026-12-31T09:29:52.564512-03:00"
+  "related_done": "2026-12-31T09:29:52.564512-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-133522-erro-comment-cosmic-scale74-short.png)"
  },
  "cosmic-scale75-short": {
   "attempts": 1,
