@@ -3662,7 +3662,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T08:41:27.600537-03:00"
+  "comment_retry_after": "2026-12-31T15:20:25.852841-03:00"
  },
  "cosmic-rank30-short": {
   "attempts": 1,
@@ -4164,7 +4164,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d18a-pinguim.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T09:01:40.213912-03:00",
+  "thumb_retry_after": "2026-12-31T15:21:16.560268-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T12:58:46.312100-03:00"
@@ -4771,7 +4771,7 @@
   "thumb_retry_after": "2026-12-31T13:08:45.375855-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T09:11:29.792800-03:00"
+  "comment_retry_after": "2026-12-31T15:22:04.646526-03:00"
  },
  "c5-x02-cupim-rainha": {
   "attempts": 1,
@@ -5056,7 +5056,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d27a-vespa.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T09:12:11.150645-03:00",
+  "thumb_retry_after": "2026-12-31T15:23:01.382108-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T13:54:55.662998-03:00"
@@ -5485,7 +5485,7 @@
   "thumb_retry_after": "2026-12-31T13:21:13.907804-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T08:42:10.730251-03:00"
+  "comment_retry_after": "2026-12-31T15:23:55.846482-03:00"
  },
  "cosmic-scale63-short": {
   "attempts": 1,
@@ -5547,7 +5547,7 @@
   "thumb_retry_after": "2026-12-31T14:02:56.427814-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T09:12:56.322751-03:00"
+  "comment_retry_after": "2026-12-31T15:24:45.991618-03:00"
  },
  "c5-longo-20261227": {
   "attempts": 1,
@@ -5624,7 +5624,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d35a-libelula.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T09:13:45.981775-03:00",
+  "thumb_retry_after": "2026-12-31T15:25:43.102370-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T14:03:52.934432-03:00"
@@ -5686,7 +5686,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d36a-rolabosta.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T08:42:53.917018-03:00",
+  "thumb_retry_after": "2026-12-31T15:26:31.445921-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T12:31:54.532739-03:00"
@@ -5805,7 +5805,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m01-laika.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T08:43:45.038389-03:00",
+  "thumb_retry_after": "2026-12-31T15:27:20.735095-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T13:19:19.244141-03:00"
@@ -5946,5 +5946,41 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2026-12-31T13:06:47.149682-03:00"
+ },
+ "cosmic-scale74-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/w2g_F-GqB1M",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-31T13:15:00-03:00",
+  "at": "2026-12-31T09:14:56.509554-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Mars Has a Moon You Could Lay Over Manhattan. It's 27 km Long #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-31T13:15:00-03:00",
+  "related_key": "cosmic-ep08-long",
+  "pinned_comment": "Which city should we drop a moon on next? Full video: What If the Moon Crashed Into Earth? You'd Have 4 Days",
+  "related_attempts": 1,
+  "related_done": "2026-12-31T09:29:52.564512-03:00"
+ },
+ "cosmic-scale75-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/OzRsUjw5u04",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2026-12-31T19:15:00-03:00",
+  "at": "2026-12-31T09:18:31.748125-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "If Earth Were 1 Inch From the Sun, a Light-Year Would Be a Mile #shorts",
+  "kind": "short",
+  "publish_at": "2026-12-31T19:15:00-03:00",
+  "related_key": "cosmic-ep30-long",
+  "pinned_comment": "What should we put on the inch ruler next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
+  "related_attempts": 1,
+  "related_done": "2026-12-31T09:31:24.851438-03:00"
  }
 }
