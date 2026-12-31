@@ -4290,8 +4290,8 @@
   "thumb_error": "o seletor de arquivo da miniatura não abriu (20261222-093023-erro-thumb-c5-d19a-camaleao.png)",
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 2,
-  "comment_error": "comentário postado mas não ficou fixado (20261231-201209-erro-comment-c5-d19a-camaleao.png)",
-  "comment_retry_after": "2026-12-31T20:01:44.318795-03:00"
+  "comment_error": "fixar comentário pede o telefone verificado no canal",
+  "comment_retry_after": "2027-01-01T02:21:38.705874-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T20:11:20.584380-03:00",
+  "thumb_retry_after": "2027-01-01T02:22:26.698679-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T01:37:16.950965-03:00"
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T20:12:06.029006-03:00",
+  "thumb_retry_after": "2027-01-01T02:23:24.533811-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T01:38:09.519858-03:00"
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T20:12:52.850498-03:00",
+  "thumb_retry_after": "2027-01-01T02:24:11.869845-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2026-12-31T21:35:21.810843-03:00"
@@ -5627,7 +5627,7 @@
   "thumb_retry_after": "2026-12-31T21:36:23.319022-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T20:14:08.413611-03:00"
+  "comment_retry_after": "2027-01-01T02:25:15.192144-03:00"
  },
  "cosmic-scale67-short": {
   "attempts": 1,
@@ -5889,7 +5889,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T20:14:59.737522-03:00",
+  "thumb_retry_after": "2027-01-01T02:26:06.930379-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T00:41:21.867817-03:00"
