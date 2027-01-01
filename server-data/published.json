@@ -4045,7 +4045,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d17a-tubarao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2026-12-31T22:01:32.264776-03:00",
+  "thumb_retry_after": "2027-01-01T04:11:26.440942-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T02:52:12.173602-03:00"
@@ -4192,7 +4192,7 @@
   "thumb_retry_after": "2026-12-22T21:37:21.843009-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T22:02:26.146659-03:00"
+  "comment_retry_after": "2027-01-01T04:12:19.717913-03:00"
  },
  "cosmic-rank35-short": {
   "attempts": 1,
@@ -4672,7 +4672,7 @@
   "pinned_comment": "Qual dessas você queria ter: os olhos que giram, a língua de mola, a cor de cristal ou os ossos que brilham?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T22:03:22.803416-03:00"
+  "comment_retry_after": "2027-01-01T04:13:08.446720-03:00"
  },
  "cosmic-rank40-short": {
   "attempts": 1,
@@ -5298,7 +5298,7 @@
   "pinned_comment": "Qual dessas você queria ter: a estrada de cheiro, a mandíbula de zinco, a horta de fungo ou o remédio de bactéria?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2026-12-31T22:04:21.809126-03:00"
+  "comment_retry_after": "2027-01-01T04:14:10.252758-03:00"
  },
  "cosmic-scale57-short": {
   "attempts": 1,
