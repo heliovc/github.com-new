@@ -5565,7 +5565,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T02:31:54.861559-03:00"
+  "comment_retry_after": "2027-01-01T08:41:33.375097-03:00"
  },
  "cosmic-scale65-short": {
   "attempts": 1,
@@ -5765,7 +5765,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d37a-formigaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T02:32:41.566542-03:00",
+  "thumb_retry_after": "2027-01-01T08:42:27.114168-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T06:41:34.137105-03:00"
