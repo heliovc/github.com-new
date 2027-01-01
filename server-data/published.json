@@ -5689,7 +5689,7 @@
   "thumb_retry_after": "2027-01-01T22:17:32.956436-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T19:11:58.052762-03:00"
+  "comment_retry_after": "2027-01-02T01:21:36.555869-03:00"
  },
  "cosmic-scale69-short": {
   "attempts": 1,
@@ -5892,7 +5892,7 @@
   "thumb_retry_after": "2027-01-01T21:07:26.595370-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T19:12:48.251157-03:00"
+  "comment_retry_after": "2027-01-02T01:22:31.327524-03:00"
  },
  "cosmic-scale72-short": {
   "attempts": 1,
@@ -6013,7 +6013,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d40a-cavalomarinho.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T19:13:36.715161-03:00"
+  "thumb_retry_after": "2027-01-02T01:23:21.135064-03:00"
  },
  "npd-m03-dompedro": {
   "attempts": 1,
