@@ -4291,7 +4291,7 @@
   "thumb_retry_after": "2026-12-22T08:41:57.598106-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T08:31:23.690560-03:00"
+  "comment_retry_after": "2027-01-01T14:50:50.960373-03:00"
  },
  "c5-d20a-urubu": {
   "attempts": 1,
@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T08:32:27.573348-03:00",
+  "thumb_retry_after": "2027-01-01T14:51:45.347899-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T13:54:54.107197-03:00"
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T08:33:19.590970-03:00",
+  "thumb_retry_after": "2027-01-01T14:52:32.487522-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T13:56:03.404842-03:00"
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T08:34:20.730235-03:00",
+  "thumb_retry_after": "2027-01-01T14:53:21.546433-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T09:55:58.241941-03:00"
@@ -5565,7 +5565,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T08:41:33.375097-03:00"
+  "comment_retry_after": "2027-01-01T14:54:17.475354-03:00"
  },
  "cosmic-scale65-short": {
   "attempts": 1,
@@ -5627,7 +5627,7 @@
   "thumb_retry_after": "2027-01-01T09:57:08.152227-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T08:35:28.728860-03:00"
+  "comment_retry_after": "2027-01-01T14:55:08.642406-03:00"
  },
  "cosmic-scale67-short": {
   "attempts": 1,
@@ -5765,7 +5765,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d37a-formigaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T08:42:27.114168-03:00",
+  "thumb_retry_after": "2027-01-01T14:56:09.034979-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T12:51:56.128463-03:00"
@@ -5889,7 +5889,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T08:36:49.949951-03:00",
+  "thumb_retry_after": "2027-01-01T14:56:55.085931-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T13:09:26.478118-03:00"
@@ -6030,5 +6030,41 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2027-01-01T13:11:31.462204-03:00"
+ },
+ "cosmic-scale76-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/kaVRBL5axCY",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-01T12:15:00-03:00",
+  "at": "2027-01-01T08:45:24.774582-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink Earth to a Grape. You Could Outwalk Sunlight #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-01T12:15:00-03:00",
+  "related_key": "cosmic-ep12-long",
+  "pinned_comment": "What should race the light next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
+  "related_attempts": 1,
+  "related_done": "2027-01-01T08:59:32.299512-03:00"
+ },
+ "cosmic-scale77-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/iL4V80cJS-8",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-01T18:15:00-03:00",
+  "at": "2027-01-01T08:48:41.778044-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink Earth to a Grape. The Moon Is a Peppercorn at Arm's Length #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-01T18:15:00-03:00",
+  "related_key": "cosmic-ep30-long",
+  "pinned_comment": "Which fruit should we hold up next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
+  "related_attempts": 1,
+  "related_done": "2027-01-01T09:01:33.518572-03:00"
  }
 }
