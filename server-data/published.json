@@ -4897,7 +4897,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d26a-perereca.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T10:32:03.619861-03:00",
+  "thumb_retry_after": "2027-01-01T16:41:41.779038-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T14:34:06.674888-03:00"
