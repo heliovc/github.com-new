@@ -6048,8 +6048,8 @@
   "pinned_comment": "What should race the light next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
   "related_done": "2027-01-01T08:59:32.299512-03:00",
-  "comment_attempts": 2,
-  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20270101-123250-erro-comment-cosmic-scale76-short.png)"
+  "comment_attempts": 3,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20270101-124145-erro-comment-cosmic-scale76-short.png)"
  },
  "cosmic-scale77-short": {
   "attempts": 1,
