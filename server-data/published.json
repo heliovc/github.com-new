@@ -5689,7 +5689,7 @@
   "thumb_retry_after": "2027-01-01T09:58:00.942158-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T07:02:15.680383-03:00"
+  "comment_retry_after": "2027-01-01T13:08:29.925514-03:00"
  },
  "cosmic-scale69-short": {
   "attempts": 1,
@@ -5892,7 +5892,7 @@
   "thumb_retry_after": "2027-01-01T08:36:49.949951-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T06:51:38.621514-03:00"
+  "comment_retry_after": "2027-01-01T13:09:26.478118-03:00"
  },
  "cosmic-scale72-short": {
   "attempts": 1,
@@ -5992,5 +5992,43 @@
   "related_done": "2026-12-31T09:31:24.851438-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261231-195122-erro-comment-cosmic-scale75-short.png)"
+ },
+ "c5-d40a-cavalomarinho": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/JO3CA2D0K3g",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-02T12:45:00-03:00",
+  "at": "2027-01-01T07:03:57.573955-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um cavalo-marinho? #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-02T12:45:00-03:00",
+  "pinned_comment": "Que outro bicho tem um pai tão dedicado?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d40a-cavalomarinho.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2027-01-01T13:10:38.944534-03:00"
+ },
+ "npd-m03-dompedro": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/FeDhcM70iPU",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-02T19:45:00-03:00",
+  "at": "2027-01-01T07:07:27.999682-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse Dom Pedro I no grito do Ipiranga? #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-02T19:45:00-03:00",
+  "pinned_comment": "Na escola te contaram da mula e da dor de barriga?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m03-dompedro.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2027-01-01T13:11:31.462204-03:00"
  }
 }
