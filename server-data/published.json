@@ -5870,7 +5870,7 @@
   "thumb_retry_after": "2027-01-01T14:21:58.787363-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T12:12:04.238299-03:00"
+  "comment_retry_after": "2027-01-01T18:22:05.967836-03:00"
  },
  "npd-m02-balto": {
   "attempts": 1,
@@ -6047,7 +6047,9 @@
   "related_key": "cosmic-ep12-long",
   "pinned_comment": "What should race the light next? Full video: The Speed of Light Is Slow. Here's the Proof (Even at 1 Billion km/h)",
   "related_attempts": 1,
-  "related_done": "2027-01-01T08:59:32.299512-03:00"
+  "related_done": "2027-01-01T08:59:32.299512-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20270101-122502-erro-comment-cosmic-scale76-short.png)"
  },
  "cosmic-scale77-short": {
   "attempts": 1,
