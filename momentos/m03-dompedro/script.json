@@ -17,17 +17,17 @@
  "hud_series": "NA PELE DA HISTÓRIA",
  "hud": "VOCÊ: D. PEDRO · 7/SET/1822",
  "music": {
-  "bpm": 100,
-  "root": 55,
+  "bpm": 112,
+  "root": 48,
   "prog": [
    0,
    4,
    5,
    3
   ],
-  "seed": 903,
-  "inst": "pluck",
-  "density": 0.6
+  "seed": 1303,
+  "inst": "marimba",
+  "density": 0.55
  },
  "say_map": {},
  "beats": [
@@ -40,7 +40,7 @@
    "text": "7 de setembro de *1822*. Tenho 23 anos e volto de Santos."
   },
   {
-   "scene": "mule",
+   "scene": "ride",
    "text": "Nada de cavalo bonito. Eu tô numa *mula*."
   },
   {
@@ -53,7 +53,7 @@
   },
   {
    "scene": "anger",
-   "text": "Eu amasso o papel, jogo no chão e *piso*."
+   "text": "Contam que amassei o papel e *pisei* em cima."
   },
   {
    "scene": "shout",
@@ -65,7 +65,7 @@
   },
   {
    "scene": "truth",
-   "text": "Trocaram a mula por cavalo e a roupa suja por *farda*."
+   "text": "Trocaram a mula por cavalo. E a roupa de viagem por *gala*."
   },
   {
    "scene": "loop",
@@ -76,67 +76,264 @@
  ],
  "scenes": {
   "hook": {
-   "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx_cut": null,
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 3.0,
+     "rate": 3,
+     "gain": -17
+    },
+    {
+     "type": "pop",
+     "at": "mato",
+     "gain": -12
+    }
+   ],
+   "labels": [
+    {
+     "text": "CADÊ UM *MATO*?",
+     "at": "mato"
+    }
+   ]
   },
   "trip": {
    "sfx_cut": "whoosh",
-   "sfx": []
-  },
-  "mule": {
-   "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "1822",
+     "gain": -12
+    },
+    {
+     "type": "tic",
+     "at": "Santos",
+     "gain": -12
+    }
+   ],
+   "labels": [
+    {
+     "text": "*7/SET/1822*",
+     "at": "setembro"
+    }
+   ]
   },
   "belly": {
    "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx": [
+    {
+     "type": "hum",
+     "at": 0,
+     "gain": -22,
+     "d": 1.2,
+     "f0": 70
+    },
+    {
+     "type": "rise",
+     "at": "terrível",
+     "d": 0.6,
+     "f0": 500,
+     "f1": 180,
+     "gain": -18
+    }
+   ],
+   "labels": [
+    {
+     "text": "DOR DE *BARRIGA*",
+     "at": "barriga"
+    }
+   ]
   },
   "letters": {
-   "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx_cut": "glitch",
+   "sfx": [
+    {
+     "type": "rise",
+     "at": 0,
+     "d": 0.8,
+     "f0": 240,
+     "f1": 760,
+     "gain": -19
+    },
+    {
+     "type": "tic",
+     "at": "cartas",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "mandar",
+     "gain": -12
+    }
+   ],
+   "labels": [
+    {
+     "text": "VISÃO: *AS CARTAS*",
+     "at": 0,
+     "style": "vision"
+    }
+   ]
   },
   "anger": {
    "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "amassei",
+     "gain": -12
+    },
+    {
+     "type": "thud",
+     "at": "pisei",
+     "gain": -9
+    }
+   ],
+   "labels": [
+    {
+     "text": "*PISOU* NO PAPEL",
+     "at": "pisei"
+    }
+   ]
   },
   "shout": {
-   "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "kick",
+     "at": "grito",
+     "gain": -10
+    },
+    {
+     "type": "rise",
+     "at": "independência",
+     "d": 1.0,
+     "f0": 200,
+     "f1": 700,
+     "gain": -17
+    }
+   ],
+   "labels": [
+    {
+     "text": "INDEPENDÊNCIA OU *MORTE*",
+     "at": "independência"
+    }
+   ]
   },
   "painting": {
    "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "quadro",
+     "gain": -14
+    },
+    {
+     "type": "kick",
+     "at": "66",
+     "gain": -11
+    }
+   ],
+   "labels": [
+    {
+     "text": "PINTADO EM *1888*",
+     "at": "66"
+    }
+   ]
   },
   "truth": {
-   "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "cavalo",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "gala",
+     "gain": -12
+    }
+   ],
+   "labels": [
+    {
+     "text": "MULA VIROU *CAVALO*",
+     "at": "cavalo"
+    }
+   ]
   },
   "loop": {
    "sfx_cut": "whoosh",
-   "sfx": []
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "mato",
+     "d": 1.5,
+     "rate": 3,
+     "gain": -18
+    }
+   ],
+   "labels": [
+    {
+     "text": "E O *MATO*?",
+     "at": "mato"
+    }
+   ]
+  },
+  "ride": {
+   "sfx_cut": "whoosh_lo",
+   "sfx": [
+    {
+     "type": "steps",
+     "at": 0,
+     "d": 2.2,
+     "rate": 3,
+     "gain": -17
+    },
+    {
+     "type": "kick",
+     "at": "mula",
+     "gain": -11
+    }
+   ],
+   "labels": [
+    {
+     "text": "NUMA *MULA*",
+     "at": "mula"
+    }
+   ]
   }
  },
  "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1050
+  ],
+  "zoom": 1.0,
   "at": [
    540,
-   1150
+   1290
   ],
   "title": [
    "*DOM PEDRO I*",
    "NA MULA?"
   ],
   "hook": "O GRITO SEM FILTRO",
+  "sprite_s": 700,
+  "sprite_rot": 0,
   "you": [
-   600,
-   850
+   480,
+   1026
   ],
-  "you_side": "right"
+  "you_side": "right",
+  "hook_y": 1740
  },
  "publish": {
   "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
   "publish_at": "2027-01-02T19:00:00-03:00",
   "title": "E se você fosse Dom Pedro I no grito do Ipiranga? #shorts",
-  "description": "Relatos de quem viajava com D. Pedro contam um 7 de setembro bem diferente do quadro: ele montava uma \"besta baia\" (mula), vestia roupa de viagem e estava com dor de barriga. A tela de Pedro Américo ficou pronta em 1888, 66 anos depois. Qual versão te ensinaram na escola?\n\nFontes: relatos do padre Belchior Pinheiro de Oliveira e do coronel Marcondes (Barão de Pindamonhangaba); Laurentino Gomes, \"1822\"; Revista Pesquisa FAPESP, \"Erros e acertos dos caminhos da Independência\". Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #dompedro #independencia #historiadobrasil #historia",
+  "description": "Relatos de quem viajava com D. Pedro contam um 7 de setembro bem diferente do quadro: ele montava uma \"besta baia\" (mula), vestia roupa de viagem e estava com dor de barriga. Perto do riacho do Ipiranga recebeu cartas do Rio e de Lisboa: as Cortes portuguesas queriam anular seus atos e que ele voltasse. O padre Belchior Pinheiro contou que ele amassou os papéis e pisou neles antes de gritar \"Independência ou morte!\". A tela de Pedro Américo ficou pronta em 1888, 66 anos depois. Qual versão te ensinaram na escola?\n\nFontes: relatos do padre Belchior Pinheiro de Oliveira e do coronel Marcondes (Barão de Pindamonhangaba); Laurentino Gomes, \"1822\" (cita o relato do coronel Marcondes sobre a dor de barriga e a mula); Revista Pesquisa FAPESP, \"Erros e acertos dos caminhos da Independência\". Reconstituição em 1ª pessoa baseada em registros históricos. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #dompedro #independencia #historiadobrasil #historia",
   "tags": [
    "Dom Pedro I",
    "grito do Ipiranga",
@@ -149,6 +346,8 @@
  },
  "sources": [
   "https://revistapesquisa.fapesp.br/erros-e-acertos-dos-caminhos-da-independencia/",
-  "https://www.tnh1.com.br/noticia/nid/a-historia-revisitada-mitos-e-verdades-do-sete-de-setembro-o-que-aconteceu-de-verdade-na-proclamacao-da-independencia/"
+  "https://www.tnh1.com.br/noticia/nid/a-historia-revisitada-mitos-e-verdades-do-sete-de-setembro-o-que-aconteceu-de-verdade-na-proclamacao-da-independencia/",
+  "Gazeta SP, \"Dom Pedro estava em uma mula e com cólicas\" (Laurentino Gomes e o relato do coronel Manuel Marcondes de Oliveira Melo)",
+  "Wikipédia, \"Independência ou Morte (quadro)\" — Pedro Américo terminou a tela em 1888; cavalos e fardas de gala são idealização"
  ]
 }
