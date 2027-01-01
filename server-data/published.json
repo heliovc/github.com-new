@@ -3741,7 +3741,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14a-tartaruga.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T13:31:26.260642-03:00",
+  "thumb_retry_after": "2027-01-01T19:41:21.443892-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-004220-erro-comment-c5-d14a-tartaruga.png)",
   "comment_retry_after": "2026-12-09T00:11:54.625757-03:00"
@@ -3763,7 +3763,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d14b-hamster.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T13:32:20.445066-03:00",
+  "thumb_retry_after": "2027-01-01T19:42:09.970174-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012438-erro-comment-c5-d14b-hamster.png)",
   "comment_retry_after": "2026-12-09T00:53:42.755562-03:00"
@@ -3862,7 +3862,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15a-polvo.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T13:33:19.604424-03:00",
+  "thumb_retry_after": "2027-01-01T19:42:54.990881-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-012635-erro-comment-c5-d15a-polvo.png)",
   "comment_retry_after": "2026-12-09T00:55:19.392546-03:00"
@@ -3966,7 +3966,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d16a-vagalume.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T13:34:14.906525-03:00",
+  "thumb_retry_after": "2027-01-01T19:43:45.595320-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-130241-erro-comment-c5-d16a-vagalume.png)"
  },
@@ -4167,7 +4167,7 @@
   "thumb_retry_after": "2027-01-01T16:01:45.895736-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T13:35:26.579234-03:00"
+  "comment_retry_after": "2027-01-01T19:44:38.961675-03:00"
  },
  "c5-x01-krill-encolhe": {
   "attempts": 1,
@@ -4313,7 +4313,7 @@
   "thumb_retry_after": "2026-12-15T14:44:22.345188-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T13:36:36.312160-03:00"
+  "comment_retry_after": "2027-01-01T19:45:37.926332-03:00"
  },
  "c5-longo-20261213": {
   "attempts": 1,
