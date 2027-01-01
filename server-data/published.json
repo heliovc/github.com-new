@@ -6070,6 +6070,8 @@
   "related_key": "cosmic-ep30-long",
   "pinned_comment": "Which fruit should we hold up next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
   "related_attempts": 1,
-  "related_done": "2027-01-01T09:01:33.518572-03:00"
+  "related_done": "2027-01-01T09:01:33.518572-03:00",
+  "comment_attempts": 1,
+  "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20270101-182339-erro-comment-cosmic-scale77-short.png)"
  }
 }
