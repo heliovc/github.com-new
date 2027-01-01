@@ -176,6 +176,17 @@ Visuais (vis.type):
   "comabloom": cometa 17P/Holmes (núcleo 3,4 km) com coma de 1,4 milhão de km > Sol (1,39); vis.mode = hook (Sol x coma na mesma escala, núcleo
              circulado) | burst (céu em Perseu, contador "× brighter" de mag 17 -> 2 em 42 h) | grow (coma passando do contorno do Sol + fila de 110
              Terras em escala) | core (núcleo com jatos + andarilho, 45 min) | grain (grão de 1 mm -> nuvem de 412 m sobre 4 campos de futebol) | tail (scale50).
+  "lightrace": Terra = uva de 2 cm -> a luz encolhe para 47 cm/s (1,7 km/h), mais lenta que andar (5 km/h); vis.mode = hook/tail (pista
+             de 2 raias: fóton x pessoa, Sol -> uva) | stick (metro de madeira em tempo REAL) | moon (uva -> pimenta 60 cm, 1,28 s) | street
+             (rua vista de cima com quarteirões, 235 m, 2 relógios: você 2:48 x luz 8:19) | bolt (barras km/h: luz, andar, bike, Bolt 22×)
+             | star (linha do tempo: andando 1,43 ano x luz 4,25 anos até Proxima, 63.000 km) (scale76).
+  "armlength": Terra = uva, Lua = grão de pimenta a 60 cm = um braço esticado; vis.mode = hook/tail (silhueta de perfil com braço esticado,
+             contorno iluminado, 2 lentes) | row (30 uvas rolam ao longo do braço) | iss (borda de uma uva gigante, anel da estação a 0,6 mm
+             x borda de cartão 0,76 mm) | apollo (trajetória em 8, contador 0 -> 3 dias) | cover (visão do olho: os dedos passam a pimenta
+             sobre o Sol-bola a 235 m, 0,52° x 0,53°, coroa) (scale77).
+Aprendizados (01/01): silhueta escura some no fundo escuro -> contorno por MaxFilter(7) do alfa na cor de destaque por baixo do corpo;
+  objeto escuro pequeno (pimenta) dentro de lente -> fundo claro de "toalha" na lente; cena "em escala" com 2 objetos: derive a posição
+  do 2º a partir do 1º (x2 = x1 + distância × px/cm), nunca de outra âncora.
 Aprendizados (20/12): zoom log de 7+ décadas deixa a tela vazia no meio -> manter um alvo (glow + círculo + rótulo) até o objeto final
   aparecer; galáxia gigante = recortar a área visível antes de redimensionar (nunca redimensionar o sprite inteiro para milhares de px).
 Aprendizados (17/12): Sol com glow ao lado de outro objeto "do mesmo tamanho" parece maior -> disco de borda dura (radial sem halo);
@@ -6081,10 +6092,10 @@ def frame(m, durs, gt, chunks, arr):
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
-    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons", "landmars", "seesaw", "jetloop", "gridiron", "phobos", "inchmile"):
+    elif v["type"] in ("jupsun", "andromeda", "redgiant", "sand", "magbubble", "sugarcube", "saturnfloat", "olympus", "hexagon", "moonmap", "sunspot", "carve", "sgra", "borehole", "waterball", "canyon", "ownwidth", "beltball", "pixel", "marathon", "beadjar", "moonchain", "pillars", "cometail", "ringgap", "moonplanet", "trappist", "shadow", "jets", "core", "disc", "sunshare", "suncore", "eclipse", "poolball", "drift", "geocorona", "comabloom", "pyramids", "neptune", "sunrow", "cupsys", "oort", "bennu", "marblemoon", "courtstar", "ringcore", "plateatom", "eggcrust", "paperfold", "fruitstand", "pitch", "dinorock", "granules", "cosmiccal", "unibus", "twomoons", "landmars", "seesaw", "jetloop", "gridiron", "phobos", "inchmile", "lightrace", "armlength"):
         {"jupsun": jupsun_vis, "andromeda": andromeda_vis, "redgiant": redgiant_vis, "sand": globals().get("sand_vis"), "magbubble": globals().get("magbubble_vis"),
          "sugarcube": globals().get("sugarcube_vis"), "saturnfloat": globals().get("saturnfloat_vis"), "olympus": globals().get("olympus_vis"),
-         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis"), "landmars": globals().get("landmars_vis"), "seesaw": globals().get("seesaw_vis"), "jetloop": globals().get("jetloop_vis"), "gridiron": globals().get("gridiron_vis"), "phobos": globals().get("phobos_vis"), "inchmile": globals().get("inchmile_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
+         "hexagon": globals().get("hexagon_vis"), "moonmap": globals().get("moonmap_vis"), "sunspot": globals().get("sunspot_vis"), "carve": globals().get("carve_vis"), "sgra": globals().get("sgra_vis"), "borehole": globals().get("borehole_vis"), "waterball": globals().get("waterball_vis"), "canyon": globals().get("canyon_vis"), "ownwidth": globals().get("ownwidth_vis"), "beltball": globals().get("beltball_vis"), "pixel": globals().get("pixel_vis"), "marathon": globals().get("marathon_vis"), "beadjar": globals().get("beadjar_vis"), "moonchain": globals().get("moonchain_vis"), "pillars": globals().get("pillars_vis"), "cometail": globals().get("cometail_vis"), "ringgap": globals().get("ringgap_vis"), "moonplanet": globals().get("moonplanet_vis"), "trappist": globals().get("trappist_vis"), "shadow": globals().get("shadow_vis"), "jets": globals().get("jets_vis"), "core": globals().get("core_vis"), "disc": globals().get("disc_vis"), "sunshare": globals().get("sunshare_vis"), "suncore": globals().get("suncore_vis"), "eclipse": globals().get("eclipse_vis"), "poolball": globals().get("poolball_vis"), "drift": globals().get("drift_vis"), "geocorona": globals().get("geocorona_vis"), "comabloom": globals().get("comabloom_vis"), "pyramids": globals().get("pyramids_vis"), "neptune": globals().get("neptune_vis"), "sunrow": globals().get("sunrow_vis"), "cupsys": globals().get("cupsys_vis"), "oort": globals().get("oort_vis"), "bennu": globals().get("bennu_vis"), "marblemoon": globals().get("marblemoon_vis"), "courtstar": globals().get("courtstar_vis"), "ringcore": globals().get("ringcore_vis"), "plateatom": globals().get("plateatom_vis"), "eggcrust": globals().get("eggcrust_vis"), "paperfold": globals().get("paperfold_vis"), "fruitstand": globals().get("fruitstand_vis"), "pitch": globals().get("pitch_vis"), "dinorock": globals().get("dinorock_vis"), "granules": globals().get("granules_vis"), "cosmiccal": globals().get("cosmiccal_vis"), "unibus": globals().get("unibus_vis"), "twomoons": globals().get("twomoons_vis"), "landmars": globals().get("landmars_vis"), "seesaw": globals().get("seesaw_vis"), "jetloop": globals().get("jetloop_vis"), "gridiron": globals().get("gridiron_vis"), "phobos": globals().get("phobos_vis"), "inchmile": globals().get("inchmile_vis"), "lightrace": globals().get("lightrace_vis"), "armlength": globals().get("armlength_vis")}[v["type"]](img, v, th, t, d, easeio((t - 0.2) / max(0.8, d * 0.8)))
         hl = v.get("head") or m.BIG
         text(img, (W / 2, 170), hl["num"], 124 if len(hl["num"]) < 12 else 100, tuple(th["accent"]), stroke=4)
         text(img, (W / 2, 280), hl["top"], 52, (255, 255, 255), stroke=3)
@@ -8642,6 +8653,267 @@ def inchmile_vis(img, v, th, t, dur, bp):
             yy = 1060 + i * 0; xx = 160 + i * 84; d.rounded_rectangle([xx, 1030, xx + 70, 1060], 8, fill=acc)
         text(img, (540, 1300), f"trip {min(10, max(1, k2 + 1)) if q > 0 else 0} of 10", 80, acc, w="Black", stroke=5)
         text(img, (540, 1385), f"{q * 2.5:.2f} million miles", 40, (255, 255, 255), w="Bold", stroke=3)
+        return
+
+# ---- scale76: "lightrace" — Earth shrunk to a 2 cm grape (1 cm = 6,371 km). Light (299,792.458 km/s) shrinks to 47.1 cm/s = 1.69 km/h;
+# a typical walk (~1.4 m/s, 5 km/h) is 3.0× faster, Usain Bolt's 100 m record pace (100 m / 9.58 s = 10.44 m/s) 22×. Sun (2.18 m ball)
+# to grape = 234.8 m: light 8 min 19 s (499 s) vs walking 2 min 48 s. Grape -> peppercorn Moon 60.3 cm: 1.28 s. Proxima 4.2465 ly =
+# 63,059 km at this scale: light 4.25 yr vs walking nonstop 1.43 yr. Visual NEW: two-lane race track (photon with comet streak vs walker),
+# metre stick in REAL scaled time, top-down street with house blocks + two race clocks, horizontal speed bars, two-year timeline.
+# Modes: hook/tail | stick | moon | street | bolt | star. Theme: photon teal + walker pink on deep teal.
+LR_V = 47.0558  # cm/s
+def _lr_photon(img, x, y, col, a=1.0, tail=90, r=11):
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for k in range(18):
+        u = k / 18; dl.ellipse([x - tail * u - r * (1 - u), y - r * (1 - u) * 0.8, x - tail * u + r * (1 - u), y + r * (1 - u) * 0.8], fill=col + (int(110 * a * (1 - u)),))
+    for k in range(5, 0, -1): dl.ellipse([x - r * k * 0.8, y - r * k * 0.8, x + r * k * 0.8, y + r * k * 0.8], fill=col + (int(26 * a),))
+    dl.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(255 * a))); img.alpha_composite(lay)
+def _lr_walker(img, x, yb, h, col, t, a=1.0):
+    d = ImageDraw.Draw(img); c = mix((5, 7, 15), col, a); u = h / 100; sw = math.sin(t * 7) * 14 * u
+    d.ellipse([x - 9 * u, yb - 100 * u, x + 9 * u, yb - 82 * u], fill=c)
+    d.line([(x, yb - 82 * u), (x + 2 * u, yb - 44 * u)], fill=c, width=max(3, int(9 * u)))
+    d.line([(x + 2 * u, yb - 44 * u), (x - 10 * u + sw, yb)], fill=c, width=max(3, int(8 * u)))
+    d.line([(x + 2 * u, yb - 44 * u), (x + 10 * u - sw, yb)], fill=c, width=max(3, int(8 * u)))
+    d.line([(x + 1 * u, yb - 74 * u), (x - 12 * u - sw * 0.7, yb - 50 * u)], fill=c, width=max(2, int(6 * u)))
+    d.line([(x + 1 * u, yb - 74 * u), (x + 14 * u + sw * 0.7, yb - 52 * u)], fill=c, width=max(2, int(6 * u)))
+def _lr_track(img, th, t, pw, pl, a=1.0, y0=640):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); x0, x1 = 150, 930
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for i, yy in enumerate((y0, y0 + 300)):
+        dl.rounded_rectangle([60, yy - 110, W - 60, yy + 110], 30, fill=(150, 60, 50, int(200 * a)) if i == 1 else (20, 60, 70, int(210 * a)))
+        for s_ in (-1, 1): dl.line([(60, yy + s_ * 110), (W - 60, yy + s_ * 110)], fill=(240, 240, 245, int(200 * a)), width=4)
+        dl.line([(x1, yy - 110), (x1, yy + 110)], fill=(255, 255, 255, int(255 * a)), width=8)
+    img.alpha_composite(lay)
+    _fs_sundisc(img, 92, y0 + 150, 64, a)
+    text(img, (92, y0 + 150), "SUN", 28, (110, 50, 10), w="Black", a=a)
+    R.paste_c(img, _fs_fruit("grape", 18), x1 + 60, y0 + 150, a)
+    text(img, (x1 + 60, y0 + 196), "EARTH", 24, (255, 255, 255), w="Black", stroke=3, a=a)
+    xp = lerp(x0, x1, pl); xw = lerp(x0, x1, pw)
+    _lr_photon(img, xp, y0 + 10, acc, a, tail=110)
+    _lr_walker(img, xw, y0 + 300 + 70, 130, (255, 255, 255), t, a)
+    text(img, (150, y0 - 70), "LIGHT · 1.7 km/h", 38, acc, w="Black", stroke=4, anchor="lm", a=a)
+    text(img, (150, y0 + 230), "YOU · 5 km/h", 38, acc2, w="Black", stroke=4, anchor="lm", a=a)
+def _lr_hook(img, th, t):
+    u = (t * 0.03) % 0.12
+    _lr_track(img, th, t, 0.66 + u, 0.22 + u / 3)
+    text(img, (540, 1290), "you win the race", 64, (255, 255, 255), w="Black", stroke=5)
+    text(img, (540, 1370), "if Earth were a grape", 40, tuple(th["accent2"]), w="ExtraBold", stroke=4)
+def lightrace_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _lr_hook(img, th, t); return
+    if mode == "stick":
+        k = 8.6; x0, y = 110, 900; d = ImageDraw.Draw(img)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([x0 - 20, y, x0 + 100 * k + 20, y + 90], 8, fill=(232, 214, 160, 255), outline=(150, 120, 60, 255), width=3)
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        for c_ in range(0, 101):
+            x = x0 + c_ * k; hh = 46 if c_ % 10 == 0 else (30 if c_ % 5 == 0 else 16)
+            d.line([(x, y), (x, y + hh)], fill=(50, 36, 14), width=3 if c_ % 10 == 0 else 2)
+            if c_ % 10 == 0 and 0 < c_ < 100: d.text((x, y + 68), str(c_), font=F(24, "Black"), fill=(50, 36, 14), anchor="mm")
+        d.text((x0 + 100 * k - 6, y + 68), "1 m", font=F(24, "Black"), fill=(50, 36, 14), anchor="rm")
+        tt = max(0.0, t - 0.4); cm = (tt * LR_V) % 100.0
+        _lr_photon(img, x0 + cm * k, y - 60, acc, tail=min(140, cm * k))
+        text(img, (540, 700), f"{tt:.1f} s", 96, acc, w="Black", stroke=5)
+        text(img, (540, 800), "real time, no speed-up", 34, (230, 235, 245), w="Bold", stroke=3)
+        text(img, (540, 1120), "47 cm every second", 60, (255, 255, 255), w="Black", stroke=5)
+        text(img, (540, 1200), "(real light: 7.5 laps of Earth per second)", 32, (200, 210, 225), w="Bold", stroke=3, a=ease((t - 1.5) / 0.6))
+        return
+    if mode == "moon":
+        k = 13.5; x0, y = 135, 980
+        R.paste_c(img, _fs_fruit("grape", 1.0 * k), x0, y); R.paste_c(img, _fs_fruit("pepper", 0.2727 * k), x0 + 60.3 * k, y)
+        d = ImageDraw.Draw(img)
+        for c_ in range(0, 61, 10):
+            x = x0 + c_ * k; d.line([(x, y + 60), (x, y + 80)], fill=(210, 215, 235), width=3); d.text((x, y + 104), str(c_), font=F(24, "Bold"), fill=(200, 205, 225), anchor="mm")
+        d.line([(x0, y + 60), (x0 + 60 * k, y + 60)], fill=(210, 215, 235), width=2)
+        text(img, (x0, y - 70), "EARTH", 34, acc2, w="Black", stroke=4); text(img, (x0 + 60.3 * k, y - 70), "MOON", 34, (235, 225, 210), w="Black", stroke=4)
+        tt = max(0.0, t - 0.4); ph = tt % 1.9; q = min(1.0, ph / 1.282)
+        _lr_photon(img, x0 + 16 + (60.3 * k - 20) * q, y, acc, tail=min(120, 800 * q), r=9, a=1.0 if ph < 1.6 else 0.3)
+        text(img, (540, 720), f"{min(ph, 1.282):.2f} s", 100, acc, w="Black", stroke=5)
+        text(img, (540, 1250), "60 cm in 1.3 seconds", 58, (255, 255, 255), w="Black", stroke=5)
+        return
+    if mode == "street":
+        y0, y1 = 460, 1400; xs = 540; d = ImageDraw.Draw(img)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rectangle([xs - 130, y0, xs + 130, y1], fill=(46, 50, 62, 255))
+        for yy in range(y0 + 10, y1, 60): dl.rectangle([xs - 5, yy, xs + 5, yy + 30], fill=(235, 210, 90, 255))
+        rg = random.Random(76)
+        for side in (-1, 1):
+            yy = y0
+            while yy < y1 - 40:
+                h_ = rg.randint(60, 110); x_a = xs + side * 160; x_b = xs + side * rg.randint(300, 420)
+                dl.rectangle([min(x_a, x_b), yy, max(x_a, x_b), yy + h_], fill=(rg.randint(60, 90), rg.randint(70, 95), rg.randint(90, 120), 255))
+                yy += h_ + 18
+        img.alpha_composite(lay); d = ImageDraw.Draw(img)
+        _fs_sundisc(img, xs, y0 - 10, 40); R.paste_c(img, _fs_fruit("grape", 10), xs, y1 + 12)
+        text(img, (xs + 60, y0 - 10), "SUN · 2.2 m ball", 30, acc, w="Black", stroke=3, anchor="lm")
+        text(img, (xs + 30, y1 + 14), "EARTH · grape", 30, acc2, w="Black", stroke=3, anchor="lm")
+        text(img, (xs - 420, (y0 + y1) / 2), "235 m", 46, (255, 255, 255), w="Black", stroke=4, anchor="lm")
+        q = max(0.0, min(1.0, (t - 0.4) / max(0.8, dur * 0.82))); T = q * 520
+        fw, fl = min(1.0, T / 167.7), min(1.0, T / 499.0)
+        _lr_photon(img, xs - 60, lerp(y0 + 30, y1 - 20, fl), acc, tail=0, r=10)
+        _lr_walker(img, xs + 60, lerp(y0 + 30, y1 - 20, fw) + 40, 70, acc2, t if fw < 1 else 0)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle([600, 1000, 1040, 1270], 24, fill=(6, 12, 16, 235), outline=acc + (200,), width=3); img.alpha_composite(lay)
+        fm = lambda s: f"{int(round(s) // 60)}:{int(round(s) % 60):02d}"
+        text(img, (820, 1060), "YOU  " + fm(min(T, 167.7)) + ("  ✓" if fw >= 1 else ""), 46, acc2, w="Black")
+        text(img, (820, 1140), "LIGHT  " + fm(min(T, 499.0)), 46, acc, w="Black")
+        text(img, (820, 1215), "clocks sped up", 24, (190, 200, 215), w="Bold")
+        return
+    if mode == "bolt":
+        rows = [("light (shrunk)", 1.694, acc), ("walking", 5.0, acc2), ("cycling", 20.0, (255, 255, 255)), ("Usain Bolt", 37.58, (255, 210, 90))]
+        x0, x1 = 110, 970; y = 560; vmax = 40.0
+        for i, (lab, kmh, col) in enumerate(rows):
+            st = 0.3 + i * dur * 0.16; q = easeio((t - st) / 0.7)
+            if q <= 0: continue
+            yy = y + i * 210; d = ImageDraw.Draw(img)
+            text(img, (x0, yy), lab.upper(), 38, col, w="Black", stroke=4, anchor="lm", a=min(1, q * 2))
+            w_ = (x1 - x0) * kmh / vmax * q
+            d.rounded_rectangle([x0, yy + 40, x0 + max(12, w_), yy + 100], 14, fill=mix((5, 7, 15), col, 0.9))
+            text(img, (min(x0 + w_ + 20, x1 - 160), yy + 70), f"{kmh * q:.1f} km/h", 34, (255, 255, 255), w="Black", stroke=4, anchor="lm", a=q)
+        text(img, (540, 1420), "Bolt: 22× faster than light", 56, (255, 210, 90), w="Black", stroke=5, a=ease((t - dur * 0.75) / 0.4))
+        return
+    if mode == "star":
+        x0, x1 = 120, 960; yrs = 5.0; d = ImageDraw.Draw(img)
+        for yv in range(0, 6):
+            x = lerp(x0, x1, yv / yrs); d.line([(x, 560), (x, 1180)], fill=(70, 90, 100), width=2)
+            d.text((x, 1215), f"{yv} yr", font=F(28, "Bold"), fill=(200, 210, 225), anchor="mm")
+        q = max(0.0, min(1.0, (t - 0.3) / max(0.8, dur * 0.75))); T = q * 4.6
+        for i, (lab, need, col) in enumerate((("YOU, walking nonstop", 1.427, acc2), ("LIGHT", 4.2465, acc))):
+            yy = 700 + i * 300; f = min(1.0, T / need); xe = lerp(x0, x1, need / yrs * f)
+            d.rounded_rectangle([x0, yy, max(x0 + 10, xe), yy + 70], 16, fill=mix((5, 7, 15), col, 0.85))
+            text(img, (x0, yy - 95), lab, 38, col, w="Black", stroke=4, anchor="lm")
+            if f >= 1: text(img, (xe + 14, yy + 35), f"{need:.2f} yr ✓" if i == 0 else f"{need:.2f} yr", 34, (255, 255, 255), w="Black", stroke=4, anchor="lm")
+            if i == 0: _lr_walker(img, xe, yy - 2, 56, (255, 255, 255), t if f < 1 else 0)
+            else: _lr_photon(img, xe, yy + 35, (255, 255, 255), tail=0, r=9)
+        text(img, (540, 470), "to the nearest star: 63,000 km", 44, (255, 255, 255), w="Black", stroke=4)
+        text(img, (540, 1340), "you arrive 2.8 years early", 58, acc2, w="Black", stroke=5, a=ease((T - 4.25) / 0.3))
+        return
+
+# ---- scale77: "armlength" — Earth shrunk to a 2 cm grape (1 cm = 6,371 km): the Moon (3,474.8 km) is a 5.5 mm peppercorn 60.3 cm away
+# (perigee 363,300 -> 57.0 cm, apogee 405,500 -> 63.6 cm; NASA), about an arm's length. 30.2 grapes fill the gap. ISS at ~400–420 km
+# = 0.63–0.66 mm above the skin, thinner than a credit card (ISO/IEC 7810 ID-1: 0.76 mm). Apollo 11 crossed it in ~3 days (launch 16 Jul
+# 1969, lunar orbit 19 Jul). Peppercorn at arm's length spans 0.518° and the 2.18 m Sun ball 234.8 m away 0.533° -> it just covers it.
+# Visual NEW: side silhouette (head, shoulder, outstretched arm, pinching fingers) with rim light; 30 grapes rolling along the arm;
+# giant grape limb with the ISS ring and a credit card edge at one scale; free-return figure-8 path with a day counter; eye view: fingertips
+# slide the peppercorn over a distant Sun ball, corona appears. Modes: hook/tail | row | iss | apollo | cover. Theme: peach + ice on violet.
+AL_K = 11.5; AL_EYE = (150, 860); AL_Y = 900
+AL_TIP = (AL_EYE[0] + 120 + 60.3 * AL_K + 18, AL_Y)  # grape at eye + 120 px, peppercorn at tip − 18 px: exactly 60.3 cm apart
+def _al_body(img, th, a=1.0, rim=True):
+    acc = tuple(th["accent"]); lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    body = (40, 38, 66, int(250 * a)); ex, ey = AL_EYE; tx, ty = AL_TIP
+    dl.ellipse([ex - 120, ey - 130, ex + 60, ey + 70], fill=body)                      # head
+    dl.polygon([(ex + 52, ey - 20), (ex + 86, ey + 18), (ex + 50, ey + 30)], fill=body)    # nose
+    dl.rectangle([ex - 80, ey + 40, ex + 10, ey + 130], fill=body)                     # neck
+    dl.rounded_rectangle([ex - 200, ey + 110, ex + 120, H + 50], 90, fill=body)         # torso
+    dl.rounded_rectangle([ex + 20, AL_Y + 110, tx - 70, AL_Y + 176], 32, fill=body)     # arm (shoulder -> wrist)
+    dl.ellipse([tx - 110, AL_Y + 90, tx - 10, AL_Y + 190], fill=body)                  # hand
+    dl.rounded_rectangle([tx - 40, AL_Y + 24, tx + 4, AL_Y + 130], 20, fill=body)      # index finger up to the pinch
+    dl.rounded_rectangle([tx - 30, AL_Y + 110, tx + 14, AL_Y + 150], 18, fill=body)    # thumb
+    if rim:
+        A = lay.getchannel("A"); ring = Image.new("RGBA", img.size, acc + (0,))
+        ring.putalpha(A.filter(ImageFilter.MaxFilter(7)).point(lambda v_: int(v_ * 0.85)))
+        img.alpha_composite(ring)
+    img.alpha_composite(lay)
+def _al_fruits(img, th, t, a=1.0, lab=True, gx=None):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); ex = AL_EYE[0] + 120 if gx is None else gx
+    R.paste_c(img, _fs_fruit("grape", AL_K), ex, AL_Y, a)
+    R.paste_c(img, _fs_fruit("pepper", 0.2727 * AL_K + 0.6), AL_TIP[0] - 18, AL_Y + 14, a)
+    if lab:
+        d = ImageDraw.Draw(img); pul = 0.5 + 0.5 * math.sin(t * 5)
+        K.dashed_circle(d, ex, AL_Y, 26 + 3 * pul, acc2, 4); K.dashed_circle(d, AL_TIP[0] - 18, AL_Y + 14, 16 + 3 * pul, acc, 4)
+def _al_dim(img, th, a=1.0, y=700, lab="60 cm"):
+    d = ImageDraw.Draw(img); x0, x1 = AL_EYE[0] + 120, AL_TIP[0] - 18; c = mix((5, 7, 15), (255, 255, 255), a)
+    d.line([(x0, y), (x1, y)], fill=c, width=4)
+    for x in (x0, x1): d.line([(x, y - 18), (x, y + 18)], fill=c, width=4)
+    text(img, ((x0 + x1) / 2, y - 48), lab, 56, (255, 255, 255), w="Black", stroke=5, a=a)
+def _al_hook(img, th, t):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"])
+    _al_body(img, th); _al_fruits(img, th, t); _al_dim(img, th, y=735, lab="60 cm ≈ your arm")
+    text(img, (AL_EYE[0] + 120, AL_Y - 70), "EARTH", 34, acc2, w="Black", stroke=4)
+    text(img, (AL_TIP[0] - 18, AL_Y - 70), "MOON", 34, acc, w="Black", stroke=4)
+    def cloth(L): ImageDraw.Draw(L).rectangle([0, 0, L.width, L.height], fill=(232, 222, 200, 255))
+    def lg(L): cloth(L); lr = L.width // 2; R.paste_c(L, _fs_fruit("grape", 80), lr, lr)
+    def lp(L): cloth(L); lr = L.width // 2; R.paste_c(L, _fs_fruit("pepper", 21.8), lr, lr)
+    _lensclip(img, (330, 450), 95, None, lg); _lensclip(img, (800, 450), 95, None, lp)
+    text(img, (330, 585), "grape · 2 cm", 32, acc2, w="Black", stroke=4); text(img, (800, 585), "peppercorn · 5.5 mm", 32, acc, w="Black", stroke=4)
+def armlength_vis(img, v, th, t, dur, bp):
+    acc, acc2 = tuple(th["accent"]), tuple(th["accent2"]); mode = v.get("mode", "hook")
+    if mode in ("hook", "tail"): _al_hook(img, th, t); return
+    if mode == "row":
+        _al_body(img, th); _al_fruits(img, th, t, lab=False); _al_dim(img, th, y=1240, lab="")
+        q = max(0.0, min(1.0, (t - 0.3) / max(0.8, dur * 0.72))); n = int(q * 30.2 + 0.001)
+        gx0 = AL_EYE[0] + 120
+        for i in range(1, min(n, 29) + 1):
+            R.paste_c(img, _fs_fruit("grape", AL_K), gx0 + i * 2 * AL_K, AL_Y)
+        text(img, (540, 560), f"{min(30, n)} grapes", 110, acc2, w="Black", stroke=5)
+        text(img, (540, 670), "fill the gap to the Moon", 46, (255, 255, 255), w="Black", stroke=4)
+        text(img, (540, 1300), "57 cm closest · 64 cm farthest", 38, (225, 230, 245), w="Bold", stroke=3, a=ease((q - 0.85) / 0.15))
+        return
+    if mode == "iss":
+        k = 460.0  # px per cm
+        gc = (540, 1100 + 1.0 * k); gr = 1.0 * k
+        big = _fs_fruit("grape", gr); R.paste_c(img, big, gc[0], gc[1])
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        ri = gr * 1.06 + 0.063 * k  # grape sprite is 6% wider horizontally; use the top (vertical radius) for the ring
+        rv = gr + 0.063 * k
+        dl.ellipse([gc[0] - rv, gc[1] - rv, gc[0] + rv, gc[1] + rv], outline=acc + (255,), width=4)
+        img.alpha_composite(lay)
+        ang = -math.pi / 2 + math.sin(t * 0.9) * 0.55; ix, iy = gc[0] + rv * math.cos(ang), gc[1] + rv * math.sin(ang)
+        d = ImageDraw.Draw(img); d.rectangle([ix - 14, iy - 3, ix + 14, iy + 3], fill=(255, 255, 255)); d.rectangle([ix - 3, iy - 8, ix + 3, iy + 8], fill=(255, 255, 255))
+        cq = ease((t - dur * 0.45) / 0.5)
+        if cq > 0:
+            ch = 0.076 * k; cx0 = 640; top = gc[1] - math.sqrt(gr * gr - (cx0 - gc[0]) ** 2) - 2
+            lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.rectangle([cx0, top - ch - 180 * (1 - cq), cx0 + 330, top - 180 * (1 - cq)], fill=(120, 170, 235, int(255 * cq)), outline=(255, 255, 255, int(255 * cq)), width=2)
+            img.alpha_composite(lay)
+            text(img, (cx0 + 165, top - ch - 40 - 180 * (1 - cq)), "credit card edge · 0.76 mm", 28, (255, 255, 255), w="Black", stroke=4, a=cq)
+        text(img, (540, gc[1] - gr - 150), "SPACE STATION", 44, acc, w="Black", stroke=4)
+        text(img, (540, 560), "0.6 mm", 120, acc, w="Black", stroke=5)
+        text(img, (540, 670), "above the grape's skin", 46, (255, 255, 255), w="Black", stroke=4)
+        return
+    if mode == "apollo":
+        _al_body(img, th, a=0.55, rim=False); _al_fruits(img, th, t, lab=False)
+        gx, px_ = AL_EYE[0] + 120, AL_TIP[0] - 18
+        pts = []
+        for i in range(201):
+            u = i / 200
+            if u < 0.5: s = u / 0.5; x = lerp(gx + 20, px_ - 30, s); y = AL_Y - math.sin(s * math.pi) * 90
+            else:
+                s = (u - 0.5) / 0.5; ang = math.pi + s * 2 * math.pi
+                x = px_ + 30 * math.cos(ang) * -1; y = AL_Y + 14 + 30 * math.sin(ang)
+            pts.append((x, y))
+        d = ImageDraw.Draw(img)
+        for p0, p1 in zip(pts[:100:2], pts[1:101:2]): d.line([p0, p1], fill=(230, 235, 255), width=3)
+        q = max(0.0, min(1.0, (t - 0.3) / max(0.8, dur * 0.72))); idx = int(q * 100)
+        sx, sy = pts[min(idx, 100)]; d.ellipse([sx - 9, sy - 9, sx + 9, sy + 9], fill=acc)
+        if q >= 1:
+            ang = t * 3; d.ellipse([px_ + 30 * math.cos(ang) - 7, AL_Y + 14 + 30 * math.sin(ang) - 7, px_ + 30 * math.cos(ang) + 7, AL_Y + 14 + 30 * math.sin(ang) + 7], fill=acc)
+        text(img, (gx, AL_Y + 60), "EARTH", 30, acc2, w="Black", stroke=4); text(img, (px_, AL_Y + 70), "MOON", 30, acc, w="Black", stroke=4)
+        text(img, (540, 560), f"day {q * 3:.1f}", 110, acc, w="Black", stroke=5)
+        text(img, (540, 670), "Apollo 11, July 1969", 46, (255, 255, 255), w="Black", stroke=4)
+        text(img, (540, 1260), "3 days to cross your arm", 54, acc2, w="Black", stroke=5, a=ease((q - 0.9) / 0.1))
+        return
+    if mode == "cover":
+        c = (540, 900); rs = 150; rp = rs * 0.518 / 0.533
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([60, 420, W - 60, 1380], 40, fill=(12, 10, 30, 255))
+        dl.rectangle([60, 1240, W - 60, 1380], fill=(26, 22, 40, 255))
+        img.alpha_composite(lay)
+        q = easeio((t - 0.4) / max(0.8, dur * 0.55)); cov = q
+        if cov > 0.985:
+            if 150 not in _cor46: _cor46[150] = _corona46(150)
+            R.paste_c(img, _cor46[150], *c, min(1.0, (cov - 0.985) * 80))
+        _fs_sundisc(img, c[0], c[1], rs)
+        off = (1 - cov) * 2.4 * rs; pc = (c[0] + off, c[1] + off * 0.35)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        body = (40, 38, 66, 255)
+        dl.rounded_rectangle([pc[0] - 70, pc[1] + rp * 0.7, pc[0] + 40, pc[1] + 700], 55, fill=body)            # index finger from below
+        dl.rounded_rectangle([pc[0] + 30, pc[1] + rp * 0.2, pc[0] + 150, pc[1] + 650], 60, fill=body)           # thumb
+        dl.ellipse([pc[0] - rp, pc[1] - rp, pc[0] + rp, pc[1] + rp], fill=(44, 32, 26, 255))
+        m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rounded_rectangle([60, 420, W - 60, 1380], 40, fill=255)
+        lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel("A")), np.asarray(m)))); img.alpha_composite(lay)
+        text(img, (540, 560), "0.52° vs 0.53°", 96, acc, w="Black", stroke=5)
+        text(img, (540, 1320), "peppercorn at arm's length · Sun ball 235 m away", 30, (235, 235, 245), w="Bold", stroke=3)
+        text(img, (540, 1450), "a perfect eclipse", 60, (255, 255, 255), w="Black", stroke=5, a=ease((cov - 0.98) / 0.02))
         return
 
 def tts(beats, outdir, voice):
