@@ -3884,7 +3884,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d15b-coruja.jpg",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T01:21:30.495399-03:00",
+  "thumb_retry_after": "2027-01-01T07:31:33.135890-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20261209-021235-erro-comment-c5-d15b-coruja.png)",
   "comment_retry_after": "2026-12-09T01:42:06.565362-03:00"
@@ -4331,7 +4331,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T01:22:21.079515-03:00"
+  "comment_retry_after": "2027-01-01T07:32:27.163821-03:00"
  },
  "cosmic-rank36-short": {
   "attempts": 1,
@@ -4413,7 +4413,7 @@
   "thumb_retry_after": "2027-01-01T02:12:55.653657-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T01:23:19.650146-03:00"
+  "comment_retry_after": "2027-01-01T07:33:25.674767-03:00"
  },
  "cosmic-rank37-short": {
   "attempts": 1,
@@ -4492,10 +4492,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d22a-sauva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T01:24:58.937278-03:00",
+  "thumb_retry_after": "2027-01-01T07:35:22.703677-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T01:24:09.730787-03:00"
+  "comment_retry_after": "2027-01-01T07:34:18.949720-03:00"
  },
  "cosmic-rank38-short": {
   "attempts": 1,
@@ -4651,10 +4651,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d23a-aedes.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T01:26:58.095405-03:00",
+  "thumb_retry_after": "2027-01-01T07:37:11.912980-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T01:26:06.941327-03:00"
+  "comment_retry_after": "2027-01-01T07:36:24.013663-03:00"
  },
  "c5-longo-20261216": {
   "attempts": 1,
@@ -4768,7 +4768,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d24a-sagui.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T01:27:50.555330-03:00",
+  "thumb_retry_after": "2027-01-01T07:37:56.506988-03:00",
   "comment_attempts": 2,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T03:42:04.327828-03:00"
@@ -4796,7 +4796,7 @@
   "thumb_retry_after": "2027-01-01T01:33:39.216915-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T01:28:52.744549-03:00"
+  "comment_retry_after": "2027-01-01T07:38:50.351921-03:00"
  },
  "c5-d25a-abelha": {
   "attempts": 1,
