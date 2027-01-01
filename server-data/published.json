@@ -4048,7 +4048,7 @@
   "thumb_retry_after": "2027-01-01T10:21:57.601304-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T09:02:28.722966-03:00"
+  "comment_retry_after": "2027-01-01T15:21:17.679232-03:00"
  },
  "cosmic-ep24-long": {
   "attempts": 1,
@@ -5156,7 +5156,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d28a-escorpiao.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T09:03:19.142792-03:00",
+  "thumb_retry_after": "2027-01-01T15:22:12.917657-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T13:53:45.502876-03:00"
