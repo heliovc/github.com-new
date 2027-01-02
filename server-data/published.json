@@ -4793,7 +4793,7 @@
   "related_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytcp-video-pick-dialog\") to be visible\n (20261216-074237-erro-related-c5-x02-cupim-rainha.png)",
   "thumb_attempts": 2,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:21:39.544393-03:00",
+  "thumb_retry_after": "2027-01-02T14:40:05.167161-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T14:29:14.540026-03:00"
@@ -4815,7 +4815,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d25a-abelha.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:22:24.625310-03:00",
+  "thumb_retry_after": "2027-01-02T14:41:02.257167-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T09:02:18.071658-03:00"
@@ -5077,7 +5077,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:23:26.317185-03:00"
+  "comment_retry_after": "2027-01-02T14:41:54.057024-03:00"
  },
  "cosmic-rank44-short": {
   "attempts": 1,
@@ -5159,7 +5159,7 @@
   "thumb_retry_after": "2027-01-02T09:51:57.015503-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:24:27.249361-03:00"
+  "comment_retry_after": "2027-01-02T14:42:45.943121-03:00"
  },
  "cosmic-rank45-short": {
   "attempts": 1,
@@ -5258,7 +5258,7 @@
   "thumb_retry_after": "2027-01-02T09:21:36.328827-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:25:44.027909-03:00"
+  "comment_retry_after": "2027-01-02T14:43:34.298267-03:00"
  },
  "c5-d30a-besouro": {
   "attempts": 1,
@@ -5280,7 +5280,7 @@
   "thumb_retry_after": "2027-01-02T09:22:23.962865-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:26:51.552511-03:00"
+  "comment_retry_after": "2027-01-02T14:44:23.723744-03:00"
  },
  "c5-longo-20261223": {
   "attempts": 1,
@@ -5357,10 +5357,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d31a-louva.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:28:54.621849-03:00",
+  "thumb_retry_after": "2027-01-02T14:46:11.006607-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:27:57.283242-03:00"
+  "comment_retry_after": "2027-01-02T14:45:19.505030-03:00"
  },
  "cosmic-scale59-short": {
   "attempts": 2,
@@ -5420,10 +5420,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:32:11.009539-03:00",
+  "thumb_retry_after": "2027-01-02T14:47:54.464508-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:31:19.914356-03:00"
+  "comment_retry_after": "2027-01-02T14:47:07.152210-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:32:59.845123-03:00",
+  "thumb_retry_after": "2027-01-02T14:48:50.645827-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T10:34:27.613672-03:00"
@@ -5808,7 +5808,7 @@
   "thumb_retry_after": "2027-01-02T10:37:58.081517-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T08:34:07.157527-03:00"
+  "comment_retry_after": "2027-01-02T14:49:42.298826-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
@@ -5951,7 +5951,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d39a-picapau.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T08:35:07.604263-03:00",
+  "thumb_retry_after": "2027-01-02T14:50:38.121473-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T13:21:14.374807-03:00"
@@ -6107,5 +6107,41 @@
   "kind": "long",
   "publish_at": "2027-01-03T10:30:00-03:00",
   "pinned_comment": "Qual bicho vem na próxima semana?"
+ },
+ "cosmic-scale78-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/3t8P34aoCzI",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-02T12:15:00-03:00",
+  "at": "2027-01-02T08:34:47.845629-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Squash Every Moon in the Solar System Into One Ball. It's Bigger Than Mars #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-02T12:15:00-03:00",
+  "related_key": "cosmic-ep28-long",
+  "pinned_comment": "Which moon surprised you most? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
+  "related_attempts": 1,
+  "related_done": "2027-01-02T08:53:11.545508-03:00"
+ },
+ "cosmic-scale79-short": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/cc3bwHgUp-4",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-02T18:15:00-03:00",
+  "at": "2027-01-02T08:37:55.513285-03:00",
+  "error": null,
+  "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+  "title": "Shrink the Solar System to a Pizza. The Sun Is Thinner Than a Hair #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-02T18:15:00-03:00",
+  "related_key": "cosmic-ep30-long",
+  "pinned_comment": "What everyday object should we shrink the universe into next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
+  "related_attempts": 1,
+  "related_done": "2027-01-02T08:54:39.455488-03:00"
  }
 }
