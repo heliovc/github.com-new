@@ -1,0 +1,174 @@
+{
+ "key": "c5-longo-20270103",
+ "format": "compilation",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "music": {
+  "bpm": 90,
+  "root": 53,
+  "prog": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "seed": 463,
+  "inst": "pluck",
+  "density": 0.5
+ },
+ "intro": {
+  "headline": "10 BICHOS",
+  "text": [
+   "Um peixe de rio dá choque de *860 volts*.",
+   "Outro vive com *8 quilômetros* de mar em cima.",
+   "E um besouro de 2 centímetros se guia pela *Via Láctea*.",
+   "Hoje você vai ser *10* bichos diferentes.",
+   "Do fundo do mar até o céu da savana, cada um mostra como uma coisa funciona *por dentro*."
+  ]
+ },
+ "items": [
+  {
+   "dir": "d34a-poraque",
+   "name": "PORAQUÊ",
+   "chapter": "Poraquê, o peixe-elétrico",
+   "bridge": [
+    "Começando num rio da Amazônia, de água barrenta.",
+    "Ali mora um peixe que é uma *pilha* viva.",
+    "E ele nem enxerga direito."
+   ]
+  },
+  {
+   "dir": "d40a-cavalomarinho",
+   "name": "CAVALO-MARINHO",
+   "chapter": "Cavalo-marinho, o pai grávido",
+   "bridge": [
+    "Do rio, a gente desce até o mar.",
+    "No capim-marinho, tem um peixe que nada *em pé*.",
+    "E nessa família, quem fica grávido é o *pai*."
+   ]
+  },
+  {
+   "dir": "d04a-peixe",
+   "name": "PEIXE-CARACOL",
+   "chapter": "Peixe a 8.000 metros de profundidade",
+   "bridge": [
+    "Agora, afundando. Muito.",
+    "Bem lá embaixo, onde quase nada *aguenta*.",
+    "Lá embaixo, a pressão é *800 vezes* a da praia."
+   ]
+  },
+  {
+   "dir": "d35a-libelula",
+   "name": "LIBÉLULA",
+   "chapter": "Libélula que quase nunca erra",
+   "bridge": [
+    "Voltando lá pra cima, para a beira de um lago.",
+    "Quem caça ali é uma *libélula*.",
+    "De cada 100 botes, ela erra uns *5*."
+   ]
+  },
+  {
+   "dir": "d02a-mosquito",
+   "name": "MOSQUITO",
+   "chapter": "Mosquito atingido pela chuva",
+   "bridge": [
+    "A libélula caça mosquitos.",
+    "E o mosquito tem outro problema: a *chuva*.",
+    "Cada gota pesa até 50 vezes mais que ele."
+   ]
+  },
+  {
+   "dir": "d39a-picapau",
+   "name": "PICA-PAU",
+   "chapter": "Pica-pau martelando a árvore",
+   "bridge": [
+    "Da chuva para dentro da mata.",
+    "Tem alguém batendo a cabeça numa *árvore*.",
+    "E ela não fica com dor de cabeça."
+   ]
+  },
+  {
+   "dir": "d37a-formigaleao",
+   "name": "FORMIGA-LEÃO",
+   "chapter": "Formiga-leão e o funil de areia",
+   "bridge": [
+    "Da árvore para o chão seco, embaixo do telhado.",
+    "Tem uma armadilha escondida na *areia*.",
+    "Quem cavou o funil é uma larva que não faz cocô por *anos*."
+   ]
+  },
+  {
+   "dir": "d38a-tatuzinho",
+   "name": "TATUZINHO",
+   "chapter": "Tatuzinho-de-jardim",
+   "bridge": [
+    "Da areia seca para a terra molhada do jardim.",
+    "Embaixo do vaso, mora um primo do *camarão*.",
+    "Ele bebe água de um jeito bem estranho."
+   ]
+  },
+  {
+   "dir": "d03b-pombo",
+   "name": "POMBO",
+   "chapter": "Pombo no semáforo",
+   "bridge": [
+    "Saindo do jardim para a rua.",
+    "Lá em cima do semáforo, tem um *pombo*.",
+    "E ele vê o semáforo descobrir, sozinho, que um carro chegou."
+   ]
+  },
+  {
+   "dir": "d36a-rolabosta",
+   "name": "ROLA-BOSTA",
+   "chapter": "Rola-bosta e a Via Láctea",
+   "bridge": [
+    "E terminando de noite, longe da cidade.",
+    "Um besouro de *2 centímetros* olha para o céu.",
+    "E usa a *Via Láctea* como bússola."
+   ]
+  }
+ ],
+ "outro": {
+  "ranking": [
+   {
+    "dir": "d40a-cavalomarinho",
+    "at": "terceiro"
+   },
+   {
+    "dir": "d34a-poraque",
+    "at": "segundo"
+   },
+   {
+    "dir": "d04a-peixe",
+    "at": "primeiro"
+   }
+  ],
+  "text": [
+   "E o bicho mais extremo da semana?",
+   "Em terceiro, o cavalo-marinho: o pai fica grávido e solta até *2 mil* filhotes.",
+   "Em segundo, o poraquê, com um choque de *860 volts*.",
+   "E em primeiro, o peixe-caracol, vivendo com *8 quilômetros* de água em cima.",
+   "Qual desses você queria ser?",
+   "Escreve aqui embaixo qual bicho vem na *próxima* semana."
+  ]
+ },
+ "publish": {
+  "title": "E se você fosse um bicho? 10 animais extremos, do fundo do mar ao céu estrelado",
+  "description": "Dez bichos, dez segredos por dentro: o poraquê que dá choque de 860 volts, o cavalo-marinho em que o pai fica grávido, o peixe-caracol que vive a 8 mil metros de profundidade, a libélula que quase nunca erra o bote, o mosquito que sobrevive a uma gota de chuva, o pica-pau que martela a árvore 20 vezes por segundo, a formiga-leão e seu funil de areia, o tatuzinho que bebe pelo bumbum, o pombo em cima do semáforo e o rola-bosta que se guia pela Via Láctea.\n\nQual desses você queria ser? E qual bicho vem na próxima semana?\n\nCapítulos:\n{CAPITULOS}\n\nFontes (de cada episódio):\n- Poraquê, o peixe-elétrico: de Santana et al. (2019), Nature Communications — Electrophorus voltai, 860 V; Cornell CALS e PBS NOVA (2019) — notícias da descoberta.\n- Cavalo-marinho, o pai grávido: Ashley-Ross (2002), Journal of Experimental Biology, \"Mechanical properties of the dorsal fin muscle of seahorse\" (barbatana dorsal a 30–42 batidas por segundo); Animal Diversity Web (Universidade de Michigan), gênero Hippocampus (gravidez do macho, ninhadas de 5 a cerca de 2.000).\n- Peixe a 8.000 metros de profundidade: P. H. Yancey e equipe, \"Marine fish may be biochemically constrained from inhabiting the deepest ocean depths\", PNAS (2014); Universidade da Austrália Ocidental e Universidade de Ciência e Tecnologia Marinha de Tóquio (2023), peixe-caracol filmado a 8.336 m na fossa de Izu-Ogasawara.\n- Libélula que quase nunca erra: Combes et al. (2012 e 2013), Harvard e UC Davis — taxa de captura das libélulas; National Wildlife Federation (2014), \"Dragonflies are Dangerous Beauties\" — mais de 95%.\n- Mosquito atingido pela chuva: A. K. Dickerson, P. G. Shankles, N. M. Madhavan e D. L. Hu, \"Mosquitoes survive raindrop collisions by virtue of their low mass\", PNAS (2012), e Georgia Tech (2012); F. van Breugel, J. Riffell, A. Fairhall e M. H. Dickinson, \"Mosquitoes use vision to associate odor plumes with thermal targets\", Current Biology (2015).\n- Pica-pau martelando a árvore: Van Wassenbergh et al. (2022), Current Biology, \"Woodpeckers minimize cranial absorption of shocks\" (cabeça dura como martelo; cérebro pequeno aguenta o impacto; cerca de 700 vezes menor que o humano); Missouri Department of Conservation, \"Woodpecker Superpowers\" (até 20 batidas por segundo, rabo como terceira perna, terceira pálpebra fecha antes do golpe).\n- Formiga-leão e o funil de areia: Fertin & Casas (2006), Journal of Experimental Biology 209, \"Efficiency of antlion trap construction\"; Fertin & Casas (2007), Journal of Experimental Biology 210, \"Orientation towards prey in antlions: efficient use of wave propagation in sand\".\n- Tatuzinho-de-jardim: Spencer & Edney (1954), Journal of Experimental Biology 31, \"The absorption of water by woodlice\" (bebem pela boca e pelo ânus; sistema de canais de água na superfície); Wright & O'Donnell (1993), Journal of Experimental Biology 176, amônia eliminada como gás pela parte de trás do corpo (pleon) em tatuzinhos.\n- Pombo no semáforo: Federal Highway Administration (EUA), Traffic Detector Handbook, 3ª ed., cap. 2 (laço indutivo: as correntes no metal do carro diminuem a indutância e a frequência sobe); W. T. Keeton, \"Magnets interfere with pigeon homing\", PNAS (1971).\n- Rola-bosta e a Via Láctea: Dacke et al. (2013), Current Biology, \"Dung beetles use the Milky Way for orientation\"; Scientific American (2013), \"Dung Beetles Follow the Stars\".\n\nNarração com voz sintética; roteiro e animação próprios.\n#esevocefosse #animais #comofunciona #curiosidades #ciencia",
+  "tags": [
+   "e se você fosse",
+   "animais",
+   "como funciona",
+   "curiosidades",
+   "ciência",
+   "bichos",
+   "compilação"
+  ],
+  "publish_at": "2027-01-03T11:00:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ }
+}
