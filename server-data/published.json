@@ -5420,10 +5420,10 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d32a-bichodaseda.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T02:22:30.243665-03:00",
+  "thumb_retry_after": "2027-01-02T08:32:11.009539-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T02:21:26.634589-03:00"
+  "comment_retry_after": "2027-01-02T08:31:19.914356-03:00"
  },
  "cosmic-scale61-short": {
   "attempts": 1,
@@ -5482,7 +5482,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d33a-acaro.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T02:23:26.403208-03:00",
+  "thumb_retry_after": "2027-01-02T08:32:59.845123-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T04:24:47.126062-03:00"
@@ -5808,7 +5808,7 @@
   "thumb_retry_after": "2027-01-02T04:28:40.976264-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T02:24:31.262221-03:00"
+  "comment_retry_after": "2027-01-02T08:34:07.157527-03:00"
  },
  "cosmic-scale70-short": {
   "attempts": 1,
@@ -5951,7 +5951,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d39a-picapau.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-02T02:25:31.207153-03:00",
+  "thumb_retry_after": "2027-01-02T08:35:07.604263-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T07:11:35.242957-03:00"
