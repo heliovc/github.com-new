@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "channel_id": "UCsYYjUbmq4n3lAKgw2F2IJw",
+ "created_at": "2027-01-02T08:20:00-03:00",
+ "items": [
+  {
+   "key": "cosmic-scale78-short",
+   "kind": "short",
+   "video": "scale1.mp4",
+   "title": "Squash Every Moon in the Solar System Into One Ball. It's Bigger Than Mars #shorts",
+   "description": "Take every moon in the Solar System and roll them into one ball. It comes out 8,230 km wide, bigger than Mars (6,779 km) and almost twice its volume. Seven giants make up 96% of it: Ganymede, Titan, Callisto, Io, our Moon, Europa and Triton. The twist: the moon ball weighs almost exactly as much as Mars, because most moons are ice while Mars is rock and iron.\n\nFull video: \"What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide\" on the channel.\n\nSources:\n- NASA/JPL Solar System Dynamics, planetary satellite physical parameters: mean radii and masses of Ganymede, Titan, Callisto, Io, Europa, Triton and the 13 next-largest moons\n- NASA Moon fact sheet: mean radius 1,737.4 km, mass 7.346 × 10^22 kg\n- NASA Mars fact sheet: diameter 6,779 km, volume 16.318 × 10^10 km³, mass 6.417 × 10^23 kg, density 3.93 g/cm³\n- Own calculations: the 20 largest moons total 2.92 × 10^11 km³ (1.79 × Mars; one ball 8,230 km wide) and 6.39 × 10^23 kg (99.6% of Mars); the 7 giants are 96% of the volume; smaller moons add less than 0.1%\n\nVisuals are original. Narration uses a synthetic voice.\n#space #shorts",
+   "tags": [
+    "space",
+    "moons",
+    "mars",
+    "ganymede",
+    "titan",
+    "europa",
+    "solar system",
+    "scale",
+    "size comparison",
+    "shorts"
+   ],
+   "publish_at": "2027-01-02T13:00:00-03:00",
+   "related_key": "cosmic-ep28-long",
+   "pinned_comment": "Which moon surprised you most? Full video: What If Planets Replaced Our Moon? Jupiter Would Be 41 Moons Wide",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  },
+  {
+   "key": "cosmic-scale79-short",
+   "kind": "short",
+   "video": "scale2.mp4",
+   "title": "Shrink the Solar System to a Pizza. The Sun Is Thinner Than a Hair #shorts",
+   "description": "Shrink the Solar System until Neptune's orbit is the crust of a 30 cm pizza. The Sun becomes a 46-micron speck, thinner than a human hair. Earth is 0.4 microns wide, about as wide as a bacterium, 5 mm from the centre. Voyager 1, after 49 years, is 86 cm from the pizza. The nearest star is 1.34 km down the road. And the Milky Way, at this scale, is 31,500 km across: 2.5 times wider than the real Earth.\n\nFull video: \"Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You\" on the channel.\n\nSources:\n- NASA: Neptune orbits about 30.07 times the Earth–Sun distance; IAU: 1 AU = 149,597,870.7 km\n- NASA fact sheets: Sun diameter 1,391,400 km; Earth 12,742 km; Jupiter 5.20 AU, Saturn 9.54 AU, Uranus 19.19 AU from the Sun\n- NASA/JPL: Voyager 1, launched in 1977, is about 173 AU from the Sun\n- ESA/Gaia: Proxima Centauri is 4.2465 light-years away; NASA: the Milky Way's disk is about 100,000 light-years across\n- Typical sizes: a human hair is about 50–100 microns thick; an E. coli bacterium is about 0.5 microns wide (BioNumbers)\n- Own calculations with a 30 cm pizza = Neptune's orbit (1 AU = 4.99 mm): Sun 46 µm; Earth 0.42 µm; Voyager 1 86 cm; Proxima 1.34 km; Milky Way 31,500 km\n\nVisuals are original. Narration uses a synthetic voice.\n#space #shorts",
+   "tags": [
+    "space",
+    "solar system",
+    "sun",
+    "scale model",
+    "pizza",
+    "voyager 1",
+    "milky way",
+    "size comparison",
+    "shorts"
+   ],
+   "publish_at": "2027-01-02T19:00:00-03:00",
+   "related_key": "cosmic-ep30-long",
+   "pinned_comment": "What everyday object should we shrink the universe into next? Full video: Shrink the Universe to Everyday Objects. Earth Is a Grape, the Sun Is Taller Than You",
+   "if_late": "public_now",
+   "made_for_kids": false,
+   "altered_content": true
+  }
+ ]
+}
