@@ -1,0 +1,151 @@
+{
+ "total": 495.0726666666666,
+ "segments": [
+  {
+   "kind": "intro",
+   "t0": 0.0,
+   "dur": 18.533479166666666,
+   "dir": null
+  },
+  {
+   "kind": "bridge",
+   "t0": 18.533479166666666,
+   "dur": 7.890708333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 26.4241875,
+   "dur": 39.49,
+   "dir": "d34a-poraque"
+  },
+  {
+   "kind": "bridge",
+   "t0": 65.9141875,
+   "dur": 8.5905625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 74.50475,
+   "dur": 35.14,
+   "dir": "d40a-cavalomarinho"
+  },
+  {
+   "kind": "bridge",
+   "t0": 109.64475,
+   "dur": 9.533166666666666,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 119.17791666666668,
+   "dur": 38.1,
+   "dir": "d04a-peixe"
+  },
+  {
+   "kind": "bridge",
+   "t0": 157.27791666666667,
+   "dur": 8.222708333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 165.500625,
+   "dur": 37.15,
+   "dir": "d35a-libelula"
+  },
+  {
+   "kind": "bridge",
+   "t0": 202.65062500000002,
+   "dur": 8.800791666666667,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 211.4514166666667,
+   "dur": 34.67,
+   "dir": "d02a-mosquito"
+  },
+  {
+   "kind": "bridge",
+   "t0": 246.12141666666668,
+   "dur": 7.389583333333333,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 253.511,
+   "dur": 33.55,
+   "dir": "d39a-picapau"
+  },
+  {
+   "kind": "bridge",
+   "t0": 287.061,
+   "dur": 9.623916666666666,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 296.68491666666665,
+   "dur": 35.06,
+   "dir": "d37a-formigaleao"
+  },
+  {
+   "kind": "bridge",
+   "t0": 331.74491666666665,
+   "dur": 8.8405625,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 340.58547916666663,
+   "dur": 33.1,
+   "dir": "d38a-tatuzinho"
+  },
+  {
+   "kind": "bridge",
+   "t0": 373.68547916666665,
+   "dur": 9.063666666666666,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 382.74914583333333,
+   "dur": 45.26,
+   "dir": "d03b-pombo"
+  },
+  {
+   "kind": "bridge",
+   "t0": 428.0091458333333,
+   "dur": 8.6045,
+   "dir": null
+  },
+  {
+   "kind": "short",
+   "t0": 436.6136458333333,
+   "dur": 36.46,
+   "dir": "d36a-rolabosta"
+  },
+  {
+   "kind": "outro",
+   "t0": 473.0736458333333,
+   "dur": 21.999020833333333,
+   "dir": null
+  }
+ ],
+ "chapters": [
+  "00:00 Abertura",
+  "00:18 1. Poraquê, o peixe-elétrico",
+  "01:05 2. Cavalo-marinho, o pai grávido",
+  "01:49 3. Peixe a 8.000 metros de profundidade",
+  "02:37 4. Libélula que quase nunca erra",
+  "03:22 5. Mosquito atingido pela chuva",
+  "04:06 6. Pica-pau martelando a árvore",
+  "04:47 7. Formiga-leão e o funil de areia",
+  "05:31 8. Tatuzinho-de-jardim",
+  "06:13 9. Pombo no semáforo",
+  "07:08 10. Rola-bosta e a Via Láctea",
+  "07:53 Ranking da semana"
+ ]
+}
