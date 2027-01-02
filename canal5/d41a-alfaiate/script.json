@@ -1,0 +1,370 @@
+{
+ "key": "c5-d41a-alfaiate",
+ "title": "E se você fosse um alfaiate, o inseto que anda na água?",
+ "animal": "alfaiate (percevejo-d'água, Gerris e parentes, família Gerridae)",
+ "grupo": "inseto",
+ "tipo": "A",
+ "formato": "curto",
+ "gancho": "número",
+ "tema": "natureza",
+ "tts": {
+  "engine": "edge",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%"
+ },
+ "scene_module": "alfaiate",
+ "accent": [
+  255,
+  210,
+  60
+ ],
+ "hud_series": "E SE VOCÊ FOSSE…",
+ "hud": "VOCÊ: 1 cm · RIACHO: 3 m",
+ "music": {
+  "bpm": 100,
+  "root": 48,
+  "prog": [
+   0,
+   5,
+   4,
+   3
+  ],
+  "seed": 1241,
+  "inst": "marimba",
+  "density": 0.5
+ },
+ "say_map": {},
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "Eu sou menor que uma *unha*. E ando em cima da água."
+  },
+  {
+   "scene": "legs",
+   "text": "Minhas patas têm *milhares* de pelinhos."
+  },
+  {
+   "scene": "air",
+   "text": "Ali fica preso *ar*, e a água não me molha."
+  },
+  {
+   "scene": "dimple",
+   "text": "A água só afunda um pouco, como uma *cama elástica*."
+  },
+  {
+   "scene": "weight",
+   "text": "Uma pata sozinha aguenta *15 vezes* o meu peso."
+  },
+  {
+   "scene": "vision",
+   "text": "E nem preciso ver a presa. Sinto as *ondinhas* pelos pés."
+  },
+  {
+   "scene": "signal",
+   "text": "Um inseto cai na água, e as ondas me contam *onde*."
+  },
+  {
+   "scene": "row",
+   "text": "Para chegar lá, eu remo com as patas do *meio*."
+  },
+  {
+   "scene": "vortex",
+   "text": "Cada remada joga *redemoinhos* para trás. E eu vou para frente."
+  },
+  {
+   "scene": "speed",
+   "text": "Chego a *1 metro* por segundo. Quase 100 corpos meus."
+  },
+  {
+   "scene": "loop",
+   "text": "Até para namorar, eu mando recado em ondas. Porque eu…"
+  }
+ ],
+ "scenes": {
+  "hook": {
+   "labels": [
+    {
+     "text": "*1 cm* · EM CIMA DA ÁGUA",
+     "at": "unha"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": 0,
+     "d": 1.2,
+     "f0": 220,
+     "f1": 560,
+     "gain": -20
+    },
+    {
+     "type": "pop",
+     "at": "água",
+     "gain": -12
+    }
+   ]
+  },
+  "legs": {
+   "labels": [
+    {
+     "text": "*MILHARES* DE PELOS",
+     "at": "milhares"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "blip_up",
+     "at": "patas",
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": "pelinhos",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "air": {
+   "labels": [
+    {
+     "text": "*AR* PRESO = NÃO MOLHA",
+     "at": "ar"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "ar",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "molha",
+     "gain": -13
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "dimple": {
+   "labels": [
+    {
+     "text": "*CAMA ELÁSTICA*",
+     "at": "cama"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "afunda",
+     "gain": -14
+    },
+    {
+     "type": "blip_up",
+     "at": "elástica",
+     "gain": -14
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "weight": {
+   "labels": [
+    {
+     "text": "*15×* O MEU PESO",
+     "at": "15"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "steps",
+     "at": "pata",
+     "d": 1.6,
+     "rate": 9,
+     "gain": -17
+    },
+    {
+     "type": "kick",
+     "at": "15",
+     "gain": -10
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "vision": {
+   "labels": [
+    {
+     "text": "VISÃO DO BICHO · *ondas pelos pés*",
+     "at": 0,
+     "style": "vision"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": 0,
+     "d": 0.8,
+     "f0": 240,
+     "f1": 820,
+     "gain": -19
+    },
+    {
+     "type": "tic",
+     "at": "ondinhas",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "glitch"
+  },
+  "signal": {
+   "labels": [
+    {
+     "text": "AS ONDAS DIZEM *ONDE*",
+     "at": "onde"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "cai",
+     "gain": -12
+    },
+    {
+     "type": "pop",
+     "at": "onde",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "row": {
+   "labels": [
+    {
+     "text": "REMO COM O *MEIO*",
+     "at": "meio"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "remo",
+     "gain": -14
+    },
+    {
+     "type": "tic",
+     "at": "meio",
+     "gain": -12
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "vortex": {
+   "labels": [
+    {
+     "text": "*REDEMOINHOS* PARA TRÁS",
+     "at": "redemoinhos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "remada",
+     "gain": -14
+    },
+    {
+     "type": "whoosh",
+     "at": "frente",
+     "gain": -13
+    }
+   ],
+   "sfx_cut": "whoosh"
+  },
+  "speed": {
+   "labels": [
+    {
+     "text": "*1 m/s*",
+     "at": "metro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rise",
+     "at": "chego",
+     "d": 0.9,
+     "f0": 300,
+     "f1": 900,
+     "gain": -18
+    },
+    {
+     "type": "kick",
+     "at": "100",
+     "gain": -11
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  },
+  "loop": {
+   "labels": [
+    {
+     "text": "RECADO EM *ONDAS*",
+     "at": "ondas"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "at": "ondas",
+     "gain": -13
+    }
+   ],
+   "sfx_cut": "whoosh_lo"
+  }
+ },
+ "cover": {
+  "t": 0.5,
+  "focus": [
+   540,
+   1000
+  ],
+  "zoom": 1.0,
+  "at": [
+   540,
+   1270
+  ],
+  "title": [
+   "*UM ALFAIATE*",
+   "ANDA NA ÁGUA?"
+  ],
+  "hook": "AGUENTA 15× O PESO",
+  "hook_y": 1740,
+  "sprite_s": 840,
+  "sprite_rot": -20,
+  "you": [
+   640,
+   1010
+  ],
+  "you_side": "right"
+ },
+ "publish": {
+  "title": "E se você fosse um alfaiate, o inseto que anda na água? #shorts",
+  "description": "O alfaiate (também chamado de percevejo-d'água, família Gerridae) tem cerca de 1 centímetro e vive em cima da água de lagos e riachos. As patas são cobertas por milhares de pelinhos microscópicos com sulcos ainda menores, que prendem ar: a água não molha a pata, só afunda um pouco, como uma cama elástica. Medida em laboratório, uma pata sozinha aguenta cerca de 15 vezes o peso do corpo inteiro. Para andar, ele rema com o par de patas do meio, e cada remada joga pequenos redemoinhos para trás, que empurram o inseto para frente; ele chega a cerca de 1 metro por segundo. E ele caça sem precisar enxergar: sente pelas patas as ondinhas de um inseto que caiu na água e descobre de onde vieram. Até para namorar, os machos mandam recados em ondas batendo as patas. Que outro bicho você acha que consegue andar na água?\n\nVisão do Bicho: as ondinhas da superfície chegando nas patas, que sentem de que lado elas vêm.\n\nFontes: Gao & Jiang (2004), Nature 432, \"Water-repellent legs of water striders\" (pelos com nanossulcos; uma pata aguenta ~15 vezes o peso do corpo); Hu, Chan & Bush (2003), Nature 424, \"The hydrodynamics of water strider locomotion\" (as patas do meio remam e soltam redemoinhos para trás); Wilcox (1979), Science 206, sinais de ondas no namoro de Gerris; Murphey (1971), J. Comp. Physiol., detecção de presas pelas ondas da superfície. Narração com voz sintética; roteiro e animação próprios.\n#esevocefosse #alfaiate #insetos #natureza #ciencia",
+  "tags": [
+   "alfaiate",
+   "percevejo d'água",
+   "water strider",
+   "gerris",
+   "insetos",
+   "andar na água",
+   "tensão superficial",
+   "e se você fosse",
+   "shorts"
+  ],
+  "publish_at": "2027-01-03T12:00:00-03:00",
+  "pinned_comment": "Que outro bicho você acha que consegue andar na água?",
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw"
+ },
+ "sources": [
+  "Gao & Jiang (2004), Nature 432:36 — pernas do Gerris cobertas de microcerdas com nanossulcos que prendem ar (ângulo de contato ~168°); força máxima de uma perna 152 dinas ≈ 15 vezes o peso do corpo.",
+  "Hu, Chan & Bush (2003), Nature 424:663 — o par do meio rema; a remada transfere impulso para a água em vórtices dipolares para trás. Velocidade de ~1 m/s (vários resumos; corpo de ~1 cm → ~100 corpos/s, dito como \"quase 100\").",
+  "Wilcox (1979), Science 206:1325 — machos de Gerris remigis sinalizam com ondas na superfície no namoro; Murphey (1971), J. Comp. Physiol. 72 — orientação até a presa pelas ondas, com receptores nas pernas."
+ ]
+}
