@@ -5255,7 +5255,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d29a-cigarra.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T21:01:41.515799-03:00",
+  "thumb_retry_after": "2027-01-02T03:11:54.879683-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T02:14:59.491615-03:00"
@@ -5277,7 +5277,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d30a-besouro.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T21:02:27.538394-03:00",
+  "thumb_retry_after": "2027-01-02T03:13:01.449706-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T02:16:11.314136-03:00"
@@ -5544,7 +5544,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d34a-poraque.jpg",
   "thumb_attempts": 1,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T21:03:19.477495-03:00",
+  "thumb_retry_after": "2027-01-02T03:13:59.958620-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-01T22:15:51.185700-03:00"
@@ -5565,7 +5565,7 @@
   "pinned_comment": "Qual bicho vem na próxima semana?",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T21:04:26.285348-03:00"
+  "comment_retry_after": "2027-01-02T03:14:52.040484-03:00"
  },
  "cosmic-scale65-short": {
   "attempts": 1,
@@ -5627,7 +5627,7 @@
   "thumb_retry_after": "2027-01-01T22:16:44.550211-03:00",
   "comment_attempts": 1,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-01T21:05:18.828052-03:00"
+  "comment_retry_after": "2027-01-02T03:16:00.769285-03:00"
  },
  "cosmic-scale67-short": {
   "attempts": 1,
@@ -5765,7 +5765,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d37a-formigaleao.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T21:06:17.321530-03:00",
+  "thumb_retry_after": "2027-01-02T03:17:01.912735-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T01:11:57.753524-03:00"
@@ -5889,7 +5889,7 @@
   "thumb_path": "/opt/canal-publisher/state/thumbs/npd-m02-balto.jpg",
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
-  "thumb_retry_after": "2027-01-01T21:07:26.595370-03:00",
+  "thumb_retry_after": "2027-01-02T03:17:54.390830-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
   "comment_retry_after": "2027-01-02T01:22:31.327524-03:00"
