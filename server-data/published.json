@@ -6092,5 +6092,20 @@
   "thumb_attempts": 0,
   "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
   "thumb_retry_after": "2027-01-02T12:55:39.746885-03:00"
+ },
+ "c5-longo-20270103": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtu.be/hOr2uYRQq7Q",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-03T10:30:00-03:00",
+  "at": "2027-01-02T07:03:27.205594-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um bicho? 10 animais extremos, do fundo do mar ao céu estrelado",
+  "kind": "long",
+  "publish_at": "2027-01-03T10:30:00-03:00",
+  "pinned_comment": "Qual bicho vem na próxima semana?"
  }
 }
