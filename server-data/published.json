@@ -5870,7 +5870,7 @@
   "thumb_retry_after": "2027-01-02T08:51:33.290926-03:00",
   "comment_attempts": 0,
   "comment_error": "fixar comentário pede o telefone verificado no canal",
-  "comment_retry_after": "2027-01-02T06:41:44.748066-03:00"
+  "comment_retry_after": "2027-01-02T12:54:48.990762-03:00"
  },
  "npd-m02-balto": {
   "attempts": 1,
@@ -6073,5 +6073,24 @@
   "related_done": "2027-01-01T09:01:33.518572-03:00",
   "comment_attempts": 3,
   "comment_error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"ytd-comments #simplebox-placeholder\").first to be visible\n (20270101-184228-erro-comment-cosmic-scale77-short.png)"
+ },
+ "c5-d41a-alfaiate": {
+  "attempts": 1,
+  "status": "published",
+  "url": "https://youtube.com/shorts/eqZ1WY9mpQM",
+  "by": "robo",
+  "visibility": "schedule",
+  "when": "2027-01-03T11:30:00-03:00",
+  "at": "2027-01-02T06:53:47.517936-03:00",
+  "error": null,
+  "channel_id": "UCO5Fa5_HJxd-aeTiyQcw0Sw",
+  "title": "E se você fosse um alfaiate, o inseto que anda na água? #shorts",
+  "kind": "short",
+  "publish_at": "2027-01-03T11:30:00-03:00",
+  "pinned_comment": "Que outro bicho você acha que consegue andar na água?",
+  "thumb_path": "/opt/canal-publisher/state/thumbs/c5-d41a-alfaiate.jpg",
+  "thumb_attempts": 0,
+  "thumb_error": "miniatura personalizada pede o telefone verificado no canal",
+  "thumb_retry_after": "2027-01-02T12:55:39.746885-03:00"
  }
 }
